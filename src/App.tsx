@@ -92,6 +92,7 @@ import {
 
 import { DEMO_BODY_WEIGHT_ENTRIES } from './data/bodyWeightEntries'
 import { DEMO_WORKOUT_TEMPLATES } from './data/workoutTemplates'
+import { DEMO_PLANNED_WORKOUTS } from './data/plannedWorkouts'
 
 import type { BodyWeightEntry } from './types/bodyWeight'
 import type { HealthProfile } from './types/health'
@@ -131,7 +132,7 @@ function AppShell() {
 
 
   const [workouts, setWorkouts] = useState<Workout[]>(WORKOUTS)
-  const [plannedWorkouts, setPlannedWorkouts] = useState<PlannedWorkout[]>([])
+  const [plannedWorkouts, setPlannedWorkouts] = useState<PlannedWorkout[]>(DEMO_PLANNED_WORKOUTS)
   const [weeklyGoal, setWeeklyGoal] =
     useState<WeeklyGoal>(DEFAULT_WEEKLY_GOAL)
   const [healthProfile, setHealthProfile] =
@@ -145,7 +146,7 @@ function AppShell() {
 
   const resetDemoData = useCallback(() => {
     setWorkouts(WORKOUTS)
-    setPlannedWorkouts([])
+    setPlannedWorkouts(DEMO_PLANNED_WORKOUTS)
     setWeeklyGoal(DEFAULT_WEEKLY_GOAL)
     setHealthProfile(DEFAULT_HEALTH_PROFILE)
     setBodyWeightEntries(DEMO_BODY_WEIGHT_ENTRIES)
@@ -337,6 +338,14 @@ function AppShell() {
       return true
     }
 
+    // Tant que les vraies données du compte ne sont pas chargées, l'écran peut
+    // encore afficher la démo : écrire maintenant enverrait les séances
+    // d'exemple dans le compte de la personne. On refuse plutôt.
+    if (!hasLoadedRemoteData) {
+      void showAlert({ message: "Tes séances ne sont pas encore chargées. Recharge la page puis réessaie." })
+      return false
+    }
+
     try {
       await saveRemoteWorkouts(nextWorkouts, user.id)
       setWorkouts(nextWorkouts)
@@ -357,6 +366,14 @@ function AppShell() {
     if (!user) {
       setPlannedWorkouts(nextPlannedWorkouts)
       return true
+    }
+
+    // Tant que les vraies données du compte ne sont pas chargées, l'écran peut
+    // encore afficher la démo : écrire maintenant enverrait les séances
+    // d'exemple dans le compte de la personne. On refuse plutôt.
+    if (!hasLoadedRemoteData) {
+      void showAlert({ message: "Tes séances ne sont pas encore chargées. Recharge la page puis réessaie." })
+      return false
     }
 
     try {
@@ -540,6 +557,13 @@ function AppShell() {
       setWorkouts(nextWorkouts)
       setPlannedWorkouts(nextPlannedWorkouts)
       navigate('/workouts')
+      return
+    }
+
+    // Même garde-fou que saveWorkoutsSafely : pas d'écriture tant que les
+    // vraies données n'ont pas remplacé la démo.
+    if (!hasLoadedRemoteData) {
+      void showAlert({ message: "Tes séances ne sont pas encore chargées. Recharge la page puis réessaie." })
       return
     }
 
