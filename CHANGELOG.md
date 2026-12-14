@@ -10,6 +10,20 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-14
+
+### Une démo vivante, datée par rapport à aujourd'hui
+
+- **Ce qui change** : les données d'exemple du mode démo couvrent désormais cinq semaines d'entraînement **calculées à partir de la date du jour** (`data/demoDates.ts`) : 12 séances variées (musculation avec charges en progression, course avec distances, vélo, yoga), un historique de poids jusqu'à hier, et deux séances prévues dans les jours qui viennent. « Foot entre amis », rangé par erreur en course à pied, disparaît.
+- **Pourquoi** : les dates étaient figées en mai 2026. Quelques mois plus tard, un visiteur voyait « 0 séance cette semaine », une distance vide et « Rien de prévu » — l'inverse de ce qui donne envie.
+- **À savoir** : la démo affiche maintenant le niveau, les records, la progression au développé couché et au squat, et une courbe d'activité qui monte.
+
+### Garde-fou : jamais de séances d'exemple dans un vrai compte
+
+- **Ce qui change** : tant que les vraies données d'une personne connectée ne sont pas chargées, toute écriture de séances (ajout, modification, validation d'une séance prévue) est refusée avec un message clair.
+- **Pourquoi** : si le chargement échouait, l'écran gardait la démo ; une modification aurait alors enregistré **toutes les séances d'exemple** dans le compte de la personne. Le risque existait avant cette version ; une démo plus riche l'aurait aggravé.
+- **À savoir** : principe déjà en vigueur ailleurs — on n'écrit jamais sur la foi d'une lecture qui a échoué.
+
 ## 2026-09-04
 
 ### La virgule est enfin acceptée dans les champs chiffrés
