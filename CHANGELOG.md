@@ -10,6 +10,15 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-15
+
+### Après une grosse séance, un dîner protéiné en un geste
+
+- **Ce qui change** : le tableau de bord affiche une carte « Récupération » quand une séance exigeante a été faite aujourd'hui ou hier (≥ 60 min, ou ≥ 30 min en intensité « Difficile », ou ≥ 45 min de musculation). Le bouton ouvre le Carnet de recettes trié par protéines. Le bouton « Voir des idées healthy » de la page Corps, qui filtrait sur un paramètre que les recettes ignorent, pointe maintenant vers ce même tri.
+- **Pourquoi** : deuxième pont entre les carnets (étape 2 du plan « Les Carnets 2027 ») — le sport nourrit les recettes.
+- **À savoir** : règle et seuils dans `src/lib/recovery.ts` (testés). Le lien `/recipes?tri=proteines&source=sport` est lu par le Carnet de recettes : le changer des deux côtés à la fois.
+
+
 ## 2026-12-14
 
 ### Une démo vivante, datée par rapport à aujourd'hui

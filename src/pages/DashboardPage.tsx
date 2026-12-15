@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import Button from '../components/ui/Button'
 import NextPlannedWorkoutCard from '../components/NextPlannedWorkoutCard'
+import RecoveryMealCard from '../components/RecoveryMealCard'
 import WeeklyGoalCard from '../components/WeeklyGoalCard'
 import WorkoutCard from '../components/WorkoutCard'
 import WeeklyBarChart from '../components/charts/WeeklyBarChart'
@@ -118,6 +119,8 @@ export default function DashboardPage({
           </div>
 
           <aside className="space-y-5 xl:sticky xl:top-24 xl:self-start">
+            <RecoveryMealCard workouts={workouts} />
+
             <NextPlannedWorkoutCard plannedWorkouts={plannedWorkouts} />
 
             <QuickActions onAddWorkoutClick={onAddWorkoutClick} />
