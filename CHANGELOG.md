@@ -12,6 +12,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-15
 
+### Séance en direct : chaque série cochée, le repos chronométré
+
+- **Ce qui change** : nouvelle page `/seance-live` (lien « Séance en direct » sur le tableau de bord). On part d'une séance libre, d'une séance passée ou d'un modèle ; on coche chaque série (reps et charge modifiables), ce qui lance le minuteur de repos (réglable par exercice, ±15 s, « Passer », vibration et bip à la fin). Chaque exercice rappelle ce qui a été fait la dernière fois. L'écran reste allumé pendant la séance si le navigateur le permet. « Terminer » ouvre le formulaire habituel déjà rempli (durée réelle, séries faites, reps moyennes, charge maximale, détail série par série en note) : on relit et on enregistre.
+- **Pourquoi** : étape 3 du plan « Les Carnets 2027 » — c'est la fonction phare des applis de musculation de référence ; jusqu'ici, la muscu se saisissait après coup, de mémoire.
+- **À savoir** : aucun changement de base. Le résumé respecte le format texte existant de `strengthExercises`, donc records, volume et progression continuent de fonctionner. La charge retenue est la **charge maximale** (celle des records). La séance en cours est gardée en `localStorage` 12 h (`sport-live-session`) : elle survit à un rechargement ou à un appel. Logique dans `src/lib/liveSession.ts` (testée).
+
+## 2026-12-15
+
 ### Nouvelle page « Avis »
 
 - **Ce qui change** : une page `/avis`, accessible par « Donner mon avis » dans le pied de page : nature du retour (problème, idée, j'aime bien, autre), note facultative de 1 à 5, message (brouillon gardé 12 h), e-mail facultatif pour obtenir une réponse. Au tutoiement, comme le reste du carnet.

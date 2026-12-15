@@ -407,6 +407,13 @@ function QuickActions({
         </button>
 
         <ActionLink
+          to="/seance-live"
+          title="Séance en direct"
+          text="Muscu : coche tes séries, le repos se chronomètre."
+          icon="⏱️"
+        />
+
+        <ActionLink
           to="/planning"
           title="Planning"
           text="Préparer tes prochaines séances."
