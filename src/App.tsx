@@ -36,6 +36,7 @@ import PageLoader from './components/PageLoader'
 // Pages chargées à la demande : chacune part dans son propre fichier, pour que
 // l'ouverture de l'app ne télécharge plus les treize pages d'un seul bloc.
 const AuthPage = lazy(() => import('./pages/AuthPage'))
+const FeedbackPage = lazy(() => import('./pages/FeedbackPage'))
 const BodyPage = lazy(() => import('./pages/BodyPage'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage'))
 const ChallengesPage = lazy(() => import('./pages/ChallengesPage'))
@@ -993,6 +994,16 @@ function AppShell() {
             <Route
               path="/tools"
               element={<ToolsPage onBack={() => navigate('/')} />}
+            />
+
+            <Route
+              path="/avis"
+              element={
+                <FeedbackPage
+                  userId={user?.id ?? null}
+                  userEmail={user?.email ?? null}
+                />
+              }
             />
 
             <Route path="*" element={<Navigate to="/" replace />} />
