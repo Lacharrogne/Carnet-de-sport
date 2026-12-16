@@ -65,22 +65,6 @@ export async function getRemotePlannedWorkouts(userId: string) {
   )
 }
 
-/** Supprime une seule séance prévue (suppression ciblée). */
-export async function deleteRemotePlannedWorkout(
-  plannedWorkoutId: string,
-  userId: string,
-) {
-  const { error } = await supabase
-    .from('planned_workouts')
-    .delete()
-    .eq('user_id', userId)
-    .eq('id', plannedWorkoutId)
-
-  if (error) {
-    throw error
-  }
-}
-
 /**
  * Synchronise le planning avec Supabase de façon sûre : upsert d'abord, puis
  * suppression des seules séances prévues qui ont disparu (jamais de « tout

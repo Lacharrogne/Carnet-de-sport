@@ -56,16 +56,6 @@ export async function getCurrentSession() {
   return data.session
 }
 
-export async function getCurrentUser() {
-  const { data, error } = await supabase.auth.getUser()
-
-  if (error) {
-    throw new Error(error.message)
-  }
-
-  return data.user
-}
-
 export function listenToAuthChanges(
   callback: Parameters<typeof supabase.auth.onAuthStateChange>[0],
 ) {

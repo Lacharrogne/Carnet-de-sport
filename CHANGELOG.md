@@ -10,6 +10,20 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-16
+
+### Grand ménage du code
+
+- **Ce qui change** : suppression de 10 fichiers jamais chargés (anciens
+  calendrier d'activité, missions du jour, cartes motivation / série / défi,
+  statistiques avancées, profil sportif et son stockage) et de 5 fonctions
+  inutilisées ; les deux fichiers `ecosystemLinks.ts` (dans `config/` et
+  `data/`) n'en font plus qu'un, dans `config/`. Ajout d'une « Carte du code »
+  dans `CLAUDE.md`.
+- **Pourquoi** : rendre le dépôt plus lisible — moins de fausses pistes en
+  cherchant où vit une fonctionnalité.
+- **À savoir** : aucun changement visible pour l'utilisateur.
+
 ## 2026-12-15
 
 ### Séance en direct : chaque série cochée, le repos chronométré

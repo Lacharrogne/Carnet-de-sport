@@ -5,7 +5,13 @@ export const VITRINE_URL = 'https://lescarnets.app'
 // carnets). Les boutons « abonnement » de l'app pointent vers la page Tarifs.
 export const SUBSCRIPTION_HUB_URL = `${VITRINE_URL}/#hub`
 
+// Les autres carnets, tels que présentés dans l'app (passerelles sport → recettes).
 export const ECOSYSTEM_LINKS = {
-  recipes: 'https://recettes.lescarnets.app',
-  budget: 'https://budget.lescarnets.app',
-}
+  recipes: {
+    name: 'Carnet de recettes',
+    emoji: '🍝',
+    url: 'https://recettes.lescarnets.app',
+    description:
+      'Trouver des idées de repas, gérer ses recettes et mieux organiser sa cuisine.',
+  },
+} as const
