@@ -12,6 +12,19 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Curseur « basket »
+
+- **Ce qui change** : nouveau curseur signature, une basket Électrique à bande
+  Soleil, pointe vers le haut. Il est actif par défaut, comme le gant de cuisine
+  du Carnet de recettes. On peut revenir au curseur normal en bas du profil
+  (« Curseur de la souris »).
+- **Pourquoi** : donner au sport son petit clin d'œil, comme le gant de cuisine
+  des recettes.
+- **À savoir** : le choix est enregistré sur l'appareil (clé locale
+  `cs-cursor`) et n'est pas synchronisé sur le compte. L'image est
+  `public/cursor-basket.png` (32 px, point actif au bout de la semelle,
+  4 px × 9 px). Les champs de saisie gardent le curseur texte.
+
 ### Animations ludiques : Chloé vivante et explosions d'emoji
 
 - **Ce qui change** : Chloé la coach sautille au survol, avec éclairs et

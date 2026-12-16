@@ -12,6 +12,7 @@ import {
 import type { Workout } from '../types/workout'
 import type { BodyWeightEntry } from '../types/bodyWeight'
 import PlayfulToggle from '../components/playful/PlayfulToggle'
+import CursorSelector from '../components/settings/CursorSelector'
 
 type ProfilePageProps = {
   user: User | null
@@ -352,7 +353,10 @@ function ProfileForm({
         </div>
 
         <div className="mt-6">
-          <PlayfulToggle />
+          <CursorSelector />
+          <div className="mt-6">
+            <PlayfulToggle />
+          </div>
         </div>
       </section>
     </main>
