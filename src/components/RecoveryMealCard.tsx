@@ -1,4 +1,4 @@
-import { ECOSYSTEM_LINKS } from '../data/ecosystemLinks'
+import { ECOSYSTEM_LINKS } from '../config/ecosystemLinks'
 import { getRecoveryWorkout, RECOVERY_RECIPES_PATH } from '../lib/recovery'
 import type { Workout } from '../types/workout'
 

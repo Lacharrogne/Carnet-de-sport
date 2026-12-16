@@ -1,4 +1,4 @@
-import { ECOSYSTEM_LINKS } from '../data/ecosystemLinks'
+import { ECOSYSTEM_LINKS } from '../config/ecosystemLinks'
 import type { HealthProfile } from '../types/health'
 
 type HealthyRecipeSectionProps = {

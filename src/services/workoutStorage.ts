@@ -78,33 +78,6 @@ export async function getRemoteWorkouts(userId: string) {
   )
 }
 
-export async function saveRemoteWorkout(workout: Workout, userId: string) {
-  const row = mapWorkoutToInsert(workout, userId)
-
-  const { error } = await supabase
-    .from('workouts')
-    .upsert(row, { onConflict: 'id' })
-
-  if (error) {
-    logSupabaseError('Erreur insertion séance Supabase :', error)
-    throw error
-  }
-}
-
-/** Supprime une seule séance (suppression ciblée, sans toucher aux autres). */
-export async function deleteRemoteWorkout(workoutId: string, userId: string) {
-  const { error } = await supabase
-    .from('workouts')
-    .delete()
-    .eq('user_id', userId)
-    .eq('id', workoutId)
-
-  if (error) {
-    logSupabaseError('Erreur suppression séance Supabase :', error)
-    throw error
-  }
-}
-
 /**
  * Synchronise l'ensemble des séances de l'utilisateur avec Supabase.
  *

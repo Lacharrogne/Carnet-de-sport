@@ -58,6 +58,22 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 
 ---
 
+## Carte du code
+
+- **Point d'entrée** : `src/main.tsx` ; **`src/App.tsx` tient l'état global**
+  (séances, planning, objectif hebdo, profil santé, pesées, modèles) et le
+  passe aux pages en props, avec les routes.
+- **Stockage** : `src/services/*Storage.ts` (Supabase : upsert puis suppression ciblée des
+  lignes disparues) ; le client Supabase et le stockage SSO sont dans
+  `src/services/` (pas dans `lib/` comme ailleurs).
+- **Calculs** : `src/services/*Service.ts` (séries, records, progression,
+  équilibre musculaire, calories, XP…) et `src/lib/*` (séance en direct,
+  récupération, mensurations), tests à côté.
+- **Démo** : `src/data/*` (séances, planning et pesées d'exemple).
+- **Liens vers les autres carnets** : `src/config/ecosystemLinks.ts` (un seul
+  fichier).
+- **Passerelle** : `RecoveryMealCard` ouvre les recettes triées par protéines.
+
 ## Méthode de travail
 
 1. Développer sur une branche, jamais directement sur `main`.
