@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Nouveau curseur signature : le gant de boxe
+
+- **Ce qui change** : le curseur par défaut devient un gant de boxe bleu Électrique, manchette crème, qui frappe en haut à gauche (`public/cursor-boxe.png`). La « Basket » et le curseur normal restent au choix dans le Profil.
+- **Pourquoi** : demande d'un curseur gant (boxe ou baseball). La boxe a été retenue : plus lisible à 32 px et dans le ton « coach » du carnet.
+- **À savoir** : ceux qui avaient déjà choisi la basket la gardent (préférence locale `cs-cursor`). Point actif du curseur : le haut du poing (4, 8).
+
 ### Chloé fête tes réussites sportives
 
 - **Ce qui change** : à l'ajout d'une séance, Chloé surgit en bas de l'écran pour fêter l'objectif de la semaine atteint, une série de jours d'affilée (3, 7, 14, 30, 60, 100) ou un palier de séances (10, 25, 50, 100, 200, 365, 500). Une seule fête à la fois, la plus marquante d'abord ; sinon, la petite explosion habituelle.
