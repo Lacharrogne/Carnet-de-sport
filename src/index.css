@@ -210,8 +210,23 @@ html[data-playful='off'] .chloe-peek-bubble {
   }
 }
 
-/* Curseur « Basket » : actif uniquement quand l'utilisateur l'a choisi
-   (html[data-cursor='sneaker'], par défaut). Voir src/lib/cursorPreference.ts. */
+/* Curseurs du carnet : « Gant de boxe » (signature, par défaut) ou « Basket ».
+   Actifs uniquement via html[data-cursor]. Voir src/lib/cursorPreference.ts. */
+html[data-cursor='boxing'],
+html[data-cursor='boxing'] body,
+html[data-cursor='boxing'] a,
+html[data-cursor='boxing'] button,
+html[data-cursor='boxing'] select,
+html[data-cursor='boxing'] summary,
+html[data-cursor='boxing'] label,
+html[data-cursor='boxing'] [role='button'] {
+  cursor: url('/cursor-boxe.png') 4 8, pointer !important;
+}
+
+html[data-cursor='boxing'] * {
+  cursor: url('/cursor-boxe.png') 4 8, auto;
+}
+
 html[data-cursor='sneaker'],
 html[data-cursor='sneaker'] body,
 html[data-cursor='sneaker'] a,
@@ -227,6 +242,9 @@ html[data-cursor='sneaker'] * {
   cursor: url('/cursor-basket.png') 4 9, auto;
 }
 
+html[data-cursor='boxing'] input,
+html[data-cursor='boxing'] textarea,
+html[data-cursor='boxing'] [contenteditable='true'],
 html[data-cursor='sneaker'] input,
 html[data-cursor='sneaker'] textarea,
 html[data-cursor='sneaker'] [contenteditable='true'] {
