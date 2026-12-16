@@ -79,7 +79,7 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Liens vers les autres carnets** : `src/config/ecosystemLinks.ts` (un seul
   fichier).
 - **Passerelle** : `RecoveryMealCard` ouvre les recettes triées par protéines.
-- **Animations ludiques** : `src/lib/playful.ts` (`data-burst`, `burstAtCenter`, réglage local) et `src/components/playful/` (`ChloeBust`, `ChloePeek`, `PlayfulToggle`). Code identique dans les 4 dépôts : une modification se reporte partout.
+- **Animations ludiques** : `src/lib/playful.ts` (`data-burst`, `burstAtCenter`, `celebrate`, réglage local) et `src/components/playful/` (`ChloeBust`, `ChloePeek`, `PlayfulToggle`, `CelebrationHost` monté dans `main.tsx`). Code identique dans les 4 dépôts : une modification se reporte partout.
 
 ## Méthode de travail
 

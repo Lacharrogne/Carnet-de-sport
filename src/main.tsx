@@ -3,6 +3,7 @@
 import './lib/installPrompt'
 import './lib/errorReporting'
 import { installPlayful } from './lib/playful'
+import CelebrationHost from './components/playful/CelebrationHost'
 import { initCursor } from './lib/cursorPreference'
 import './lib/measurementsSync'
 import { StrictMode } from 'react'
@@ -18,6 +19,7 @@ initCursor()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    <CelebrationHost />
   </StrictMode>,
 )
 
