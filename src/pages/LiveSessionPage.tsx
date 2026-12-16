@@ -208,7 +208,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
   if (!session) {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
-        <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+        <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Séance en direct</p>
           <h1 className="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
             Coche tes séries, le carnet compte le repos.
@@ -230,7 +230,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               onChange={(event) => setFreeTitle(event.target.value)}
               placeholder="Nom de la séance (ex : Haut du corps)"
               aria-label="Nom de la séance"
-              className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-azur-400/60"
+              className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
             />
             <button type="submit" className="rounded-full bg-azur-400 px-6 py-3.5 font-black text-white transition hover:bg-azur-400">
               Démarrer une séance libre
@@ -239,7 +239,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
         </section>
 
         {(pastSessions.length > 0 || strengthTemplates.length > 0) && (
-          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 sm:p-8">
+          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 sm:p-8">
             <h2 className="text-xl font-black text-slate-900">Ou repars d’une séance connue</h2>
             <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {pastSessions.map((workout) => (
@@ -247,7 +247,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                   <button
                     type="button"
                     onClick={() => setSession(sessionFromStrengthExercises(workout.title, workout.details?.strengthExercises ?? []))}
-                    className="w-full rounded-2xl bg-slate-900/5 p-4 text-left ring-1 ring-slate-900 transition hover:ring-azur-400/50"
+                    className="w-full rounded-2xl bg-white p-4 text-left ring-1 ring-slate-900 transition hover:ring-azur-400/50"
                   >
                     <p className="font-black text-slate-900">{workout.title}</p>
                     <p className="mt-1 text-sm text-slate-600">
@@ -261,7 +261,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                   <button
                     type="button"
                     onClick={() => setSession(sessionFromStrengthExercises(template.name, template.payload.details?.strengthExercises ?? []))}
-                    className="w-full rounded-2xl bg-slate-900/5 p-4 text-left ring-1 ring-slate-900 transition hover:ring-azur-400/50"
+                    className="w-full rounded-2xl bg-white p-4 text-left ring-1 ring-slate-900 transition hover:ring-azur-400/50"
                   >
                     <p className="font-black text-slate-900">{template.name}</p>
                     <p className="mt-1 text-sm text-slate-600">Modèle · {(template.payload.details?.strengthExercises ?? []).length} exercices</p>
@@ -281,7 +281,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-40 pt-4 text-slate-900 sm:px-6">
-      <header className="sticky top-0 z-20 -mx-4 border-b border-slate-900 bg-white/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+      <header className="sticky top-0 z-20 -mx-4 border-b border-slate-900 bg-white px-4 py-3 sm:-mx-6 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate font-black text-slate-900">{session.title}</p>
@@ -300,14 +300,14 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
         {session.exercises.map((exercise, exerciseIndex) => {
           const last = findLastPerformance(workouts, exercise.name)
           return (
-            <section key={exercise.id} className="rounded-[1.75rem] border border-slate-900 bg-slate-900/[0.04] p-4 sm:p-5">
+            <section key={exercise.id} className="rounded-[1.75rem] border border-slate-900 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
                 <input
                   value={exercise.name}
                   onChange={(event) => updateExercise(exercise.id, (item) => ({ ...item, name: event.target.value }))}
                   placeholder={`Exercice ${exerciseIndex + 1} (ex : Squat)`}
                   aria-label={`Nom de l’exercice ${exerciseIndex + 1}`}
-                  className="min-w-0 flex-1 rounded-xl bg-transparent px-1 py-1 text-lg font-black text-slate-900 outline-none placeholder:text-slate-500 focus:ring-2 focus:ring-azur-400/50"
+                  className="min-w-0 flex-1 rounded-xl bg-transparent px-1 py-1 text-lg font-black text-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
                 />
                 <select
                   value={exercise.restSeconds}
@@ -357,7 +357,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                       }
                       aria-label={`Répétitions, série ${index + 1}`}
                       placeholder="8"
-                      className="w-full rounded-xl bg-white px-3 py-2.5 text-center font-black text-slate-900 ring-1 ring-slate-900 outline-none focus:ring-2 focus:ring-azur-400/60"
+                      className="w-full rounded-xl bg-white px-3 py-2.5 text-center font-black text-slate-900 ring-1 ring-slate-900 outline-none focus:shadow-md"
                     />
                     <input
                       value={set.weight}
@@ -370,7 +370,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                       }
                       aria-label={`Charge en kg, série ${index + 1}`}
                       placeholder="—"
-                      className="w-full rounded-xl bg-white px-3 py-2.5 text-center font-black text-slate-900 ring-1 ring-slate-900 outline-none focus:ring-2 focus:ring-azur-400/60"
+                      className="w-full rounded-xl bg-white px-3 py-2.5 text-center font-black text-slate-900 ring-1 ring-slate-900 outline-none focus:shadow-md"
                     />
                     <button
                       type="button"
@@ -378,7 +378,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                       aria-pressed={set.done}
                       aria-label={set.done ? `Série ${index + 1} faite, annuler` : `Valider la série ${index + 1}`}
                       className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full text-lg font-black transition ${
-                        set.done ? 'bg-emerald-400 text-slate-950' : 'bg-slate-900/5 text-slate-600 ring-1 ring-slate-900 hover:ring-emerald-400/60'
+                        set.done ? 'bg-emerald-400 text-slate-950' : 'bg-white text-slate-600 ring-1 ring-slate-900 hover:ring-emerald-400/60'
                       }`}
                     >
                       ✓
@@ -397,7 +397,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                     })
                   }
                   disabled={exercise.sets.length >= 12}
-                  className="rounded-full bg-slate-900/5 px-4 py-2 text-sm font-bold text-slate-800 ring-1 ring-slate-900 transition hover:bg-slate-900/10 disabled:opacity-40"
+                  className="rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 ring-1 ring-slate-900 transition hover:bg-azur-50 disabled:opacity-40"
                 >
                   + Série
                 </button>
@@ -439,17 +439,17 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
       </div>
 
       {restEndsAt && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-azur-400/30 bg-white/95 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 backdrop-blur" role="timer" aria-live="off">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-azur-400/30 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4" role="timer" aria-live="off">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Repos</p>
               <p className="text-4xl font-black tabular-nums text-slate-900">{formatClock(restLeft)}</p>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => shiftRest(-15)} className="rounded-full bg-slate-900/5 px-3 py-2.5 text-sm font-black text-slate-800 ring-1 ring-slate-900">
+              <button type="button" onClick={() => shiftRest(-15)} className="rounded-full bg-white px-3 py-2.5 text-sm font-black text-slate-800 ring-1 ring-slate-900">
                 −15 s
               </button>
-              <button type="button" onClick={() => shiftRest(15)} className="rounded-full bg-slate-900/5 px-3 py-2.5 text-sm font-black text-slate-800 ring-1 ring-slate-900">
+              <button type="button" onClick={() => shiftRest(15)} className="rounded-full bg-white px-3 py-2.5 text-sm font-black text-slate-800 ring-1 ring-slate-900">
                 +15 s
               </button>
               <button

@@ -77,7 +77,7 @@ export default function HealthyRecipeSection({
               href={`${recipeApp.url}/recipes?tri=proteines`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-slate-900 bg-slate-900/5 px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-slate-900/10"
+              className="inline-flex items-center justify-center rounded-full border border-slate-900 bg-white px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-azur-50"
             >
               Recettes riches en protéines
             </a>
@@ -140,9 +140,9 @@ function EcosystemPoint({
   text: string
 }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-slate-900/[0.04] p-4">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4">
       <div className="flex gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-900/10 text-xl">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-azur-50 text-xl">
           {icon}
         </div>
 

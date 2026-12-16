@@ -134,7 +134,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
           ← Retour au dashboard
         </Button>
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8 lg:p-10">
+        <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8 lg:p-10">
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
 
@@ -192,7 +192,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
           </div>
         </header>
 
-        <section className="mt-8 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+        <section className="mt-8 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
@@ -277,7 +277,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
         <BodyMeasurements />
 
         <section className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-          <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+          <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
@@ -364,7 +364,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
           </section>
 
           <div className="space-y-6">
-            <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+            <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Mes informations
               </p>
@@ -408,7 +408,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                         event.target.value as ActivityLevel,
                       )
                     }
-                    className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
                   >
                     {Object.entries(activityLabels).map(([value, label]) => (
                       <option key={value} value={value}>
@@ -432,7 +432,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                       event.target.value as FitnessGoal,
                     )
                   }
-                  className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
                 >
                   {Object.entries(goalLabels).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -443,7 +443,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
               </label>
             </section>
 
-            <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+            <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Analyse corporelle
               </p>
@@ -557,7 +557,7 @@ function WeightTrackingSection({
   }
 
   return (
-    <section className="mt-8 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+    <section className="mt-8 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
@@ -637,7 +637,7 @@ function WeightTrackingSection({
                   value={date}
                   max={getTodayKey()}
                   onChange={(event) => setDate(event.target.value)}
-                  className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
                 />
               </label>
 
@@ -653,7 +653,7 @@ function WeightTrackingSection({
                   onChange={(event) =>
                     setWeightInput(sanitizeDecimalInput(event.target.value))
                   }
-                  className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
                 />
               </label>
             </div>
@@ -675,7 +675,7 @@ function WeightTrackingSection({
                   const parsed = Number(event.target.value.replace(',', '.'))
                   onGoalWeightChange(Number.isNaN(parsed) ? 0 : parsed)
                 }}
-                className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
               />
               <span className="text-sm font-bold text-slate-600">kg</span>
             </div>
@@ -692,7 +692,7 @@ function WeightTrackingSection({
                   .map((entry) => (
                     <li
                       key={entry.id}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-slate-900/[0.03] px-4 py-2.5"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-slate-900/10 bg-white px-4 py-2.5"
                     >
                       <span className="text-sm font-bold text-slate-700">
                         {formatLongDate(entry.date)}
@@ -735,7 +735,7 @@ function WeightBadge({
   neutral?: boolean
 }) {
   const className = neutral
-    ? 'border-slate-900 bg-slate-900/5 text-slate-800'
+    ? 'border-slate-900 bg-white text-slate-800'
     : positive
       ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-700'
       : 'border-amber-400/25 bg-amber-400/10 text-amber-700'
@@ -1059,7 +1059,7 @@ function NumberField({
         value={inputValue}
         onChange={handleChange}
         onBlur={handleBlur}
-        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+        className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
       />
     </label>
   )
@@ -1076,7 +1076,7 @@ function BodyPart({ className, active }: BodyPartProps) {
       className={`${className} border transition ${
         active
           ? 'border-azur-300/50 bg-azur-400/25 shadow-lg'
-          : 'border-slate-900 bg-slate-900/10'
+          : 'border-slate-900 bg-azur-50'
       }`}
     />
   )
@@ -1098,7 +1098,7 @@ function FloatingStat({ position, label, value, color }: FloatingStatProps) {
 
   return (
     <div
-      className={`absolute ${position} rounded-2xl border bg-white/95 px-4 py-3 shadow-2xl ${colorClasses[color]}`}
+      className={`absolute ${position} rounded-2xl border bg-white px-4 py-3 shadow-2xl ${colorClasses[color]}`}
     >
       <p className="text-xs text-slate-600">{label}</p>
       <p className="font-black">{value}</p>

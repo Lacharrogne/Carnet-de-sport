@@ -384,7 +384,7 @@ export default function WorkoutForm({
           <button
             type="button"
             onClick={handleDiscardDraft}
-            className="shrink-0 self-start rounded-full bg-slate-900/10 px-3 py-1.5 text-xs font-bold text-slate-800 ring-1 ring-slate-900 transition hover:bg-slate-900/20 sm:self-auto"
+            className="shrink-0 self-start rounded-full bg-azur-50 px-3 py-1.5 text-xs font-bold text-slate-800 ring-1 ring-slate-900 transition hover:bg-azur-100 sm:self-auto"
           >
             Repartir de zéro
           </button>
@@ -401,7 +401,7 @@ export default function WorkoutForm({
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Ex : Séance PUSH, footing, sortie vélo..."
-            className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
           />
         </label>
 
@@ -413,7 +413,7 @@ export default function WorkoutForm({
             onChange={(event) =>
               handleCategoryChange(event.target.value as SportCategoryId)
             }
-            className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
           >
             {SPORT_CATEGORIES.map((sportCategory) => (
               <option key={sportCategory.id} value={sportCategory.id}>
@@ -430,7 +430,7 @@ export default function WorkoutForm({
             type="date"
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
           />
         </label>
 
@@ -447,7 +447,7 @@ export default function WorkoutForm({
               setDuration(sanitizeDurationInput(event.target.value))
             }
             placeholder="Ex : 45, 27:58 ou 27,5"
-            className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
           />
         </label>
 
@@ -459,7 +459,7 @@ export default function WorkoutForm({
             onChange={(event) =>
               setIntensity(event.target.value as WorkoutIntensity)
             }
-            className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
           >
             {intensityOptions.map((option) => (
               <option key={option} value={option}>
@@ -477,7 +477,7 @@ export default function WorkoutForm({
             onChange={(event) =>
               setFeeling(event.target.value as WorkoutFeeling)
             }
-            className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
           >
             {feelingOptions.map((option) => (
               <option key={option} value={option}>
@@ -503,7 +503,7 @@ export default function WorkoutForm({
         <select
           value={trend}
           onChange={(event) => setTrend(event.target.value as WorkoutTrend)}
-          className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
+          className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
         >
           {trendOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -523,7 +523,7 @@ export default function WorkoutForm({
           onChange={(event) => setNotes(event.target.value)}
           rows={4}
           placeholder="Ex : Bonne séance, mais j’ai manqué d’énergie sur la fin."
-          className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+          className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
         />
       </label>
 
@@ -537,7 +537,7 @@ export default function WorkoutForm({
           onChange={(event) => setImprovementIdea(event.target.value)}
           rows={3}
           placeholder="Ex : Mieux gérer les temps de repos ou ajouter 5 minutes de cardio."
-          className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+          className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
         />
       </label>
 
@@ -545,7 +545,7 @@ export default function WorkoutForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-full border border-slate-900 bg-slate-900/5 px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-slate-900/10"
+          className="rounded-full border border-slate-900 bg-white px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-azur-50"
         >
           Annuler
         </button>
@@ -1172,7 +1172,7 @@ function ExerciseTextField({
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
       />
     </label>
   )
@@ -1194,7 +1194,7 @@ function TextField({ label, value, placeholder, onChange }: TextFieldProps) {
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
       />
     </label>
   )
@@ -1222,7 +1222,7 @@ function TextAreaField({
         onChange={(event) => onChange(event.target.value)}
         rows={4}
         placeholder={placeholder}
-        className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
       />
     </label>
   )
@@ -1268,7 +1268,7 @@ function NumberDetailField({
           onChange(parseDecimal(next))
         }}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
       />
     </label>
   )

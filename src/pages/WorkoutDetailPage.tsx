@@ -160,7 +160,7 @@ export default function WorkoutDetailPage({
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
             <div>
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] border border-slate-900 bg-slate-900/10 text-3xl sm:h-20 sm:w-20 sm:text-4xl">
+                <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] border border-slate-900 bg-azur-50 text-3xl sm:h-20 sm:w-20 sm:text-4xl">
                   {category?.emoji ?? '✨'}
                 </div>
 
@@ -265,7 +265,7 @@ function PerformanceSummaryPanel({
   const averageReps = getAverageReps(exercises)
 
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
       <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">
         Résumé de séance
       </p>
@@ -414,7 +414,7 @@ function WorkoutAnalysisSection({
             key={item.title}
             className="rounded-3xl border border-slate-900 bg-white p-5"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
               {item.icon}
             </div>
 
@@ -462,7 +462,7 @@ function StrengthExercisesSection({
 
       <div className="hidden overflow-hidden rounded-[1.75rem] border border-slate-900 md:block">
         <table className="w-full table-fixed border-collapse">
-          <thead className="bg-slate-900/[0.08]">
+          <thead className="bg-slate-50">
             <tr className="text-left text-[0.68rem] font-black uppercase tracking-[0.18em] text-slate-500">
               <th className="w-[30%] px-4 py-4">Exercice</th>
               <th className="w-[12%] px-3 py-4 text-center">Séries</th>
@@ -480,7 +480,7 @@ function StrengthExercisesSection({
               return (
                 <tr
                   key={exercise.id}
-                  className="border-t border-slate-900 transition hover:bg-slate-900/[0.04]"
+                  className="border-t border-slate-900 transition hover:bg-azur-50"
                 >
                   <td className="px-4 py-4 align-middle">
                     <p className="break-words font-black text-slate-900">
@@ -576,7 +576,7 @@ function StrengthExercisesSection({
 
 function OtherDetailsSection({ items }: { items: OtherDetailItem[] }) {
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
       <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">
         Autres détails
       </p>
@@ -615,7 +615,7 @@ function TextPanel({
   const className =
     variant === 'azur'
       ? 'border-azur-400/15 bg-azur-400/5'
-      : 'border-slate-900 bg-slate-900/[0.04]'
+      : 'border-slate-900 bg-white'
 
   const hasContent =
     typeof children === 'string'
@@ -649,7 +649,7 @@ function EmptyPanel({
   text: string
 }) {
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center shadow-2xl">
+    <section className="rounded-[2rem] border border-slate-900 bg-white p-8 text-center shadow-2xl">
       <p className="text-5xl">{icon}</p>
 
       <h2 className="mt-4 text-2xl font-black text-slate-900 sm:text-3xl">
@@ -663,7 +663,7 @@ function EmptyPanel({
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-slate-900 bg-slate-900/10 px-4 py-2 text-xs font-black text-slate-900 sm:text-sm">
+    <span className="rounded-full border border-slate-900 bg-azur-50 px-4 py-2 text-xs font-black text-slate-900 sm:text-sm">
       {children}
     </span>
   )
@@ -671,7 +671,7 @@ function Badge({ children }: { children: ReactNode }) {
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-slate-900/[0.04] p-4">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4">
       <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
         {label}
       </p>
@@ -683,7 +683,7 @@ function StatCard({ label, value }: { label: string; value: string }) {
 
 function MiniStat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-slate-900 bg-slate-900/[0.04] p-3">
+    <div className="rounded-2xl border border-slate-900 bg-white p-3">
       <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-slate-500">
         {label}
       </p>

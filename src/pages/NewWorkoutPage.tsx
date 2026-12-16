@@ -24,7 +24,7 @@ export default function NewWorkoutPage({
           ← Retour
         </Button>
 
-        <header className="mb-8 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 shadow-2xl">
+        <header className="mb-8 rounded-[2rem] border border-slate-900 bg-white p-8 shadow-2xl">
           <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
             Nouvelle séance
           </p>
@@ -39,7 +39,7 @@ export default function NewWorkoutPage({
           </p>
         </header>
 
-        <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6">
+        <section className="rounded-[2rem] border border-slate-900 bg-white p-6">
           <WorkoutForm
             initialValues={initialValues}
             submitLabel={submitLabel}

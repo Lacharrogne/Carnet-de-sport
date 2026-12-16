@@ -107,7 +107,7 @@ export default function ChallengesPage({
           </div>
         </header>
 
-        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
@@ -292,7 +292,7 @@ function ChallengeCard({
     ? 'border-azur-400/20 bg-azur-400/10 shadow-2xl'
     : variant === 'highlight'
       ? 'border-orange-300/20 bg-white'
-      : 'border-slate-900 bg-slate-900/[0.04] opacity-85'
+      : 'border-slate-900 bg-white opacity-85'
 
   const progressClassName = challenge.unlocked
     ? 'bg-azur-400'
@@ -311,7 +311,7 @@ function ChallengeCard({
               ? 'bg-azur-400 text-white'
               : variant === 'highlight'
                 ? 'bg-orange-300 text-white'
-                : 'bg-slate-900/10 text-slate-700'
+                : 'bg-azur-50 text-slate-700'
           }`}
         >
           {challenge.unlocked ? 'Débloqué' : `${percent}%`}

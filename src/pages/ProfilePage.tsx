@@ -39,7 +39,7 @@ export default function ProfilePage({
   if (!user) {
     return (
       <main className="min-h-screen px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
-        <section className="mx-auto max-w-3xl rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center">
+        <section className="mx-auto max-w-3xl rounded-[2rem] border border-slate-900 bg-white p-8 text-center">
           <p className="text-5xl">🔒</p>
 
           <h1 className="mt-4 text-3xl font-black text-slate-900">
@@ -185,7 +185,7 @@ function ProfileForm({
         <button
           type="button"
           onClick={onBack}
-          className="mb-6 rounded-full border border-slate-900 bg-slate-900/5 px-5 py-3 text-sm font-black text-slate-800 transition hover:bg-slate-900/10"
+          className="mb-6 rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-black text-slate-800 transition hover:bg-azur-50"
         >
           ← Retour au dashboard
         </button>
@@ -237,7 +237,7 @@ function ProfileForm({
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8"
+          className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8"
         >
           <div className="grid grid-cols-1 gap-6">
             <label className="block space-y-2">
@@ -247,7 +247,7 @@ function ProfileForm({
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
                 placeholder="Ex : Maxime, Lacharrogne, Sportif du dimanche..."
-                className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
               />
             </label>
 
@@ -311,7 +311,7 @@ function ProfileForm({
           </div>
         </form>
 
-        <div className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 sm:p-8">
+        <div className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-azur-400/10 text-xl">
               📥

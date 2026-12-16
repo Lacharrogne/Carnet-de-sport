@@ -125,7 +125,7 @@ export default function AuthPage({
         <button
           type="button"
           onClick={handleBack}
-          className="mb-6 rounded-full border border-slate-900 bg-slate-900/[0.05] px-5 py-3 text-sm font-black text-slate-800 transition hover:bg-slate-900/[0.1]"
+          className="mb-6 rounded-full border border-slate-900 bg-slate-50 px-5 py-3 text-sm font-black text-slate-800 transition hover:bg-azur-50"
         >
           ← Retour à l’accueil
         </button>
@@ -162,7 +162,7 @@ export default function AuthPage({
             </div>
           </section>
 
-          <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+          <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
             <div className="mb-6 inline-flex rounded-full border border-slate-900 bg-white p-1.5">
               <button
                 type="button"
@@ -171,7 +171,7 @@ export default function AuthPage({
                   'rounded-full px-5 py-3 text-sm font-black transition',
                   isSignIn
                     ? 'bg-azur-400 text-white'
-                    : 'text-slate-700 hover:bg-slate-900/[0.06] hover:text-slate-900',
+                    : 'text-slate-700 hover:bg-azur-50 hover:text-slate-900',
                 ].join(' ')}
               >
                 Connexion
@@ -184,7 +184,7 @@ export default function AuthPage({
                   'rounded-full px-5 py-3 text-sm font-black transition',
                   !isSignIn
                     ? 'bg-azur-400 text-white'
-                    : 'text-slate-700 hover:bg-slate-900/[0.06] hover:text-slate-900',
+                    : 'text-slate-700 hover:bg-azur-50 hover:text-slate-900',
                 ].join(' ')}
               >
                 Inscription
@@ -220,7 +220,7 @@ export default function AuthPage({
                     onChange={(event) => setDisplayName(event.target.value)}
                     placeholder="Ex : Maxime, Lacharrogne, Sportif du dimanche..."
                     autoComplete="nickname"
-                    className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
                   />
                 </label>
               ) : null}
@@ -236,7 +236,7 @@ export default function AuthPage({
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="exemple@mail.com"
                   autoComplete="email"
-                  className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
                 />
               </label>
 
@@ -333,7 +333,7 @@ export default function AuthPage({
 function InfoLine({ icon, text }: { icon: string; text: string }) {
   return (
     <div className="flex items-center gap-4 rounded-3xl border border-slate-900 bg-white p-4">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] text-2xl">
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-50 text-2xl">
         {icon}
       </span>
 

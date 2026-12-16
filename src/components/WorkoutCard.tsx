@@ -86,7 +86,7 @@ export default function WorkoutCard({
   return (
     <article
       className={[
-        'group relative h-full overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-slate-900/[0.07]',
+        'group relative h-full overflow-hidden rounded-[2rem] border border-slate-900 bg-white shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-azur-50',
         isCompact ? 'p-4 sm:p-5' : 'p-5',
         onOpen ? 'cursor-pointer' : '',
       ].join(' ')}
@@ -155,7 +155,7 @@ export default function WorkoutCard({
               </div>
             ) : null}
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
               {category?.emoji ?? '✨'}
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function WorkoutCard({
 
         {onOpen ? (
           <div className="mt-auto pt-5">
-            <div className="rounded-full border border-slate-900 bg-slate-900/[0.04] px-5 py-3 text-center text-sm font-black text-slate-700 transition group-hover:border-azur-400/25 group-hover:text-azur-700">
+            <div className="rounded-full border border-slate-900 bg-white px-5 py-3 text-center text-sm font-black text-slate-700 transition group-hover:border-azur-400/25 group-hover:text-azur-700">
               Voir le détail →
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function WorkoutCard({
 
 function InfoPill({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-slate-900 bg-slate-900/10 px-3 py-1.5 text-xs font-black text-slate-900">
+    <span className="rounded-full border border-slate-900 bg-azur-50 px-3 py-1.5 text-xs font-black text-slate-900">
       {children}
     </span>
   )
@@ -314,7 +314,7 @@ function WorkoutDetailsList({
       ))}
 
       {hiddenItemsCount > 0 ? (
-        <span className="rounded-full border border-slate-900 bg-slate-900/[0.06] px-3 py-1.5 text-xs font-bold text-slate-700">
+        <span className="rounded-full border border-slate-900 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700">
           + {hiddenItemsCount} infos
         </span>
       ) : null}
@@ -422,7 +422,7 @@ function StrengthExercisePreviewItem({
         </div>
 
         {volume > 0 ? (
-          <span className="shrink-0 rounded-full bg-slate-900/10 px-2.5 py-1 text-xs font-black text-azur-700">
+          <span className="shrink-0 rounded-full bg-azur-50 px-2.5 py-1 text-xs font-black text-azur-700">
             {formatNumber(volume)} kg
           </span>
         ) : null}
@@ -451,7 +451,7 @@ function StrengthExercisePreviewItem({
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <span className="rounded-full border border-slate-900 bg-slate-900/[0.06] px-2.5 py-1 text-xs font-bold text-slate-700">
+    <span className="rounded-full border border-slate-900 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700">
       <span className="text-slate-500">{label} :</span> {value}
     </span>
   )
