@@ -4,15 +4,15 @@ Votre forme, enfin suivie : planifiez vos séances, suivez vos progrès et garde
 le rythme. Un carnet d'entraînement clair qui vous motive sans vous juger.
 
 Fait partie de l'écosystème **[Les Carnets](https://lescarnets.app)** (un seul
-compte, un seul abonnement débloque tous les carnets). Identité : azur, **thème
-sombre** (le seul carnet en sombre).
+compte, un seul abonnement débloque tous les carnets). Identité : « Pop autocollant »,
+couleur reine Électrique (#4361FF), thème clair comme les autres carnets.
 
 > Déployé sur **sport.lescarnets.app**.
 
 ## Stack
 
 - **React 19** + **TypeScript** + **Vite**
-- **Tailwind CSS v4** (tokens `@theme` maison — azur / slate, sombre)
+- **Tailwind CSS v4** (tokens `@theme` maison — azur = Électrique, slate = encre, clair)
 - **Supabase** (Postgres + Auth), backend central partagé « Les Carnets »
 - **react-router-dom**
 - Icônes en **SVG inline** (pas de lucide dans ce carnet)

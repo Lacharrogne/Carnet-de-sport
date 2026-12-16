@@ -377,14 +377,14 @@ export default function WorkoutForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       {showDraftNotice && (
         <div className="flex flex-col gap-2 rounded-2xl border border-azur-500/30 bg-azur-500/10 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-semibold text-azur-100">
+          <p className="font-semibold text-azur-800">
             ✍️ On a récupéré ta saisie en cours, tu peux continuer.
           </p>
 
           <button
             type="button"
             onClick={handleDiscardDraft}
-            className="shrink-0 self-start rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-slate-200 ring-1 ring-white/15 transition hover:bg-white/20 sm:self-auto"
+            className="shrink-0 self-start rounded-full bg-slate-900/10 px-3 py-1.5 text-xs font-bold text-slate-800 ring-1 ring-slate-900 transition hover:bg-slate-900/20 sm:self-auto"
           >
             Repartir de zéro
           </button>
@@ -393,7 +393,7 @@ export default function WorkoutForm({
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <label className="space-y-2">
-          <span className="text-sm font-bold text-slate-200">
+          <span className="text-sm font-bold text-slate-800">
             Nom de la séance
           </span>
 
@@ -401,19 +401,19 @@ export default function WorkoutForm({
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Ex : Séance PUSH, footing, sortie vélo..."
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+            className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
           />
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm font-bold text-slate-200">Catégorie</span>
+          <span className="text-sm font-bold text-slate-800">Catégorie</span>
 
           <select
             value={category}
             onChange={(event) =>
               handleCategoryChange(event.target.value as SportCategoryId)
             }
-            className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
           >
             {SPORT_CATEGORIES.map((sportCategory) => (
               <option key={sportCategory.id} value={sportCategory.id}>
@@ -424,18 +424,18 @@ export default function WorkoutForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm font-bold text-slate-200">Date</span>
+          <span className="text-sm font-bold text-slate-800">Date</span>
 
           <input
             type="date"
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
           />
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm font-bold text-slate-200">
+          <span className="text-sm font-bold text-slate-800">
             Durée en minutes
           </span>
 
@@ -447,19 +447,19 @@ export default function WorkoutForm({
               setDuration(sanitizeDurationInput(event.target.value))
             }
             placeholder="Ex : 45, 27:58 ou 27,5"
-            className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+            className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
           />
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm font-bold text-slate-200">Intensité</span>
+          <span className="text-sm font-bold text-slate-800">Intensité</span>
 
           <select
             value={intensity}
             onChange={(event) =>
               setIntensity(event.target.value as WorkoutIntensity)
             }
-            className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
           >
             {intensityOptions.map((option) => (
               <option key={option} value={option}>
@@ -470,14 +470,14 @@ export default function WorkoutForm({
         </label>
 
         <label className="space-y-2">
-          <span className="text-sm font-bold text-slate-200">Ressenti</span>
+          <span className="text-sm font-bold text-slate-800">Ressenti</span>
 
           <select
             value={feeling}
             onChange={(event) =>
               setFeeling(event.target.value as WorkoutFeeling)
             }
-            className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+            className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
           >
             {feelingOptions.map((option) => (
               <option key={option} value={option}>
@@ -496,14 +496,14 @@ export default function WorkoutForm({
       />
 
       <label className="block space-y-2">
-        <span className="text-sm font-bold text-slate-200">
+        <span className="text-sm font-bold text-slate-800">
           Progression ressentie
         </span>
 
         <select
           value={trend}
           onChange={(event) => setTrend(event.target.value as WorkoutTrend)}
-          className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+          className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
         >
           {trendOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -514,7 +514,7 @@ export default function WorkoutForm({
       </label>
 
       <label className="block space-y-2">
-        <span className="text-sm font-bold text-slate-200">
+        <span className="text-sm font-bold text-slate-800">
           Notes sur la séance
         </span>
 
@@ -523,12 +523,12 @@ export default function WorkoutForm({
           onChange={(event) => setNotes(event.target.value)}
           rows={4}
           placeholder="Ex : Bonne séance, mais j’ai manqué d’énergie sur la fin."
-          className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+          className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
         />
       </label>
 
       <label className="block space-y-2">
-        <span className="text-sm font-bold text-slate-200">
+        <span className="text-sm font-bold text-slate-800">
           Idée d’amélioration pour la prochaine fois
         </span>
 
@@ -537,7 +537,7 @@ export default function WorkoutForm({
           onChange={(event) => setImprovementIdea(event.target.value)}
           rows={3}
           placeholder="Ex : Mieux gérer les temps de repos ou ajouter 5 minutes de cardio."
-          className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+          className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
         />
       </label>
 
@@ -545,14 +545,14 @@ export default function WorkoutForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-black text-white transition hover:bg-white/10"
+          className="rounded-full border border-slate-900 bg-slate-900/5 px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-slate-900/10"
         >
           Annuler
         </button>
 
         <button
           type="submit"
-          className="rounded-full bg-azur-400 px-6 py-3 text-sm font-black text-slate-950 transition hover:bg-azur-300"
+          className="rounded-full bg-azur-400 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-400"
         >
           {submitLabel}
         </button>
@@ -581,11 +581,11 @@ function SportSpecificFields({
 
   return (
     <section className="rounded-[2rem] border border-azur-400/10 bg-azur-400/5 p-5">
-      <p className="text-sm font-bold uppercase tracking-[0.2em] text-azur-300">
+      <p className="text-sm font-bold uppercase tracking-[0.2em] text-azur-700">
         Détails spécifiques
       </p>
 
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm text-slate-600">
         Ces champs changent selon le sport choisi.
       </p>
 
@@ -928,25 +928,25 @@ function StrengthExercisesEditor({
       </datalist>
 
       <div>
-        <h3 className="text-2xl font-black text-white">
+        <h3 className="text-2xl font-black text-slate-900">
           Exercices de musculation
         </h3>
 
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           Ajoute chaque exercice séparément pour garder une séance claire :
           développé couché, développé militaire, dips, extensions triceps...
         </p>
       </div>
 
       {exercises.length === 0 ? (
-        <div className="mt-6 rounded-[2rem] border border-dashed border-white/10 bg-slate-950/40 p-8 text-center">
+        <div className="mt-6 rounded-[2rem] border border-dashed border-slate-900 bg-white p-8 text-center">
           <p className="text-4xl">🏋️</p>
 
-          <p className="mt-4 text-2xl font-black text-white">
+          <p className="mt-4 text-2xl font-black text-slate-900">
             Aucun exercice ajouté.
           </p>
 
-          <p className="mt-3 text-sm leading-6 text-slate-400">
+          <p className="mt-3 text-sm leading-6 text-slate-600">
             Pour une séance PUSH, ajoute par exemple développé couché,
             développé militaire, dips ou extensions triceps.
           </p>
@@ -954,7 +954,7 @@ function StrengthExercisesEditor({
           <button
             type="button"
             onClick={addExercise}
-            className="mt-6 rounded-full bg-azur-400 px-7 py-3 text-sm font-black text-slate-950 transition hover:bg-azur-300"
+            className="mt-6 rounded-full bg-azur-400 px-7 py-3 text-sm font-black text-white transition hover:bg-azur-400"
           >
             + Ajouter mon premier exercice
           </button>
@@ -964,15 +964,15 @@ function StrengthExercisesEditor({
           {exercises.map((exercise, index) => (
             <article
               key={exercise.id}
-              className="rounded-[2rem] border border-white/10 bg-slate-950/45 p-6"
+              className="rounded-[2rem] border border-slate-900 bg-white p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.25em] text-azur-300">
+                  <p className="text-xs font-black uppercase tracking-[0.25em] text-azur-700">
                     Exercice {index + 1}
                   </p>
 
-                  <h4 className="mt-2 text-2xl font-black text-white">
+                  <h4 className="mt-2 text-2xl font-black text-slate-900">
                     {exercise.name.trim() || 'Nouvel exercice'}
                   </h4>
                 </div>
@@ -981,7 +981,7 @@ function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => duplicateExercise(exercise)}
-                    className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-200 transition hover:bg-sky-400/20"
+                    className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
                   >
                     Dupliquer
                   </button>
@@ -989,7 +989,7 @@ function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => removeExercise(exercise.id)}
-                    className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-200 transition hover:bg-red-400/20"
+                    className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/20"
                   >
                     Supprimer
                   </button>
@@ -1001,25 +1001,25 @@ function StrengthExercisesEditor({
                 if (!last) return null
                 return (
                   <div className="mt-4 rounded-2xl border border-azur-400/20 bg-azur-400/10 px-4 py-3 text-sm">
-                    <span className="font-black text-azur-200">
+                    <span className="font-black text-azur-700">
                       Dernière fois
                     </span>{' '}
-                    <span className="text-slate-300">
+                    <span className="text-slate-700">
                       ({new Date(last.date).toLocaleDateString('fr-FR')})
                     </span>{' '}
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-slate-900">
                       {formatLastPerformance(last)}
                     </span>
                     {last.oneRepMax ? (
-                      <span className="text-slate-300">
+                      <span className="text-slate-700">
                         {' '}
                         · 1RM ≈{' '}
-                        <span className="font-bold text-white">
+                        <span className="font-bold text-slate-900">
                           {last.oneRepMax} kg
                         </span>
                       </span>
                     ) : null}
-                    <span className="mt-1 block font-black text-azur-300">
+                    <span className="mt-1 block font-black text-azur-700">
                       {getOverloadSuggestion(last)}
                     </span>
                   </div>
@@ -1127,7 +1127,7 @@ function StrengthExercisesEditor({
           <button
             type="button"
             onClick={addExercise}
-            className="w-full rounded-[2rem] border border-dashed border-azur-400/30 bg-azur-400/10 px-6 py-5 text-sm font-black text-azur-200 transition hover:bg-azur-400/20"
+            className="w-full rounded-[2rem] border border-dashed border-azur-400/30 bg-azur-400/10 px-6 py-5 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
           >
             + Ajouter un exercice
           </button>
@@ -1163,7 +1163,7 @@ function ExerciseTextField({
 }: ExerciseTextFieldProps) {
   return (
     <label className="space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
         ref={inputRef}
@@ -1172,7 +1172,7 @@ function ExerciseTextField({
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )
@@ -1188,13 +1188,13 @@ type TextFieldProps = {
 function TextField({ label, value, placeholder, onChange }: TextFieldProps) {
   return (
     <label className="space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )
@@ -1215,14 +1215,14 @@ function TextAreaField({
 }: TextAreaFieldProps) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}
         rows={4}
         placeholder={placeholder}
-        className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )
@@ -1256,7 +1256,7 @@ function NumberDetailField({
 
   return (
     <label className="space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
         type="text"
@@ -1268,7 +1268,7 @@ function NumberDetailField({
           onChange(parseDecimal(next))
         }}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )

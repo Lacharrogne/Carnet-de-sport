@@ -115,16 +115,16 @@ export default function FeedbackPage({
 
   if (status === 'sent') {
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-50 sm:px-6 sm:py-10">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 sm:p-10 text-center">
+      <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
+        <div className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-10 text-center">
           <p className="text-5xl" aria-hidden="true">💌</p>
-          <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl mt-4">Merci !</h1>
-          <p className="text-base leading-7 text-slate-300 mx-auto mt-3 max-w-md">Ton avis est bien arrivé. Chaque message est lu, et c’est comme ça que le carnet progresse.</p>
+          <h1 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl mt-4">Merci !</h1>
+          <p className="text-base leading-7 text-slate-700 mx-auto mt-3 max-w-md">Ton avis est bien arrivé. Chaque message est lu, et c’est comme ça que le carnet progresse.</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <button type="button" onClick={() => setStatus('idle')} className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-7 py-3.5 font-black text-slate-100 transition hover:bg-white/10">
+            <button type="button" onClick={() => setStatus('idle')} className="inline-flex items-center justify-center rounded-full border border-slate-900 bg-slate-900/5 px-7 py-3.5 font-black text-slate-900 transition hover:bg-slate-900/10">
               Envoyer un autre avis
             </button>
-            <Link to={fromPath ?? '/'} className="inline-flex items-center justify-center rounded-full bg-azur-400 px-7 py-3.5 font-black text-slate-950 transition hover:bg-azur-300 disabled:opacity-60">
+            <Link to={fromPath ?? '/'} className="inline-flex items-center justify-center rounded-full bg-azur-400 px-7 py-3.5 font-black text-white transition hover:bg-azur-400 disabled:opacity-60">
               Retour au tableau de bord
             </Link>
           </div>
@@ -134,15 +134,15 @@ export default function FeedbackPage({
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-50 sm:px-6 sm:py-10">
-      <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 sm:p-10">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">Ton avis</p>
-        <h1 className="text-3xl font-black leading-tight text-white sm:text-4xl mt-3">Aide-nous à améliorer ton Carnet de sport</h1>
-        <p className="text-base leading-7 text-slate-300 mt-3 max-w-2xl">Un bug, une idée, un coup de cœur ? Chaque message est lu par la personne qui fabrique Les Carnets. Deux minutes suffisent.</p>
+    <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
+      <div className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-10">
+        <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Ton avis</p>
+        <h1 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl mt-3">Aide-nous à améliorer ton Carnet de sport</h1>
+        <p className="text-base leading-7 text-slate-700 mt-3 max-w-2xl">Un bug, une idée, un coup de cœur ? Chaque message est lu par la personne qui fabrique Les Carnets. Deux minutes suffisent.</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-7" noValidate>
           <fieldset>
-            <legend className="text-sm font-black text-slate-100">De quoi veux-tu nous parler ?</legend>
+            <legend className="text-sm font-black text-slate-900">De quoi veux-tu nous parler ?</legend>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {KINDS.map((item) => (
                 <button
@@ -150,7 +150,7 @@ export default function FeedbackPage({
                   type="button"
                   onClick={() => setKind(item.value)}
                   aria-pressed={kind === item.value}
-                  className={kind === item.value ? 'flex flex-col items-center gap-1 rounded-2xl bg-azur-400 px-3 py-4 text-sm font-black text-slate-950 ring-2 ring-azur-300' : 'flex flex-col items-center gap-1 rounded-2xl bg-white/5 px-3 py-4 text-sm font-bold text-slate-200 ring-1 ring-white/10 transition hover:ring-azur-400/50'}
+                  className={kind === item.value ? 'flex flex-col items-center gap-1 rounded-2xl bg-azur-400 px-3 py-4 text-sm font-black text-white ring-2 ring-azur-300' : 'flex flex-col items-center gap-1 rounded-2xl bg-slate-900/5 px-3 py-4 text-sm font-bold text-slate-800 ring-1 ring-slate-900 transition hover:ring-azur-400/50'}
                 >
                   <span className="text-2xl" aria-hidden="true">{item.emoji}</span>
                   <span>{item.label}</span>
@@ -160,8 +160,8 @@ export default function FeedbackPage({
           </fieldset>
 
           <fieldset>
-            <legend className="text-sm font-black text-slate-100">
-              Ta note pour ce carnet <span className="text-sm font-semibold text-slate-400">(facultatif)</span>
+            <legend className="text-sm font-black text-slate-900">
+              Ta note pour ce carnet <span className="text-sm font-semibold text-slate-600">(facultatif)</span>
             </legend>
             <div className="mt-2 flex gap-1">
               {[1, 2, 3, 4, 5].map((value) => (
@@ -172,7 +172,7 @@ export default function FeedbackPage({
                   aria-label={`${value} sur 5`}
                   aria-pressed={rating !== null && value <= rating}
                   className={`h-11 w-11 rounded-full text-3xl leading-none transition ${
-                    rating !== null && value <= rating ? 'text-amber-300' : 'text-slate-600 hover:text-amber-200'
+                    rating !== null && value <= rating ? 'text-amber-700' : 'text-slate-500 hover:text-amber-700'
                   }`}
                 >
                   ★
@@ -182,7 +182,7 @@ export default function FeedbackPage({
           </fieldset>
 
           <label className="block">
-            <span className="text-sm font-black text-slate-100">Ton message</span>
+            <span className="text-sm font-black text-slate-900">Ton message</span>
             <textarea
               value={message}
               onChange={(event) => {
@@ -192,9 +192,9 @@ export default function FeedbackPage({
               rows={6}
               maxLength={FEEDBACK_MESSAGE_MAX}
               placeholder={currentKind.placeholder}
-              className="w-full rounded-2xl bg-slate-950/50 px-4 py-3.5 font-semibold text-slate-50 ring-1 ring-white/10 outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-azur-400/60 mt-2 resize-y"
+              className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-azur-400/60 mt-2 resize-y"
             />
-            <span className="text-sm font-semibold text-slate-400 mt-1 block text-right">
+            <span className="text-sm font-semibold text-slate-600 mt-1 block text-right">
               {message.length} / {FEEDBACK_MESSAGE_MAX}
             </span>
           </label>
@@ -207,7 +207,7 @@ export default function FeedbackPage({
                 onChange={(event) => setWantsReply(event.target.checked)}
                 className="mt-1 h-5 w-5 accent-sky-400"
               />
-              <span className="text-base leading-7 text-slate-300">Je souhaite une réponse par e-mail</span>
+              <span className="text-base leading-7 text-slate-700">Je souhaite une réponse par e-mail</span>
             </label>
             {wantsReply && (
               <input
@@ -220,18 +220,18 @@ export default function FeedbackPage({
                 autoComplete="email"
                 aria-label="Adresse e-mail pour la réponse"
                 placeholder="prenom@exemple.fr"
-                className="w-full rounded-2xl bg-slate-950/50 px-4 py-3.5 font-semibold text-slate-50 ring-1 ring-white/10 outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-azur-400/60 mt-3"
+                className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-azur-400/60 mt-3"
               />
             )}
           </div>
 
           {error && (
-            <p role="alert" className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200">
+            <p role="alert" className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-700">
               {error}
             </p>
           )}
 
-          <button type="submit" disabled={status === 'sending'} className="inline-flex items-center justify-center rounded-full bg-azur-400 px-7 py-3.5 font-black text-slate-950 transition hover:bg-azur-300 disabled:opacity-60 w-full sm:w-auto">
+          <button type="submit" disabled={status === 'sending'} className="inline-flex items-center justify-center rounded-full bg-azur-400 px-7 py-3.5 font-black text-white transition hover:bg-azur-400 disabled:opacity-60 w-full sm:w-auto">
             {status === 'sending' ? 'Envoi…' : 'Envoyer mon avis'}
           </button>
         </form>

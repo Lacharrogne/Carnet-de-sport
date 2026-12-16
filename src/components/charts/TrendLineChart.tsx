@@ -77,7 +77,7 @@ export default function TrendLineChart({
 
   if (!hasData) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-3xl border border-white/10 bg-slate-950/60 text-sm text-slate-400">
+      <div className="flex h-40 items-center justify-center rounded-3xl border border-slate-900 bg-white text-sm text-slate-600">
         {emptyLabel}
       </div>
     )
@@ -107,7 +107,7 @@ export default function TrendLineChart({
               y1={y}
               x2={WIDTH - PADDING_RIGHT}
               y2={y}
-              stroke="rgba(255,255,255,0.08)"
+              stroke="rgba(34,24,58,0.12)"
               strokeWidth={1}
             />
             <text
@@ -129,7 +129,7 @@ export default function TrendLineChart({
       <path
         d={linePath}
         fill="none"
-        stroke="#5296dc"
+        stroke="#4361ff"
         strokeWidth={2.5}
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -145,8 +145,8 @@ export default function TrendLineChart({
               cx={point.x}
               cy={point.y}
               r={isCurrent ? 5 : 3.5}
-              fill={isCurrent ? '#bfe0ff' : '#5296dc'}
-              stroke="#0b1220"
+              fill={isCurrent ? '#ffcc33' : '#4361ff'}
+              stroke="#22183a"
               strokeWidth={1.5}
             >
               <title>
@@ -159,7 +159,7 @@ export default function TrendLineChart({
                 x={point.x}
                 y={HEIGHT - PADDING_BOTTOM + 20}
                 textAnchor="middle"
-                className={isCurrent ? 'fill-azur-200' : 'fill-slate-500'}
+                className={isCurrent ? 'fill-azur-700' : 'fill-slate-500'}
                 fontSize={12}
                 fontWeight={isCurrent ? 800 : 600}
               >

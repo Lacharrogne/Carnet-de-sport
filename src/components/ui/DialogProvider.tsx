@@ -117,8 +117,8 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
     active?.kind === 'confirm' && active.options.tone === 'danger'
 
   const confirmClass = isDanger
-    ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/25 hover:bg-rose-400'
-    : 'bg-azur-400 text-slate-950 shadow-lg shadow-azur-500/20 hover:bg-azur-300'
+    ? 'bg-rose-500 text-slate-900 shadow-lg shadow-rose-500/25 hover:bg-rose-400'
+    : 'bg-azur-400 text-white shadow-lg hover:bg-azur-400'
 
   return (
     <DialogContext.Provider value={api}>
@@ -137,14 +137,14 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
           />
 
-          <div className="relative w-full max-w-md animate-[fadeIn_0.15s_ease] rounded-3xl border border-white/10 bg-slate-900 p-6 text-left shadow-2xl shadow-black/50">
+          <div className="relative w-full max-w-md animate-[fadeIn_0.15s_ease] rounded-3xl border border-slate-900 bg-white p-6 text-left shadow-2xl">
             {active.options.title && (
-              <h2 className="font-display text-lg font-black text-white">
+              <h2 className="font-display text-lg font-black text-slate-900">
                 {active.options.title}
               </h2>
             )}
 
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
               {active.options.message}
             </p>
 
@@ -161,7 +161,7 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
                     validate()
                   }
                 }}
-                className="mt-4 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-base text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60 focus:bg-white/[0.06]"
+                className="mt-4 w-full rounded-2xl border border-slate-900 bg-slate-900/[0.04] px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60 focus:bg-slate-900/[0.06]"
               />
             )}
 
@@ -170,7 +170,7 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={cancel}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-bold text-slate-200 transition hover:bg-white/[0.08]"
+                  className="rounded-full border border-slate-900 bg-slate-900/[0.04] px-5 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-slate-900/[0.08]"
                 >
                   {active.kind === 'confirm'
                     ? active.options.cancelLabel ?? 'Annuler'
@@ -183,7 +183,7 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
                 onClick={validate}
                 className={`rounded-full px-5 py-2.5 text-sm font-black transition hover:-translate-y-0.5 ${
                   active.kind === 'alert'
-                    ? 'bg-azur-400 text-slate-950 shadow-lg shadow-azur-500/20 hover:bg-azur-300'
+                    ? 'bg-azur-400 text-white shadow-lg hover:bg-azur-400'
                     : confirmClass
                 }`}
               >

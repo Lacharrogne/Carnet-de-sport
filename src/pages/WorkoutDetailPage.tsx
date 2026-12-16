@@ -37,27 +37,27 @@ const trendConfig: Record<Workout['trend'], TrendConfig> = {
   progress: {
     icon: '📈',
     label: 'Progression',
-    className: 'border-azur-400/20 bg-azur-400/10 text-azur-300',
+    className: 'border-azur-400/20 bg-azur-400/10 text-azur-700',
   },
   stable: {
     icon: '⚖️',
     label: 'Stable',
-    className: 'border-sky-400/20 bg-sky-400/10 text-sky-300',
+    className: 'border-sky-400/20 bg-sky-400/10 text-sky-700',
   },
   regress: {
     icon: '📉',
     label: 'Régression',
-    className: 'border-orange-400/20 bg-orange-400/10 text-orange-300',
+    className: 'border-orange-400/20 bg-orange-400/10 text-orange-700',
   },
   record: {
     icon: '🔥',
     label: 'Record',
-    className: 'border-red-400/20 bg-red-400/10 text-red-300',
+    className: 'border-red-400/20 bg-red-400/10 text-red-700',
   },
   first: {
     icon: '🌱',
     label: 'Première séance',
-    className: 'border-lime-400/20 bg-lime-400/10 text-lime-300',
+    className: 'border-lime-400/20 bg-lime-400/10 text-lime-700',
   },
 }
 
@@ -105,7 +105,7 @@ export default function WorkoutDetailPage({
   }).format(new Date(`${workout.date}T00:00:00`))
 
   return (
-    <main className="min-h-screen overflow-x-hidden text-slate-50">
+    <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Button variant="secondary" size="lg" onClick={onBack}>
@@ -117,7 +117,7 @@ export default function WorkoutDetailPage({
               <button
                 type="button"
                 onClick={() => onDuplicate(workout)}
-                className="rounded-full border border-azur-400/20 bg-azur-400/10 px-5 py-3 text-sm font-black text-azur-200 transition hover:bg-azur-400/20"
+                className="rounded-full border border-azur-400/20 bg-azur-400/10 px-5 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
               >
                 ⧉ Dupliquer
               </button>
@@ -127,7 +127,7 @@ export default function WorkoutDetailPage({
               <button
                 type="button"
                 onClick={handleSaveTemplate}
-                className="rounded-full border border-violet-400/20 bg-violet-400/10 px-5 py-3 text-sm font-black text-violet-200 transition hover:bg-violet-400/20"
+                className="rounded-full border border-violet-400/20 bg-violet-400/10 px-5 py-3 text-sm font-black text-violet-700 transition hover:bg-violet-400/20"
               >
                 ★ Enregistrer comme modèle
               </button>
@@ -136,7 +136,7 @@ export default function WorkoutDetailPage({
             <button
               type="button"
               onClick={() => onEdit(workout.id)}
-              className="rounded-full border border-sky-400/20 bg-sky-400/10 px-5 py-3 text-sm font-black text-sky-200 transition hover:bg-sky-400/20"
+              className="rounded-full border border-sky-400/20 bg-sky-400/10 px-5 py-3 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
             >
               ✎ Modifier
             </button>
@@ -145,7 +145,7 @@ export default function WorkoutDetailPage({
               <button
                 type="button"
                 onClick={() => onDelete(workout.id)}
-                className="rounded-full border border-red-400/20 bg-red-400/10 px-5 py-3 text-sm font-black text-red-200 transition hover:bg-red-400/20"
+                className="rounded-full border border-red-400/20 bg-red-400/10 px-5 py-3 text-sm font-black text-red-700 transition hover:bg-red-400/20"
               >
                 ✕ Supprimer
               </button>
@@ -153,27 +153,27 @@ export default function WorkoutDetailPage({
           </div>
         </div>
 
-        <section className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-gradient-to-br from-azur-400/10 via-white/[0.04] to-sky-400/10 p-5 shadow-2xl shadow-black/25 sm:p-7 lg:p-8">
+        <section className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
           <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
 
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
             <div>
               <div className="flex flex-wrap items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] border border-white/10 bg-white/10 text-3xl sm:h-20 sm:w-20 sm:text-4xl">
+                <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] border border-slate-900 bg-slate-900/10 text-3xl sm:h-20 sm:w-20 sm:text-4xl">
                   {category?.emoji ?? '✨'}
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+                  <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                     Séance réalisée
                   </p>
 
-                  <h1 className="mt-2 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+                  <h1 className="mt-2 text-3xl font-black leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
                     {workout.title}
                   </h1>
 
-                  <p className="mt-2 capitalize text-sm leading-6 text-slate-400 sm:text-base">
+                  <p className="mt-2 capitalize text-sm leading-6 text-slate-600 sm:text-base">
                     {formattedDate}
                   </p>
                 </div>
@@ -265,7 +265,7 @@ function PerformanceSummaryPanel({
   const averageReps = getAverageReps(exercises)
 
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
       <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">
         Résumé de séance
       </p>
@@ -331,15 +331,15 @@ function PerformanceSummaryPanel({
 
       {bestVolumeExercise ? (
         <div className="mt-5 rounded-3xl border border-azur-400/15 bg-azur-400/5 p-4">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-azur-300">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-azur-700">
             Meilleur volume
           </p>
 
-          <p className="mt-2 text-lg font-black text-white">
+          <p className="mt-2 text-lg font-black text-slate-900">
             {bestVolumeExercise.name || 'Exercice sans nom'}
           </p>
 
-          <p className="mt-1 text-sm font-bold text-slate-400">
+          <p className="mt-1 text-sm font-bold text-slate-600">
             {formatNumber(getExerciseVolume(bestVolumeExercise))} kg estimés
           </p>
         </div>
@@ -347,11 +347,11 @@ function PerformanceSummaryPanel({
 
       {detailMode === 'climb' ? (
         <div className="mt-5 rounded-3xl border border-orange-400/15 bg-orange-400/5 p-4">
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-300">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-orange-700">
             Séance technique
           </p>
 
-          <p className="mt-2 text-sm leading-6 text-slate-300">
+          <p className="mt-2 text-sm leading-6 text-slate-700">
             Pense à noter les blocs, les voies ou les cotations pour mieux
             suivre ta progression en escalade.
           </p>
@@ -390,19 +390,19 @@ function WorkoutAnalysisSection({
   })
 
   return (
-    <section className="mt-6 rounded-[2rem] border border-sky-400/15 bg-gradient-to-br from-sky-400/10 via-white/[0.04] to-azur-400/5 p-5 shadow-2xl shadow-black/20 sm:p-6">
+    <section className="mt-6 rounded-[2rem] border border-sky-400/15 bg-sky-100 p-5 shadow-2xl sm:p-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-sky-300">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-sky-700">
             Analyse de séance
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
             Ce que cette séance montre
           </h2>
         </div>
 
-        <p className="max-w-xl text-sm leading-6 text-slate-400">
+        <p className="max-w-xl text-sm leading-6 text-slate-600">
           Analyse automatique basée sur la durée, la tendance et les détails
           enregistrés.
         </p>
@@ -412,15 +412,15 @@ function WorkoutAnalysisSection({
         {analysisItems.map((item) => (
           <article
             key={item.title}
-            className="rounded-3xl border border-white/10 bg-slate-950/35 p-5"
+            className="rounded-3xl border border-slate-900 bg-white p-5"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
               {item.icon}
             </div>
 
-            <h3 className="mt-4 font-black text-white">{item.title}</h3>
+            <h3 className="mt-4 font-black text-slate-900">{item.title}</h3>
 
-            <p className="mt-2 text-sm leading-6 text-slate-400">
+            <p className="mt-2 text-sm leading-6 text-slate-600">
               {item.text}
             </p>
           </article>
@@ -438,31 +438,31 @@ function StrengthExercisesSection({
   const totalVolume = getTotalVolume(exercises)
 
   return (
-    <section className="overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-400/5 p-5 shadow-2xl shadow-black/20 sm:p-6">
+    <section className="overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-400/5 p-5 shadow-2xl sm:p-6">
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
             Exercices réalisés
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
             Détail musculation
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-slate-400">
+          <p className="mt-2 text-sm leading-6 text-slate-600">
             {exercises.length} exercice{exercises.length > 1 ? 's' : ''}{' '}
             enregistré{exercises.length > 1 ? 's' : ''}.
           </p>
         </div>
 
-        <div className="rounded-full border border-azur-400/20 bg-slate-950/60 px-5 py-3 text-sm font-black text-azur-200">
+        <div className="rounded-full border border-azur-400/20 bg-white px-5 py-3 text-sm font-black text-azur-700">
           Volume estimé : {formatNumber(totalVolume)} kg
         </div>
       </div>
 
-      <div className="hidden overflow-hidden rounded-[1.75rem] border border-white/10 md:block">
+      <div className="hidden overflow-hidden rounded-[1.75rem] border border-slate-900 md:block">
         <table className="w-full table-fixed border-collapse">
-          <thead className="bg-white/[0.08]">
+          <thead className="bg-slate-900/[0.08]">
             <tr className="text-left text-[0.68rem] font-black uppercase tracking-[0.18em] text-slate-500">
               <th className="w-[30%] px-4 py-4">Exercice</th>
               <th className="w-[12%] px-3 py-4 text-center">Séries</th>
@@ -480,10 +480,10 @@ function StrengthExercisesSection({
               return (
                 <tr
                   key={exercise.id}
-                  className="border-t border-white/10 transition hover:bg-white/[0.04]"
+                  className="border-t border-slate-900 transition hover:bg-slate-900/[0.04]"
                 >
                   <td className="px-4 py-4 align-middle">
-                    <p className="break-words font-black text-white">
+                    <p className="break-words font-black text-slate-900">
                       {exercise.name || 'Exercice sans nom'}
                     </p>
 
@@ -494,23 +494,23 @@ function StrengthExercisesSection({
                     ) : null}
                   </td>
 
-                  <td className="px-3 py-4 text-center font-black text-sky-100">
+                  <td className="px-3 py-4 text-center font-black text-sky-800">
                     {exercise.sets || '—'}
                   </td>
 
-                  <td className="px-3 py-4 text-center font-black text-sky-100">
+                  <td className="px-3 py-4 text-center font-black text-sky-800">
                     {exercise.reps || '—'}
                   </td>
 
-                  <td className="px-3 py-4 text-center font-black text-sky-100">
+                  <td className="px-3 py-4 text-center font-black text-sky-800">
                     {formatWeight(exercise.weight)}
                   </td>
 
-                  <td className="px-3 py-4 text-center font-black text-sky-100">
+                  <td className="px-3 py-4 text-center font-black text-sky-800">
                     {formatRest(exercise.rest)}
                   </td>
 
-                  <td className="px-3 py-4 text-center font-black text-azur-200">
+                  <td className="px-3 py-4 text-center font-black text-azur-700">
                     {exerciseVolume > 0
                       ? `${formatNumber(exerciseVolume)} kg`
                       : '—'}
@@ -529,11 +529,11 @@ function StrengthExercisesSection({
           return (
             <article
               key={exercise.id}
-              className="rounded-3xl border border-white/10 bg-slate-950/35 p-4"
+              className="rounded-3xl border border-slate-900 bg-white p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="break-words text-lg font-black text-white">
+                  <h3 className="break-words text-lg font-black text-slate-900">
                     {exercise.name || 'Exercice sans nom'}
                   </h3>
 
@@ -544,7 +544,7 @@ function StrengthExercisesSection({
                   ) : null}
                 </div>
 
-                <div className="shrink-0 rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1 text-xs font-black text-azur-200">
+                <div className="shrink-0 rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1 text-xs font-black text-azur-700">
                   {exerciseVolume > 0
                     ? `${formatNumber(exerciseVolume)} kg`
                     : '—'}
@@ -576,7 +576,7 @@ function StrengthExercisesSection({
 
 function OtherDetailsSection({ items }: { items: OtherDetailItem[] }) {
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
       <p className="text-xs font-black uppercase tracking-[0.24em] text-slate-500">
         Autres détails
       </p>
@@ -585,13 +585,13 @@ function OtherDetailsSection({ items }: { items: OtherDetailItem[] }) {
         {items.map((item) => (
           <div
             key={item.label}
-            className="rounded-3xl border border-white/10 bg-slate-950/35 p-4"
+            className="rounded-3xl border border-slate-900 bg-white p-4"
           >
             <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
               {item.label}
             </p>
 
-            <p className="mt-2 break-words font-black text-white">
+            <p className="mt-2 break-words font-black text-slate-900">
               {item.value}
             </p>
           </div>
@@ -615,7 +615,7 @@ function TextPanel({
   const className =
     variant === 'azur'
       ? 'border-azur-400/15 bg-azur-400/5'
-      : 'border-white/10 bg-white/[0.04]'
+      : 'border-slate-900 bg-slate-900/[0.04]'
 
   const hasContent =
     typeof children === 'string'
@@ -626,13 +626,13 @@ function TextPanel({
     <section className={`rounded-[1.5rem] border p-5 ${className}`}>
       <p
         className={`text-xs font-black uppercase tracking-[0.2em] ${
-          variant === 'azur' ? 'text-azur-300' : 'text-slate-500'
+          variant === 'azur' ? 'text-azur-700' : 'text-slate-500'
         }`}
       >
         {title}
       </p>
 
-      <p className="mt-4 text-sm leading-7 text-slate-200">
+      <p className="mt-4 text-sm leading-7 text-slate-800">
         {hasContent ? children : emptyText}
       </p>
     </section>
@@ -649,21 +649,21 @@ function EmptyPanel({
   text: string
 }) {
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 text-center shadow-2xl shadow-black/20">
+    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center shadow-2xl">
       <p className="text-5xl">{icon}</p>
 
-      <h2 className="mt-4 text-2xl font-black text-white sm:text-3xl">
+      <h2 className="mt-4 text-2xl font-black text-slate-900 sm:text-3xl">
         {title}
       </h2>
 
-      <p className="mt-2 text-sm leading-7 text-slate-400">{text}</p>
+      <p className="mt-2 text-sm leading-7 text-slate-600">{text}</p>
     </section>
   )
 }
 
 function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-white/10 bg-white/10 px-4 py-2 text-xs font-black text-slate-100 sm:text-sm">
+    <span className="rounded-full border border-slate-900 bg-slate-900/10 px-4 py-2 text-xs font-black text-slate-900 sm:text-sm">
       {children}
     </span>
   )
@@ -671,24 +671,24 @@ function Badge({ children }: { children: ReactNode }) {
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-4">
+    <div className="rounded-3xl border border-slate-900 bg-slate-900/[0.04] p-4">
       <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
         {label}
       </p>
 
-      <p className="mt-2 break-words text-xl font-black text-white">{value}</p>
+      <p className="mt-2 break-words text-xl font-black text-slate-900">{value}</p>
     </div>
   )
 }
 
 function MiniStat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
+    <div className="rounded-2xl border border-slate-900 bg-slate-900/[0.04] p-3">
       <p className="text-[0.65rem] font-black uppercase tracking-[0.16em] text-slate-500">
         {label}
       </p>
 
-      <p className="mt-1 break-words font-black text-sky-100">{value}</p>
+      <p className="mt-1 break-words font-black text-sky-800">{value}</p>
     </div>
   )
 }

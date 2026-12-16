@@ -224,15 +224,15 @@ export default function PlanningPage({
   }
 
   return (
-    <main className="min-h-screen text-slate-50">
+    <main className="min-h-screen text-slate-900">
       <section className="mx-auto w-full max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
-        <header className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/30 sm:p-8 lg:p-10">
+        <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8 lg:p-10">
           <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-azur-400/10 blur-3xl" />
           <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
 
           <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
             <div>
-              <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-300">
+              <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
                 Planning
               </p>
 
@@ -240,45 +240,45 @@ export default function PlanningPage({
                 Prépare tes prochaines séances.
               </h1>
 
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
                 Planifie tes entraînements à l’avance pour transformer ton sport
                 en routine claire et motivante.
               </p>
             </div>
 
             <div className="rounded-[2rem] border border-azur-400/20 bg-azur-400/10 p-6">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-300">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Prochaine séance
               </p>
 
               {nextWorkout ? (
                 <>
-                  <p className="mt-4 text-3xl font-black text-white">
+                  <p className="mt-4 text-3xl font-black text-slate-900">
                     {nextWorkout.title}
                   </p>
 
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-700">
                     {formatDate(nextWorkout.date)} ·{' '}
                     {formatDuration(nextWorkout.duration)}
                   </p>
 
                   {getPlannedWorkoutDetailItems(nextWorkout).length > 0 ? (
-                    <p className="mt-4 inline-flex rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-xs font-black text-sky-200">
+                    <p className="mt-4 inline-flex rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-xs font-black text-sky-700">
                       Séance déjà détaillée
                     </p>
                   ) : (
-                    <p className="mt-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-black text-slate-300">
+                    <p className="mt-4 inline-flex rounded-full border border-slate-900 bg-slate-900/5 px-4 py-2 text-xs font-black text-slate-700">
                       À détailler
                     </p>
                   )}
                 </>
               ) : (
                 <>
-                  <p className="mt-4 text-3xl font-black text-white">
+                  <p className="mt-4 text-3xl font-black text-slate-900">
                     Rien de prévu
                   </p>
 
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-700">
                     Ajoute une séance pour garder le rythme.
                   </p>
                 </>
@@ -312,16 +312,16 @@ export default function PlanningPage({
             className={`rounded-[2rem] border p-6 transition ${
               isEditing
                 ? 'border-sky-400/30 bg-sky-400/10'
-                : 'border-white/10 bg-white/[0.04]'
+                : 'border-slate-900 bg-slate-900/[0.04]'
             }`}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-300">
+                <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                   {isEditing ? 'Modifier la séance' : 'Nouvelle séance prévue'}
                 </p>
 
-                <h2 className="mt-2 text-3xl font-black text-white">
+                <h2 className="mt-2 text-3xl font-black text-slate-900">
                   {isEditing
                     ? 'Ajuste ton programme.'
                     : 'Crée ton prochain objectif.'}
@@ -332,7 +332,7 @@ export default function PlanningPage({
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-black text-slate-200 transition hover:bg-white/10"
+                  className="rounded-full border border-slate-900 bg-slate-900/5 px-4 py-2 text-sm font-black text-slate-800 transition hover:bg-slate-900/10"
                 >
                   Annuler
                 </button>
@@ -341,7 +341,7 @@ export default function PlanningPage({
 
             <div className="mt-6 space-y-5">
               <label className="block space-y-2">
-                <span className="text-sm font-bold text-slate-200">
+                <span className="text-sm font-bold text-slate-800">
                   Nom de la séance
                 </span>
 
@@ -349,19 +349,19 @@ export default function PlanningPage({
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="Ex : Séance jambes, footing, natation..."
-                  className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                  className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
                 />
               </label>
 
               <label className="block space-y-2">
-                <span className="text-sm font-bold text-slate-200">Sport</span>
+                <span className="text-sm font-bold text-slate-800">Sport</span>
 
                 <select
                   value={category}
                   onChange={(event) =>
                     handleCategoryChange(event.target.value as SportCategoryId)
                   }
-                  className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+                  className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
                 >
                   {SPORT_CATEGORIES.map((sportCategory) => (
                     <option key={sportCategory.id} value={sportCategory.id}>
@@ -373,18 +373,18 @@ export default function PlanningPage({
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <label className="block space-y-2">
-                  <span className="text-sm font-bold text-slate-200">Date</span>
+                  <span className="text-sm font-bold text-slate-800">Date</span>
 
                   <input
                     type="date"
                     value={date}
                     onChange={(event) => setDate(event.target.value)}
-                    className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition focus:border-azur-400/60"
+                    className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition focus:border-azur-400/60"
                   />
                 </label>
 
                 <label className="block space-y-2">
-                  <span className="text-sm font-bold text-slate-200">
+                  <span className="text-sm font-bold text-slate-800">
                     Durée prévue
                   </span>
 
@@ -396,13 +396,13 @@ export default function PlanningPage({
                       setDuration(sanitizeDurationInput(event.target.value))
                     }
                     placeholder="Ex : 45, 27:58 ou 27,5"
-                    className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                    className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
                   />
                 </label>
               </div>
 
               <label className="block space-y-2">
-                <span className="text-sm font-bold text-slate-200">
+                <span className="text-sm font-bold text-slate-800">
                   Objectif de la séance
                 </span>
 
@@ -411,7 +411,7 @@ export default function PlanningPage({
                   onChange={(event) => setObjective(event.target.value)}
                   rows={4}
                   placeholder="Ex : Travailler les jambes, courir sans m’arrêter, améliorer mon cardio..."
-                  className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                  className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
                 />
               </label>
 
@@ -443,13 +443,13 @@ export default function PlanningPage({
             </div>
           </form>
 
-          <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+          <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-300">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Séances à venir
               </p>
 
-              <h2 className="mt-2 text-3xl font-black text-white">
+              <h2 className="mt-2 text-3xl font-black text-slate-900">
                 Ton programme.
               </h2>
             </div>
@@ -469,14 +469,14 @@ export default function PlanningPage({
                 ))}
               </div>
             ) : (
-              <div className="mt-6 rounded-3xl border border-white/10 bg-slate-950/60 p-8 text-center">
+              <div className="mt-6 rounded-3xl border border-slate-900 bg-white p-8 text-center">
                 <p className="text-5xl">📅</p>
 
-                <h3 className="mt-4 text-2xl font-black text-white">
+                <h3 className="mt-4 text-2xl font-black text-slate-900">
                   Aucune séance prévue.
                 </h3>
 
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-2 text-sm text-slate-600">
                   Planifie une séance pour garder une direction claire.
                 </p>
               </div>
@@ -525,11 +525,11 @@ const detailMode = getSportDetailMode(category)
 
   return (
     <section className="rounded-[2rem] border border-azur-400/10 bg-azur-400/5 p-5">
-      <p className="text-sm font-bold uppercase tracking-[0.2em] text-azur-300">
+      <p className="text-sm font-bold uppercase tracking-[0.2em] text-azur-700">
         Détails préparés
       </p>
 
-      <p className="mt-2 text-sm leading-6 text-slate-400">
+      <p className="mt-2 text-sm leading-6 text-slate-600">
         Prépare la séance maintenant pour ne plus avoir à tout détailler au
         moment de la validation.
       </p>
@@ -859,25 +859,25 @@ function StrengthExercisesEditor({
       </datalist>
 
       <div>
-        <h3 className="text-2xl font-black text-white">
+        <h3 className="text-2xl font-black text-slate-900">
           Exercices de musculation
         </h3>
 
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
           Ajoute chaque exercice séparément pour préparer une vraie séance :
           développé couché, squat, rowing, dips...
         </p>
       </div>
 
       {exercises.length === 0 ? (
-        <div className="mt-6 rounded-[2rem] border border-dashed border-white/10 bg-slate-950/40 p-8 text-center">
+        <div className="mt-6 rounded-[2rem] border border-dashed border-slate-900 bg-white p-8 text-center">
           <p className="text-4xl">🏋️</p>
 
-          <p className="mt-4 text-2xl font-black text-white">
+          <p className="mt-4 text-2xl font-black text-slate-900">
             Aucun exercice ajouté.
           </p>
 
-          <p className="mt-3 text-sm leading-6 text-slate-400">
+          <p className="mt-3 text-sm leading-6 text-slate-600">
             Ajoute ton premier exercice pour préparer la séance en détail.
           </p>
 
@@ -890,15 +890,15 @@ function StrengthExercisesEditor({
           {exercises.map((exercise, index) => (
             <article
               key={exercise.id}
-              className="rounded-[2rem] border border-white/10 bg-slate-950/45 p-6"
+              className="rounded-[2rem] border border-slate-900 bg-white p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.25em] text-azur-300">
+                  <p className="text-xs font-black uppercase tracking-[0.25em] text-azur-700">
                     Exercice {index + 1}
                   </p>
 
-                  <h4 className="mt-2 text-2xl font-black text-white">
+                  <h4 className="mt-2 text-2xl font-black text-slate-900">
                     {exercise.name.trim() || 'Nouvel exercice'}
                   </h4>
                 </div>
@@ -907,7 +907,7 @@ function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => duplicateExercise(exercise)}
-                    className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-200 transition hover:bg-sky-400/20"
+                    className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
                   >
                     Dupliquer
                   </button>
@@ -915,7 +915,7 @@ function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => removeExercise(exercise.id)}
-                    className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-200 transition hover:bg-red-400/20"
+                    className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/20"
                   >
                     Supprimer
                   </button>
@@ -1023,7 +1023,7 @@ function StrengthExercisesEditor({
           <button
             type="button"
             onClick={addExercise}
-            className="w-full rounded-[2rem] border border-dashed border-azur-400/30 bg-azur-400/10 px-6 py-5 text-sm font-black text-azur-200 transition hover:bg-azur-400/20"
+            className="w-full rounded-[2rem] border border-dashed border-azur-400/30 bg-azur-400/10 px-6 py-5 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
           >
             + Ajouter un exercice
           </button>
@@ -1065,62 +1065,62 @@ function PlannedWorkoutCard({
       className={`rounded-3xl border p-5 transition ${
         isEditing
           ? 'border-sky-400/40 bg-sky-400/10'
-          : 'border-white/10 bg-slate-950/60'
+          : 'border-slate-900 bg-white'
       }`}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-600">
               {formatDate(plannedWorkout.date)}
             </p>
 
             {isEditing ? (
-              <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-black text-sky-200">
+              <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-black text-sky-700">
                 En modification
               </span>
             ) : isOverdue ? (
-              <span className="rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1 text-xs font-black text-red-200">
+              <span className="rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1 text-xs font-black text-red-700">
                 À rattraper
               </span>
             ) : (
-              <span className="rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1 text-xs font-black text-azur-200">
+              <span className="rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1 text-xs font-black text-azur-700">
                 À venir
               </span>
             )}
 
             {hasDetails ? (
-              <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-black text-sky-200">
+              <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-black text-sky-700">
                 Détaillée
               </span>
             ) : (
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-black text-slate-400">
+              <span className="rounded-full border border-slate-900 bg-slate-900/5 px-3 py-1 text-xs font-black text-slate-600">
                 À détailler
               </span>
             )}
           </div>
 
-          <h3 className="mt-2 break-words text-2xl font-black text-white">
+          <h3 className="mt-2 break-words text-2xl font-black text-slate-900">
             {plannedWorkout.title}
           </h3>
 
           <div className="mt-4 flex flex-wrap gap-2">
-            <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-white">
+            <span className="rounded-full bg-slate-900/10 px-3 py-1 text-sm text-slate-900">
               {sportCategory?.emoji ?? '🏃'} {sportCategory?.label ?? 'Sport'}
             </span>
 
-            <span className="rounded-full bg-white/10 px-3 py-1 text-sm text-white">
+            <span className="rounded-full bg-slate-900/10 px-3 py-1 text-sm text-slate-900">
               {formatDuration(plannedWorkout.duration)}
             </span>
           </div>
 
           {plannedWorkout.objective ? (
             <div className="mt-4 rounded-2xl border border-azur-400/10 bg-azur-400/5 p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-azur-300">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-azur-700">
                 Objectif
               </p>
 
-              <p className="mt-2 text-sm leading-6 text-slate-300">
+              <p className="mt-2 text-sm leading-6 text-slate-700">
                 {plannedWorkout.objective}
               </p>
             </div>
@@ -1128,7 +1128,7 @@ function PlannedWorkoutCard({
 
           {hasDetails ? (
             <div className="mt-4 rounded-2xl border border-sky-400/10 bg-sky-400/5 p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-700">
                 Détails préparés
               </p>
 
@@ -1149,7 +1149,7 @@ function PlannedWorkoutCard({
           <button
             type="button"
             onClick={onEdit}
-            className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-200 transition hover:bg-sky-400/20"
+            className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
           >
             Modifier
           </button>
@@ -1159,7 +1159,7 @@ function PlannedWorkoutCard({
             onClick={() => {
               void onComplete()
             }}
-            className="rounded-full bg-azur-400 px-4 py-2 text-sm font-black text-slate-950 transition hover:bg-azur-300"
+            className="rounded-full bg-azur-400 px-4 py-2 text-sm font-black text-white transition hover:bg-azur-400"
           >
             Marquer réalisée
           </button>
@@ -1169,7 +1169,7 @@ function PlannedWorkoutCard({
             onClick={() => {
               void onDelete()
             }}
-            className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-200 transition hover:bg-red-400/20"
+            className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/20"
           >
             Supprimer
           </button>
@@ -1181,16 +1181,16 @@ function PlannedWorkoutCard({
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-      <p className="text-sm font-semibold text-slate-400">{label}</p>
-      <p className="mt-3 text-3xl font-black text-white">{value}</p>
+    <div className="rounded-3xl border border-slate-900 bg-slate-900/[0.04] p-6">
+      <p className="text-sm font-semibold text-slate-600">{label}</p>
+      <p className="mt-3 text-3xl font-black text-slate-900">{value}</p>
     </div>
   )
 }
 
 function DetailPill({ label, value }: { label: string; value: string }) {
   return (
-    <span className="rounded-full border border-white/10 bg-slate-950/50 px-3 py-1.5 text-xs font-bold text-slate-200">
+    <span className="rounded-full border border-slate-900 bg-white px-3 py-1.5 text-xs font-bold text-slate-800">
       <span className="text-slate-500">{label} :</span> {value}
     </span>
   )
@@ -1213,7 +1213,7 @@ function TextField({
 }: TextFieldProps) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
         type="text"
@@ -1230,7 +1230,7 @@ function TextField({
           )
         }
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )
@@ -1249,14 +1249,14 @@ function TextAreaField({
 }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}
         rows={4}
         placeholder={placeholder}
-        className="w-full resize-none rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full resize-none rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )
@@ -1281,7 +1281,7 @@ function ExerciseTextField({
 }) {
   return (
     <label className="space-y-2">
-      <span className="text-sm font-bold text-slate-200">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
         ref={inputRef}
@@ -1290,7 +1290,7 @@ function ExerciseTextField({
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
         placeholder={placeholder}
-        className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+        className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
       />
     </label>
   )

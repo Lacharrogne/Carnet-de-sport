@@ -12,6 +12,22 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Le carnet passe en clair : identité « Pop autocollant » et nouvelle Chloé
+
+- **Ce qui change** : le carnet quitte le thème sombre et rejoint les autres :
+  fond crème à petits points, texte et contours encre (#22183A), couleur reine
+  Électrique (#4361FF), titres en Fredoka et chiffres en Nunito, cartes et
+  boutons façon autocollant (contour encre + ombre pleine décalée), graphiques
+  en bleu et jaune Soleil. Chloé est redessinée (version vectorielle, en
+  bandeau avec sa gourde) : nouveau logo, nouvelles icônes d'app, et elle
+  encourage au-dessus de l'objectif de la semaine sur le tableau de bord.
+- **Pourquoi** : une identité commune aux quatre carnets, avec une couleur vive
+  par carnet ; le sombre isolait le sport du reste de la famille.
+- **À savoir** : la conversion a remplacé chaque classe « sombre » par son
+  équivalent clair (`text-white` → encre, `bg-slate-950` → blanc,
+  `border-white/10` → contour encre…). Le nom de jeton `azur` est conservé
+  mais vaut désormais Électrique. Sur fond Électrique, le texte est blanc.
+
 ### Grand ménage du code
 
 - **Ce qui change** : suppression de 10 fichiers jamais chargés (anciens

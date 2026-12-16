@@ -741,8 +741,8 @@ function AppShell() {
       />
 
       {isAuthLoading ? (
-        <main className="min-h-screen px-6 py-16 text-slate-50">
-          <section className="mx-auto max-w-5xl rounded-[2rem] border border-white/10 bg-white/[0.04] p-10 text-center">
+        <main className="min-h-screen px-6 py-16 text-slate-900">
+          <section className="mx-auto max-w-5xl rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-10 text-center">
             <img
               src="/logo.png"
               alt="Carnet de sport"
@@ -753,12 +753,12 @@ function AppShell() {
               Préparation de ton carnet sportif...
             </h1>
 
-            <p className="mt-3 text-slate-400">On vérifie ta session.</p>
+            <p className="mt-3 text-slate-600">On vérifie ta session.</p>
           </section>
         </main>
       ) : isLoadingRemoteData ? (
-        <main className="min-h-screen px-6 py-16 text-slate-50">
-          <section className="mx-auto max-w-5xl rounded-[2rem] border border-white/10 bg-white/[0.04] p-10 text-center">
+        <main className="min-h-screen px-6 py-16 text-slate-900">
+          <section className="mx-auto max-w-5xl rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-10 text-center">
             <img
               src="/logo.png"
               alt="Carnet de sport"
@@ -769,13 +769,13 @@ function AppShell() {
               Chargement de ton carnet sportif...
             </h1>
 
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-slate-600">
               On récupère tes séances, ton planning, tes objectifs et ton profil.
             </p>
           </section>
         </main>
       ) : syncError ? (
-        <main className="min-h-screen px-6 py-16 text-slate-50">
+        <main className="min-h-screen px-6 py-16 text-slate-900">
           <section className="mx-auto max-w-5xl rounded-[2rem] border border-red-400/20 bg-red-400/10 p-10 text-center">
             <p className="text-5xl">⚠️</p>
 
@@ -783,7 +783,7 @@ function AppShell() {
               Erreur de synchronisation
             </h1>
 
-            <p className="mt-3 text-red-100">{syncError}</p>
+            <p className="mt-3 text-red-800">{syncError}</p>
 
             <button
               type="button"
@@ -1067,24 +1067,24 @@ function EditWorkoutRoute({
 
   if (!workout) {
     return (
-      <main className="min-h-screen text-slate-50">
+      <main className="min-h-screen text-slate-900">
         <section className="mx-auto max-w-5xl px-6 py-10">
           <button
             type="button"
             onClick={onCancel}
-            className="mb-6 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-slate-200 transition hover:bg-white/10"
+            className="mb-6 rounded-full border border-slate-900 bg-slate-900/5 px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-900/10"
           >
             ← Retour aux entraînements
           </button>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 text-center">
+          <div className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center">
             <p className="text-5xl">🔎</p>
 
             <h1 className="mt-4 text-3xl font-black">
               Séance introuvable.
             </h1>
 
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-slate-600">
               Cette séance a peut-être été supprimée.
             </p>
           </div>
@@ -1130,24 +1130,24 @@ function WorkoutDetailRoute({
 
   if (!workout) {
     return (
-      <main className="min-h-screen text-slate-50">
+      <main className="min-h-screen text-slate-900">
         <section className="mx-auto max-w-5xl px-6 py-10">
           <button
             type="button"
             onClick={onBack}
-            className="mb-6 rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-bold text-slate-200 transition hover:bg-white/10"
+            className="mb-6 rounded-full border border-slate-900 bg-slate-900/5 px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-900/10"
           >
             ← Retour au carnet
           </button>
 
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 text-center">
+          <div className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center">
             <p className="text-5xl">🔎</p>
 
             <h1 className="mt-4 text-3xl font-black">
               Séance introuvable.
             </h1>
 
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-slate-600">
               Cette séance a peut-être été supprimée.
             </p>
           </div>

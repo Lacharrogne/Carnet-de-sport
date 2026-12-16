@@ -35,7 +35,7 @@ export default function BrandLogo({
 
   return (
     <span
-      className={`flex items-center justify-center rounded-2xl border border-azur-400/30 bg-gradient-to-br from-azur-400/25 to-azur-600/10 text-2xl shadow-lg shadow-azur-500/10 ${className} ${fallbackClassName}`}
+      className={`flex items-center justify-center rounded-2xl border border-azur-400/30 bg-azur-100 text-2xl shadow-lg ${className} ${fallbackClassName}`}
     >
       ⚡
     </span>

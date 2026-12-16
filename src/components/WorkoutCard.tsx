@@ -25,27 +25,27 @@ const trendConfig: Record<
   progress: {
     icon: '📈',
     label: 'Progression',
-    className: 'border-azur-400/20 bg-azur-400/10 text-azur-300',
+    className: 'border-azur-400/20 bg-azur-400/10 text-azur-700',
   },
   stable: {
     icon: '⚖️',
     label: 'Stable',
-    className: 'border-sky-400/20 bg-sky-400/10 text-sky-300',
+    className: 'border-sky-400/20 bg-sky-400/10 text-sky-700',
   },
   regress: {
     icon: '📉',
     label: 'Régression',
-    className: 'border-orange-400/20 bg-orange-400/10 text-orange-300',
+    className: 'border-orange-400/20 bg-orange-400/10 text-orange-700',
   },
   record: {
     icon: '🔥',
     label: 'Record',
-    className: 'border-red-400/20 bg-red-400/10 text-red-300',
+    className: 'border-red-400/20 bg-red-400/10 text-red-700',
   },
   first: {
     icon: '🌱',
     label: 'Première séance',
-    className: 'border-lime-400/20 bg-lime-400/10 text-lime-300',
+    className: 'border-lime-400/20 bg-lime-400/10 text-lime-700',
   },
 }
 
@@ -86,7 +86,7 @@ export default function WorkoutCard({
   return (
     <article
       className={[
-        'group relative h-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-white/[0.07]',
+        'group relative h-full overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-slate-900/[0.07]',
         isCompact ? 'p-4 sm:p-5' : 'p-5',
         onOpen ? 'cursor-pointer' : '',
       ].join(' ')}
@@ -103,7 +103,7 @@ export default function WorkoutCard({
 
             <h3
               className={[
-                'mt-2 line-clamp-2 break-words font-black leading-tight text-white',
+                'mt-2 line-clamp-2 break-words font-black leading-tight text-slate-900',
                 isCompact ? 'text-xl' : 'text-xl sm:text-2xl',
               ].join(' ')}
             >
@@ -121,7 +121,7 @@ export default function WorkoutCard({
                   <button
                     type="button"
                     onClick={() => onDuplicate(workout)}
-                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-azur-400/20 bg-azur-400/10 text-sm font-black text-azur-300 transition hover:bg-azur-400/20"
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-azur-400/20 bg-azur-400/10 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
                     aria-label="Dupliquer la séance"
                     title="Dupliquer"
                   >
@@ -133,7 +133,7 @@ export default function WorkoutCard({
                   <button
                     type="button"
                     onClick={() => onEdit(workout.id)}
-                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300 transition hover:bg-sky-400/20"
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
                     aria-label="Modifier la séance"
                     title="Modifier"
                   >
@@ -145,7 +145,7 @@ export default function WorkoutCard({
                   <button
                     type="button"
                     onClick={() => void onDelete(workout.id)}
-                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/20 bg-red-400/10 text-sm font-black text-red-300 transition hover:bg-red-400/20"
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-red-400/20 bg-red-400/10 text-sm font-black text-red-700 transition hover:bg-red-400/20"
                     aria-label="Supprimer la séance"
                     title="Supprimer"
                   >
@@ -155,7 +155,7 @@ export default function WorkoutCard({
               </div>
             ) : null}
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
               {category?.emoji ?? '✨'}
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function WorkoutCard({
 
         {onOpen ? (
           <div className="mt-auto pt-5">
-            <div className="rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-center text-sm font-black text-slate-300 transition group-hover:border-azur-400/25 group-hover:text-azur-200">
+            <div className="rounded-full border border-slate-900 bg-slate-900/[0.04] px-5 py-3 text-center text-sm font-black text-slate-700 transition group-hover:border-azur-400/25 group-hover:text-azur-700">
               Voir le détail →
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function WorkoutCard({
 
 function InfoPill({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-black text-slate-100">
+    <span className="rounded-full border border-slate-900 bg-slate-900/10 px-3 py-1.5 text-xs font-black text-slate-900">
       {children}
     </span>
   )
@@ -232,10 +232,10 @@ function PreviewTextCard({
   const className =
     variant === 'azur'
       ? 'border-azur-400/15 bg-azur-400/5'
-      : 'border-white/10 bg-slate-950/35'
+      : 'border-slate-900 bg-white'
 
   const titleClassName =
-    variant === 'azur' ? 'text-azur-300' : 'text-slate-500'
+    variant === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
     <div className={`rounded-3xl border p-4 ${className}`}>
@@ -245,7 +245,7 @@ function PreviewTextCard({
         {title}
       </p>
 
-      <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-300">
+      <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-700">
         {children}
       </p>
     </div>
@@ -307,14 +307,14 @@ function WorkoutDetailsList({
       {visibleItems.map((item) => (
         <span
           key={item}
-          className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-xs font-bold text-sky-200"
+          className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-xs font-bold text-sky-700"
         >
           {item}
         </span>
       ))}
 
       {hiddenItemsCount > 0 ? (
-        <span className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-bold text-slate-300">
+        <span className="rounded-full border border-slate-900 bg-slate-900/[0.06] px-3 py-1.5 text-xs font-bold text-slate-700">
           + {hiddenItemsCount} infos
         </span>
       ) : null}
@@ -338,17 +338,17 @@ function StrengthExercisesPreview({
       <section className="rounded-3xl border border-azur-400/15 bg-azur-400/5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.18em] text-azur-300">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-azur-700">
               Musculation
             </p>
 
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-slate-600">
               {exercises.length} exercice{exercises.length > 1 ? 's' : ''}
             </p>
           </div>
 
           {totalVolume > 0 ? (
-            <div className="rounded-full border border-azur-400/20 bg-slate-950/60 px-3 py-1.5 text-xs font-black text-azur-200">
+            <div className="rounded-full border border-azur-400/20 bg-white px-3 py-1.5 text-xs font-black text-azur-700">
               {formatNumber(totalVolume)} kg
             </div>
           ) : null}
@@ -364,17 +364,17 @@ function StrengthExercisesPreview({
     <section className="rounded-3xl border border-azur-400/15 bg-azur-400/5 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.18em] text-azur-300">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-azur-700">
             Musculation
           </p>
 
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-600">
             {exercises.length} exercice{exercises.length > 1 ? 's' : ''}
           </p>
         </div>
 
         {totalVolume > 0 ? (
-          <div className="rounded-full border border-azur-400/20 bg-slate-950/60 px-3 py-1.5 text-xs font-black text-azur-200">
+          <div className="rounded-full border border-azur-400/20 bg-white px-3 py-1.5 text-xs font-black text-azur-700">
             {formatNumber(totalVolume)} kg
           </div>
         ) : null}
@@ -390,7 +390,7 @@ function StrengthExercisesPreview({
       </div>
 
       {hiddenExercisesCount > 0 ? (
-        <div className="mt-3 rounded-2xl border border-white/10 bg-slate-950/35 px-4 py-3 text-center text-sm font-black text-slate-300">
+        <div className="mt-3 rounded-2xl border border-slate-900 bg-white px-4 py-3 text-center text-sm font-black text-slate-700">
           + {hiddenExercisesCount} exercice
           {hiddenExercisesCount > 1 ? 's' : ''}
         </div>
@@ -407,10 +407,10 @@ function StrengthExercisePreviewItem({
   const volume = getExerciseVolume(exercise)
 
   return (
-    <article className="rounded-2xl border border-white/10 bg-slate-950/45 p-3">
+    <article className="rounded-2xl border border-slate-900 bg-white p-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h4 className="truncate font-black text-white">
+          <h4 className="truncate font-black text-slate-900">
             {exercise.name || 'Exercice sans nom'}
           </h4>
 
@@ -422,7 +422,7 @@ function StrengthExercisePreviewItem({
         </div>
 
         {volume > 0 ? (
-          <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-xs font-black text-azur-200">
+          <span className="shrink-0 rounded-full bg-slate-900/10 px-2.5 py-1 text-xs font-black text-azur-700">
             {formatNumber(volume)} kg
           </span>
         ) : null}
@@ -451,7 +451,7 @@ function StrengthExercisePreviewItem({
 
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
-    <span className="rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-xs font-bold text-slate-300">
+    <span className="rounded-full border border-slate-900 bg-slate-900/[0.06] px-2.5 py-1 text-xs font-bold text-slate-700">
       <span className="text-slate-500">{label} :</span> {value}
     </span>
   )

@@ -18,19 +18,19 @@ export default function RecoveryMealCard({ workouts }: RecoveryMealCardProps) {
   const recipes = ECOSYSTEM_LINKS.recipes
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-orange-300/25 bg-gradient-to-br from-orange-400/15 via-white/[0.04] to-azur-400/10 p-5 shadow-2xl shadow-orange-400/10 sm:p-6">
+    <section className="relative overflow-hidden rounded-[2rem] border border-orange-300/25 bg-orange-100 p-5 shadow-2xl sm:p-6">
       <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-orange-400/15 blur-3xl" />
 
       <div className="relative">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-orange-200">
+        <p className="text-xs font-black uppercase tracking-[0.24em] text-orange-700">
           Récupération
         </p>
 
-        <h2 className="mt-3 text-2xl font-black leading-tight text-white">
+        <h2 className="mt-3 text-2xl font-black leading-tight text-slate-900">
           {when === 'today' ? 'Belle séance aujourd’hui.' : 'Grosse séance hier.'}
         </h2>
 
-        <p className="mt-3 text-sm leading-7 text-slate-300">
+        <p className="mt-3 text-sm leading-7 text-slate-700">
           « {workout.title} » : {workout.duration} min. Un repas riche en
           protéines aide tes muscles à récupérer. Le {recipes.name} t’en
           propose, triés pour toi.

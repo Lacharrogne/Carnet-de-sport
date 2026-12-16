@@ -26,7 +26,7 @@ function formatDate(date: string): string {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3 text-sm font-bold text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/50'
+  'w-full rounded-2xl border border-slate-900 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/50'
 
 export default function BodyMeasurements() {
   const { entries, addEntry, deleteEntry } = useMeasurements()
@@ -77,15 +77,15 @@ export default function BodyMeasurements() {
   const recent = [...sorted].reverse().slice(0, 6)
 
   return (
-    <section className="mt-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 sm:p-8">
+    <section className="mt-8 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-black text-white">Mensurations</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-2xl font-black text-slate-900">Mensurations</h2>
+          <p className="mt-1 text-sm text-slate-600">
             Suis l'évolution de ton corps (en cm), au-delà du poids.
           </p>
         </div>
-        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-slate-400">
+        <span className="rounded-full border border-slate-900 bg-slate-900/5 px-3 py-1 text-xs font-bold text-slate-600">
           Enregistré sur cet appareil
         </span>
       </div>
@@ -93,7 +93,7 @@ export default function BodyMeasurements() {
       {/* Saisie */}
       <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-black uppercase tracking-wide text-slate-400">
+          <span className="mb-1.5 block text-xs font-black uppercase tracking-wide text-slate-600">
             Date
           </span>
           <input
@@ -106,7 +106,7 @@ export default function BodyMeasurements() {
 
         {MEASUREMENT_FIELDS.map((field) => (
           <label key={field.key} className="block">
-            <span className="mb-1.5 block text-xs font-black uppercase tracking-wide text-slate-400">
+            <span className="mb-1.5 block text-xs font-black uppercase tracking-wide text-slate-600">
               {field.emoji} {field.label}
             </span>
             <input
@@ -139,8 +139,8 @@ export default function BodyMeasurements() {
               onClick={() => setChartField(field.key)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-black transition ${
                 chartField === field.key
-                  ? 'bg-azur-400 text-slate-950'
-                  : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                  ? 'bg-azur-400 text-white'
+                  : 'border border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10'
               }`}
             >
               {field.label}
@@ -162,9 +162,9 @@ export default function BodyMeasurements() {
           {recent.map((entry) => (
             <div
               key={entry.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/40 px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-900 bg-white px-4 py-3"
             >
-              <span className="text-sm font-black text-white">
+              <span className="text-sm font-black text-slate-900">
                 {new Date(`${entry.date}T12:00:00`).toLocaleDateString('fr-FR', {
                   day: '2-digit',
                   month: 'long',
@@ -172,7 +172,7 @@ export default function BodyMeasurements() {
                 })}
               </span>
 
-              <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold text-slate-300">
+              <span className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold text-slate-700">
                 {MEASUREMENT_FIELDS.filter(
                   (field) => typeof entry[field.key] === 'number',
                 ).map((field) => (
@@ -185,7 +185,7 @@ export default function BodyMeasurements() {
               <button
                 type="button"
                 onClick={() => deleteEntry(entry.id)}
-                className="rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1.5 text-xs font-black text-red-200 transition hover:bg-red-400/20"
+                className="rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1.5 text-xs font-black text-red-700 transition hover:bg-red-400/20"
               >
                 Supprimer
               </button>

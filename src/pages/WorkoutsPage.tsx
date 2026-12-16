@@ -86,27 +86,27 @@ export default function WorkoutsPage({
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden text-slate-50">
+    <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <Button variant="secondary" size="lg" onClick={onBack} className="mb-6">
           ← Retour au dashboard
         </Button>
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-gradient-to-br from-azur-400/10 via-white/[0.04] to-sky-400/10 p-5 shadow-2xl shadow-black/25 sm:p-7 lg:p-8">
+        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
           <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                 Carnet de séances
               </p>
 
-              <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                 Tout ton historique sportif.
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
                 Retrouve tes séances, filtre par sport, trie ton historique et
                 garde une trace claire de ta progression.
               </p>
@@ -145,10 +145,10 @@ export default function WorkoutsPage({
           />
         </section>
 
-        <section className="mt-6 rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 sm:p-6">
+        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
             <label className="block">
-              <span className="mb-2 block text-sm font-black text-slate-300">
+              <span className="mb-2 block text-sm font-black text-slate-700">
                 Recherche
               </span>
 
@@ -156,12 +156,12 @@ export default function WorkoutsPage({
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Rechercher une séance, une note, un exercice..."
-                className="w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-4 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-black text-slate-300">
+              <span className="mb-2 block text-sm font-black text-slate-700">
                 Sport
               </span>
 
@@ -170,7 +170,7 @@ export default function WorkoutsPage({
                 onChange={(event) =>
                   setCategoryFilter(event.target.value as CategoryFilter)
                 }
-                className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-4 text-sm text-white outline-none transition focus:border-azur-400/60"
+                className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:border-azur-400/60"
               >
                 <option value="all">Tous les sports</option>
 
@@ -183,7 +183,7 @@ export default function WorkoutsPage({
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-black text-slate-300">
+              <span className="mb-2 block text-sm font-black text-slate-700">
                 Tri
               </span>
 
@@ -192,7 +192,7 @@ export default function WorkoutsPage({
                 onChange={(event) =>
                   setSortOption(event.target.value as SortOption)
                 }
-                className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-4 text-sm text-white outline-none transition focus:border-azur-400/60"
+                className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:border-azur-400/60"
               >
                 <option value="date-desc">Plus récentes</option>
                 <option value="date-asc">Plus anciennes</option>
@@ -208,7 +208,7 @@ export default function WorkoutsPage({
                 type="button"
                 onClick={resetFilters}
                 disabled={!hasActiveFilters}
-                className="w-full rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm font-black text-slate-200 transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-2xl border border-slate-900 bg-slate-900/5 px-5 py-4 text-sm font-black text-slate-800 transition hover:bg-slate-900/10 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Réinitialiser
               </button>
@@ -222,8 +222,8 @@ export default function WorkoutsPage({
               className={[
                 'rounded-full border px-4 py-2 text-xs font-black transition',
                 categoryFilter === 'all'
-                  ? 'border-azur-400 bg-azur-400 text-slate-950'
-                  : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10',
+                  ? 'border-azur-400 bg-azur-400 text-white'
+                  : 'border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10',
               ].join(' ')}
             >
               Tous
@@ -237,8 +237,8 @@ export default function WorkoutsPage({
                 className={[
                   'rounded-full border px-4 py-2 text-xs font-black transition',
                   categoryFilter === category.id
-                    ? 'border-azur-400 bg-azur-400 text-slate-950'
-                    : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10',
+                    ? 'border-azur-400 bg-azur-400 text-white'
+                    : 'border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10',
                 ].join(' ')}
               >
                 {category.emoji} {category.label}
@@ -252,11 +252,11 @@ export default function WorkoutsPage({
             <>
               <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+                  <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                     Historique
                   </p>
 
-                  <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+                  <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
                     {filteredWorkouts.length} séance
                     {filteredWorkouts.length > 1 ? 's' : ''} trouvée
                     {filteredWorkouts.length > 1 ? 's' : ''}
@@ -317,20 +317,20 @@ function StatCard({
       className={[
         'rounded-[1.75rem] border p-5 shadow-2xl',
         highlighted
-          ? 'border-orange-400/20 bg-orange-400/10 shadow-orange-400/5'
-          : 'border-white/10 bg-white/[0.04] shadow-black/20',
+          ? 'border-orange-400/20 bg-orange-400/10'
+          : 'border-slate-900 bg-slate-900/[0.04]',
       ].join(' ')}
     >
       <p
         className={[
           'text-xs font-black uppercase tracking-[0.16em]',
-          highlighted ? 'text-orange-300' : 'text-slate-500',
+          highlighted ? 'text-orange-700' : 'text-slate-500',
         ].join(' ')}
       >
         {label}
       </p>
 
-      <p className="mt-3 text-3xl font-black text-white">{value}</p>
+      <p className="mt-3 text-3xl font-black text-slate-900">{value}</p>
 
       <p className="mt-1 text-sm leading-6 text-slate-500">{detail}</p>
     </div>
@@ -353,12 +353,12 @@ function EmptyState({
   secondary?: boolean
 }) {
   return (
-    <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 text-center shadow-2xl shadow-black/20">
+    <div className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center shadow-2xl">
       <p className="text-5xl">{icon}</p>
 
-      <h2 className="mt-4 text-2xl font-black text-white">{title}</h2>
+      <h2 className="mt-4 text-2xl font-black text-slate-900">{title}</h2>
 
-      <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-400">
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">
         {description}
       </p>
 

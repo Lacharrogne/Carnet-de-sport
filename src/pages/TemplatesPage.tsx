@@ -32,7 +32,7 @@ export default function TemplatesPage({
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden text-slate-50">
+    <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <Button
           variant="secondary"
@@ -43,20 +43,20 @@ export default function TemplatesPage({
           ← Retour au dashboard
         </Button>
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-gradient-to-br from-azur-400/10 via-white/[0.04] to-sky-400/10 p-5 shadow-2xl shadow-black/25 sm:p-7 lg:p-8">
+        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                 Programmes & modèles
               </p>
 
-              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                 Tes séances toutes prêtes.
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
                 Crée des modèles réutilisables (PUSH, PULL, footing…) et démarre
                 une séance en un clic, déjà pré-remplie. Tu peux aussi
                 enregistrer n’importe quelle séance comme modèle depuis son
@@ -77,17 +77,17 @@ export default function TemplatesPage({
         </header>
 
         {isCreating ? (
-          <section className="mt-6 rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 sm:p-8">
+          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
             <div className="mb-6">
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                 Nouveau modèle
               </p>
 
-              <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
                 Décris le modèle.
               </h2>
 
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
                 Le titre servira de nom au modèle. La date n’a pas d’importance :
                 elle sera fixée au jour où tu démarreras la séance.
               </p>
@@ -100,14 +100,14 @@ export default function TemplatesPage({
             />
           </section>
         ) : templates.length === 0 ? (
-          <section className="mt-6 rounded-[2rem] border border-dashed border-white/10 bg-slate-950/40 p-10 text-center">
+          <section className="mt-6 rounded-[2rem] border border-dashed border-slate-900 bg-white p-10 text-center">
             <p className="text-5xl">📋</p>
 
-            <h2 className="mt-4 text-2xl font-black text-white">
+            <h2 className="mt-4 text-2xl font-black text-slate-900">
               Aucun modèle pour l’instant.
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-400">
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
               Crée ton premier modèle de séance pour gagner du temps à chaque
               entraînement.
             </p>
@@ -183,19 +183,19 @@ function TemplateCard({
   }
 
   return (
-    <article className="flex h-full flex-col rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-white/[0.07]">
+    <article className="flex h-full flex-col rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-slate-900/[0.07]">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-azur-300">
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-azur-700">
             {category?.label ?? 'Autre'}
           </p>
 
-          <h3 className="mt-2 line-clamp-2 break-words text-xl font-black leading-tight text-white">
+          <h3 className="mt-2 line-clamp-2 break-words text-xl font-black leading-tight text-slate-900">
             {template.name}
           </h3>
         </div>
 
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-2xl">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
           {category?.emoji ?? '✨'}
         </div>
       </div>
@@ -204,7 +204,7 @@ function TemplateCard({
         {meta.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-black text-slate-100"
+            className="rounded-full border border-slate-900 bg-slate-900/10 px-3 py-1.5 text-xs font-black text-slate-900"
           >
             {item}
           </span>
@@ -216,7 +216,7 @@ function TemplateCard({
           {exercises.slice(0, 4).map((exercise, index) => (
             <li
               key={`${exercise.id}-${index}`}
-              className="flex items-center justify-between gap-3 text-sm text-slate-300"
+              className="flex items-center justify-between gap-3 text-sm text-slate-700"
             >
               <span className="truncate font-bold">
                 {exercise.name || 'Exercice'}
@@ -234,7 +234,7 @@ function TemplateCard({
           ) : null}
         </ul>
       ) : payload.notes ? (
-        <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-300">
+        <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-700">
           {payload.notes}
         </p>
       ) : null}
@@ -247,7 +247,7 @@ function TemplateCard({
         <button
           type="button"
           onClick={handleDelete}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-red-400/20 bg-red-400/10 text-sm font-black text-red-300 transition hover:bg-red-400/20"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-red-400/20 bg-red-400/10 text-sm font-black text-red-700 transition hover:bg-red-400/20"
           aria-label="Supprimer le modèle"
           title="Supprimer"
         >

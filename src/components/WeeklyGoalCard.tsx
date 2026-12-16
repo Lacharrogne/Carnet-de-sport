@@ -62,7 +62,7 @@ export default function WeeklyGoalCard({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/20 sm:p-8">
+    <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
       <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-azur-400/10 blur-3xl" />
       <div className="absolute -bottom-24 -left-24 h-52 w-52 rounded-full bg-cyan-400/10 blur-3xl" />
 
@@ -71,11 +71,11 @@ export default function WeeklyGoalCard({
           <div>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.25em] text-azur-300">
+                <p className="text-sm font-black uppercase tracking-[0.25em] text-azur-700">
                   Objectif hebdomadaire
                 </p>
 
-                <h2 className="mt-3 text-3xl font-black leading-tight text-white sm:text-4xl">
+                <h2 className="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
                   {isCompleted
                     ? 'Objectif validé cette semaine.'
                     : 'Garde ta dynamique active.'}
@@ -86,66 +86,66 @@ export default function WeeklyGoalCard({
                 className={`w-fit rounded-3xl border px-5 py-4 ${
                   isCompleted
                     ? 'border-azur-400/25 bg-azur-400/10'
-                    : 'border-white/10 bg-slate-950/40'
+                    : 'border-slate-900 bg-white'
                 }`}
               >
                 <p
                   className={`text-sm font-bold ${
-                    isCompleted ? 'text-azur-300' : 'text-slate-400'
+                    isCompleted ? 'text-azur-700' : 'text-slate-600'
                   }`}
                 >
                   Avancement
                 </p>
 
-                <p className="mt-1 text-3xl font-black text-white">
+                <p className="mt-1 text-3xl font-black text-slate-900">
                   {progress}%
                 </p>
               </div>
             </div>
 
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">
               {getMotivationText(isCompleted, remainingMinutes, bonusMinutes)}
             </p>
           </div>
 
-          <div className="rounded-[1.75rem] border border-white/10 bg-slate-950/40 p-5">
+          <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-bold text-slate-300">
+                <p className="text-sm font-bold text-slate-700">
                   Temps réalisé cette semaine
                 </p>
 
-                <p className="mt-2 text-4xl font-black text-white">
+                <p className="mt-2 text-4xl font-black text-slate-900">
                   {weeklyMinutes} min
                 </p>
               </div>
 
               <div className="text-right">
-                <p className="text-sm font-bold text-slate-400">
+                <p className="text-sm font-bold text-slate-600">
                   Objectif
                 </p>
 
-                <p className="mt-2 text-2xl font-black text-azur-300">
+                <p className="mt-2 text-2xl font-black text-azur-700">
                   {weeklyGoal.targetMinutes} min
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 h-4 overflow-hidden rounded-full bg-slate-950">
+            <div className="mt-5 h-4 overflow-hidden rounded-full bg-white">
               <div
                 className={`h-full rounded-full transition-all ${
-                  isCompleted ? 'bg-azur-300' : 'bg-azur-400'
+                  isCompleted ? 'bg-azur-400' : 'bg-azur-400'
                 }`}
                 style={{ width: `${progress}%` }}
               />
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-black text-white">
+              <span className="rounded-full bg-slate-900/10 px-3 py-1 text-xs font-black text-slate-900">
                 Lundi → Dimanche
               </span>
 
-              <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-black text-white">
+              <span className="rounded-full bg-slate-900/10 px-3 py-1 text-xs font-black text-slate-900">
                 {isCompleted
                   ? `Bonus : +${bonusMinutes} min`
                   : `Reste : ${remainingMinutes} min`}
@@ -158,12 +158,12 @@ export default function WeeklyGoalCard({
           {isEditing ? (
             <div className="flex h-full flex-col justify-between gap-6">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.2em] text-azur-300">
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-azur-700">
                   Modifier l’objectif
                 </p>
 
                 <label className="mt-5 block space-y-2">
-                  <span className="text-sm font-bold text-slate-200">
+                  <span className="text-sm font-bold text-slate-800">
                     Nouvel objectif en minutes
                   </span>
 
@@ -175,18 +175,18 @@ export default function WeeklyGoalCard({
                       setTargetMinutes(event.target.value)
                       setErrorMessage('')
                     }}
-                    className="w-full rounded-2xl border border-white/10 bg-slate-950 px-4 py-4 text-lg font-black text-white outline-none transition placeholder:text-slate-600 focus:border-azur-400/60"
+                    className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-lg font-black text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
                     placeholder="Ex : 180"
                   />
                 </label>
 
                 {errorMessage ? (
-                  <p className="mt-3 rounded-2xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm font-bold text-red-200">
+                  <p className="mt-3 rounded-2xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm font-bold text-red-700">
                     {errorMessage}
                   </p>
                 ) : null}
 
-                <p className="mt-4 text-sm leading-6 text-slate-300">
+                <p className="mt-4 text-sm leading-6 text-slate-700">
                   Un bon objectif doit être motivant, mais atteignable. Tu peux
                   commencer simple puis augmenter progressivement.
                 </p>
@@ -196,7 +196,7 @@ export default function WeeklyGoalCard({
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="flex-1 rounded-full bg-azur-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-azur-300"
+                  className="flex-1 rounded-full bg-azur-400 px-5 py-3 text-sm font-black text-white transition hover:bg-azur-400"
                 >
                   Sauvegarder
                 </button>
@@ -204,7 +204,7 @@ export default function WeeklyGoalCard({
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-black text-white transition hover:bg-white/10"
+                  className="rounded-full border border-slate-900 bg-slate-900/5 px-5 py-3 text-sm font-black text-slate-900 transition hover:bg-slate-900/10"
                 >
                   Annuler
                 </button>
@@ -213,21 +213,21 @@ export default function WeeklyGoalCard({
           ) : (
             <div className="flex h-full flex-col justify-between gap-7">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.2em] text-azur-300">
+                <p className="text-sm font-black uppercase tracking-[0.2em] text-azur-700">
                   Objectif actuel
                 </p>
 
                 <div className="mt-5 flex items-end gap-3">
-                  <p className="text-6xl font-black leading-none text-white">
+                  <p className="text-6xl font-black leading-none text-slate-900">
                     {weeklyGoal.targetMinutes}
                   </p>
 
-                  <p className="pb-2 text-lg font-bold text-slate-300">
+                  <p className="pb-2 text-lg font-bold text-slate-700">
                     min
                   </p>
                 </div>
 
-                <p className="mt-4 text-sm leading-7 text-slate-300">
+                <p className="mt-4 text-sm leading-7 text-slate-700">
                   À atteindre entre lundi et dimanche. Même les petites séances
                   comptent dans ta progression.
                 </p>
@@ -236,7 +236,7 @@ export default function WeeklyGoalCard({
               <button
                 type="button"
                 onClick={handleStartEditing}
-                className="w-full rounded-full border border-azur-400/30 bg-azur-400/10 px-5 py-4 text-sm font-black text-azur-300 transition hover:bg-azur-400/20"
+                className="w-full rounded-full border border-azur-400/30 bg-azur-400/10 px-5 py-4 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
               >
                 Modifier l’objectif
               </button>

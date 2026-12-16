@@ -51,7 +51,13 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
   exister en base.
 - **PWA** : `beforeinstallprompt` se capte au chargement du module
   (`src/lib/installPrompt.ts`), jamais dans un `useEffect`.
-- **Thème sombre** : ce carnet est le seul en sombre — vérifier les contrastes.
+- **Identité « Pop autocollant »** (thème **clair** depuis décembre 2026) :
+  couleurs, polices et ombres passent par les jetons de `src/index.css`.
+  Sur fond Électrique (`azur-400` à `600`), texte **blanc** ; texte bleu sur
+  fond clair = `azur-600` ou plus foncé ; `slate` = encre. Ne pas réintroduire
+  de classes « sombres » (`text-white` sur fond clair, `bg-slate-950`,
+  `border-white/10`). Pas de dégradé ni de halo flou. Chloé :
+  `public/chloe-buste.svg` et `public/favicon.svg` / `logo.png`.
 - **Icônes** : SVG inline, pas de `lucide-react` dans ce dépôt.
 - **Prix** : la seule source de vérité est `src/config.ts` du dépôt
   **vitrine-carnet**. Ne jamais réintroduire de config de prix ici.
