@@ -11,6 +11,7 @@ import {
 } from '../services/exportService'
 import type { Workout } from '../types/workout'
 import type { BodyWeightEntry } from '../types/bodyWeight'
+import PlayfulToggle from '../components/playful/PlayfulToggle'
 
 type ProfilePageProps = {
   user: User | null
@@ -348,6 +349,10 @@ function ProfileForm({
               ⬇️ Poids ({bodyWeightEntries.length})
             </Button>
           </div>
+        </div>
+
+        <div className="mt-6">
+          <PlayfulToggle />
         </div>
       </section>
     </main>

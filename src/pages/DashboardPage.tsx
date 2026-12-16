@@ -11,6 +11,7 @@ import { getWeeklyTrends } from '../services/workoutTrendsService'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
+import ChloeBust from '../components/playful/ChloeBust'
 
 type DashboardPageProps = {
   workouts: Workout[]
@@ -211,11 +212,9 @@ function DashboardHero({
 
         <div className="relative pt-24 sm:pt-28">
           {/* Chloé, la coach, encourage au-dessus de l'objectif de la semaine */}
-          <img
-            src="/chloe-buste.svg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute right-6 top-0 h-[8.5rem] w-auto select-none sm:right-10 sm:h-[10rem]"
+          <ChloeBust
+            emojis={['⚡', '💪', '✨']}
+            className="absolute right-6 top-0 h-[8.5rem] w-auto sm:right-10 sm:h-[10rem]"
           />
           <div className="relative z-10">
             <WeekFocusCard
