@@ -209,3 +209,26 @@ html[data-playful='off'] .chloe-peek-bubble {
     transition: none;
   }
 }
+
+/* Curseur « Basket » : actif uniquement quand l'utilisateur l'a choisi
+   (html[data-cursor='sneaker'], par défaut). Voir src/lib/cursorPreference.ts. */
+html[data-cursor='sneaker'],
+html[data-cursor='sneaker'] body,
+html[data-cursor='sneaker'] a,
+html[data-cursor='sneaker'] button,
+html[data-cursor='sneaker'] select,
+html[data-cursor='sneaker'] summary,
+html[data-cursor='sneaker'] label,
+html[data-cursor='sneaker'] [role='button'] {
+  cursor: url('/cursor-basket.png') 4 9, pointer !important;
+}
+
+html[data-cursor='sneaker'] * {
+  cursor: url('/cursor-basket.png') 4 9, auto;
+}
+
+html[data-cursor='sneaker'] input,
+html[data-cursor='sneaker'] textarea,
+html[data-cursor='sneaker'] [contenteditable='true'] {
+  cursor: text !important;
+}
