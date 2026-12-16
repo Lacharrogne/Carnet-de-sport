@@ -2,11 +2,15 @@
 // l'événement est raté et l'installation n'est jamais proposée (surtout sur PC).
 import './lib/installPrompt'
 import './lib/errorReporting'
+import { installPlayful } from './lib/playful'
 import './lib/measurementsSync'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+
+// Animations ludiques : explosions d'emoji déclaratives (data-burst).
+installPlayful()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

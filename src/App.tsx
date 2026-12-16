@@ -102,6 +102,7 @@ import type { PlannedWorkout } from './types/plannedWorkout'
 import type { WeeklyGoal } from './types/weeklyGoal'
 import type { Workout, WorkoutFormValues } from './types/workout'
 import type { WorkoutTemplate } from './types/workoutTemplate'
+import { burstAtCenter } from './lib/playful'
 
 function App() {
   return (
@@ -405,6 +406,7 @@ function AppShell() {
     )
 
     if (hasSaved) {
+      burstAtCenter(['💪', '⚡', '🔥', '🏆'], 18)
       navigate('/workouts')
     }
   }

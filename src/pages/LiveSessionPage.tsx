@@ -290,7 +290,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               {doneSets > 1 ? 's' : ''}
             </p>
           </div>
-          <button type="button" onClick={() => void finish()} className="shrink-0 rounded-full bg-azur-400 px-5 py-2.5 text-sm font-black text-white transition hover:bg-azur-400">
+          <button type="button" data-burst="🏆,🎉,💪,⚡" data-burst-count="16" onClick={() => void finish()} className="shrink-0 rounded-full bg-azur-400 px-5 py-2.5 text-sm font-black text-white transition hover:bg-azur-400">
             Terminer
           </button>
         </div>
