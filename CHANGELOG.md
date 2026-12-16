@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Chloé fête tes réussites sportives
+
+- **Ce qui change** : à l'ajout d'une séance, Chloé surgit en bas de l'écran pour fêter l'objectif de la semaine atteint, une série de jours d'affilée (3, 7, 14, 30, 60, 100) ou un palier de séances (10, 25, 50, 100, 200, 365, 500). Une seule fête à la fois, la plus marquante d'abord ; sinon, la petite explosion habituelle.
+- **Pourquoi** : fêter les vraies réussites pour entretenir la motivation.
+- **À savoir** : la logique est pure et testée dans `src/lib/achievements.ts` ; l'affichage passe par `celebrate()` et `CelebrationHost`. Rien ne s'affiche si « Animations ludiques » est coupé.
+
 ### Curseur « basket »
 
 - **Ce qui change** : nouveau curseur signature, une basket Électrique à bande

@@ -102,7 +102,8 @@ import type { PlannedWorkout } from './types/plannedWorkout'
 import type { WeeklyGoal } from './types/weeklyGoal'
 import type { Workout, WorkoutFormValues } from './types/workout'
 import type { WorkoutTemplate } from './types/workoutTemplate'
-import { burstAtCenter } from './lib/playful'
+import { burstAtCenter, celebrate } from './lib/playful'
+import { pickWorkoutCelebration } from './lib/achievements'
 
 function App() {
   return (
@@ -406,7 +407,17 @@ function AppShell() {
     )
 
     if (hasSaved) {
-      burstAtCenter(['💪', '⚡', '🔥', '🏆'], 18)
+      const achievement = pickWorkoutCelebration(
+        workouts,
+        nextWorkouts,
+        weeklyGoal.targetMinutes,
+      )
+      if (achievement) {
+        // Une vraie réussite (objectif, série, palier) : Chloé la fête.
+        celebrate(achievement)
+      } else {
+        burstAtCenter(['💪', '⚡', '🔥', '🏆'], 18)
+      }
       navigate('/workouts')
     }
   }
