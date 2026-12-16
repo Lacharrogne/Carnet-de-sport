@@ -12,6 +12,23 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-16
 
+### Chasse aux derniers restes de l'ancienne identité
+
+- **Ce qui change** : les fonds translucides hérités du thème sombre (voile
+  d'encre à 4–10 %, qui donnait un beige grisâtre) deviennent des aplats francs :
+  blanc pour les cartes, crème clair pour les encadrés, bleu Électrique très
+  clair pour les pastilles et les survols. Les champs et les listes déroulantes
+  sont blancs, avec un contour encre de 2 px et un relief « autocollant » au
+  focus. L'en-tête et le menu mobile sont un aplat crème sans flou. Le bandeau
+  « Mode démo » passe en Soleil, avec un bouton Électrique. Le symbole « ▦ » du
+  lien « Les Carnets » est remplacé par une vraie icône en grille (SVG).
+  L'invitation à installer l'app affiche le badge rond de Chloé.
+- **Pourquoi** : après le passage au thème clair, ces détails gardaient l'aspect
+  terne et vitreux de l'ancien thème sombre.
+- **À savoir** : nouveau jeton `cream` (#FFF6E9) dans `src/index.css`. Ne pas
+  réintroduire de `bg-slate-900/[0.0x]` : utiliser `bg-white`, `bg-slate-50` ou
+  `bg-azur-50`.
+
 ### Le carnet passe en clair : identité « Pop autocollant » et nouvelle Chloé
 
 - **Ce qui change** : le carnet quitte le thème sombre et rejoint les autres :

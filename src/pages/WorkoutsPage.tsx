@@ -145,7 +145,7 @@ export default function WorkoutsPage({
           />
         </section>
 
-        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
             <label className="block">
               <span className="mb-2 block text-sm font-black text-slate-700">
@@ -156,7 +156,7 @@ export default function WorkoutsPage({
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Rechercher une séance, une note, un exercice..."
-                className="w-full rounded-2xl border border-slate-900 bg-slate-900/[0.06] px-4 py-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
               />
             </label>
 
@@ -170,7 +170,7 @@ export default function WorkoutsPage({
                 onChange={(event) =>
                   setCategoryFilter(event.target.value as CategoryFilter)
                 }
-                className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:border-azur-400/60"
+                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:shadow-md"
               >
                 <option value="all">Tous les sports</option>
 
@@ -192,7 +192,7 @@ export default function WorkoutsPage({
                 onChange={(event) =>
                   setSortOption(event.target.value as SortOption)
                 }
-                className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:border-azur-400/60"
+                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:shadow-md"
               >
                 <option value="date-desc">Plus récentes</option>
                 <option value="date-asc">Plus anciennes</option>
@@ -208,7 +208,7 @@ export default function WorkoutsPage({
                 type="button"
                 onClick={resetFilters}
                 disabled={!hasActiveFilters}
-                className="w-full rounded-2xl border border-slate-900 bg-slate-900/5 px-5 py-4 text-sm font-black text-slate-800 transition hover:bg-slate-900/10 disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full rounded-2xl border border-slate-900 bg-white px-5 py-4 text-sm font-black text-slate-800 transition hover:bg-azur-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Réinitialiser
               </button>
@@ -223,7 +223,7 @@ export default function WorkoutsPage({
                 'rounded-full border px-4 py-2 text-xs font-black transition',
                 categoryFilter === 'all'
                   ? 'border-azur-400 bg-azur-400 text-white'
-                  : 'border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10',
+                  : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
               ].join(' ')}
             >
               Tous
@@ -238,7 +238,7 @@ export default function WorkoutsPage({
                   'rounded-full border px-4 py-2 text-xs font-black transition',
                   categoryFilter === category.id
                     ? 'border-azur-400 bg-azur-400 text-white'
-                    : 'border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10',
+                    : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
                 ].join(' ')}
               >
                 {category.emoji} {category.label}
@@ -318,7 +318,7 @@ function StatCard({
         'rounded-[1.75rem] border p-5 shadow-2xl',
         highlighted
           ? 'border-orange-400/20 bg-orange-400/10'
-          : 'border-slate-900 bg-slate-900/[0.04]',
+          : 'border-slate-900 bg-white',
       ].join(' ')}
     >
       <p
@@ -353,7 +353,7 @@ function EmptyState({
   secondary?: boolean
 }) {
   return (
-    <div className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center shadow-2xl">
+    <div className="rounded-[2rem] border border-slate-900 bg-white p-8 text-center shadow-2xl">
       <p className="text-5xl">{icon}</p>
 
       <h2 className="mt-4 text-2xl font-black text-slate-900">{title}</h2>

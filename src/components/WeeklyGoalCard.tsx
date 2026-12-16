@@ -62,7 +62,7 @@ export default function WeeklyGoalCard({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+    <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
       <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-azur-400/10 blur-3xl" />
       <div className="absolute -bottom-24 -left-24 h-52 w-52 rounded-full bg-cyan-400/10 blur-3xl" />
 
@@ -141,11 +141,11 @@ export default function WeeklyGoalCard({
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <span className="rounded-full bg-slate-900/10 px-3 py-1 text-xs font-black text-slate-900">
+              <span className="rounded-full bg-azur-50 px-3 py-1 text-xs font-black text-slate-900">
                 Lundi → Dimanche
               </span>
 
-              <span className="rounded-full bg-slate-900/10 px-3 py-1 text-xs font-black text-slate-900">
+              <span className="rounded-full bg-azur-50 px-3 py-1 text-xs font-black text-slate-900">
                 {isCompleted
                   ? `Bonus : +${bonusMinutes} min`
                   : `Reste : ${remainingMinutes} min`}
@@ -175,7 +175,7 @@ export default function WeeklyGoalCard({
                       setTargetMinutes(event.target.value)
                       setErrorMessage('')
                     }}
-                    className="w-full rounded-2xl border border-slate-900 bg-white px-4 py-4 text-lg font-black text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-azur-400/60"
+                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-lg font-black text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
                     placeholder="Ex : 180"
                   />
                 </label>
@@ -204,7 +204,7 @@ export default function WeeklyGoalCard({
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="rounded-full border border-slate-900 bg-slate-900/5 px-5 py-3 text-sm font-black text-slate-900 transition hover:bg-slate-900/10"
+                  className="rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:bg-azur-50"
                 >
                   Annuler
                 </button>

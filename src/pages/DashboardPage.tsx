@@ -497,7 +497,7 @@ function Panel({
     accent === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
       {title ? (
         <p
           className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}
@@ -547,7 +547,7 @@ function ActionLink({
   return (
     <Link
       to={to}
-      className="rounded-3xl border border-slate-900 bg-white p-5 transition hover:bg-slate-900/[0.06]"
+      className="rounded-3xl border border-slate-900 bg-white p-5 transition hover:bg-azur-50"
     >
       <div className="flex items-start gap-4">
         <p className="text-2xl">{icon}</p>

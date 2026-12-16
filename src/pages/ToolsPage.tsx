@@ -86,9 +86,9 @@ export default function ToolsPage({ onBack }: ToolsPageProps) {
             <Link
               key={tool.to}
               to={tool.to}
-              className="group flex flex-col rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl transition hover:-translate-y-0.5 hover:bg-slate-900/[0.06]"
+              className="group flex flex-col rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl transition hover:-translate-y-0.5 hover:bg-azur-50"
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
                 {tool.icon}
               </span>
 

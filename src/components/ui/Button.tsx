@@ -18,7 +18,7 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   secondary:
     'bg-white text-slate-900 shadow-sm hover:-translate-y-0.5 hover:shadow-md',
   soft: 'bg-amber-300 text-slate-900 shadow-sm hover:-translate-y-0.5 hover:shadow-md',
-  ghost: 'text-slate-700 hover:bg-slate-900/5 hover:text-slate-900',
+  ghost: 'text-slate-700 hover:bg-azur-50 hover:text-slate-900',
   danger:
     'bg-red-100 text-red-800 shadow-sm hover:-translate-y-0.5 hover:shadow-md',
 }

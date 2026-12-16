@@ -77,7 +77,7 @@ export default function TemplatesPage({
         </header>
 
         {isCreating ? (
-          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
+          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
             <div className="mb-6">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                 Nouveau modèle
@@ -183,7 +183,7 @@ function TemplateCard({
   }
 
   return (
-    <article className="flex h-full flex-col rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-slate-900/[0.07]">
+    <article className="flex h-full flex-col rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-azur-50">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-xs font-black uppercase tracking-[0.16em] text-azur-700">
@@ -195,7 +195,7 @@ function TemplateCard({
           </h3>
         </div>
 
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
           {category?.emoji ?? '✨'}
         </div>
       </div>
@@ -204,7 +204,7 @@ function TemplateCard({
         {meta.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-slate-900 bg-slate-900/10 px-3 py-1.5 text-xs font-black text-slate-900"
+            className="rounded-full border border-slate-900 bg-azur-50 px-3 py-1.5 text-xs font-black text-slate-900"
           >
             {item}
           </span>

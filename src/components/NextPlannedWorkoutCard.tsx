@@ -13,7 +13,7 @@ export default function NextPlannedWorkoutCard({
 
   if (!nextPlannedWorkout) {
     return (
-      <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+      <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
         <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-azur-400/10 blur-3xl" />
 
         <div className="relative">
@@ -73,7 +73,7 @@ export default function NextPlannedWorkoutCard({
             </h2>
           </div>
 
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/10 text-2xl">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
             {sportCategory?.emoji ?? '🏃'}
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function NextPlannedWorkoutCard({
 
 function InfoPill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-full border border-slate-900 bg-slate-900/10 px-3 py-1.5 text-xs font-black text-slate-900">
+    <span className="rounded-full border border-slate-900 bg-azur-50 px-3 py-1.5 text-xs font-black text-slate-900">
       {children}
     </span>
   )

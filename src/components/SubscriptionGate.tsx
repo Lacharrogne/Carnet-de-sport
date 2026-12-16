@@ -10,7 +10,7 @@ const HUB_URL = `${VITRINE_URL}/#hub`
 export default function SubscriptionGate() {
   return (
     <main className="flex min-h-[80vh] items-center justify-center px-5 text-slate-900">
-      <section className="w-full max-w-lg rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 text-center shadow-2xl sm:p-10">
+      <section className="w-full max-w-lg rounded-[2rem] border border-slate-900 bg-white p-8 text-center shadow-2xl sm:p-10">
         <img
           src="/logo.png"
           alt="Carnet de sport"

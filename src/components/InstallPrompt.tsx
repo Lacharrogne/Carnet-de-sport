@@ -139,12 +139,12 @@ export default function InstallPrompt() {
 
   return (
     <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2">
-      <div className="rounded-2xl border border-slate-900 bg-white/95 p-4 shadow-2xl backdrop-blur">
+      <div className="rounded-2xl bg-white p-4 shadow-2xl">
         <div className="flex items-start gap-3">
           <img
-            src="/icon-192.png"
+            src="/favicon.svg"
             alt=""
-            className="h-11 w-11 shrink-0 rounded-xl shadow-sm ring-1 ring-slate-900"
+            className="h-11 w-11 shrink-0"
           />
           <div className="min-w-0 flex-1">
             <p className="font-display text-sm font-black text-slate-900">
@@ -159,7 +159,7 @@ export default function InstallPrompt() {
             type="button"
             onClick={dismiss}
             aria-label="Masquer"
-            className="shrink-0 rounded-full p-1 text-slate-500 transition hover:bg-slate-900/10 hover:text-slate-800"
+            className="shrink-0 rounded-full p-1 text-slate-500 transition hover:bg-azur-50 hover:text-slate-800"
           >
             <XIcon className="h-4 w-4" />
           </button>

@@ -646,7 +646,7 @@ export default function ProgressPage({
                     onChange={(event) =>
                       setSelectedExercise(event.target.value)
                     }
-                    className="rounded-full border border-slate-900 bg-white px-4 py-2.5 text-sm font-black text-slate-900 outline-none transition focus:border-azur-400/60"
+                    className="rounded-full border-2 border-slate-900 bg-white px-4 py-2.5 text-sm font-black text-slate-900 outline-none transition focus:shadow-md"
                   >
                     {trackedExercises.map((exercise) => (
                       <option key={exercise.name} value={exercise.name}>
@@ -833,7 +833,7 @@ function Panel({
     accent === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
       <p
         className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}
       >
@@ -891,7 +891,7 @@ function CategoryProgressCard({
         {metaItems.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-slate-900 bg-slate-900/[0.05] px-3 py-1 text-xs font-bold text-slate-700"
+            className="rounded-full border border-slate-900 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700"
           >
             {item}
           </span>
@@ -1018,7 +1018,7 @@ function MetricTab({
         'rounded-full px-4 py-2 text-sm font-black transition',
         active
           ? 'bg-azur-400 text-white shadow-lg'
-          : 'border border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10',
+          : 'border border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
       ].join(' ')}
     >
       {label}
@@ -1029,7 +1029,7 @@ function MetricTab({
 function WeekDeltaBadge({ deltaPercent }: { deltaPercent: number }) {
   if (deltaPercent === 0) {
     return (
-      <span className="rounded-full border border-slate-900 bg-slate-900/5 px-3 py-1.5 text-xs font-black text-slate-600">
+      <span className="rounded-full border border-slate-900 bg-white px-3 py-1.5 text-xs font-black text-slate-600">
         → stable vs S-1
       </span>
     )
