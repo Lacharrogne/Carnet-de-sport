@@ -47,7 +47,7 @@ export default function WeeklyBarChart({
 
   if (!hasData) {
     return (
-      <div className="flex h-40 items-center justify-center rounded-3xl border border-white/10 bg-slate-950/60 text-sm text-slate-400">
+      <div className="flex h-40 items-center justify-center rounded-3xl border border-slate-900 bg-white text-sm text-slate-600">
         {emptyLabel}
       </div>
     )
@@ -62,12 +62,12 @@ export default function WeeklyBarChart({
     >
       <defs>
         <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#83b8ea" />
-          <stop offset="100%" stopColor="#3078c6" />
+          <stop offset="0%" stopColor="#4361ff" />
+          <stop offset="100%" stopColor="#4361ff" />
         </linearGradient>
         <linearGradient id="bar-fill-current" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#bfe0ff" />
-          <stop offset="100%" stopColor="#5296dc" />
+          <stop offset="0%" stopColor="#ffcc33" />
+          <stop offset="100%" stopColor="#ffcc33" />
         </linearGradient>
       </defs>
 
@@ -82,7 +82,7 @@ export default function WeeklyBarChart({
               y1={y}
               x2={WIDTH - PADDING_RIGHT}
               y2={y}
-              stroke="rgba(255,255,255,0.08)"
+              stroke="rgba(34,24,58,0.12)"
               strokeWidth={1}
             />
             <text
@@ -107,7 +107,7 @@ export default function WeeklyBarChart({
             y1={yFor(goal)}
             x2={WIDTH - PADDING_RIGHT}
             y2={yFor(goal)}
-            stroke="#f0abfc"
+            stroke="#ff5b3a"
             strokeWidth={1.5}
             strokeDasharray="6 5"
           />
@@ -115,7 +115,7 @@ export default function WeeklyBarChart({
             x={WIDTH - PADDING_RIGHT}
             y={yFor(goal) - 6}
             textAnchor="end"
-            className="fill-fuchsia-300"
+            className="fill-fuchsia-700"
             fontSize={11}
             fontWeight={800}
           >
@@ -157,7 +157,7 @@ export default function WeeklyBarChart({
                 x={x + barWidth / 2}
                 y={HEIGHT - PADDING_BOTTOM + 20}
                 textAnchor="middle"
-                className={isCurrent ? 'fill-azur-200' : 'fill-slate-500'}
+                className={isCurrent ? 'fill-azur-700' : 'fill-slate-500'}
                 fontSize={12}
                 fontWeight={isCurrent ? 800 : 600}
               >

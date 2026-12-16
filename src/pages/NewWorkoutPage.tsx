@@ -18,14 +18,14 @@ export default function NewWorkoutPage({
   workouts,
 }: NewWorkoutPageProps) {
   return (
-    <main className="min-h-screen text-slate-50">
+    <main className="min-h-screen text-slate-900">
       <section className="mx-auto max-w-5xl px-6 py-10">
         <Button variant="secondary" size="lg" onClick={onCancel} className="mb-6">
           ← Retour
         </Button>
 
-        <header className="mb-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl shadow-black/30">
-          <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-300">
+        <header className="mb-8 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 shadow-2xl">
+          <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
             Nouvelle séance
           </p>
 
@@ -33,13 +33,13 @@ export default function NewWorkoutPage({
             Ajoute les détails de ta séance.
           </h1>
 
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-700">
             Complète les informations importantes : durée, ressenti, exercices,
             séries, répétitions et progression.
           </p>
         </header>
 
-        <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+        <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6">
           <WorkoutForm
             initialValues={initialValues}
             submitLabel={submitLabel}

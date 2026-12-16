@@ -29,7 +29,7 @@ export default function EditWorkoutPage({
   }
 
   return (
-    <main className="min-h-screen text-slate-50">
+    <main className="min-h-screen text-slate-900">
       <section className="mx-auto max-w-5xl px-6 py-10">
         <Button
           variant="secondary"
@@ -40,8 +40,8 @@ export default function EditWorkoutPage({
           ← Retour aux entraînements
         </Button>
 
-        <header className="mb-8 rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-2xl shadow-black/30">
-          <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-300">
+        <header className="mb-8 rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-8 shadow-2xl">
+          <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
             Modifier une séance
           </p>
 
@@ -49,13 +49,13 @@ export default function EditWorkoutPage({
             Corrige ton entraînement.
           </h1>
 
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-300">
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-700">
             Mets à jour la durée, le ressenti, les notes ou l’idée
             d’amélioration.
           </p>
         </header>
 
-        <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/30 sm:p-8">
+        <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-6 shadow-2xl sm:p-8">
           <WorkoutForm
             initialValues={initialValues}
             submitLabel="Modifier la séance"

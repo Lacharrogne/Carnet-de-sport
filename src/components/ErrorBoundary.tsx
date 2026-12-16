@@ -50,19 +50,19 @@ export default class ErrorBoundary extends Component<
     }
 
     return (
-      <main className="min-h-screen px-6 py-16 text-slate-50">
-        <section className="mx-auto max-w-lg rounded-[2rem] border border-white/10 bg-white/[0.04] p-10 text-center">
+      <main className="min-h-screen px-6 py-16 text-slate-900">
+        <section className="mx-auto max-w-lg rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-10 text-center">
           <img
             src="/logo.png"
             alt="Carnet de sport"
             className="mx-auto h-16 w-16 object-contain"
           />
 
-          <h1 className="mt-5 font-display text-3xl font-black text-white">
+          <h1 className="mt-5 font-display text-3xl font-black text-slate-900">
             Oups, un petit accroc
           </h1>
 
-          <p className="mt-3 leading-7 text-slate-400">
+          <p className="mt-3 leading-7 text-slate-600">
             Cette page n'a pas pu s'afficher correctement. Pas de panique, tes
             séances sont en sécurité. Recharge la page ou reviens à l'accueil.
           </p>

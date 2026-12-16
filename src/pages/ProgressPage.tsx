@@ -328,27 +328,27 @@ export default function ProgressPage({
   const unlockedBadges = badges.filter((badge) => badge.unlocked).length
 
   return (
-    <main className="min-h-screen overflow-x-hidden text-slate-50">
+    <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <Button variant="secondary" size="lg" onClick={onBack} className="mb-6">
           ← Retour au dashboard
         </Button>
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-gradient-to-br from-azur-400/10 via-white/[0.04] to-sky-400/10 p-5 shadow-2xl shadow-black/25 sm:p-7 lg:p-8">
+        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
           <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
 
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-center">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                 Progression globale
               </p>
 
-              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
                 Niveau {sportProfileXp.level}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
                 Suis ton XP, tes séances, tes sports les plus pratiqués, tes
                 distances, ton volume d’entraînement et les badges débloqués.
               </p>
@@ -555,10 +555,10 @@ export default function ProgressPage({
                   />
                 </div>
 
-                <div className="mt-5 rounded-3xl border border-white/10 bg-slate-950/60 p-5">
-                  <p className="font-black text-white">Conseil automatique</p>
+                <div className="mt-5 rounded-3xl border border-slate-900 bg-white p-5">
+                  <p className="font-black text-slate-900">Conseil automatique</p>
 
-                  <p className="mt-2 text-sm leading-6 text-slate-300">
+                  <p className="mt-2 text-sm leading-6 text-slate-700">
                     {getAutomaticAdvice({
                       totalWorkouts,
                       progressCount,
@@ -632,7 +632,7 @@ export default function ProgressPage({
                 />
               )}
 
-              <p className="mt-4 text-sm leading-6 text-slate-400">
+              <p className="mt-4 text-sm leading-6 text-slate-600">
                 {getTrendCaption(trendMetric)} sur les 12 dernières semaines.
                 Survole une barre ou un point pour le détail.
               </p>
@@ -646,7 +646,7 @@ export default function ProgressPage({
                     onChange={(event) =>
                       setSelectedExercise(event.target.value)
                     }
-                    className="rounded-full border border-white/10 bg-slate-950 px-4 py-2.5 text-sm font-black text-white outline-none transition focus:border-azur-400/60"
+                    className="rounded-full border border-slate-900 bg-white px-4 py-2.5 text-sm font-black text-slate-900 outline-none transition focus:border-azur-400/60"
                   >
                     {trackedExercises.map((exercise) => (
                       <option key={exercise.name} value={exercise.name}>
@@ -682,13 +682,13 @@ export default function ProgressPage({
                     formatValue={(value) => `${formatNumber(value, 1)} kg`}
                   />
                 ) : (
-                  <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5 text-sm text-slate-400">
+                  <div className="rounded-3xl border border-slate-900 bg-white p-5 text-sm text-slate-600">
                     Enregistre au moins deux séances avec cet exercice pour
                     afficher sa courbe de progression.
                   </div>
                 )}
 
-                <p className="mt-4 text-sm leading-6 text-slate-400">
+                <p className="mt-4 text-sm leading-6 text-slate-600">
                   {exerciseMetric === 'oneRepMax'
                     ? 'Force maximale estimée (formule d’Epley)'
                     : 'Charge la plus lourde soulevée'}{' '}
@@ -711,7 +711,7 @@ export default function ProgressPage({
               <Panel title="Records personnels" accent="azur">
                 <div className="mb-4 flex items-center gap-3 rounded-3xl border border-azur-400/20 bg-azur-400/10 px-4 py-3">
                   <span className="text-2xl">🏆</span>
-                  <p className="text-sm font-bold text-azur-100">
+                  <p className="text-sm font-bold text-azur-800">
                     {recordsCount} record{recordsCount > 1 ? 's' : ''} détecté
                     {recordsCount > 1 ? 's' : ''} automatiquement à partir de tes
                     séances.
@@ -786,24 +786,24 @@ function LevelCard({
   sportProfileXp: ReturnType<typeof getSportProfileXp>
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-white/10 bg-slate-950/45 p-5">
+    <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
             Niveau actuel
           </p>
 
-          <p className="mt-3 text-6xl font-black text-white">
+          <p className="mt-3 text-6xl font-black text-slate-900">
             {sportProfileXp.level}
           </p>
         </div>
 
-        <div className="rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black text-azur-300">
+        <div className="rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black text-azur-700">
           ⚡ XP
         </div>
       </div>
 
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-950">
+      <div className="mt-5 h-3 overflow-hidden rounded-full bg-white">
         <div
           className="h-full rounded-full bg-azur-400"
           style={{
@@ -812,7 +812,7 @@ function LevelCard({
         />
       </div>
 
-      <p className="mt-4 text-sm leading-6 text-slate-300">
+      <p className="mt-4 text-sm leading-6 text-slate-700">
         {sportProfileXp.currentLevelXp} / {sportProfileXp.xpPerLevel} XP ·
         encore {sportProfileXp.xpToNextLevel} XP avant le niveau suivant.
       </p>
@@ -830,10 +830,10 @@ function Panel({
   accent?: 'default' | 'azur'
 }) {
   const titleColor =
-    accent === 'azur' ? 'text-azur-300' : 'text-slate-500'
+    accent === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
       <p
         className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}
       >
@@ -847,12 +847,12 @@ function Panel({
 
 function HeroStat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-4">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {label}
       </p>
 
-      <p className="mt-2 break-words text-2xl font-black text-white">
+      <p className="mt-2 break-words text-2xl font-black text-slate-900">
         {value}
       </p>
     </div>
@@ -869,16 +869,16 @@ function CategoryProgressCard({
   const metaItems = getCategoryMetaItems(category)
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/45 p-4">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4">
       <div className="mb-3 flex items-center justify-between gap-4">
-        <p className="font-black text-white">
+        <p className="font-black text-slate-900">
           {category.emoji} {category.label}
         </p>
 
-        <p className="text-sm font-black text-azur-300">{percent}%</p>
+        <p className="text-sm font-black text-azur-700">{percent}%</p>
       </div>
 
-      <div className="h-3 overflow-hidden rounded-full bg-slate-950">
+      <div className="h-3 overflow-hidden rounded-full bg-white">
         <div
           className="h-full rounded-full bg-azur-400"
           style={{
@@ -891,7 +891,7 @@ function CategoryProgressCard({
         {metaItems.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-bold text-slate-300"
+            className="rounded-full border border-slate-900 bg-slate-900/[0.05] px-3 py-1 text-xs font-bold text-slate-700"
           >
             {item}
           </span>
@@ -911,26 +911,26 @@ function InfoCard({
   description: string
 }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
+    <div className="rounded-3xl border border-slate-900 bg-white p-5">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
 
-      <p className="mt-2 line-clamp-2 text-xl font-black text-white">{value}</p>
+      <p className="mt-2 line-clamp-2 text-xl font-black text-slate-900">{value}</p>
 
-      <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
+      <p className="mt-2 text-sm leading-6 text-slate-700">{description}</p>
     </div>
   )
 }
 
 function CompactStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
+    <div className="rounded-3xl border border-slate-900 bg-white p-5">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {label}
       </p>
 
-      <p className="mt-2 text-2xl font-black text-white">{value}</p>
+      <p className="mt-2 text-2xl font-black text-slate-900">{value}</p>
     </div>
   )
 }
@@ -945,11 +945,11 @@ function XpDetailCard({
   icon: string
 }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-4">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4">
       <div className="flex items-center justify-between gap-4">
         <p className="text-2xl">{icon}</p>
 
-        <p className="text-xl font-black text-white">+{value}</p>
+        <p className="text-xl font-black text-slate-900">+{value}</p>
       </div>
 
       <p className="mt-3 text-xs font-black uppercase tracking-[0.16em] text-slate-500">
@@ -966,23 +966,23 @@ function BadgeCard({ badge }: { badge: Badge }) {
         'rounded-3xl border p-5 transition',
         badge.unlocked
           ? 'border-azur-400/20 bg-azur-400/10'
-          : 'border-white/10 bg-slate-950/40 opacity-50',
+          : 'border-slate-900 bg-white opacity-50',
       ].join(' ')}
     >
       <div className="flex items-start gap-4">
         <p className="text-3xl">{badge.icon}</p>
 
         <div>
-          <h3 className="font-black text-white">{badge.title}</h3>
+          <h3 className="font-black text-slate-900">{badge.title}</h3>
 
-          <p className="mt-2 text-sm leading-6 text-slate-300">
+          <p className="mt-2 text-sm leading-6 text-slate-700">
             {badge.description}
           </p>
 
           <p
             className={[
               'mt-3 text-sm font-black',
-              badge.unlocked ? 'text-azur-300' : 'text-slate-500',
+              badge.unlocked ? 'text-azur-700' : 'text-slate-500',
             ].join(' ')}
           >
             {badge.unlocked ? 'Badge obtenu' : 'À débloquer'}
@@ -995,7 +995,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
 
 function EmptyText({ text }: { text: string }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5 text-sm text-slate-400">
+    <div className="rounded-3xl border border-slate-900 bg-white p-5 text-sm text-slate-600">
       {text}
     </div>
   )
@@ -1017,8 +1017,8 @@ function MetricTab({
       className={[
         'rounded-full px-4 py-2 text-sm font-black transition',
         active
-          ? 'bg-azur-400 text-slate-950 shadow-lg shadow-azur-400/20'
-          : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10',
+          ? 'bg-azur-400 text-white shadow-lg'
+          : 'border border-slate-900 bg-slate-900/5 text-slate-700 hover:bg-slate-900/10',
       ].join(' ')}
     >
       {label}
@@ -1029,7 +1029,7 @@ function MetricTab({
 function WeekDeltaBadge({ deltaPercent }: { deltaPercent: number }) {
   if (deltaPercent === 0) {
     return (
-      <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-black text-slate-400">
+      <span className="rounded-full border border-slate-900 bg-slate-900/5 px-3 py-1.5 text-xs font-black text-slate-600">
         → stable vs S-1
       </span>
     )
@@ -1042,8 +1042,8 @@ function WeekDeltaBadge({ deltaPercent }: { deltaPercent: number }) {
       className={[
         'rounded-full px-3 py-1.5 text-xs font-black',
         isUp
-          ? 'border border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
-          : 'border border-amber-400/25 bg-amber-400/10 text-amber-300',
+          ? 'border border-emerald-400/25 bg-emerald-400/10 text-emerald-700'
+          : 'border border-amber-400/25 bg-amber-400/10 text-amber-700',
       ].join(' ')}
     >
       {isUp ? '▲' : '▼'} {Math.abs(deltaPercent)}% vs S-1
@@ -1054,7 +1054,7 @@ function WeekDeltaBadge({ deltaPercent }: { deltaPercent: number }) {
 function RecordSectionCard({ section }: { section: RecordSection }) {
   return (
     <div>
-      <p className="mb-3 text-sm font-black text-white">
+      <p className="mb-3 text-sm font-black text-slate-900">
         {section.icon} {section.title}
       </p>
 
@@ -1069,14 +1069,14 @@ function RecordSectionCard({ section }: { section: RecordSection }) {
 
 function RecordCard({ record }: { record: PersonalRecord }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-4">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-xs font-black uppercase tracking-[0.14em] text-slate-500">
             {record.label}
           </p>
 
-          <p className="mt-1.5 text-2xl font-black text-azur-200">
+          <p className="mt-1.5 text-2xl font-black text-azur-700">
             {record.value}
           </p>
         </div>
@@ -1085,7 +1085,7 @@ function RecordCard({ record }: { record: PersonalRecord }) {
       </div>
 
       {record.detail && (
-        <p className="mt-2 text-sm leading-5 text-slate-300">{record.detail}</p>
+        <p className="mt-2 text-sm leading-5 text-slate-700">{record.detail}</p>
       )}
 
       {record.date && (
@@ -1146,7 +1146,7 @@ function ComparisonBlock({
   }
 
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/60 p-5">
+    <div className="rounded-3xl border border-slate-900 bg-white p-5">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
@@ -1158,11 +1158,11 @@ function ComparisonBlock({
             key={metric.label}
             className="flex items-center justify-between gap-3"
           >
-            <span className="text-sm font-bold text-slate-300">
+            <span className="text-sm font-bold text-slate-700">
               {metric.label}
             </span>
             <span className="flex items-center gap-2">
-              <span className="text-sm font-black text-white">
+              <span className="text-sm font-black text-slate-900">
                 {metric.value}
               </span>
               <DeltaBadge percent={deltaPercent(metric.cur, metric.prev)} />
@@ -1185,7 +1185,7 @@ function DeltaBadge({ percent }: { percent: number }) {
     <span
       className={[
         'rounded-full px-2 py-0.5 text-xs font-black',
-        isUp ? 'bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300',
+        isUp ? 'bg-emerald-400/10 text-emerald-700' : 'bg-amber-400/10 text-amber-700',
       ].join(' ')}
     >
       {isUp ? '▲' : '▼'} {Math.abs(percent)}%
@@ -1205,15 +1205,15 @@ function MuscleBalancePanel({ balance }: { balance: MuscleBalance }) {
           return (
             <div key={zone.zone}>
               <div className="mb-1.5 flex items-center justify-between gap-3">
-                <span className="text-sm font-black text-white">
+                <span className="text-sm font-black text-slate-900">
                   {zone.zone}
                 </span>
-                <span className="text-xs font-bold text-slate-400">
+                <span className="text-xs font-bold text-slate-600">
                   {zone.sets} série{zone.sets > 1 ? 's' : ''} ·{' '}
                   {zone.sessions} séance{zone.sessions > 1 ? 's' : ''}
                 </span>
               </div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-slate-950">
+              <div className="h-2.5 overflow-hidden rounded-full bg-white">
                 <div
                   className="h-full rounded-full bg-azur-400"
                   style={{ width: `${percent}%` }}
@@ -1226,14 +1226,14 @@ function MuscleBalancePanel({ balance }: { balance: MuscleBalance }) {
 
       {balance.neglected.length > 0 ? (
         <div className="mt-5 rounded-3xl border border-amber-400/15 bg-amber-400/5 p-4">
-          <p className="text-sm font-black text-amber-200">Zones à ne pas oublier</p>
-          <p className="mt-1.5 text-sm leading-6 text-slate-300">
+          <p className="text-sm font-black text-amber-700">Zones à ne pas oublier</p>
+          <p className="mt-1.5 text-sm leading-6 text-slate-700">
             Pas encore travaillées : {balance.neglected.join(', ')}. Pense à les
             intégrer pour un développement équilibré.
           </p>
         </div>
       ) : (
-        <p className="mt-5 text-sm leading-6 text-slate-400">
+        <p className="mt-5 text-sm leading-6 text-slate-600">
           Toutes les grandes zones musculaires sont travaillées — bel équilibre 💪
         </p>
       )}

@@ -86,7 +86,7 @@ export default function DashboardPage({
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden text-slate-50">
+    <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <DashboardHero
           totalWorkouts={totalWorkouts}
@@ -158,28 +158,26 @@ function DashboardHero({
   onAddWorkoutClick: () => void
 }) {
   return (
-    <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-gradient-to-br from-azur-400/10 via-white/[0.04] to-sky-400/10 p-5 shadow-2xl shadow-black/25 sm:p-7 lg:p-8">
-      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-      <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
+    <header className="relative overflow-hidden rounded-[2rem] bg-azur-400 p-5 text-white shadow-xl sm:p-7 lg:p-8">
 
       <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-center">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+          <p className="inline-flex -rotate-2 rounded-full bg-amber-300 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-900 shadow-sm">
             Carnet de sport
           </p>
 
-          <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Ton suivi sportif, simple et motivant.
           </h1>
 
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm font-semibold leading-7 text-white sm:text-base">
             Ajoute tes séances, suis ton objectif de la semaine et prépare ton
             prochain entraînement sans transformer ton dashboard en tableau de
             bord compliqué.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg" onClick={onAddWorkoutClick}>
+            <Button variant="soft" size="lg" onClick={onAddWorkoutClick}>
               + Ajouter une séance
             </Button>
 
@@ -211,11 +209,22 @@ function DashboardHero({
           </div>
         </div>
 
-        <WeekFocusCard
-          weeklyDuration={weeklyDuration}
-          targetMinutes={weeklyTarget}
-          progress={weeklyProgress}
-        />
+        <div className="relative pt-24 sm:pt-28">
+          {/* Chloé, la coach, encourage au-dessus de l'objectif de la semaine */}
+          <img
+            src="/chloe-buste.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-6 top-0 h-[8.5rem] w-auto select-none sm:right-10 sm:h-[10rem]"
+          />
+          <div className="relative z-10">
+            <WeekFocusCard
+              weeklyDuration={weeklyDuration}
+              targetMinutes={weeklyTarget}
+              progress={weeklyProgress}
+            />
+          </div>
+        </div>
       </div>
     </header>
   )
@@ -231,22 +240,22 @@ function WeekFocusCard({
   progress: number
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-white/10 bg-slate-950/45 p-5">
+    <div className="rounded-[1.75rem] bg-white p-5 text-slate-900 shadow-md">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
             Objectif semaine
           </p>
 
-          <p className="mt-3 text-4xl font-black text-white">{progress}%</p>
+          <p className="mt-3 text-4xl font-black text-slate-900">{progress}%</p>
         </div>
 
-        <div className="rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black text-azur-300">
+        <div className="rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black text-azur-700">
           🎯 Focus
         </div>
       </div>
 
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-950">
+      <div className="mt-5 h-3 overflow-hidden rounded-full bg-white">
         <div
           className="h-full rounded-full bg-azur-400"
           style={{
@@ -255,7 +264,7 @@ function WeekFocusCard({
         />
       </div>
 
-      <p className="mt-4 text-sm leading-6 text-slate-300">
+      <p className="mt-4 text-sm leading-6 text-slate-700">
         {targetMinutes > 0 ? (
           <>
             {formatDuration(weeklyDuration)} réalisés sur{' '}
@@ -291,11 +300,11 @@ function WeeklyActivityCard({
     <Panel>
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
             Ton activité
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
             12 dernières semaines
           </h2>
         </div>
@@ -346,11 +355,11 @@ function RecentWorkoutsSection({
     <Panel>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-300">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
             Dernières séances
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
             Ton historique récent
           </h2>
         </div>
@@ -397,11 +406,11 @@ function QuickActions({
           onClick={onAddWorkoutClick}
           className="rounded-3xl border border-azur-400/20 bg-azur-400/10 p-5 text-left transition hover:bg-azur-400/15"
         >
-          <p className="text-base font-black text-white sm:text-lg">
+          <p className="text-base font-black text-slate-900 sm:text-lg">
             + Ajouter une séance
           </p>
 
-          <p className="mt-1 text-sm leading-6 text-slate-400">
+          <p className="mt-1 text-sm leading-6 text-slate-600">
             Note ton entraînement du jour.
           </p>
         </button>
@@ -485,10 +494,10 @@ function Panel({
   accent?: 'default' | 'azur'
 }) {
   const titleColor =
-    accent === 'azur' ? 'text-azur-300' : 'text-slate-500'
+    accent === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
-    <section className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-2xl shadow-black/20 sm:p-6">
+    <section className="rounded-[2rem] border border-slate-900 bg-slate-900/[0.04] p-5 shadow-2xl sm:p-6">
       {title ? (
         <p
           className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}
@@ -512,14 +521,14 @@ function HeroStat({
   description: string
 }) {
   return (
-    <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-4">
+    <div className="rounded-3xl bg-white p-4 text-slate-900 shadow-md">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {label}
       </p>
 
-      <p className="mt-2 text-2xl font-black text-white">{value}</p>
+      <p className="mt-2 text-2xl font-black text-slate-900">{value}</p>
 
-      <p className="mt-1 text-xs leading-5 text-slate-400">{description}</p>
+      <p className="mt-1 text-xs leading-5 text-slate-600">{description}</p>
     </div>
   )
 }
@@ -538,15 +547,15 @@ function ActionLink({
   return (
     <Link
       to={to}
-      className="rounded-3xl border border-white/10 bg-slate-950/50 p-5 transition hover:bg-white/[0.06]"
+      className="rounded-3xl border border-slate-900 bg-white p-5 transition hover:bg-slate-900/[0.06]"
     >
       <div className="flex items-start gap-4">
         <p className="text-2xl">{icon}</p>
 
         <div>
-          <p className="font-black text-white">{title}</p>
+          <p className="font-black text-slate-900">{title}</p>
 
-          <p className="mt-1 text-sm leading-6 text-slate-400">{text}</p>
+          <p className="mt-1 text-sm leading-6 text-slate-600">{text}</p>
         </div>
       </div>
     </Link>
@@ -555,10 +564,10 @@ function ActionLink({
 
 function SummaryLine({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-3xl border border-white/10 bg-slate-950/50 px-5 py-4">
-      <p className="text-sm font-bold text-slate-400">{label}</p>
+    <div className="flex items-center justify-between gap-4 rounded-3xl border border-slate-900 bg-white px-5 py-4">
+      <p className="text-sm font-bold text-slate-600">{label}</p>
 
-      <p className="text-right text-sm font-black text-white">{value}</p>
+      <p className="text-right text-sm font-black text-slate-900">{value}</p>
     </div>
   )
 }
@@ -569,14 +578,14 @@ function EmptyState({
   onAddWorkoutClick: () => void
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-white/10 bg-slate-950/50 p-8 text-center">
+    <div className="rounded-[1.75rem] border border-slate-900 bg-white p-8 text-center">
       <p className="text-5xl">🌱</p>
 
-      <h3 className="mt-4 text-2xl font-black text-white">
+      <h3 className="mt-4 text-2xl font-black text-slate-900">
         Aucune séance pour le moment.
       </h3>
 
-      <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-400">
+      <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
         Ajoute ton premier entraînement pour commencer à construire ton
         historique.
       </p>

@@ -48,21 +48,21 @@ export default function Footer() {
   // La page « Avis » note d'où l'on vient, pour situer un « ça ne marche pas ».
   const { pathname } = useLocation()
   return (
-    <footer className="mt-16 border-t border-white/10 bg-slate-950/40 text-slate-300 print:hidden">
+    <footer className="mt-16 border-t border-slate-900 bg-white text-slate-700 print:hidden">
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1.2fr_2fr]">
         <div>
           <div className="flex items-center gap-3">
             <BrandLogo className="h-11 w-11 shrink-0" />
 
             <div>
-              <p className="font-black text-slate-50">Carnet de sport</p>
-              <p className="text-sm font-semibold text-azur-300">
+              <p className="font-black text-slate-900">Carnet de sport</p>
+              <p className="text-sm font-semibold text-azur-700">
                 Votre énergie, en mouvement
               </p>
             </div>
           </div>
 
-          <p className="mt-5 max-w-sm text-sm leading-6 text-slate-400">
+          <p className="mt-5 max-w-sm text-sm leading-6 text-slate-600">
             Séances, planning, progression et défis réunis dans un carnet
             sportif simple et motivant. Chaque effort compte, on le garde au
             clair.
@@ -72,7 +72,7 @@ export default function Footer() {
             {TRUST_SIGNALS.map((signal) => (
               <li
                 key={signal.label}
-                className="flex items-center gap-2 text-sm font-semibold text-slate-400"
+                className="flex items-center gap-2 text-sm font-semibold text-slate-600"
               >
                 <span aria-hidden className="text-base">
                   {signal.icon}
@@ -86,7 +86,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           {FOOTER_SECTIONS.map((section) => (
             <nav key={section.title}>
-              <p className="text-xs font-black uppercase tracking-[0.12em] text-azur-300">
+              <p className="text-xs font-black uppercase tracking-[0.12em] text-azur-700">
                 {section.title}
               </p>
 
@@ -98,7 +98,7 @@ export default function Footer() {
                         href={link.to}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-bold text-slate-400 transition hover:text-azur-200"
+                        className="text-sm font-bold text-slate-600 transition hover:text-azur-700"
                       >
                         {link.label}
                       </a>
@@ -108,7 +108,7 @@ export default function Footer() {
                       <Link
                         to={link.to}
                         state={link.to === '/avis' ? { from: pathname } : undefined}
-                        className="text-sm font-bold text-slate-400 transition hover:text-azur-200"
+                        className="text-sm font-bold text-slate-600 transition hover:text-azur-700"
                       >
                         {link.label}
                       </Link>
@@ -121,7 +121,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-slate-900">
         <p className="mx-auto max-w-6xl px-6 py-4 text-sm text-slate-500">
           © 2026 — Carnet de sport
         </p>

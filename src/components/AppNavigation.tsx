@@ -102,7 +102,7 @@ export default function AppNavigation({
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050816]/90 pt-[env(safe-area-inset-top)] text-slate-50 shadow-2xl shadow-black/20 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-slate-900 bg-[#fff6e9]/95 pt-[env(safe-area-inset-top)] text-slate-900 backdrop-blur-xl">
         <nav className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
           <Link
             to="/"
@@ -115,17 +115,17 @@ export default function AppNavigation({
             />
 
             <div className="min-w-0">
-              <p className="truncate font-display text-lg font-black leading-tight text-white">
+              <p className="truncate font-display text-lg font-black leading-tight text-slate-900">
                 Carnet de sport
               </p>
 
-              <p className="hidden truncate text-xs font-bold uppercase tracking-[0.2em] text-azur-300 sm:block">
+              <p className="hidden truncate text-xs font-bold uppercase tracking-[0.2em] text-azur-700 sm:block">
                 Suivi sportif & motivation
               </p>
             </div>
           </Link>
 
-          <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1.5 shadow-xl shadow-black/20 lg:flex">
+          <div className="hidden items-center gap-1 rounded-full border border-slate-900 bg-slate-900/[0.04] p-1.5 shadow-xl lg:flex">
             <DesktopNavLink
               to="/"
               label="Accueil"
@@ -158,7 +158,7 @@ export default function AppNavigation({
               href={VITRINE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-3 text-sm font-bold text-slate-200 transition hover:bg-white/[0.1] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-900 bg-slate-900/[0.05] px-4 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-900/[0.1] hover:text-slate-900"
               title="Découvrir toute la suite Les Carnets"
             >
               <span className="text-base leading-none">▦</span>
@@ -168,9 +168,9 @@ export default function AppNavigation({
             <Link
               to="/workouts/new"
               onClick={closeAllMenus}
-              className="group inline-flex items-center gap-3 rounded-full border border-azur-400/20 bg-azur-400 px-5 py-3 text-sm font-black text-slate-950 shadow-xl shadow-azur-400/10 transition duration-200 hover:-translate-y-0.5 hover:bg-azur-300 hover:shadow-azur-400/20"
+              className="group inline-flex items-center gap-3 rounded-full border border-azur-400/20 bg-azur-400 px-5 py-3 text-sm font-black text-white shadow-xl transition duration-200 hover:-translate-y-0.5 hover:bg-azur-400 hover:"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-lg text-azur-300 transition duration-200 group-hover:rotate-90">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg text-azur-700 transition duration-200 group-hover:rotate-90">
                 +
               </span>
               Ajouter une séance
@@ -191,7 +191,7 @@ export default function AppNavigation({
           <button
             type="button"
             onClick={toggleMobileMenu}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-xl transition hover:bg-white/[0.1] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/[0.05] text-xl transition hover:bg-slate-900/[0.1] lg:hidden"
             aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           >
             {isMobileMenuOpen ? '✕' : '☰'}
@@ -233,8 +233,8 @@ function DesktopNavLink({
         [
           'rounded-full px-5 py-3 text-sm font-black transition',
           isActive
-            ? 'bg-azur-400 text-slate-950 shadow-lg shadow-azur-400/10'
-            : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
+            ? 'bg-azur-400 text-white shadow-lg'
+            : 'text-slate-700 hover:bg-slate-900/[0.06] hover:text-slate-900',
         ].join(' ')
       }
     >
@@ -269,8 +269,8 @@ function DesktopDropdown({
   const triggerClass = [
     'inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-black transition',
     isActive || isOpen
-      ? 'bg-azur-400 text-slate-950 shadow-lg shadow-azur-400/10'
-      : 'text-slate-300 hover:bg-white/[0.06] hover:text-white',
+      ? 'bg-azur-400 text-white shadow-lg'
+      : 'text-slate-700 hover:bg-slate-900/[0.06] hover:text-slate-900',
   ].join(' ')
 
   const chevron = (
@@ -301,17 +301,17 @@ function DesktopDropdown({
 
       <div
         className={[
-          'absolute left-1/2 top-[calc(100%+0.75rem)] z-50 w-[420px] -translate-x-1/2 rounded-[2rem] border border-white/10 bg-[#07111f] p-5 shadow-2xl shadow-black/40 transition duration-150',
+          'absolute left-1/2 top-[calc(100%+0.75rem)] z-50 w-[420px] -translate-x-1/2 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl transition duration-150',
           isOpen
             ? 'visible translate-y-0 opacity-100'
             : 'invisible translate-y-2 opacity-0',
         ].join(' ')}
       >
-        <p className="text-xs font-black uppercase tracking-[0.22em] text-azur-300">
+        <p className="text-xs font-black uppercase tracking-[0.22em] text-azur-700">
           {title}
         </p>
 
-        <p className="mt-1 text-sm font-bold text-slate-400">
+        <p className="mt-1 text-sm font-bold text-slate-600">
           {subtitle}
         </p>
 
@@ -319,7 +319,7 @@ function DesktopDropdown({
           <Link
             to={hubTo}
             onClick={onItemClick}
-            className="mt-4 flex items-center justify-between rounded-2xl bg-azur-400/10 px-4 py-3 text-sm font-black text-azur-200 transition hover:bg-azur-400/20"
+            className="mt-4 flex items-center justify-between rounded-2xl bg-azur-400/10 px-4 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
           >
             Vue d’ensemble
             <span aria-hidden="true">→</span>
@@ -364,7 +364,7 @@ function DesktopProfileDropdown({
 }) {
   if (isAuthLoading) {
     return (
-      <div className="rounded-full border border-white/10 bg-white/[0.05] px-5 py-3 text-sm font-black text-slate-400">
+      <div className="rounded-full border border-slate-900 bg-slate-900/[0.05] px-5 py-3 text-sm font-black text-slate-600">
         Connexion...
       </div>
     )
@@ -375,7 +375,7 @@ function DesktopProfileDropdown({
       <Link
         to="/auth"
         onClick={onItemClick}
-        className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.05] px-5 py-3 text-sm font-black text-slate-100 transition hover:bg-white/[0.1]"
+        className="inline-flex items-center justify-center rounded-full border border-slate-900 bg-slate-900/[0.05] px-5 py-3 text-sm font-black text-slate-900 transition hover:bg-slate-900/[0.1]"
       >
         Se connecter
       </Link>
@@ -402,18 +402,18 @@ function DesktopProfileDropdown({
           'inline-flex max-w-[270px] items-center gap-3 rounded-full border px-4 py-2.5 transition',
           isActive || isOpen
             ? 'border-azur-400/30 bg-azur-400/15'
-            : 'border-white/10 bg-white/[0.05] hover:bg-white/[0.1]',
+            : 'border-slate-900 bg-slate-900/[0.05] hover:bg-slate-900/[0.1]',
         ].join(' ')}
       >
         <Avatar avatarUrl={avatarUrl} displayName={displayName} />
 
-        <span className="min-w-0 truncate text-sm font-black text-white">
+        <span className="min-w-0 truncate text-sm font-black text-slate-900">
           {displayName}
         </span>
 
         <span
           className={[
-            'text-xs text-slate-400 transition',
+            'text-xs text-slate-600 transition',
             isOpen ? 'rotate-180' : '',
           ].join(' ')}
         >
@@ -425,7 +425,7 @@ function DesktopProfileDropdown({
 
       <div
         className={[
-          'absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[430px] rounded-[2rem] border border-white/10 bg-[#07111f] p-5 shadow-2xl shadow-black/40 transition duration-150',
+          'absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[430px] rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl transition duration-150',
           isOpen
             ? 'visible translate-y-0 opacity-100'
             : 'invisible translate-y-2 opacity-0',
@@ -436,11 +436,11 @@ function DesktopProfileDropdown({
             <Avatar avatarUrl={avatarUrl} displayName={displayName} large />
 
             <div className="min-w-0">
-              <p className="truncate text-lg font-black text-white">
+              <p className="truncate text-lg font-black text-slate-900">
                 {displayName}
               </p>
 
-              <p className="truncate text-sm font-bold text-slate-400">
+              <p className="truncate text-sm font-bold text-slate-600">
                 {user.email}
               </p>
             </div>
@@ -472,9 +472,9 @@ function DesktopProfileDropdown({
               </span>
 
               <div>
-                <p className="font-black text-red-200">Déconnexion</p>
+                <p className="font-black text-red-700">Déconnexion</p>
 
-                <p className="mt-1 text-sm font-bold text-red-100/70">
+                <p className="mt-1 text-sm font-bold text-red-800/70">
                   Quitter ton compte
                 </p>
               </div>
@@ -503,17 +503,17 @@ function DropdownItem({
     <Link
       to={to}
       onClick={onClick}
-      className="rounded-[1.5rem] border border-transparent p-4 transition hover:border-white/10 hover:bg-white/[0.06]"
+      className="rounded-[1.5rem] border border-transparent p-4 transition hover:border-slate-900 hover:bg-slate-900/[0.06]"
     >
       <div className="flex items-center gap-4">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.06] text-2xl">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900/[0.06] text-2xl">
           {icon}
         </span>
 
         <div>
-          <p className="font-black text-white">{label}</p>
+          <p className="font-black text-slate-900">{label}</p>
 
-          <p className="mt-1 text-sm font-bold text-slate-400">
+          <p className="mt-1 text-sm font-bold text-slate-600">
             {description}
           </p>
         </div>
@@ -556,12 +556,12 @@ function MobileMenu({
         onClick={onClose}
       />
 
-      <aside className="absolute right-0 top-0 h-screen w-full max-w-[430px] overflow-y-auto border-l border-white/10 bg-[#0a0f1a] px-5 py-5 text-slate-50 shadow-2xl shadow-black/50">
+      <aside className="absolute right-0 top-0 h-screen w-full max-w-[430px] overflow-y-auto border-l border-slate-900 bg-[#fff6e9] px-5 py-5 text-slate-900 shadow-2xl">
         {/* Fondu épinglé : le contenu défilé se fond dans le fond sombre au
             lieu d'être coupé net en haut du panneau. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none sticky top-0 z-10 -mx-5 -mt-5 h-6 bg-gradient-to-b from-[#0a0f1a] to-transparent"
+          className="pointer-events-none sticky top-0 z-10 -mx-5 -mt-5 h-6 bg-gradient-to-b from-[#fff6e9] to-transparent"
         />
         <div className="flex items-center justify-between gap-4">
           <Link
@@ -572,11 +572,11 @@ function MobileMenu({
             <BrandLogo className="h-14 w-14 shrink-0" />
 
             <div className="min-w-0">
-              <p className="truncate text-xl font-black text-white">
+              <p className="truncate text-xl font-black text-slate-900">
                 Carnet de sport
               </p>
 
-              <p className="truncate text-xs font-black uppercase tracking-[0.2em] text-azur-300">
+              <p className="truncate text-xs font-black uppercase tracking-[0.2em] text-azur-700">
                 Suivi sportif
               </p>
             </div>
@@ -585,7 +585,7 @@ function MobileMenu({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.05] text-2xl text-slate-200"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-slate-900/[0.05] text-2xl text-slate-800"
             aria-label="Fermer le menu"
           >
             ×
@@ -625,7 +625,7 @@ function MobileMenu({
             <Link
               to="/tools"
               onClick={onClose}
-              className="flex items-center justify-between rounded-2xl bg-azur-400/10 px-4 py-3 text-sm font-black text-azur-200 transition hover:bg-azur-400/20"
+              className="flex items-center justify-between rounded-2xl bg-azur-400/10 px-4 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
             >
               Vue d’ensemble
               <span aria-hidden="true">→</span>
@@ -644,7 +644,7 @@ function MobileMenu({
           </MobileAccordion>
 
           {isAuthLoading ? (
-            <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 text-sm font-black text-slate-400">
+            <div className="rounded-[1.75rem] border border-slate-900 bg-slate-900/[0.04] p-5 text-sm font-black text-slate-600">
               Connexion...
             </div>
           ) : !user ? (
@@ -676,11 +676,11 @@ function MobileMenu({
                   />
 
                   <div className="min-w-0">
-                    <p className="truncate font-black text-white">
+                    <p className="truncate font-black text-slate-900">
                       {displayName}
                     </p>
 
-                    <p className="truncate text-sm font-bold text-slate-400">
+                    <p className="truncate text-sm font-bold text-slate-600">
                       {user.email}
                     </p>
                   </div>
@@ -711,8 +711,8 @@ function MobileMenu({
                   </span>
 
                   <div>
-                    <p className="font-black text-red-200">Déconnexion</p>
-                    <p className="mt-1 text-sm font-bold text-red-100/70">
+                    <p className="font-black text-red-700">Déconnexion</p>
+                    <p className="mt-1 text-sm font-bold text-red-800/70">
                       Quitter ton compte
                     </p>
                   </div>
@@ -746,10 +746,10 @@ function MobileBigLink({
       <Link
         to={to}
         onClick={onClick}
-        className="flex items-center justify-between gap-4 rounded-[1.75rem] bg-azur-400 p-5 text-slate-950 shadow-xl shadow-azur-400/10 transition hover:bg-azur-300"
+        className="flex items-center justify-between gap-4 rounded-[1.75rem] bg-azur-400 p-5 text-white shadow-xl transition hover:bg-azur-400"
       >
         <span className="flex items-center gap-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-xl font-black text-azur-300">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl font-black text-azur-700">
             {icon}
           </span>
 
@@ -770,8 +770,8 @@ function MobileBigLink({
         [
           'flex items-center justify-between gap-4 rounded-[1.75rem] border p-5 transition',
           isActive
-            ? 'border-azur-400/30 bg-azur-400/15 text-azur-200'
-            : 'border-white/10 bg-white/[0.04] text-white hover:bg-white/[0.08]',
+            ? 'border-azur-400/30 bg-azur-400/15 text-azur-700'
+            : 'border-slate-900 bg-slate-900/[0.04] text-slate-900 hover:bg-slate-900/[0.08]',
         ].join(' ')
       }
     >
@@ -780,7 +780,7 @@ function MobileBigLink({
         <span className="text-lg font-black">{label}</span>
       </span>
 
-      <span className="text-xl text-slate-400">→</span>
+      <span className="text-xl text-slate-600">→</span>
     </NavLink>
   )
 }
@@ -799,7 +799,7 @@ function MobileAccordion({
   children: React.ReactNode
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-4">
+    <div className="rounded-[1.75rem] border border-slate-900 bg-slate-900/[0.04] p-4">
       <button
         type="button"
         onClick={onToggle}
@@ -812,14 +812,14 @@ function MobileAccordion({
             icon
           )}
 
-          <span className="min-w-0 truncate text-lg font-black text-white">
+          <span className="min-w-0 truncate text-lg font-black text-slate-900">
             {label}
           </span>
         </span>
 
         <span
           className={[
-            'text-sm text-slate-400 transition',
+            'text-sm text-slate-600 transition',
             isOpen ? 'rotate-180' : '',
           ].join(' ')}
         >
@@ -853,17 +853,17 @@ function MobileSubLink({
     <Link
       to={to}
       onClick={onClick}
-      className="rounded-[1.5rem] border border-white/10 bg-slate-950/50 p-4 transition hover:bg-white/[0.06]"
+      className="rounded-[1.5rem] border border-slate-900 bg-white p-4 transition hover:bg-slate-900/[0.06]"
     >
       <div className="flex items-center gap-4">
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/[0.06] text-xl">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-900/[0.06] text-xl">
           {icon}
         </span>
 
         <div>
-          <p className="font-black text-white">{label}</p>
+          <p className="font-black text-slate-900">{label}</p>
 
-          <p className="mt-1 text-sm leading-6 text-slate-400">
+          <p className="mt-1 text-sm leading-6 text-slate-600">
             {description}
           </p>
         </div>
@@ -890,14 +890,14 @@ function Avatar({
         src={avatarUrl}
         alt={displayName}
         onError={() => setHasError(true)}
-        className={`${sizeClass} shrink-0 rounded-full border border-white/10 object-cover`}
+        className={`${sizeClass} shrink-0 rounded-full border border-slate-900 object-cover`}
       />
     )
   }
 
   return (
     <span
-      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full border border-azur-400/20 bg-azur-400/15 font-black text-azur-200`}
+      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full border border-azur-400/20 bg-azur-400/15 font-black text-azur-700`}
     >
       {getInitials(displayName)}
     </span>
