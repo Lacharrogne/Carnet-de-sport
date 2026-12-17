@@ -561,12 +561,12 @@ function MobileMenu({
         onClick={onClose}
       />
 
-      <aside className="absolute right-0 top-0 h-screen w-full max-w-[430px] overflow-y-auto border-l border-slate-900 bg-cream px-5 py-5 text-slate-900 shadow-2xl">
+      <aside className="absolute right-0 top-0 h-screen w-full max-w-[430px] overflow-y-auto border-l border-slate-900 bg-cream px-5 pb-5 text-slate-900 shadow-2xl">
         {/* Bande épinglée : le contenu défilé passe sous un aplat crème au
             lieu d'être coupé net en haut du panneau. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none sticky top-0 z-10 -mx-5 -mt-5 h-6 bg-gradient-to-b from-[#fff6e9] to-transparent"
+          className="pointer-events-none sticky top-0 z-10 -mx-5 h-5 bg-cream"
         />
         <div className="flex items-center justify-between gap-4">
           <Link
