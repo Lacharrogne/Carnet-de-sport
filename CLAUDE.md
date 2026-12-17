@@ -79,6 +79,7 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Liens vers les autres carnets** : `src/config/ecosystemLinks.ts` (un seul
   fichier).
 - **Passerelle** : `RecoveryMealCard` ouvre les recettes triées par protéines.
+- **Rappels du jour** : `src/lib/reminders.ts` (réglage, une fois par jour) + `src/components/playful/DailyReminder.tsx`, alimentés par `src/lib/sportReminders.ts` sur la page d'accueil. Rappel dans l'app, pas de notification serveur.
 - **Animations ludiques** : `src/lib/playful.ts` (`data-burst`, `burstAtCenter`, `celebrate`, réglage local) et `src/components/playful/` (`ChloeBust`, `ChloePeek`, `PlayfulToggle`, `CelebrationHost` monté dans `main.tsx`). Code identique dans les 4 dépôts : une modification se reporte partout.
 
 ## Méthode de travail
