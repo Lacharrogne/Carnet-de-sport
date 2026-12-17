@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Fin d'essai plus claire
+
+- **Ce qui change** : dans les 3 derniers jours d'essai, le bandeau dit « Plus que 2 jours d'essai : abonne-toi pour garder ton carnet », et Chloé le rappelle une fois par jour dans les rappels du jour.
+- **Pourquoi** : la fin d'essai arrivait sans prévenir ; les derniers jours sont ceux où l'on décide.
+- **À savoir** : seuil et texte communs aux 3 carnets (`TRIAL_ENDING_DAYS`, `buildTrialReminder` dans `src/lib/reminders.ts`).
+
 ### Rappels du jour avec Chloé
 
 - **Ce qui change** : une fois par jour, à l'ouverture de l'accueil, Chloé surgit en bas de l'écran avec un « petit rappel du jour » : séance prévue aujourd'hui ou demain, et le week-end les minutes qui manquent pour l'objectif de la semaine. Chaque rappel est un lien. Un interrupteur « Rappels du jour » (activé par défaut) permet de les couper.

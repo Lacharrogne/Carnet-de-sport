@@ -838,6 +838,8 @@ function AppShell() {
                   weeklyGoal={weeklyGoal}
                   onWeeklyGoalChange={setWeeklyGoal}
                   onAddWorkoutClick={() => navigate('/workouts/new')}
+                  trialStatus={user && !entitlement.loading ? entitlement.status : 'premium'}
+                  trialDaysLeft={entitlement.daysLeft}
                 />
               }
             />

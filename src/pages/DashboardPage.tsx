@@ -14,6 +14,8 @@ import type { Workout } from '../types/workout'
 import ChloeBust from '../components/playful/ChloeBust'
 import DailyReminder from '../components/playful/DailyReminder'
 import { buildSportReminders } from '../lib/sportReminders'
+import { buildTrialReminder } from '../lib/reminders'
+import { SUBSCRIPTION_HUB_URL } from '../config/ecosystemLinks'
 
 type DashboardPageProps = {
   workouts: Workout[]
@@ -21,6 +23,9 @@ type DashboardPageProps = {
   weeklyGoal: WeeklyGoal
   onWeeklyGoalChange: (weeklyGoal: WeeklyGoal) => void
   onAddWorkoutClick: () => void
+  /** Statut d'essai, pour le rappel « fin d'essai proche ». */
+  trialStatus?: string
+  trialDaysLeft?: number
 }
 
 export default function DashboardPage({
@@ -29,6 +34,8 @@ export default function DashboardPage({
   weeklyGoal,
   onWeeklyGoalChange,
   onAddWorkoutClick,
+  trialStatus = 'premium',
+  trialDaysLeft = 0,
 }: DashboardPageProps) {
   const navigate = useNavigate()
 
@@ -88,11 +95,13 @@ export default function DashboardPage({
     navigate(`/workouts/${workoutId}`)
   }
 
-  const dailyReminders = buildSportReminders(
-    plannedWorkouts,
-    workouts,
-    weeklyGoal.targetMinutes,
-  )
+  const trialReminder = buildTrialReminder(trialStatus, trialDaysLeft, SUBSCRIPTION_HUB_URL, {
+    tutoiement: true,
+  })
+  const dailyReminders = [
+    ...(trialReminder ? [trialReminder] : []),
+    ...buildSportReminders(plannedWorkouts, workouts, weeklyGoal.targetMinutes),
+  ]
 
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
