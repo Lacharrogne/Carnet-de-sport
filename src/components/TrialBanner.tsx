@@ -1,5 +1,6 @@
 import { SUBSCRIPTION_HUB_URL } from '../config/ecosystemLinks'
 import type { EntitlementStatus } from '../hooks/useEntitlement'
+import { TRIAL_ENDING_DAYS } from '../lib/reminders'
 
 type TrialBannerProps = {
   status: EntitlementStatus
@@ -16,7 +17,7 @@ export default function TrialBanner({ status, daysLeft }: TrialBannerProps) {
   }
 
   const isExpired = status === 'expired'
-  const isEnding = !isExpired && daysLeft <= 3
+  const isEnding = !isExpired && daysLeft <= TRIAL_ENDING_DAYS
 
   const tone = isExpired
     ? 'border-red-400/25 bg-red-400/10 text-red-800'
@@ -26,7 +27,9 @@ export default function TrialBanner({ status, daysLeft }: TrialBannerProps) {
 
   const message = isExpired
     ? 'Ton essai gratuit est terminé. Abonne-toi pour continuer à suivre tes séances.'
-    : `Essai gratuit — il te reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
+    : isEnding
+      ? `Plus que ${daysLeft} jour${daysLeft > 1 ? 's' : ''} d’essai : abonne-toi pour garder ton carnet.`
+      : `Essai gratuit — il te reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
 
   return (
     <div
