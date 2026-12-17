@@ -53,7 +53,7 @@ export default class ErrorBoundary extends Component<
       <main className="min-h-screen px-6 py-16 text-slate-900">
         <section className="mx-auto max-w-lg rounded-[2rem] border border-slate-900 bg-white p-10 text-center">
           <img
-            src="/logo.png"
+            src="/logo-192.webp"
             alt="Carnet de sport"
             className="mx-auto h-16 w-16 object-contain"
           />
