@@ -62,7 +62,7 @@ export default function WeeklyGoalCard({
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+    <section id="objectif" className="relative scroll-mt-24 overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
       <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-azur-400/10 blur-3xl" />
       <div className="absolute -bottom-24 -left-24 h-52 w-52 rounded-full bg-cyan-400/10 blur-3xl" />
 
