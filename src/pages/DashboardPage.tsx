@@ -12,6 +12,8 @@ import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
 import ChloeBust from '../components/playful/ChloeBust'
+import DailyReminder from '../components/playful/DailyReminder'
+import { buildSportReminders } from '../lib/sportReminders'
 
 type DashboardPageProps = {
   workouts: Workout[]
@@ -86,8 +88,15 @@ export default function DashboardPage({
     navigate(`/workouts/${workoutId}`)
   }
 
+  const dailyReminders = buildSportReminders(
+    plannedWorkouts,
+    workouts,
+    weeklyGoal.targetMinutes,
+  )
+
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
+      <DailyReminder reminders={dailyReminders} />
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <DashboardHero
           totalWorkouts={totalWorkouts}
