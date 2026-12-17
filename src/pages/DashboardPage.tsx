@@ -16,6 +16,9 @@ import DailyReminder from '../components/playful/DailyReminder'
 import { buildSportReminders } from '../lib/sportReminders'
 import { buildTrialReminder } from '../lib/reminders'
 import { SUBSCRIPTION_HUB_URL } from '../config/ecosystemLinks'
+import FirstStepsCard from '../components/FirstStepsCard'
+import { buildFirstSteps } from '../lib/firstSteps'
+import { DEFAULT_WEEKLY_GOAL } from '../services/weeklyGoalStorage'
 
 type DashboardPageProps = {
   workouts: Workout[]
@@ -103,6 +106,16 @@ export default function DashboardPage({
     ...buildSportReminders(plannedWorkouts, workouts, weeklyGoal.targetMinutes),
   ]
 
+  // Nouveau venu : on guide (premiers pas) et on cache les blocs qui ne
+  // montreraient que des zéros.
+  const isNewUser = workouts.length === 0
+  const firstSteps = buildFirstSteps({
+    workoutCount: workouts.length,
+    plannedCount: plannedWorkouts.length,
+    goalMinutes: weeklyGoal.targetMinutes,
+    defaultGoalMinutes: DEFAULT_WEEKLY_GOAL.targetMinutes,
+  })
+
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
       <DailyReminder reminders={dailyReminders} />
@@ -115,7 +128,10 @@ export default function DashboardPage({
           weeklyTarget={weeklyGoal.targetMinutes}
           weeklyProgress={weeklyGoalProgress}
           onAddWorkoutClick={onAddWorkoutClick}
+          isNewUser={isNewUser}
         />
+
+        <FirstStepsCard steps={firstSteps} showQuickStarts={isNewUser} />
 
         <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-6">
@@ -125,10 +141,12 @@ export default function DashboardPage({
               onWeeklyGoalChange={onWeeklyGoalChange}
             />
 
-            <WeeklyActivityCard
-              workouts={workouts}
-              weeklyTarget={weeklyGoal.targetMinutes}
-            />
+            {isNewUser ? null : (
+              <WeeklyActivityCard
+                workouts={workouts}
+                weeklyTarget={weeklyGoal.targetMinutes}
+              />
+            )}
 
             <RecentWorkoutsSection
               workouts={latestWorkouts}
@@ -144,14 +162,16 @@ export default function DashboardPage({
 
             <QuickActions onAddWorkoutClick={onAddWorkoutClick} />
 
-            <MiniSummary
-              totalWorkouts={totalWorkouts}
-              totalDuration={totalDuration}
-              weeklyDuration={weeklyDuration}
-              weeklyWorkoutsCount={weeklyWorkouts.length}
-              upcomingCount={upcomingPlannedWorkouts.length}
-              recordCount={recordCount}
-            />
+            {isNewUser ? null : (
+              <MiniSummary
+                totalWorkouts={totalWorkouts}
+                totalDuration={totalDuration}
+                weeklyDuration={weeklyDuration}
+                weeklyWorkoutsCount={weeklyWorkouts.length}
+                upcomingCount={upcomingPlannedWorkouts.length}
+                recordCount={recordCount}
+              />
+            )}
           </aside>
         </div>
       </section>
@@ -167,6 +187,7 @@ function DashboardHero({
   weeklyTarget,
   weeklyProgress,
   onAddWorkoutClick,
+  isNewUser,
 }: {
   totalWorkouts: number
   totalDuration: number
@@ -175,6 +196,8 @@ function DashboardHero({
   weeklyTarget: number
   weeklyProgress: number
   onAddWorkoutClick: () => void
+  /** Compte tout neuf : pas de compteurs à zéro, les premiers pas prennent le relais. */
+  isNewUser: boolean
 }) {
   return (
     <header className="relative overflow-hidden rounded-[2rem] bg-azur-400 p-5 text-white shadow-xl sm:p-7 lg:p-8">
@@ -205,6 +228,7 @@ function DashboardHero({
             </Button>
           </div>
 
+          {isNewUser ? null : (
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <HeroStat
               label="Séances"
@@ -226,8 +250,10 @@ function DashboardHero({
               }
             />
           </div>
+          )}
         </div>
 
+        {isNewUser ? null : (
         <div className="relative pt-24 sm:pt-28">
           {/* Chloé, la coach, encourage au-dessus de l'objectif de la semaine */}
           <ChloeBust
@@ -242,6 +268,7 @@ function DashboardHero({
             />
           </div>
         </div>
+        )}
       </div>
     </header>
   )

@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Premiers pas : un accueil qui guide au lieu d'afficher des zéros (#56)
+
+- **Ce qui change** : sur un compte tout neuf, l'accueil n'affiche plus les compteurs à zéro (séances, temps total, objectif à 0 %, activité, résumé express). À la place, une carte « Tes premiers pas » avec Chloé propose trois étapes cochées automatiquement (noter sa première séance, choisir son objectif de la semaine, planifier la prochaine séance) et trois séances express déjà remplies (marche, footing, renfo) : un tap ouvre le formulaire prérempli, il ne reste qu'à enregistrer.
+- **Pourquoi** : améliorer les cinq premières minutes de l'essai ; un écran plein de zéros n'aide pas à démarrer.
+- **À savoir** : la carte reste visible jusqu'à ce que les trois étapes soient faites, ou qu'on la ferme (clé `cs-first-steps-dismissed` en `localStorage`). L'étape « objectif » se coche dès que l'objectif diffère de la valeur par défaut (180 min). Logique pure et testée dans `src/lib/firstSteps.ts`.
+
 ### Plus rapide et plus lisible : audit vitesse et accessibilité (#55)
 
 - **Ce qui change** : les polices Fredoka et Nunito sont hébergées par l'app (`public/fonts`, licence OFL jointe) au lieu d'être chargées chez Google ; le logo affiché est une petite version WebP (`logo-192.webp`, 10 Ko au lieu de 52 Ko) ; un `robots.txt` est ajouté ; le service worker garde polices et logo pour le hors-ligne (version de cache incrémentée). Contrastes : `orange-700` assombri pour rester lisible sur les pastilles orangées. Le logo à côté du nom « Carnet de sport » a un texte alternatif vide, pour ne pas être lu deux fois.
