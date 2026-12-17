@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const LOGO_SRC = '/logo.png'
+const LOGO_SRC = '/logo-192.webp'
 
 type BrandLogoProps = {
   /** Taille / forme du logo (ex. `h-12 w-12`). */
@@ -12,7 +12,7 @@ type BrandLogoProps = {
 
 /**
  * Logo de marque de Carnet de sport (avatar rond « Chloé »). Tant que
- * `/logo.png` n'est pas déposé, on affiche une tuile azur avec un éclair —
+ * `/logo-192.webp` n'est pas déposé, on affiche une tuile azur avec un éclair —
  * rien ne casse.
  */
 export default function BrandLogo({

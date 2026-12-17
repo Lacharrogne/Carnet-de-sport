@@ -12,7 +12,7 @@ export default function SubscriptionGate() {
     <main className="flex min-h-[80vh] items-center justify-center px-5 text-slate-900">
       <section className="w-full max-w-lg rounded-[2rem] border border-slate-900 bg-white p-8 text-center shadow-2xl sm:p-10">
         <img
-          src="/logo.png"
+          src="/logo-192.webp"
           alt="Carnet de sport"
           className="mx-auto h-16 w-16 object-contain"
         />

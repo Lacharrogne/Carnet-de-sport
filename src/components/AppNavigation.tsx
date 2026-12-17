@@ -112,6 +112,7 @@ export default function AppNavigation({
             <BrandLogo
               className="h-12 w-12 shrink-0 drop-shadow-md transition group-hover:-rotate-2 group-hover:scale-105"
               fallbackClassName="text-2xl"
+              alt=""
             />
 
             <div className="min-w-0">
@@ -574,7 +575,7 @@ function MobileMenu({
             onClick={onClose}
             className="flex min-w-0 items-center gap-3"
           >
-            <BrandLogo className="h-14 w-14 shrink-0" />
+            <BrandLogo className="h-14 w-14 shrink-0" alt="" />
 
             <div className="min-w-0">
               <p className="truncate text-xl font-black text-slate-900">
