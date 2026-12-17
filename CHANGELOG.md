@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Avis : accord pour être affiché sur le site des Carnets (#57)
+
+- **Ce qui change** : la page « Avis » propose une case « J’accepte que mon avis soit affiché sur le site des Carnets (sans mon e-mail) », avec un prénom ou pseudo facultatif (40 caractères). Rien n’est publié automatiquement : l’équipe choisit ensuite, dans la console d’administration, quels avis consentants apparaissent sur la page d’accueil de la vitrine.
+- **Pourquoi** : rendre la vitrine plus convaincante avec de vrais avis d’utilisateurs, sans jamais en afficher un sans l’accord de son auteur.
+- **À savoir** : les colonnes `public_consent` et `public_name` viennent de la migration 0023 (dépôt vitrine-carnet). Tant qu’elle n’est pas appliquée, l’envoi réessaie automatiquement sans ces champs (erreur `PGRST204`/`42703`) : le message n’est jamais perdu, seul l’accord de publication l’est. `src/lib/feedbackRules.ts` reste identique dans les trois carnets.
+
 ### Premiers pas : un accueil qui guide au lieu d'afficher des zéros (#56)
 
 - **Ce qui change** : sur un compte tout neuf, l'accueil n'affiche plus les compteurs à zéro (séances, temps total, objectif à 0 %, activité, résumé express). À la place, une carte « Tes premiers pas » avec Chloé propose trois étapes cochées automatiquement (noter sa première séance, choisir son objectif de la semaine, planifier la prochaine séance) et trois séances express déjà remplies (marche, footing, renfo) : un tap ouvre le formulaire prérempli, il ne reste qu'à enregistrer.
