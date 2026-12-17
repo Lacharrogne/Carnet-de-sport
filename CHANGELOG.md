@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-17
 
+### Code allégé : Planning, Progression et formulaire de séance découpés (#54)
+
+- **Ce qui change** : les champs, éditeurs d'exercices, cartes et fonctions de calcul de `PlanningPage`, `ProgressPage` et `WorkoutForm` vivent désormais dans `src/components/planning/`, `src/components/progress/` et `src/components/workout-form/`. Les trois routes de séance (nouvelle, détail, modification) sortent de `App.tsx` vers `src/components/WorkoutRoutes.tsx`.
+- **Pourquoi** : ces fichiers dépassaient 1 200 à 1 600 lignes, chaque retouche devenait risquée. Rien ne change à l'écran : le code a été déplacé, pas réécrit.
+- **À savoir** : Planning passe de 1 633 à 467 lignes, Progression de 1 500 à 784, le formulaire de séance de 1 377 à 384. Le formulaire de séance et le Planning ont chacun leur propre version de `SportSpecificFields` / `StrengthExercisesEditor` (déjà différentes avant) : les fusionner serait une vraie réécriture, laissée pour plus tard.
+
 ### Fin d'essai plus claire
 
 - **Ce qui change** : dans les 3 derniers jours d'essai, le bandeau dit « Plus que 2 jours d'essai : abonne-toi pour garder ton carnet », et Chloé le rappelle une fois par jour dans les rappels du jour.
