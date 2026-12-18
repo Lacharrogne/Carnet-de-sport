@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-18
+
+### Progression : des graphiques clairs et dans le thème (#58)
+
+- **Ce qui change** : la vue d’ensemble de la page Progression gagne trois graphiques. « Ta régularité » est un calendrier des 16 dernières semaines (une case par jour, plus elle est bleue plus la journée a été chargée), avec jours actifs, série en cours et meilleure série. « Tes jours préférés » montre les minutes par jour de la semaine et met en avant le jour fort. Une barre découpée « Part du temps d’entraînement » s’ajoute à la répartition par sport. Les graphiques existants (activité hebdo, progression par exercice) sont redessinés : barres plus fines, ligne d’objectif nommée et chiffrée par-dessus les barres, graduations en heures rondes, voile plein à la place du dégradé, dernière étiquette qui n’est plus coupée. Ils se dessinent maintenant à la largeur réelle de l’écran : sur téléphone, le texte n’est plus minuscule. Une bulle donne le détail au survol.
+- **Pourquoi** : demande de visuels analytiques plus clairs, plus impactants et en rapport avec l’identité.
+- **À savoir** : calculs purs et testés dans `src/lib/chartData.ts`. Couleurs dans `src/components/charts/chartColors.ts` : palette de 5 teintes de l’identité vérifiée pour le daltonisme, dans cet ordre ; au-delà de 5 sports, le reste est regroupé en « Autres » (gris). Ne pas ajouter de sixième teinte ni de dégradé.
+
 ## 2026-12-17
 
 ### Avis : accord pour être affiché sur le site des Carnets (#57)
