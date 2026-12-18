@@ -1,4 +1,5 @@
 import type { ChartPoint } from './WeeklyBarChart'
+import { useElementWidth } from './useElementWidth'
 
 type TrendLineChartProps = {
   data: ChartPoint[]
@@ -11,11 +12,9 @@ type TrendLineChartProps = {
   yBaseline?: number | 'auto'
 }
 
-const WIDTH = 720
-const HEIGHT = 240
 const PADDING_LEFT = 44
-const PADDING_RIGHT = 12
-const PADDING_TOP = 18
+const PADDING_RIGHT = 16
+const PADDING_TOP = 28
 const PADDING_BOTTOM = 34
 
 /**
@@ -28,6 +27,8 @@ export default function TrendLineChart({
   emptyLabel = 'Pas encore de données à afficher.',
   yBaseline = 0,
 }: TrendLineChartProps) {
+  const { ref, width: WIDTH } = useElementWidth<HTMLDivElement>()
+  const HEIGHT = WIDTH < 480 ? 180 : 240
   const values = data.map((point) => point.value)
   const dataMax = Math.max(...values, 1)
   const dataMin = Math.min(...values)
@@ -56,7 +57,7 @@ export default function TrendLineChart({
   const gridValues = [0, 0.5, 1].map((ratio) =>
     Math.round(minValue + (maxValue - minValue) * ratio),
   )
-  const labelEvery = Math.ceil(data.length / 8)
+  const labelEvery = Math.ceil(data.length / (WIDTH < 480 ? 4 : 8))
 
   const points = data.map((point, index) => ({
     ...point,
@@ -84,19 +85,15 @@ export default function TrendLineChart({
   }
 
   return (
+    <div ref={ref} className="w-full">
     <svg
+      width={WIDTH}
+      height={HEIGHT}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className="h-auto w-full"
+      className="block w-full"
       role="img"
       aria-label="Courbe de tendance"
     >
-      <defs>
-        <linearGradient id="trend-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(82,150,220,0.35)" />
-          <stop offset="100%" stopColor="rgba(82,150,220,0)" />
-        </linearGradient>
-      </defs>
-
       {gridValues.map((value) => {
         const y = yFor(value)
 
@@ -107,7 +104,7 @@ export default function TrendLineChart({
               y1={y}
               x2={WIDTH - PADDING_RIGHT}
               y2={y}
-              stroke="rgba(34,24,58,0.12)"
+              stroke="#e4dce6"
               strokeWidth={1}
             />
             <text
@@ -124,41 +121,63 @@ export default function TrendLineChart({
         )
       })}
 
-      {areaPath && <path d={areaPath} fill="url(#trend-area)" />}
+      {/* Voile de la couleur de la série à 10 % : pas de dégradé. */}
+      {areaPath && <path d={areaPath} fill="#4361ff" fillOpacity={0.1} />}
 
       <path
         d={linePath}
         fill="none"
         stroke="#4361ff"
-        strokeWidth={2.5}
+        strokeWidth={2}
         strokeLinejoin="round"
         strokeLinecap="round"
       />
 
       {points.map((point, index) => {
         const isCurrent = index === points.length - 1
-        const showLabel = index % labelEvery === 0 || isCurrent
+        const isFirst = index === 0
+        const showLabel =
+          isCurrent ||
+          (index % labelEvery === 0 && data.length - 1 - index >= labelEvery)
+        // Première et dernière étiquettes collées au bord, jamais coupées.
+        const anchor = points.length > 1 && isCurrent ? 'end' : isFirst && points.length > 1 ? 'start' : 'middle'
 
         return (
           <g key={`${point.label}-${index}`}>
             <circle
               cx={point.x}
               cy={point.y}
-              r={isCurrent ? 5 : 3.5}
-              fill={isCurrent ? '#ffcc33' : '#4361ff'}
-              stroke="#22183a"
-              strokeWidth={1.5}
+              r={isCurrent ? 5.5 : 4}
+              fill={isCurrent ? '#e8a200' : '#4361ff'}
+              stroke="#ffffff"
+              strokeWidth={2}
             >
               <title>
                 {point.fullLabel ?? point.label} · {formatValue(point.value)}
               </title>
             </circle>
 
+            {isCurrent && (
+              <text
+                x={point.x}
+                y={point.y - 12}
+                textAnchor={points.length > 1 ? 'end' : 'middle'}
+                className="fill-slate-900"
+                fontSize={13}
+                fontWeight={800}
+                paintOrder="stroke"
+                stroke="#ffffff"
+                strokeWidth={4}
+              >
+                {formatValue(point.value)}
+              </text>
+            )}
+
             {showLabel && (
               <text
                 x={point.x}
                 y={HEIGHT - PADDING_BOTTOM + 20}
-                textAnchor="middle"
+                textAnchor={anchor}
                 className={isCurrent ? 'fill-azur-700' : 'fill-slate-500'}
                 fontSize={12}
                 fontWeight={isCurrent ? 800 : 600}
@@ -170,5 +189,6 @@ export default function TrendLineChart({
         )
       })}
     </svg>
+    </div>
   )
 }

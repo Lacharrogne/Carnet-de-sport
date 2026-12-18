@@ -19,6 +19,14 @@ import { getPeriodComparisons } from '../services/periodComparisonService'
 import WeeklyBarChart from '../components/charts/WeeklyBarChart'
 import Button from '../components/ui/Button'
 import TrendLineChart from '../components/charts/TrendLineChart'
+import ActivityHeatmap from '../components/charts/ActivityHeatmap'
+import SportMixBar from '../components/charts/SportMixBar'
+import WeekdayChart from '../components/charts/WeekdayChart'
+import {
+  buildActivityCalendar,
+  buildSportMix,
+  buildWeekdayProfile,
+} from '../lib/chartData'
 import type { HealthProfile } from '../types/health'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
@@ -91,6 +99,20 @@ export default function ProgressPage({
       weeklyGoal,
     })
   }, [workouts, plannedWorkouts, weeklyGoal])
+
+  // Graphiques de la vue d'ensemble (calculs purs, src/lib/chartData.ts).
+  const activityCalendar = useMemo(
+    () => buildActivityCalendar(workouts, new Date()),
+    [workouts],
+  )
+  const sportMix = useMemo(
+    () => buildSportMix(workouts, SPORT_CATEGORIES),
+    [workouts],
+  )
+  const weekdayProfile = useMemo(
+    () => buildWeekdayProfile(workouts, new Date(), 12),
+    [workouts],
+  )
 
   const weeklyTrends = useMemo(() => {
     return getWeeklyTrends(workouts, 12, bodyWeight)
@@ -405,7 +427,11 @@ export default function ProgressPage({
 
         {tab === 'overview' && (
           <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-6">
+              <Panel title="Ta régularité · 16 semaines" accent="azur">
+                <ActivityHeatmap calendar={activityCalendar} />
+              </Panel>
+
               <Panel title="Comparaison de périodes">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <ComparisonBlock
@@ -421,6 +447,10 @@ export default function ProgressPage({
                     showVolume={totalStrengthVolume > 0}
                   />
                 </div>
+              </Panel>
+
+              <Panel title="Tes jours préférés">
+                <WeekdayChart profile={weekdayProfile} weeks={12} />
               </Panel>
 
               <Panel title="Chiffres clés">
@@ -479,6 +509,15 @@ export default function ProgressPage({
               <Panel title="Répartition par sport">
                 {visibleCategoryStats.length > 0 ? (
                   <div className="space-y-4">
+                    {sportMix.length > 0 && (
+                      <div className="rounded-3xl border border-slate-900 bg-white p-4 sm:p-5">
+                        <p className="mb-4 font-black text-slate-900">
+                          Part du temps d’entraînement
+                        </p>
+                        <SportMixBar mix={sportMix} />
+                      </div>
+                    )}
+
                     {visibleCategoryStats.map((category) => {
                       const percent =
                         totalWorkouts > 0
@@ -627,6 +666,7 @@ export default function ProgressPage({
                       : undefined
                   }
                   goalLabel="Objectif hebdo"
+                  unit="duration"
                 />
               ) : (
                 <TrendLineChart

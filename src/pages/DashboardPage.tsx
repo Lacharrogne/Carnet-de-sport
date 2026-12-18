@@ -363,6 +363,7 @@ function WeeklyActivityCard({
         formatValue={(value) => formatCompactMinutes(value)}
         goal={weeklyTarget > 0 ? weeklyTarget : undefined}
         goalLabel="Objectif hebdo"
+                  unit="duration"
         emptyLabel="Ajoute des séances pour voir ton activité hebdomadaire."
       />
     </Panel>

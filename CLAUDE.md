@@ -75,6 +75,7 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Calculs** : `src/services/*Service.ts` (séries, records, progression,
   équilibre musculaire, calories, XP…) et `src/lib/*` (séance en direct,
   récupération, mensurations), tests à côté.
+- **Graphiques** : SVG maison dans `src/components/charts/` (couleurs dans `chartColors.ts`, largeur réelle via `useElementWidth`, bulle `ChartTooltip`), données calculées dans `src/lib/chartData.ts` (testé).
 - **Morceaux de pages** : champs, cartes et fonctions propres à une page dans `src/components/planning/`, `progress/`, `workout-form/` ; routes de séance dans `src/components/WorkoutRoutes.tsx`.
 - **Démo** : `src/data/*` (séances, planning et pesées d'exemple).
 - **Liens vers les autres carnets** : `src/config/ecosystemLinks.ts` (un seul
