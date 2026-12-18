@@ -2,6 +2,7 @@
 // l'événement est raté et l'installation n'est jamais proposée (surtout sur PC).
 import './lib/installPrompt'
 import './lib/errorReporting'
+import './lib/chunkReload'
 import { installPlayful } from './lib/playful'
 import CelebrationHost from './components/playful/CelebrationHost'
 import { initCursor } from './lib/cursorPreference'
