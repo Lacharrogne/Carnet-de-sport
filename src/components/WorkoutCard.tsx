@@ -4,6 +4,7 @@ import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { estimateWorkoutCalories } from '../services/caloriesService'
 import { useBodyWeight } from '../context/bodyWeightContext'
 import type { StrengthExercise, Workout } from '../types/workout'
+import { frenchDecimals } from '../lib/numberInput'
 
 type WorkoutCardProps = {
   workout: Workout
@@ -282,7 +283,7 @@ function WorkoutDetailsList({
     details.reps ? `${details.reps} reps` : null,
     details.weight ? `Charge : ${formatWeight(details.weight)}` : null,
     details.distance
-      ? `Distance : ${details.distance} ${
+      ? `Distance : ${frenchDecimals(details.distance)} ${
           workout.category === 'natation' ? 'm' : 'km'
         }`
       : null,
@@ -529,10 +530,10 @@ function formatWeight(value: string | number | null | undefined) {
     lowerValue.includes('pdc') ||
     lowerValue.includes('poids')
   ) {
-    return trimmedValue
+    return frenchDecimals(trimmedValue)
   }
 
-  return `${trimmedValue} kg`
+  return `${frenchDecimals(trimmedValue)} kg`
 }
 
 function formatRest(value: string | number | null | undefined) {

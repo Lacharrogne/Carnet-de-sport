@@ -9,9 +9,10 @@ import {
   type BodyMeasurementEntry,
   type MeasurementField,
 } from '../services/measurementsStorage'
+import { toDateKey } from '../lib/chartData'
 
 function getTodayKey(): string {
-  return new Date().toISOString().slice(0, 10)
+  return toDateKey(new Date())
 }
 
 function formatDate(date: string): string {

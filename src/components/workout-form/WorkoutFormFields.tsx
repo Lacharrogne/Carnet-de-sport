@@ -21,7 +21,7 @@ export function ExerciseTextField({
   list,
 }: ExerciseTextFieldProps) {
   return (
-    <label className="space-y-2">
+    <label className="block space-y-2">
       <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
@@ -39,7 +39,7 @@ export function ExerciseTextField({
 
 export function TextField({ label, value, placeholder, onChange }: TextFieldProps) {
   return (
-    <label className="space-y-2">
+    <label className="block space-y-2">
       <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input
@@ -93,7 +93,7 @@ export function NumberDetailField({
   }
 
   return (
-    <label className="space-y-2">
+    <label className="block space-y-2">
       <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input

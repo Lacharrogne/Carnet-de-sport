@@ -28,6 +28,7 @@ import {
   cleanWorkoutDetails,
 } from './workout-form/workoutFormHelpers'
 import { SportSpecificFields } from './workout-form/SportSpecificFields'
+import { toDateKey } from '../lib/chartData'
 
 type WorkoutFormProps = {
   initialValues?: WorkoutFormValues
@@ -46,7 +47,7 @@ export default function WorkoutForm({
   workouts = [],
 }: WorkoutFormProps) {
   const { alert: showAlert } = useDialogs()
-  const today = new Date().toISOString().split('T')[0]
+  const today = toDateKey(new Date())
 
   // Brouillon uniquement pour une nouvelle séance (pas en édition).
   const isNewWorkout = !initialValues
@@ -214,7 +215,7 @@ export default function WorkoutForm({
       )}
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <label className="space-y-2">
+        <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">
             Nom de la séance
           </span>
@@ -227,7 +228,7 @@ export default function WorkoutForm({
           />
         </label>
 
-        <label className="space-y-2">
+        <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">Catégorie</span>
 
           <select
@@ -245,7 +246,7 @@ export default function WorkoutForm({
           </select>
         </label>
 
-        <label className="space-y-2">
+        <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">Date</span>
 
           <input
@@ -256,7 +257,7 @@ export default function WorkoutForm({
           />
         </label>
 
-        <label className="space-y-2">
+        <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">
             Durée en minutes
           </span>
@@ -273,7 +274,7 @@ export default function WorkoutForm({
           />
         </label>
 
-        <label className="space-y-2">
+        <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">Intensité</span>
 
           <select
@@ -291,7 +292,7 @@ export default function WorkoutForm({
           </select>
         </label>
 
-        <label className="space-y-2">
+        <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">Ressenti</span>
 
           <select

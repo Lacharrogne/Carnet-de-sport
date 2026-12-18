@@ -4,6 +4,7 @@ import type { User } from '@supabase/supabase-js'
 
 import BrandLogo from './BrandLogo'
 import { VITRINE_URL } from '../config/ecosystemLinks'
+import { useEscapeKey } from '../lib/useEscapeKey'
 
 type AppNavigationProps = {
   user: User | null
@@ -554,6 +555,8 @@ function MobileMenu({
     await onSignOut()
     onClose()
   }
+
+  useEscapeKey(onClose)
 
   return (
     <div className="fixed inset-0 z-[80] lg:hidden">

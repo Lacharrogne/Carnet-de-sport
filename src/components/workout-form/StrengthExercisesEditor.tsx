@@ -14,6 +14,7 @@ import {
   strengthExerciseFieldOrder,
 } from './workoutFormHelpers'
 import { ExerciseTextField } from './WorkoutFormFields'
+import { frenchDecimals } from '../../lib/numberInput'
 
 export function StrengthExercisesEditor({
   exercises,
@@ -214,7 +215,7 @@ export function StrengthExercisesEditor({
                         {' '}
                         · 1RM ≈{' '}
                         <span className="font-bold text-slate-900">
-                          {last.oneRepMax} kg
+                          {frenchDecimals(last.oneRepMax)} kg
                         </span>
                       </span>
                     ) : null}
