@@ -1,6 +1,7 @@
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { BodyWeightEntry } from '../types/bodyWeight'
 import type { Workout } from '../types/workout'
+import { toDateKey } from '../lib/chartData'
 
 /**
  * Export CSV « maison » (sans dépendance), pensé pour Excel/LibreOffice en
@@ -32,7 +33,7 @@ function download(filename: string, content: string) {
 }
 
 function todayStamp(): string {
-  return new Date().toISOString().slice(0, 10)
+  return toDateKey(new Date())
 }
 
 function categoryLabel(id: string): string {

@@ -12,6 +12,7 @@ import {
   getPaceLabel,
   getSportDetailMode,
 } from '../utils/sportDetails'
+import { frenchDecimals } from '../lib/numberInput'
 
 type WorkoutDetailPageProps = {
   workout: Workout
@@ -282,7 +283,7 @@ function PerformanceSummaryPanel({
         {details?.distance ? (
           <StatCard
             label="Distance"
-            value={`${details.distance} ${getDistanceUnit(workout.category)}`}
+            value={`${frenchDecimals(details.distance)} ${getDistanceUnit(workout.category)}`}
           />
         ) : null}
 
@@ -722,7 +723,7 @@ function getOtherDetailsItems(workout: Workout): OtherDetailItem[] {
     details.distance
       ? {
           label: 'Distance',
-          value: `${details.distance} ${getDistanceUnit(workout.category)}`,
+          value: `${frenchDecimals(details.distance)} ${getDistanceUnit(workout.category)}`,
         }
       : null,
 
@@ -934,7 +935,7 @@ function getWorkoutAnalysisItems({
       icon:
         detailMode === 'bike' ? '🚴' : detailMode === 'swim' ? '🏊' : '🏃',
       title: 'Distance travaillée',
-      text: `Tu as enregistré ${details.distance} ${getDistanceUnit(
+      text: `Tu as enregistré ${frenchDecimals(details.distance)} ${getDistanceUnit(
         workout.category,
       )}, ce qui permet de suivre ton volume d’endurance.`,
     })
@@ -1058,10 +1059,10 @@ function formatWeight(value: string | number | null | undefined): string {
   }
 
   if (/^\d+([,.]\d+)?$/.test(trimmedValue)) {
-    return `${trimmedValue} kg`
+    return `${frenchDecimals(trimmedValue)} kg`
   }
 
-  return trimmedValue
+  return frenchDecimals(trimmedValue)
 }
 
 function formatRest(value: string | number | null | undefined): string {

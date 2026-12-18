@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   formatDecimal,
+  frenchDecimals,
   parseDecimal,
   parseDuration,
   sanitizeDecimalInput,
@@ -128,5 +129,14 @@ describe('Régression — la saisie refusée le 4 septembre 2026', () => {
     expect(sanitizeDecimalInput('4,')).toBe('4,')
     expect(sanitizeDecimalInput('4,3')).toBe('4,3')
     expect(sanitizeDecimalInput('4,31')).toBe('4,31')
+  })
+})
+
+describe('frenchDecimals', () => {
+  it('remplace le point décimal par une virgule', () => {
+    expect(frenchDecimals(5.6)).toBe('5,6')
+    expect(frenchDecimals('72.5 kg')).toBe('72,5 kg')
+    expect(frenchDecimals('PDC')).toBe('PDC')
+    expect(frenchDecimals(12)).toBe('12')
   })
 })

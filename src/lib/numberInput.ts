@@ -68,3 +68,11 @@ export function parseDuration(raw: string): number | undefined {
 export function sanitizeDurationInput(raw: string): string {
   return raw.replace(/[^\d.,:]/g, '')
 }
+
+/**
+ * Affiche les nombres d'un texte avec la virgule française
+ * (« 72.5 kg » → « 72,5 kg », « 5.6 » → « 5,6 »).
+ */
+export function frenchDecimals(value: string | number): string {
+  return String(value).replace(/(\d)\.(\d)/g, '$1,$2')
+}

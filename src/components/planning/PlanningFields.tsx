@@ -78,7 +78,7 @@ export function ExerciseTextField({
   list?: string
 }) {
   return (
-    <label className="space-y-2">
+    <label className="block space-y-2">
       <span className="text-sm font-bold text-slate-800">{label}</span>
 
       <input

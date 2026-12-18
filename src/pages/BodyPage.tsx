@@ -178,10 +178,10 @@ const mobilityWorkouts = workouts.filter((workout) => {
               <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <HeroMetric label="Taille" value={`${profile.height} cm`} />
                 <HeroMetric label="Poids" value={`${profile.weight} kg`} />
-                <HeroMetric label="IMC" value={bmi.toString()} />
+                <HeroMetric label="IMC" value={bmi.toLocaleString('fr-FR')} />
                 <HeroMetric
                   label="Dépense estimée"
-                  value={`${estimatedMetabolism} kcal`}
+                  value={`${formatNumber(estimatedMetabolism)} kcal`}
                 />
               </div>
 
@@ -395,7 +395,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                   onChange={(value) => updateProfileField('age', value)}
                 />
 
-                <label className="space-y-2">
+                <label className="block space-y-2">
                   <span className="text-sm font-bold text-slate-800">
                     Niveau d’activité
                   </span>
@@ -451,7 +451,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <InfoCard
                   title="IMC indicatif"
-                  value={`${bmi} — ${bmiLabel}`}
+                  value={`${bmi.toLocaleString('fr-FR')} — ${bmiLabel}`}
                   description="Un repère général, à interpréter avec prudence."
                 />
 
@@ -630,7 +630,7 @@ function WeightTrackingSection({
             <p className="text-sm font-black text-slate-900">Ajouter une pesée</p>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="space-y-2">
+              <label className="block space-y-2">
                 <span className="text-xs font-bold text-slate-600">Date</span>
                 <input
                   type="date"
@@ -641,7 +641,7 @@ function WeightTrackingSection({
                 />
               </label>
 
-              <label className="space-y-2">
+              <label className="block space-y-2">
                 <span className="text-xs font-bold text-slate-600">
                   Poids (kg)
                 </span>
@@ -1048,7 +1048,7 @@ function NumberField({
   }
 
   return (
-    <label className="space-y-2">
+    <label className="block space-y-2">
       <span className="text-sm font-bold text-slate-800">
         {label}
       </span>

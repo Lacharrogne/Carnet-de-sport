@@ -6,6 +6,7 @@ import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
+import { frenchDecimals } from '../lib/numberInput'
 
 type TemplatesPageProps = {
   templates: WorkoutTemplate[]
@@ -166,7 +167,7 @@ function TemplateCard({
   }
 
   if (payload.details?.distance) {
-    meta.push(`${payload.details.distance} km`)
+    meta.push(`${frenchDecimals(payload.details.distance)} km`)
   }
 
   const handleDelete = async () => {
