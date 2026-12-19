@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { EXERCISE_NAMES } from '../../data/exerciseLibrary'
 import type { StrengthExercise } from '../../types/workout'
 import {
@@ -15,13 +15,20 @@ import {
 } from './workoutFormHelpers'
 import { ExerciseTextField } from './WorkoutFormFields'
 import { frenchDecimals } from '../../lib/numberInput'
+import { summarizeExercise } from '../../lib/exerciseSummary'
 
 export function StrengthExercisesEditor({
   exercises,
   onChange,
-  workouts,
+  workouts = [],
 }: StrengthExercisesEditorProps) {
   const fieldRefs = useRef<Record<string, HTMLInputElement | null>>({})
+  // Un seul exercice déplié à la fois : la liste reste courte sur téléphone.
+  // Au départ, on ouvre le premier exercice encore incomplet (charge vide).
+  const [openId, setOpenId] = useState<string | null>(() => {
+    if (exercises.length === 1) return exercises[0].id
+    return exercises.find((exercise) => !exercise.weight.trim())?.id ?? null
+  })
 
   const getFieldKey = (exerciseId: string, field: StrengthExerciseField) => {
     return `${exerciseId}-${field}`
@@ -49,6 +56,7 @@ export function StrengthExercisesEditor({
     const newExercise = createEmptyStrengthExercise()
 
     onChange([...exercises, newExercise])
+    setOpenId(newExercise.id)
     focusField(newExercise.id, 'name')
   }
 
@@ -67,6 +75,7 @@ export function StrengthExercisesEditor({
     nextExercises.splice(exerciseIndex + 1, 0, duplicatedExercise)
 
     onChange(nextExercises)
+    setOpenId(duplicatedExercise.id)
     focusField(duplicatedExercise.id, 'name')
   }
 
@@ -119,6 +128,23 @@ export function StrengthExercisesEditor({
     addExercise()
   }
 
+  const toggleExercise = (exerciseId: string) => {
+    setOpenId((current) => (current === exerciseId ? null : exerciseId))
+  }
+
+  const fieldProps = (
+    exercise: StrengthExercise,
+    field: StrengthExerciseField,
+  ) => ({
+    value: exercise[field],
+    inputRef: (node: HTMLInputElement | null) => {
+      fieldRefs.current[getFieldKey(exercise.id, field)] = node
+    },
+    onChange: (value: string) => updateExercise(exercise.id, field, value),
+    onKeyDown: (event: KeyboardEvent<HTMLInputElement>) =>
+      handleFieldKeyDown(event, exercise, field),
+  })
+
   return (
     <div>
       <datalist id="exercise-library">
@@ -127,61 +153,164 @@ export function StrengthExercisesEditor({
         ))}
       </datalist>
 
-      <div>
-        <h3 className="text-2xl font-black text-slate-900">
-          Exercices de musculation
+      <div className="flex items-end justify-between gap-3">
+        <h3 className="text-xl font-black text-slate-900 sm:text-2xl">
+          Exercices
+          {exercises.length > 0 ? (
+            <span className="ml-2 text-base font-bold text-slate-500">
+              ({exercises.length})
+            </span>
+          ) : null}
         </h3>
-
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-          Ajoute chaque exercice séparément pour garder une séance claire :
-          développé couché, développé militaire, dips, extensions triceps...
-        </p>
       </div>
 
       {exercises.length === 0 ? (
-        <div className="mt-6 rounded-[2rem] border border-dashed border-slate-900 bg-white p-8 text-center">
-          <p className="text-4xl">🏋️</p>
-
-          <p className="mt-4 text-2xl font-black text-slate-900">
-            Aucun exercice ajouté.
-          </p>
+        <div className="mt-4 rounded-3xl border border-dashed border-slate-900 bg-white p-6 text-center">
+          <p className="text-3xl">🏋️</p>
 
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            Pour une séance PUSH, ajoute par exemple développé couché,
-            développé militaire, dips ou extensions triceps.
+            Ajoute tes exercices un par un : développé couché, squat,
+            tractions…
           </p>
 
           <button
             type="button"
             onClick={addExercise}
-            className="mt-6 rounded-full bg-azur-400 px-7 py-3 text-sm font-black text-white transition hover:bg-azur-400"
+            className="mt-4 rounded-full bg-azur-500 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-600"
           >
-            + Ajouter mon premier exercice
+            + Ajouter un exercice
           </button>
         </div>
       ) : (
-        <div className="mt-6 space-y-5">
-          {exercises.map((exercise, index) => (
-            <article
-              key={exercise.id}
-              className="rounded-[2rem] border border-slate-900 bg-white p-6"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-black uppercase tracking-[0.25em] text-azur-700">
-                    Exercice {index + 1}
-                  </p>
+        <ol className="mt-4 space-y-2">
+          {exercises.map((exercise, index) => {
+            const isOpen = openId === exercise.id
+            const summary = summarizeExercise(exercise)
+            const last = isOpen
+              ? getLastPerformance(workouts, exercise.name)
+              : null
 
-                  <h4 className="mt-2 text-2xl font-black text-slate-900">
-                    {exercise.name.trim() || 'Nouvel exercice'}
-                  </h4>
+            if (!isOpen) {
+              return (
+                <li key={exercise.id}>
+                  <button
+                    type="button"
+                    onClick={() => toggleExercise(exercise.id)}
+                    className="flex w-full items-center gap-3 rounded-2xl border border-slate-900 bg-white px-3 py-2.5 text-left transition hover:bg-azur-50"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-azur-100 text-sm font-black text-azur-700">
+                      {index + 1}
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-black text-slate-900">
+                        {exercise.name.trim() || 'Exercice sans nom'}
+                      </span>
+                      <span className="block truncate text-sm text-slate-600">
+                        {summary || 'À compléter'}
+                      </span>
+                    </span>
+
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-sm font-black text-azur-700"
+                    >
+                      Modifier
+                    </span>
+                  </button>
+                </li>
+              )
+            }
+
+            return (
+              <li
+                key={exercise.id}
+                className="rounded-2xl border-2 border-azur-500 bg-white p-3 sm:p-4"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-azur-500 text-sm font-black text-white">
+                    {index + 1}
+                  </span>
+
+                  <div className="min-w-0 flex-1">
+                    <ExerciseTextField
+                      label="Exercice"
+                      placeholder="Ex : Développé couché"
+                      list="exercise-library"
+                      compact
+                      {...fieldProps(exercise, 'name')}
+                    />
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                {last ? (
+                  <p className="mt-3 rounded-xl bg-azur-50 px-3 py-2 text-sm leading-5 text-slate-700">
+                    <span className="font-black text-azur-700">
+                      Dernière fois
+                    </span>{' '}
+                    ({new Date(last.date).toLocaleDateString('fr-FR')}) :{' '}
+                    <span className="font-bold text-slate-900">
+                      {formatLastPerformance(last)}
+                    </span>
+                    {last.oneRepMax ? (
+                      <> · 1RM ≈ {frenchDecimals(last.oneRepMax)} kg</>
+                    ) : null}
+                    <span className="block font-bold text-azur-700">
+                      {getOverloadSuggestion(last)}
+                    </span>
+                  </p>
+                ) : null}
+
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <ExerciseTextField
+                    label="Séries"
+                    placeholder="3"
+                    inputMode="numeric"
+                    compact
+                    {...fieldProps(exercise, 'sets')}
+                  />
+                  <ExerciseTextField
+                    label="Reps"
+                    placeholder="8-10"
+                    compact
+                    {...fieldProps(exercise, 'reps')}
+                  />
+                  <ExerciseTextField
+                    label="Charge"
+                    placeholder="70 kg"
+                    compact
+                    {...fieldProps(exercise, 'weight')}
+                  />
+                </div>
+
+                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-[8rem_1fr]">
+                  <ExerciseTextField
+                    label="Repos"
+                    placeholder="2 min"
+                    compact
+                    {...fieldProps(exercise, 'rest')}
+                  />
+                  <ExerciseTextField
+                    label="Note (facultatif)"
+                    placeholder="Ex : bonne amplitude"
+                    compact
+                    {...fieldProps(exercise, 'notes')}
+                  />
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(null)}
+                    className="rounded-full bg-azur-500 px-4 py-2 text-sm font-black text-white transition hover:bg-azur-600"
+                  >
+                    ✓ OK
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => duplicateExercise(exercise)}
-                    className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
+                    className="rounded-full border border-slate-900 bg-white px-4 py-2 text-sm font-black text-slate-800 transition hover:bg-azur-50"
                   >
                     Dupliquer
                   </button>
@@ -189,154 +318,29 @@ export function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => removeExercise(exercise.id)}
-                    className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/20"
+                    className="ml-auto rounded-full px-3 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/10"
                   >
                     Supprimer
                   </button>
                 </div>
-              </div>
+              </li>
+            )
+          })}
 
-              {(() => {
-                const last = getLastPerformance(workouts, exercise.name)
-                if (!last) return null
-                return (
-                  <div className="mt-4 rounded-2xl border border-azur-400/20 bg-azur-400/10 px-4 py-3 text-sm">
-                    <span className="font-black text-azur-700">
-                      Dernière fois
-                    </span>{' '}
-                    <span className="text-slate-700">
-                      ({new Date(last.date).toLocaleDateString('fr-FR')})
-                    </span>{' '}
-                    <span className="font-bold text-slate-900">
-                      {formatLastPerformance(last)}
-                    </span>
-                    {last.oneRepMax ? (
-                      <span className="text-slate-700">
-                        {' '}
-                        · 1RM ≈{' '}
-                        <span className="font-bold text-slate-900">
-                          {frenchDecimals(last.oneRepMax)} kg
-                        </span>
-                      </span>
-                    ) : null}
-                    <span className="mt-1 block font-black text-azur-700">
-                      {getOverloadSuggestion(last)}
-                    </span>
-                  </div>
-                )
-              })()}
-
-              <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-4">
-                <ExerciseTextField
-                  label="Nom de l’exercice"
-                  value={exercise.name}
-                  placeholder="Ex : Développé couché"
-                  list="exercise-library"
-                  inputRef={(node) => {
-                    fieldRefs.current[getFieldKey(exercise.id, 'name')] = node
-                  }}
-                  onChange={(value) =>
-                    updateExercise(exercise.id, 'name', value)
-                  }
-                  onKeyDown={(event) =>
-                    handleFieldKeyDown(event, exercise, 'name')
-                  }
-                />
-
-                <ExerciseTextField
-                  label="Séries"
-                  value={exercise.sets}
-                  placeholder="Ex : 3"
-                  inputRef={(node) => {
-                    fieldRefs.current[getFieldKey(exercise.id, 'sets')] = node
-                  }}
-                  onChange={(value) =>
-                    updateExercise(exercise.id, 'sets', value)
-                  }
-                  onKeyDown={(event) =>
-                    handleFieldKeyDown(event, exercise, 'sets')
-                  }
-                />
-
-                <ExerciseTextField
-                  label="Répétitions"
-                  value={exercise.reps}
-                  placeholder="Ex : 5 ou 8-10"
-                  inputRef={(node) => {
-                    fieldRefs.current[getFieldKey(exercise.id, 'reps')] = node
-                  }}
-                  onChange={(value) =>
-                    updateExercise(exercise.id, 'reps', value)
-                  }
-                  onKeyDown={(event) =>
-                    handleFieldKeyDown(event, exercise, 'reps')
-                  }
-                />
-
-                <ExerciseTextField
-                  label="Charge"
-                  value={exercise.weight}
-                  placeholder="Ex : 70 kg"
-                  inputRef={(node) => {
-                    fieldRefs.current[getFieldKey(exercise.id, 'weight')] = node
-                  }}
-                  onChange={(value) =>
-                    updateExercise(exercise.id, 'weight', value)
-                  }
-                  onKeyDown={(event) =>
-                    handleFieldKeyDown(event, exercise, 'weight')
-                  }
-                />
-
-                <ExerciseTextField
-                  label="Repos"
-                  value={exercise.rest}
-                  placeholder="Ex : 2 min"
-                  inputRef={(node) => {
-                    fieldRefs.current[getFieldKey(exercise.id, 'rest')] = node
-                  }}
-                  onChange={(value) =>
-                    updateExercise(exercise.id, 'rest', value)
-                  }
-                  onKeyDown={(event) =>
-                    handleFieldKeyDown(event, exercise, 'rest')
-                  }
-                />
-
-                <div className="md:col-span-3">
-                  <ExerciseTextField
-                    label="Note sur cet exercice"
-                    value={exercise.notes}
-                    placeholder="Ex : dernière série difficile, bonne amplitude..."
-                    inputRef={(node) => {
-                      fieldRefs.current[getFieldKey(exercise.id, 'notes')] =
-                        node
-                    }}
-                    onChange={(value) =>
-                      updateExercise(exercise.id, 'notes', value)
-                    }
-                    onKeyDown={(event) =>
-                      handleFieldKeyDown(event, exercise, 'notes')
-                    }
-                  />
-                </div>
-              </div>
-            </article>
-          ))}
-
-          <button
-            type="button"
-            onClick={addExercise}
-            className="w-full rounded-[2rem] border border-dashed border-azur-400/30 bg-azur-400/10 px-6 py-5 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
-          >
-            + Ajouter un exercice
-          </button>
-        </div>
+          <li>
+            <button
+              type="button"
+              onClick={addExercise}
+              className="w-full rounded-2xl border border-dashed border-azur-600 bg-azur-50 px-4 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-100"
+            >
+              + Ajouter un exercice
+            </button>
+          </li>
+        </ol>
       )}
 
-      <p className="mt-4 text-xs leading-5 text-slate-500">
-        Astuce : appuie sur Entrée pour passer au champ suivant. Depuis le
-        dernier champ, Entrée ajoute automatiquement un nouvel exercice.
+      <p className="mt-3 text-xs leading-5 text-slate-500">
+        Touche un exercice pour le modifier. Entrée passe au champ suivant.
       </p>
     </div>
   )

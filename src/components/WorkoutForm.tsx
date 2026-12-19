@@ -37,6 +37,17 @@ type WorkoutFormProps = {
   onCancel: () => void
   /** Historique des séances, pour la surcharge progressive (dernière perf). */
   workouts?: Workout[]
+  /**
+   * « template » : création d'un modèle. On ne demande que ce qui se prépare
+   * à l'avance (nom, sport, durée prévue facultative, exercices) — pas de
+   * date, d'intensité, de ressenti ni de progression, et pas de brouillon.
+   */
+  mode?: 'workout' | 'template'
+  /**
+   * Garde un brouillon local de la saisie (nouvelle séance, y compris quand
+   * elle part d'un modèle ou du planning). Désactivé par défaut en édition.
+   */
+  keepDraft?: boolean
 }
 
 export default function WorkoutForm({
@@ -45,44 +56,55 @@ export default function WorkoutForm({
   onSubmit,
   onCancel,
   workouts = [],
+  mode = 'workout',
+  keepDraft,
 }: WorkoutFormProps) {
+  const isTemplate = mode === 'template'
   const { alert: showAlert } = useDialogs()
   const today = toDateKey(new Date())
 
-  // Brouillon uniquement pour une nouvelle séance (pas en édition).
-  const isNewWorkout = !initialValues
-  const [draft] = useState<WorkoutDraft | null>(() =>
-    isNewWorkout ? loadWorkoutDraft() : null,
-  )
+  // Brouillon uniquement pour une nouvelle séance (pas en édition ni pour
+  // un modèle). Il survit à un rechargement quand on quitte l'appli.
+  const isNewWorkout = !isTemplate && (keepDraft ?? !initialValues)
+  const draftOrigin = initialValues
+    ? `${initialValues.title}|${initialValues.category}`
+    : ''
+  const [draft] = useState<WorkoutDraft | null>(() => {
+    if (!isNewWorkout) return null
+    const saved = loadWorkoutDraft()
+    return saved && (saved.origin ?? '') === draftOrigin ? saved : null
+  })
 
   const [title, setTitle] = useState(
-    initialValues?.title ?? draft?.title ?? '',
+    draft?.title ?? initialValues?.title ?? '',
   )
   const [category, setCategory] = useState<SportCategoryId>(
-    initialValues?.category ?? draft?.category ?? 'musculation',
+    draft?.category ?? initialValues?.category ?? 'musculation',
   )
   const [date, setDate] = useState(
-    initialValues?.date ?? draft?.date ?? today,
+    draft?.date ?? initialValues?.date ?? today,
   )
   const [duration, setDuration] = useState(
-    initialValues?.duration
-      ? formatDecimal(initialValues.duration)
-      : draft?.duration ?? '',
+    draft
+      ? draft.duration
+      : initialValues?.duration
+        ? formatDecimal(initialValues.duration)
+        : '',
   )
   const [intensity, setIntensity] = useState<WorkoutIntensity>(
-    initialValues?.intensity ?? draft?.intensity ?? 'Moyenne',
+    draft?.intensity ?? initialValues?.intensity ?? 'Moyenne',
   )
   const [feeling, setFeeling] = useState<WorkoutFeeling>(
-    initialValues?.feeling ?? draft?.feeling ?? 'Bon',
+    draft?.feeling ?? initialValues?.feeling ?? 'Bon',
   )
   const [trend, setTrend] = useState<WorkoutTrend>(
-    initialValues?.trend ?? draft?.trend ?? 'first',
+    draft?.trend ?? initialValues?.trend ?? 'first',
   )
   const [notes, setNotes] = useState(
-    initialValues?.notes ?? draft?.notes ?? '',
+    draft?.notes ?? initialValues?.notes ?? '',
   )
   const [improvementIdea, setImprovementIdea] = useState(
-    initialValues?.improvementIdea ?? draft?.improvementIdea ?? '',
+    draft?.improvementIdea ?? initialValues?.improvementIdea ?? '',
   )
   const [details, setDetails] = useState<WorkoutDetails>(
     () => draft?.details ?? getInitialDetails(initialValues),
@@ -108,6 +130,7 @@ export default function WorkoutForm({
       notes,
       improvementIdea,
       details,
+      origin: draftOrigin,
     }
 
     if (draftHasContent(current)) {
@@ -125,21 +148,25 @@ export default function WorkoutForm({
     notes,
     improvementIdea,
     details,
+    draftOrigin,
   ])
 
   const handleDiscardDraft = () => {
+    // Repart de l'état initial : vierge, ou le modèle / la séance prévue.
     clearWorkoutDraft()
     setShowDraftNotice(false)
-    setTitle('')
-    setCategory('musculation')
-    setDate(today)
-    setDuration('')
-    setIntensity('Moyenne')
-    setFeeling('Bon')
-    setTrend('first')
-    setNotes('')
-    setImprovementIdea('')
-    setDetails({})
+    setTitle(initialValues?.title ?? '')
+    setCategory(initialValues?.category ?? 'musculation')
+    setDate(initialValues?.date ?? today)
+    setDuration(
+      initialValues?.duration ? formatDecimal(initialValues.duration) : '',
+    )
+    setIntensity(initialValues?.intensity ?? 'Moyenne')
+    setFeeling(initialValues?.feeling ?? 'Bon')
+    setTrend(initialValues?.trend ?? 'first')
+    setNotes(initialValues?.notes ?? '')
+    setImprovementIdea(initialValues?.improvementIdea ?? '')
+    setDetails(getInitialDetails(initialValues))
   }
 
   const updateDetail = <Key extends keyof WorkoutDetails>(
@@ -165,11 +192,18 @@ export default function WorkoutForm({
     const cleanedDuration = parseDuration(duration)
 
     if (!cleanedTitle) {
-      void showAlert({ message: 'Donne un nom à ta séance.' })
+      void showAlert({
+        message: isTemplate
+          ? 'Donne un nom à ton modèle.'
+          : 'Donne un nom à ta séance.',
+      })
       return
     }
 
-    if (cleanedDuration === undefined || cleanedDuration <= 0) {
+    // Pour un modèle, la durée prévue est facultative.
+    if (isTemplate && duration.trim() === '') {
+      // rien à vérifier
+    } else if (cleanedDuration === undefined || cleanedDuration <= 0) {
       void showAlert({
         message:
           'Ajoute une durée valide — par exemple 45, 27:58 ou 27,5 minutes.',
@@ -181,7 +215,7 @@ export default function WorkoutForm({
       title: cleanedTitle,
       category,
       date,
-      duration: cleanedDuration,
+      duration: cleanedDuration ?? 0,
       intensity,
       feeling,
       notes: notes.trim(),
@@ -217,13 +251,17 @@ export default function WorkoutForm({
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">
-            Nom de la séance
+            {isTemplate ? 'Nom du modèle' : 'Nom de la séance'}
           </span>
 
           <input
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            placeholder="Ex : Séance PUSH, footing, sortie vélo..."
+            placeholder={
+              isTemplate
+                ? 'Ex : PUSH, Jambes, Footing du dimanche...'
+                : 'Ex : Séance PUSH, footing, sortie vélo...'
+            }
             className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
           />
         </label>
@@ -246,20 +284,27 @@ export default function WorkoutForm({
           </select>
         </label>
 
-        <label className="block space-y-2">
+        <div
+          className={`grid gap-3 md:col-span-2 md:gap-5 ${
+            isTemplate ? 'grid-cols-1' : 'grid-cols-2'
+          }`}
+        >
+        {isTemplate ? null : (
+        <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">Date</span>
 
           <input
             type="date"
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+            className="w-full min-w-0 rounded-2xl border-2 border-slate-900 bg-white px-3 py-3 text-slate-900 outline-none transition focus:shadow-md"
           />
         </label>
+        )}
 
-        <label className="block space-y-2">
+        <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">
-            Durée en minutes
+            {isTemplate ? 'Durée prévue (min, facultatif)' : 'Durée (min)'}
           </span>
 
           <input
@@ -269,12 +314,15 @@ export default function WorkoutForm({
             onChange={(event) =>
               setDuration(sanitizeDurationInput(event.target.value))
             }
-            placeholder="Ex : 45, 27:58 ou 27,5"
-            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+            placeholder="Ex : 45"
+            className="w-full min-w-0 rounded-2xl border-2 border-slate-900 bg-white px-3 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
           />
         </label>
+        </div>
 
-        <label className="block space-y-2">
+        {isTemplate ? null : (
+        <div className="grid grid-cols-2 gap-3 md:col-span-2 md:gap-5">
+        <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">Intensité</span>
 
           <select
@@ -292,7 +340,7 @@ export default function WorkoutForm({
           </select>
         </label>
 
-        <label className="block space-y-2">
+        <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">Ressenti</span>
 
           <select
@@ -309,6 +357,8 @@ export default function WorkoutForm({
             ))}
           </select>
         </label>
+        </div>
+        )}
       </div>
 
       <SportSpecificFields
@@ -318,6 +368,7 @@ export default function WorkoutForm({
         onChange={updateDetail}
       />
 
+      {isTemplate ? null : (
       <label className="block space-y-2">
         <span className="text-sm font-bold text-slate-800">
           Progression ressentie
@@ -335,21 +386,27 @@ export default function WorkoutForm({
           ))}
         </select>
       </label>
+      )}
 
       <label className="block space-y-2">
         <span className="text-sm font-bold text-slate-800">
-          Notes sur la séance
+          {isTemplate ? 'Consignes (facultatif)' : 'Notes sur la séance'}
         </span>
 
         <textarea
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
-          rows={4}
-          placeholder="Ex : Bonne séance, mais j’ai manqué d’énergie sur la fin."
+          rows={3}
+          placeholder={
+            isTemplate
+              ? 'Ex : échauffement 10 min, tempo lent sur la descente.'
+              : 'Ex : Bonne séance, mais j’ai manqué d’énergie sur la fin.'
+          }
           className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
         />
       </label>
 
+      {isTemplate ? null : (
       <label className="block space-y-2">
         <span className="text-sm font-bold text-slate-800">
           Idée d’amélioration pour la prochaine fois
@@ -363,6 +420,7 @@ export default function WorkoutForm({
           className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
         />
       </label>
+      )}
 
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button

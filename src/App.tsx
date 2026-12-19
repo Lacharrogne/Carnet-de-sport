@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react'
 import {
@@ -130,6 +131,8 @@ function AppShell() {
   }, [location.pathname, location.search])
 
   const [user, setUser] = useState<User | null>(null)
+  // Compte actuellement chargé (undefined tant que la session n'est pas lue).
+  const currentUserIdRef = useRef<string | null | undefined>(undefined)
   const [isAuthLoading, setIsAuthLoading] = useState(true)
   const [hasLoadedRemoteData, setHasLoadedRemoteData] = useState(false)
   const [syncError, setSyncError] = useState('')
@@ -163,6 +166,7 @@ function AppShell() {
   const handleSignOut = async () => {
     await signOut()
 
+    currentUserIdRef.current = null
     setUser(null)
     resetDemoData()
     navigate('/auth')
@@ -185,6 +189,7 @@ function AppShell() {
 
         const currentUser = session?.user ?? null
 
+        currentUserIdRef.current = currentUser?.id ?? null
         setUser(currentUser)
 
         if (!currentUser) {
@@ -215,11 +220,21 @@ function AppShell() {
       }
 
       const nextUser = session?.user ?? null
+      setIsAuthLoading(false)
 
+      // Supabase émet un événement à chaque retour au premier plan (jeton
+      // rafraîchi, « SIGNED_IN » répété). Ce n'est pas un changement de
+      // compte : on garde le même utilisateur et les données déjà chargées,
+      // sinon l'écran de chargement démonte la page en cours (un formulaire
+      // de séance repartait en haut après un passage dans une autre appli).
+      if ((currentUserIdRef.current ?? null) === (nextUser?.id ?? null)) {
+        return
+      }
+
+      currentUserIdRef.current = nextUser?.id ?? null
       setUser(nextUser)
       setHasLoadedRemoteData(false)
       setSyncError('')
-      setIsAuthLoading(false)
 
       if (!nextUser) {
         resetDemoData()
@@ -232,12 +247,14 @@ function AppShell() {
     }
   }, [resetDemoData])
 
+  const userId = user?.id ?? null
+
   useEffect(() => {
-    if (!user) {
+    if (!userId) {
       return
     }
 
-    const userId = user.id
+    const currentUserId = userId
     let isMounted = true
 
     async function loadUserData() {
@@ -261,14 +278,14 @@ function AppShell() {
             remoteBodyWeightEntries,
             remoteTemplates,
           ] = await Promise.all([
-            getRemoteWorkouts(userId),
-            getRemotePlannedWorkouts(userId),
-            getRemoteWeeklyGoal(userId),
-            getRemoteHealthProfile(userId),
+            getRemoteWorkouts(currentUserId),
+            getRemotePlannedWorkouts(currentUserId),
+            getRemoteWeeklyGoal(currentUserId),
+            getRemoteHealthProfile(currentUserId),
             // Tolérant : si la table n'existe pas encore (migration non lancée),
             // on démarre avec un historique vide plutôt que de bloquer l'app.
-            getRemoteBodyWeightEntries(userId).catch(() => []),
-            getRemoteWorkoutTemplates(userId).catch(() => []),
+            getRemoteBodyWeightEntries(currentUserId).catch(() => []),
+            getRemoteWorkoutTemplates(currentUserId).catch(() => []),
           ])
 
           if (!isMounted) {
@@ -312,7 +329,7 @@ function AppShell() {
     return () => {
       isMounted = false
     }
-  }, [user, syncRetryKey])
+  }, [userId, syncRetryKey])
 
   useEffect(() => {
     if (!user || !hasLoadedRemoteData) {
@@ -968,6 +985,7 @@ function AppShell() {
               element={
                 <PlanningPage
                   plannedWorkouts={plannedWorkouts}
+                  templates={templates}
                   onAddPlannedWorkout={(plannedWorkout) => {
                     void handleAddPlannedWorkout(plannedWorkout)
                   }}

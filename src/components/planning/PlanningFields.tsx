@@ -1,4 +1,3 @@
-import { type KeyboardEvent } from 'react'
 import { sanitizeDecimalInput } from '../../lib/numberInput'
 import { type TextFieldProps } from './planningHelpers'
 
@@ -55,40 +54,6 @@ export function TextAreaField({
         rows={4}
         placeholder={placeholder}
         className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
-      />
-    </label>
-  )
-}
-
-export function ExerciseTextField({
-  label,
-  value,
-  placeholder,
-  inputRef,
-  onChange,
-  onKeyDown,
-  list,
-}: {
-  label: string
-  value: string
-  placeholder: string
-  inputRef: (node: HTMLInputElement | null) => void
-  onChange: (value: string) => void
-  onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void
-  list?: string
-}) {
-  return (
-    <label className="block space-y-2">
-      <span className="text-sm font-bold text-slate-800">{label}</span>
-
-      <input
-        ref={inputRef}
-        value={value}
-        list={list}
-        onChange={(event) => onChange(event.target.value)}
-        onKeyDown={onKeyDown}
-        placeholder={placeholder}
-        className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
       />
     </label>
   )

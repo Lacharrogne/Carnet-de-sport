@@ -147,6 +147,12 @@ export type WorkoutDraft = {
   notes: string
   improvementIdea: string
   details: WorkoutDetails
+  /**
+   * D'où part la saisie (« titre|catégorie » du modèle ou de la séance
+   * prévue, vide pour une séance vierge). Un brouillon n'est repris que si
+   * l'on repart de la même origine.
+   */
+  origin?: string
 }
 
 export function loadWorkoutDraft(): WorkoutDraft | null {
@@ -198,7 +204,8 @@ export type SportSpecificFieldsProps = {
 export type StrengthExercisesEditorProps = {
   exercises: StrengthExercise[]
   onChange: (exercises: StrengthExercise[]) => void
-  workouts: Workout[]
+  /** Historique, pour afficher « Dernière fois » (absent dans le planning). */
+  workouts?: Workout[]
 }
 
 export type StrengthExerciseField = keyof Omit<StrengthExercise, 'id'>
@@ -220,6 +227,9 @@ export type ExerciseTextFieldProps = {
   onChange: (value: string) => void
   onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void
   list?: string
+  inputMode?: 'text' | 'numeric' | 'decimal'
+  /** Version resserrée (petite étiquette, champ plus bas) pour les listes. */
+  compact?: boolean
 }
 
 export type TextFieldProps = {
