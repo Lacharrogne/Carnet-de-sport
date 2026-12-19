@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import type { Workout } from '../types/workout'
+import type { WorkoutTemplate } from '../types/workoutTemplate'
 import {
+  buildRestartChoices,
   buildWorkoutValues,
   createExercise,
   findLastPerformance,
@@ -88,5 +90,42 @@ describe('findLastPerformance', () => {
     ] as unknown as Workout[]
     expect(findLastPerformance(workouts, 'Développé Couché')?.exercise.weight).toBe('70')
     expect(findLastPerformance(workouts, 'Squat')).toBeNull()
+  })
+})
+
+describe('buildRestartChoices', () => {
+  const exo = (name: string) => ({ id: name, name, sets: '3', reps: '8', weight: '50', rest: '', notes: '' })
+  const workout = (id: string, title: string, date: string) =>
+    ({
+      id,
+      title,
+      category: 'musculation',
+      date,
+      duration: 60,
+      intensity: 'Moyenne',
+      feeling: 'Bon',
+      notes: '',
+      improvementIdea: '',
+      trend: 'first',
+      details: { strengthExercises: [exo('Squat')] },
+    }) as unknown as Workout
+  const template = (id: string, name: string) =>
+    ({
+      id,
+      name,
+      category: 'musculation',
+      payload: { title: name, details: { strengthExercises: [exo('Squat')] } },
+    }) as unknown as WorkoutTemplate
+
+  it('fusionne séances et modèles du même nom, la dernière séance en priorité', () => {
+    const choices = buildRestartChoices(
+      [workout('1', 'Legs', '2026-12-10'), workout('2', 'Legs', '2026-12-18'), workout('3', 'Push', '2026-12-15')],
+      [template('a', 'legs'), template('b', 'Pull')],
+    )
+    expect(choices.map((choice) => [choice.title, choice.lastDate])).toEqual([
+      ['Legs', '2026-12-18'],
+      ['Push', '2026-12-15'],
+      ['Pull', undefined],
+    ])
   })
 })

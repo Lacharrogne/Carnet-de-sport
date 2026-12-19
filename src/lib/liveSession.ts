@@ -1,4 +1,5 @@
 import type { StrengthExercise, Workout, WorkoutFormValues } from '../types/workout'
+import type { WorkoutTemplate } from '../types/workoutTemplate'
 
 /**
  * Séance de musculation « en direct » : on coche chaque série, le minuteur de
@@ -205,4 +206,57 @@ export function saveLiveSession(session: LiveSession | null) {
   } catch {
     /* stockage indisponible : la séance reste en mémoire */
   }
+}
+
+/** Une séance de départ proposée : la dernière fois qu'on l'a faite, ou un modèle. */
+export type RestartChoice = {
+  key: string
+  title: string
+  exercises: StrengthExercise[]
+  /** Date de la dernière séance de ce nom ; absente pour un modèle jamais fait. */
+  lastDate?: string
+}
+
+const hasNamedExercise = (exercises: StrengthExercise[] | undefined) =>
+  (exercises ?? []).some((exercise) => exercise.name.trim())
+
+/**
+ * Liste unique des séances de départ, sans doublon par nom : si on a déjà fait
+ * « Legs », on repart de la dernière séance (vraies charges) plutôt que du
+ * modèle du même nom. Les séances faites d'abord (plus récentes en tête), puis
+ * les modèles encore jamais faits.
+ */
+export function buildRestartChoices(
+  workouts: Workout[],
+  templates: WorkoutTemplate[],
+  limit = 8,
+): RestartChoice[] {
+  const seen = new Set<string>()
+  const choices: RestartChoice[] = []
+
+  const past = [...workouts]
+    .filter((workout) => hasNamedExercise(workout.details?.strengthExercises))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+
+  for (const workout of past) {
+    const key = normalizeName(workout.title)
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    choices.push({
+      key: `w-${workout.id}`,
+      title: workout.title.trim(),
+      exercises: workout.details?.strengthExercises ?? [],
+      lastDate: workout.date,
+    })
+  }
+
+  for (const template of templates) {
+    const exercises = template.payload.details?.strengthExercises
+    const key = normalizeName(template.name)
+    if (!key || seen.has(key) || !hasNamedExercise(exercises)) continue
+    seen.add(key)
+    choices.push({ key: `t-${template.id}`, title: template.name.trim(), exercises: exercises ?? [] })
+  }
+
+  return choices.slice(0, limit)
 }
