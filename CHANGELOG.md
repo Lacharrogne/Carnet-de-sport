@@ -12,6 +12,17 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-19
 
+### Séance en direct : une seule liste de départ, sans doublons (#62)
+
+- **Ce qui change** :
+  - Le choix « Repars d'une séance connue » n'affiche plus deux fois la même séance (« Legs » faite le 18 déc. + modèle « Legs »). Il propose une seule entrée par nom.
+  - Les choix s'affichent en petites tuiles sur deux colonnes, placées en haut, avant la séance libre.
+- **Pourquoi** : sur téléphone, la liste empilait les dernières séances puis les modèles du même nom, en grosses cartes. C'était long et confus.
+- **À savoir** :
+  - Quand une séance du même nom a déjà été faite, on repart d'elle (vraies charges) plutôt que du modèle.
+  - Les modèles jamais faits viennent ensuite, avec 8 choix au maximum.
+  - Logique pure dans `buildRestartChoices` (`src/lib/liveSession.ts`), testée.
+
 ### Saisie de séance sur téléphone, modèles dans le planning, modèles allégés (#61)
 
 - **Ce qui change** :

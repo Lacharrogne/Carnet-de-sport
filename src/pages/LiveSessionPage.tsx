@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 
 import { useDialogs } from '../context/dialogContext'
 import {
+  buildRestartChoices,
   buildWorkoutValues,
   countDoneSets,
   createExercise,
@@ -125,23 +126,8 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
     }
   }, [isActive])
 
-  const pastSessions = useMemo(() => {
-    const seen = new Set<string>()
-    return [...workouts]
-      .filter((workout) => (workout.details?.strengthExercises ?? []).some((exercise) => exercise.name.trim()))
-      .sort((a, b) => (a.date < b.date ? 1 : -1))
-      .filter((workout) => {
-        const key = workout.title.trim().toLowerCase()
-        if (seen.has(key)) return false
-        seen.add(key)
-        return true
-      })
-      .slice(0, 5)
-  }, [workouts])
-
-  const strengthTemplates = templates.filter((template) =>
-    (template.payload.details?.strengthExercises ?? []).some((exercise) => exercise.name.trim()),
-  )
+  // Une seule liste, sans doublon : dernière séance de ce nom, sinon le modèle.
+  const restartChoices = useMemo(() => buildRestartChoices(workouts, templates), [workouts, templates])
 
   const updateExercise = (id: string, update: (exercise: LiveExercise) => LiveExercise) => {
     setSession((previous) =>
@@ -208,18 +194,44 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
   if (!session) {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
-        <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+        <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Séance en direct</p>
-          <h1 className="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
+          <h1 className="mt-2 text-2xl font-black leading-tight text-slate-900 sm:text-4xl">
             Coche tes séries, le carnet compte le repos.
           </h1>
-          <p className="mt-3 text-base leading-7 text-slate-700">
-            Chaque série cochée lance le minuteur de repos. Tu vois ce que tu as soulevé la dernière fois, et la
-            séance s’enregistre toute seule à la fin.
+          <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
+            Chaque série cochée lance le minuteur de repos, et la séance s’enregistre à la fin.
           </p>
 
+          {restartChoices.length > 0 && (
+            <div className="mt-5">
+              <h2 className="text-lg font-black text-slate-900 sm:text-xl">Repars d’une séance connue</h2>
+              <p className="mt-1 text-sm text-slate-600">Tes dernières charges sont reprises.</p>
+              <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
+                {restartChoices.map((choice) => (
+                  <li key={choice.key} className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setSession(sessionFromStrengthExercises(choice.title, choice.exercises))}
+                      className="w-full rounded-2xl bg-white px-3 py-2.5 text-left ring-1 ring-slate-900 transition hover:bg-azur-50"
+                    >
+                      <p className="truncate font-black text-slate-900">{choice.title}</p>
+                      <p className="truncate text-xs text-slate-600">
+                        {choice.exercises.filter((exercise) => exercise.name.trim()).length} exos ·{' '}
+                        {choice.lastDate ? formatShortDate(choice.lastDate) : 'modèle'}
+                      </p>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <h2 className={`${restartChoices.length > 0 ? 'mt-6' : 'mt-5'} text-lg font-black text-slate-900 sm:text-xl`}>
+            {restartChoices.length > 0 ? 'Ou démarre une séance libre' : 'Démarre une séance'}
+          </h2>
           <form
-            className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"
+            className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"
             onSubmit={(event) => {
               event.preventDefault()
               setSession({ title: freeTitle.trim() || 'Séance de musculation', startedAt: Date.now(), exercises: [createExercise()] })
@@ -233,44 +245,10 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
             />
             <button type="submit" className="rounded-full bg-azur-400 px-6 py-3.5 font-black text-white transition hover:bg-azur-400">
-              Démarrer une séance libre
+              Démarrer
             </button>
           </form>
         </section>
-
-        {(pastSessions.length > 0 || strengthTemplates.length > 0) && (
-          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-black text-slate-900">Ou repars d’une séance connue</h2>
-            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {pastSessions.map((workout) => (
-                <li key={workout.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSession(sessionFromStrengthExercises(workout.title, workout.details?.strengthExercises ?? []))}
-                    className="w-full rounded-2xl bg-white p-4 text-left ring-1 ring-slate-900 transition hover:ring-azur-400/50"
-                  >
-                    <p className="font-black text-slate-900">{workout.title}</p>
-                    <p className="mt-1 text-sm text-slate-600">
-                      {(workout.details?.strengthExercises ?? []).length} exercices · {formatShortDate(workout.date)}
-                    </p>
-                  </button>
-                </li>
-              ))}
-              {strengthTemplates.map((template) => (
-                <li key={template.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSession(sessionFromStrengthExercises(template.name, template.payload.details?.strengthExercises ?? []))}
-                    className="w-full rounded-2xl bg-white p-4 text-left ring-1 ring-slate-900 transition hover:ring-azur-400/50"
-                  >
-                    <p className="font-black text-slate-900">{template.name}</p>
-                    <p className="mt-1 text-sm text-slate-600">Modèle · {(template.payload.details?.strengthExercises ?? []).length} exercices</p>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </main>
     )
   }
