@@ -122,7 +122,7 @@ export default function AppNavigation({
               </p>
 
               <p className="hidden truncate text-xs font-bold uppercase tracking-[0.2em] text-azur-700 sm:block">
-                Suivi sportif & motivation
+                Séances et progrès
               </p>
             </div>
           </Link>

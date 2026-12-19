@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-19
 
+### Barre de navigation et objectif hebdo : textes plus directs (#65)
+
+- **Ce qui change** : le sous-titre du logo devient « Séances et progrès » (au lieu de « Suivi sportif & motivation ») et la carte d'objectif hebdomadaire dit « Continue sur ta lancée. » (au lieu de « Garde ta dynamique active. »).
+- **Pourquoi** : ces deux phrases sont apparues sur la capture d'écran de la vitrine en la refaisant ; elles sonnaient comme un texte généré.
+- **À savoir** : ces textes sont ceux de la capture « sport » de la vitrine (vitrine-carnet#42).
+
 ### Textes réécrits pour ne plus faire « généré par IA » (#64)
 
 - **Ce qui change** : les textes sont plus concrets et décrivent ce que fait l'appli. Les tirets longs « — » sont remplacés par une ponctuation normale, et les formules creuses (« en toute sérénité », « sans prise de tête », « en un clic », « la puissance d'un tableur… », « le même soin ») sont retirées. Les halos flous décoratifs restés dans le code sont supprimés. Zones touchées : Pied de page (son slogan vouvoyait), accueil, planning, défis, profil physique, modèles, et l'icône par défaut ✨ remplacée par 🏅.
