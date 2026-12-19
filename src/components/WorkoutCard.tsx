@@ -93,8 +93,6 @@ export default function WorkoutCard({
       ].join(' ')}
       onClick={handleOpen}
     >
-      <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-azur-400/10 opacity-0 blur-3xl transition group-hover:opacity-100" />
-
       <div className="relative flex h-full flex-col">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -157,7 +155,7 @@ export default function WorkoutCard({
             ) : null}
 
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
-              {category?.emoji ?? '✨'}
+              {category?.emoji ?? '🏅'}
             </div>
           </div>
         </div>

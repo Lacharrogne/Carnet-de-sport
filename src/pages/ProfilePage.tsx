@@ -194,9 +194,6 @@ function ProfileForm({
         </button>
 
         <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-6 shadow-2xl sm:p-8">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-          <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
-
           <div className="relative grid grid-cols-1 gap-6 md:grid-cols-[1fr_300px] md:items-center">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">

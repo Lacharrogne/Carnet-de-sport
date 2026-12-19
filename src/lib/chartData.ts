@@ -170,7 +170,7 @@ export function buildSportMix(workouts: Workout[], categories: readonly Category
     return {
       id,
       label: info?.label ?? 'Autre',
-      emoji: info?.emoji ?? '✨',
+      emoji: info?.emoji ?? '🏅',
       minutes: item.minutes,
       count: item.count,
       share: item.minutes / grandTotal,

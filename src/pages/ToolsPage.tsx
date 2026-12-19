@@ -21,7 +21,7 @@ const TOOLS: ToolCard[] = [
     to: '/templates',
     label: 'Modèles',
     description:
-      'Des séances toutes prêtes (PUSH, PULL, footing…) à démarrer en un clic.',
+      'Tes séances types (PUSH, PULL, footing…), prêtes à démarrer ou à planifier.',
     icon: '📋',
   },
   {
@@ -64,8 +64,6 @@ export default function ToolsPage({ onBack }: ToolsPageProps) {
 
         {/* Hero */}
         <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-
           <div className="relative max-w-2xl">
             <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
               Outils du carnet

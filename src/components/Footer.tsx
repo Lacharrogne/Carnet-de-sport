@@ -40,9 +40,9 @@ const FOOTER_SECTIONS: { title: string; links: FooterLink[] }[] = [
 ]
 
 const TRUST_SIGNALS: { icon: string; label: string }[] = [
-  { icon: '❤️', label: 'Fait avec soin' },
-  { icon: '🛡️', label: 'Sans publicité' },
-  { icon: '✨', label: '14 jours d’essai gratuit' },
+  { icon: '🔒', label: 'Données privées, sans publicité' },
+  { icon: '⏱️', label: 'Minuteur de repos intégré' },
+  { icon: '🗓️', label: '14 jours d’essai gratuit' },
 ]
 
 export default function Footer() {
@@ -68,15 +68,14 @@ export default function Footer() {
             <div>
               <p className="font-black text-slate-900">Carnet de sport</p>
               <p className="text-sm font-semibold text-azur-700">
-                Votre énergie, en mouvement
+                Séances, records et progrès
               </p>
             </div>
           </div>
 
           <p className="mt-5 max-w-sm text-sm leading-6 text-slate-600">
-            Séances, planning, progression et défis réunis dans un carnet
-            sportif simple et motivant. Chaque effort compte, on le garde au
-            clair.
+            Note tes séances, retrouve tes charges de la dernière fois et
+            regarde tes records monter, semaine après semaine.
           </p>
 
           <ul className="mt-6 space-y-2">
@@ -134,7 +133,7 @@ export default function Footer() {
 
       <div className="border-t border-slate-900">
         <p className="mx-auto max-w-6xl px-6 py-4 text-sm text-slate-500">
-          © 2026 — Carnet de sport
+          © 2026 Carnet de sport
         </p>
       </div>
     </footer>

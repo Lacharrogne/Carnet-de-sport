@@ -135,9 +135,6 @@ const mobilityWorkouts = workouts.filter((workout) => {
         </Button>
 
         <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8 lg:p-10">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
-
           <div className="relative grid grid-cols-1 gap-8 xl:grid-cols-[1.1fr_0.9fr] xl:items-center">
             <div>
               <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
@@ -186,7 +183,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
               </div>
 
               <p className="mt-5 text-sm leading-6 text-slate-700">
-                Le but est de transformer tes données en repères motivants, pas en pression.
+                Ces chiffres sont des repères pour suivre ton évolution. Un jour plus lourd n’a rien de grave.
               </p>
             </div>
           </div>
@@ -451,7 +448,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <InfoCard
                   title="IMC indicatif"
-                  value={`${bmi.toLocaleString('fr-FR')} — ${bmiLabel}`}
+                  value={`${bmi.toLocaleString('fr-FR')} · ${bmiLabel}`}
                   description="Un repère général, à interpréter avec prudence."
                 />
 

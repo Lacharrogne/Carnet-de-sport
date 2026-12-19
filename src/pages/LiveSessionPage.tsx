@@ -77,7 +77,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
   const [freeTitle, setFreeTitle] = useState('')
 
   useEffect(() => {
-    document.title = 'Séance en direct — Carnet de sport'
+    document.title = 'Séance en direct · Carnet de sport'
   }, [])
 
   // Sauvegarde continue : la séance survit à un rechargement ou à un appel.

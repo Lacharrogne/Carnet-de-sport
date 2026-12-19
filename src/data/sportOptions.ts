@@ -57,6 +57,6 @@ export const SPORT_CATEGORIES = [
   {
     id: 'autre',
     label: 'Autre activité',
-    emoji: '✨',
+    emoji: '🏅',
   },
 ] as const

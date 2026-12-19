@@ -209,13 +209,12 @@ function DashboardHero({
           </p>
 
           <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Ton suivi sportif, simple et motivant.
+            Tes séances, ton objectif de la semaine.
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm font-semibold leading-7 text-white sm:text-base">
-            Ajoute tes séances, suis ton objectif de la semaine et prépare ton
-            prochain entraînement sans transformer ton dashboard en tableau de
-            bord compliqué.
+            Ajoute une séance, regarde où tu en es par rapport à ton objectif
+            et prépare la prochaine.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">

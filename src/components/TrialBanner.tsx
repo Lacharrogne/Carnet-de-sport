@@ -29,7 +29,7 @@ export default function TrialBanner({ status, daysLeft }: TrialBannerProps) {
     ? 'Ton essai gratuit est terminé. Abonne-toi pour continuer à suivre tes séances.'
     : isEnding
       ? `Plus que ${daysLeft} jour${daysLeft > 1 ? 's' : ''} d’essai : abonne-toi pour garder ton carnet.`
-      : `Essai gratuit — il te reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
+      : `Essai gratuit : il te reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
 
   return (
     <div

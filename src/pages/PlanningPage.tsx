@@ -236,8 +236,8 @@ export default function PlanningPage({
               </h1>
 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
-                Planifie tes entraînements à l’avance pour transformer ton sport
-                en routine claire et motivante.
+                Prévois tes séances de la semaine. Le jour venu, tu sais déjà
+                ce que tu fais.
               </p>
             </div>
 
@@ -361,7 +361,7 @@ export default function PlanningPage({
                                 : 'bg-white text-slate-900 hover:bg-azur-50'
                             }`}
                           >
-                            {sport?.emoji ?? '✨'} {template.name}
+                            {sport?.emoji ?? '🏅'} {template.name}
                           </button>
                         )
                       })}
@@ -381,7 +381,7 @@ export default function PlanningPage({
                     >
                       crée des modèles
                     </Link>{' '}
-                    (PUSH, footing…) pour planifier tes séances en un clic.
+                    (PUSH, footing…) pour ne pas retaper tes séances à chaque fois.
                   </p>
                 )
               ) : null}

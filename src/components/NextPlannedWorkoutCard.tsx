@@ -14,8 +14,6 @@ export default function NextPlannedWorkoutCard({
   if (!nextPlannedWorkout) {
     return (
       <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
-        <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-azur-400/10 blur-3xl" />
-
         <div className="relative">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
             Prochaine séance
@@ -53,9 +51,6 @@ export default function NextPlannedWorkoutCard({
           : 'border-azur-400/20 bg-azur-100',
       ].join(' ')}
     >
-      <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-azur-400/10 blur-3xl" />
-      <div className="absolute -bottom-20 -left-20 h-44 w-44 rounded-full bg-sky-400/10 blur-3xl" />
-
       <div className="relative">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
