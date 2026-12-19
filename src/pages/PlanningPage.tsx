@@ -1,8 +1,11 @@
 import { useMemo, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { PlannedWorkout } from '../types/plannedWorkout'
+import type { WorkoutTemplate } from '../types/workoutTemplate'
+import { plannedFormFromTemplate } from '../lib/templateToPlanned'
 import type { SportCategoryId, StrengthExercise } from '../types/workout'
 import { parseDuration, sanitizeDurationInput } from '../lib/numberInput'
 import {
@@ -20,6 +23,8 @@ import { PlannedWorkoutCard } from '../components/planning/PlannedWorkoutCard'
 
 type PlanningPageProps = {
   plannedWorkouts: PlannedWorkout[]
+  /** Modèles de séance, pour pré-remplir une séance prévue en un clic. */
+  templates?: WorkoutTemplate[]
   onAddPlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
   onUpdatePlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
   onDeletePlannedWorkout: (plannedWorkoutId: string) => void | Promise<void>
@@ -28,6 +33,7 @@ type PlanningPageProps = {
 
 export default function PlanningPage({
   plannedWorkouts,
+  templates = [],
   onAddPlannedWorkout,
   onUpdatePlannedWorkout,
   onDeletePlannedWorkout,
@@ -56,6 +62,9 @@ export default function PlanningPage({
     string | null
   >(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [appliedTemplateId, setAppliedTemplateId] = useState<string | null>(
+    null,
+  )
 
   const isEditing = editingPlannedWorkoutId !== null
 
@@ -107,6 +116,25 @@ export default function PlanningPage({
     setObjective('')
     resetDetailsFields()
     setEditingPlannedWorkoutId(null)
+    setAppliedTemplateId(null)
+  }
+
+  // Pré-remplit le formulaire depuis un modèle ; la date choisie est gardée.
+  const applyTemplate = (template: WorkoutTemplate) => {
+    const values = plannedFormFromTemplate(template, createId)
+
+    setAppliedTemplateId(template.id)
+    setTitle(values.title)
+    setCategory(values.category)
+    setDuration(values.duration)
+    setObjective(values.objective)
+    setExercises(values.exercises)
+    setDistance(values.distance)
+    setPace(values.pace)
+    setSwimmingStyle(values.swimmingStyle)
+    setElevation(values.elevation)
+    setBodyZones(values.bodyZones)
+    setStrengthExercises(values.strengthExercises)
   }
 
   const handleCategoryChange = (newCategory: SportCategoryId) => {
@@ -196,8 +224,6 @@ export default function PlanningPage({
     <main className="min-h-screen text-slate-900">
       <section className="mx-auto w-full max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
         <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8 lg:p-10">
-          <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-azur-400/10 blur-3xl" />
-          <div className="absolute -bottom-24 -left-24 h-56 w-56 rounded-full bg-cyan-400/10 blur-3xl" />
 
           <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
             <div>
@@ -256,7 +282,7 @@ export default function PlanningPage({
           </div>
         </header>
 
-        <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-4">
+        <section className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-4">
           <StatCard
             label="Séances prévues"
             value={plannedWorkouts.length.toString()}
@@ -278,7 +304,7 @@ export default function PlanningPage({
         <section className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[0.95fr_1.05fr]">
           <form
             onSubmit={handleSubmit}
-            className={`rounded-[2rem] border p-6 transition ${
+            className={`rounded-[2rem] border p-4 transition sm:p-6 ${
               isEditing
                 ? 'border-sky-400/30 bg-sky-400/10'
                 : 'border-slate-900 bg-white'
@@ -309,6 +335,57 @@ export default function PlanningPage({
             </div>
 
             <div className="mt-6 space-y-5">
+              {!isEditing ? (
+                templates.length > 0 ? (
+                  <div>
+                    <p className="text-sm font-bold text-slate-800">
+                      Partir d’un modèle
+                    </p>
+
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {templates.map((template) => {
+                        const sport = SPORT_CATEGORIES.find(
+                          (item) => item.id === template.category,
+                        )
+                        const isApplied = appliedTemplateId === template.id
+
+                        return (
+                          <button
+                            key={template.id}
+                            type="button"
+                            onClick={() => applyTemplate(template)}
+                            aria-pressed={isApplied}
+                            className={`max-w-full truncate rounded-full border-2 border-slate-900 px-4 py-2 text-sm font-black transition ${
+                              isApplied
+                                ? 'bg-azur-500 text-white'
+                                : 'bg-white text-slate-900 hover:bg-azur-50'
+                            }`}
+                          >
+                            {sport?.emoji ?? '✨'} {template.name}
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    <p className="mt-2 text-xs leading-5 text-slate-500">
+                      Le nom, le sport, la durée et les exercices sont
+                      pré-remplis. Il ne reste qu’à choisir la date.
+                    </p>
+                  </div>
+                ) : (
+                  <p className="rounded-2xl bg-azur-50 px-4 py-3 text-sm leading-6 text-slate-700">
+                    Astuce :{' '}
+                    <Link
+                      to="/templates"
+                      className="font-black text-azur-700 underline"
+                    >
+                      crée des modèles
+                    </Link>{' '}
+                    (PUSH, footing…) pour planifier tes séances en un clic.
+                  </p>
+                )
+              ) : null}
+
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-slate-800">
                   Nom de la séance
@@ -459,9 +536,9 @@ export default function PlanningPage({
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-6">
+    <div className="rounded-3xl border border-slate-900 bg-white p-4 sm:p-6">
       <p className="text-sm font-semibold text-slate-600">{label}</p>
-      <p className="mt-3 text-3xl font-black text-slate-900">{value}</p>
+      <p className="mt-2 text-2xl font-black text-slate-900 sm:mt-3 sm:text-3xl">{value}</p>
     </div>
   )
 }

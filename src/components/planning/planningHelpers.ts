@@ -6,35 +6,12 @@ import type {
 } from '../../types/workout'
 import { getSportDetailMode } from '../../utils/sportDetails'
 
-export type StrengthExerciseField = keyof Omit<StrengthExercise, 'id'>
-
-export const strengthExerciseFieldOrder: StrengthExerciseField[] = [
-  'name',
-  'sets',
-  'reps',
-  'weight',
-  'rest',
-  'notes',
-]
-
 export function createId() {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
     return crypto.randomUUID()
   }
 
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
-
-export function createEmptyStrengthExercise(): StrengthExercise {
-  return {
-    id: createId(),
-    name: '',
-    sets: '',
-    reps: '',
-    weight: '',
-    rest: '',
-    notes: '',
-  }
 }
 
 export type TextFieldProps = {

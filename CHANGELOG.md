@@ -10,6 +10,24 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-19
+
+### Saisie de séance sur téléphone, modèles dans le planning, modèles allégés (#61)
+
+- **Ce qui change** :
+  - Revenir dans l'appli après être allé consulter une note ne recharge plus le formulaire : on reste où on était, sans remonter en haut.
+  - La liste d'exercices est compacte : un seul exercice déplié à la fois, les autres tiennent sur une ligne (« 4 × 8 · 70 kg · repos 2 min »). Séries, reps et charge sont côte à côte. Le planning utilise le même éditeur.
+  - Formulaire de séance plus court sur mobile : date et durée côte à côte, intensité et ressenti aussi.
+  - Le planning propose « Partir d'un modèle » : un clic pré-remplit le nom, le sport, la durée, les consignes et les exercices, et il ne reste qu'à choisir la date.
+  - Créer un modèle ne demande plus que le nom, le sport, une durée prévue facultative, les exercices et des consignes facultatives. Plus de date, d'intensité, de ressenti, de progression ni d'idée d'amélioration.
+  - Une séance démarrée depuis un modèle ou depuis le planning garde aussi son brouillon.
+- **Pourquoi** : retours d'utilisation sur téléphone. La saisie était laborieuse, la liste longue, et l'appli revenait en haut à chaque aller-retour vers une note. Les modèles étaient inutilisables pour planifier, et leur création demandait des informations qui n'ont pas de sens avant d'avoir fait la séance.
+- **À savoir** :
+  - Le retour en haut venait des événements d'authentification que Supabase envoie au retour au premier plan (rafraîchissement du jeton). Ils remplaçaient l'utilisateur, ce qui réaffichait l'écran de chargement et rechargeait toutes les données. `App.tsx` ignore désormais ces événements quand l'utilisateur n'a pas changé (`currentUserIdRef`), et le chargement dépend de `user.id`, pas de l'objet.
+  - Un brouillon n'est repris que pour la même origine (`origin` = « titre|catégorie » du modèle ou de la séance prévue).
+  - Un modèle sans durée est enregistré avec `duration: 0` (champ JSON existant, aucune migration) ; la carte du modèle masque alors la durée.
+  - Logique pure testée : `src/lib/exerciseSummary.ts` et `src/lib/templateToPlanned.ts`.
+
 ## 2026-12-18
 
 ### Rechargement automatique après une mise en ligne (#60)

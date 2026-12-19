@@ -45,8 +45,6 @@ export default function TemplatesPage({
         </Button>
 
         <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
@@ -58,10 +56,10 @@ export default function TemplatesPage({
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-                Crée des modèles réutilisables (PUSH, PULL, footing…) et démarre
-                une séance en un clic, déjà pré-remplie. Tu peux aussi
-                enregistrer n’importe quelle séance comme modèle depuis son
-                détail.
+                Crée des modèles réutilisables (PUSH, PULL, footing…), puis
+                démarre une séance ou planifie-la en un clic, déjà pré-remplie.
+                Tu peux aussi enregistrer n’importe quelle séance comme modèle
+                depuis son détail.
               </p>
             </div>
 
@@ -78,7 +76,7 @@ export default function TemplatesPage({
         </header>
 
         {isCreating ? (
-          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+          <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-4 shadow-2xl sm:p-8">
             <div className="mb-6">
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
                 Nouveau modèle
@@ -89,12 +87,13 @@ export default function TemplatesPage({
               </h2>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                Le titre servira de nom au modèle. La date n’a pas d’importance :
-                elle sera fixée au jour où tu démarreras la séance.
+                Juste le nom, le sport et tes exercices. La date, l’effort et
+                le ressenti se notent le jour où tu fais la séance.
               </p>
             </div>
 
             <WorkoutForm
+              mode="template"
               submitLabel="Enregistrer le modèle"
               onSubmit={handleSubmit}
               onCancel={() => setIsCreating(false)}
@@ -159,8 +158,9 @@ function TemplateCard({
   const exercises = payload.details?.strengthExercises ?? []
 
   const meta: string[] = []
-  meta.push(`${payload.duration} min`)
-  meta.push(`Intensité ${payload.intensity}`)
+  if (payload.duration > 0) {
+    meta.push(`${frenchDecimals(payload.duration)} min`)
+  }
 
   if (exercises.length > 0) {
     meta.push(`${exercises.length} exercice${exercises.length > 1 ? 's' : ''}`)
