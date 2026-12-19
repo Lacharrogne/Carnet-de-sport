@@ -75,7 +75,7 @@ export default function WeeklyGoalCard({
                 <h2 className="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
                   {isCompleted
                     ? 'Objectif validé cette semaine.'
-                    : 'Garde ta dynamique active.'}
+                    : 'Continue sur ta lancée.'}
                 </h2>
               </div>
 
