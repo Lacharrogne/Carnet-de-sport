@@ -67,9 +67,6 @@ export default function ChallengesPage({
     <main className="min-h-screen text-slate-900">
       <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-          <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
-
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-center">
             <div>
               <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
@@ -77,12 +74,12 @@ export default function ChallengesPage({
               </p>
 
               <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-6xl">
-                Transforme ton sport en jeu.
+                Tes défis et ton niveau.
               </h1>
 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
-                Débloque des objectifs, gagne de l’XP et garde une motivation
-                claire séance après séance.
+                Chaque séance rapporte de l’XP. Les défis se débloquent tout
+                seuls quand tu les atteins.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">

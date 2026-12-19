@@ -63,9 +63,6 @@ export default function WeeklyGoalCard({
 
   return (
     <section id="objectif" className="relative scroll-mt-24 overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
-      <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-azur-400/10 blur-3xl" />
-      <div className="absolute -bottom-24 -left-24 h-52 w-52 rounded-full bg-cyan-400/10 blur-3xl" />
-
       <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[1.15fr_0.85fr] xl:items-stretch">
         <div className="flex flex-col justify-between gap-7">
           <div>

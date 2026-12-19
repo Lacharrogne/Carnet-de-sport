@@ -472,7 +472,7 @@ export function MuscleBalancePanel({ balance }: { balance: MuscleBalance }) {
         </div>
       ) : (
         <p className="mt-5 text-sm leading-6 text-slate-600">
-          Toutes les grandes zones musculaires sont travaillées — bel équilibre 💪
+          Toutes les grandes zones musculaires sont travaillées. Bel équilibre 💪
         </p>
       )}
     </div>

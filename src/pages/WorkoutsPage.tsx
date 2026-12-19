@@ -93,9 +93,6 @@ export default function WorkoutsPage({
         </Button>
 
         <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-          <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
-
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">

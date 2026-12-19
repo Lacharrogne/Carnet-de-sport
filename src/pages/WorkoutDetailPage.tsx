@@ -155,14 +155,11 @@ export default function WorkoutDetailPage({
         </div>
 
         <section className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-          <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
-
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px] xl:items-start">
             <div>
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex h-16 w-16 items-center justify-center rounded-[1.5rem] border border-slate-900 bg-azur-50 text-3xl sm:h-20 sm:w-20 sm:text-4xl">
-                  {category?.emoji ?? '✨'}
+                  {category?.emoji ?? '🏅'}
                 </div>
 
                 <div className="min-w-0">

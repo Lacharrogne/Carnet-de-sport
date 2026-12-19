@@ -132,9 +132,6 @@ export default function AuthPage({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
           <section className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-6 shadow-2xl sm:p-8">
-            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-azur-400/20 blur-3xl" />
-            <div className="absolute -bottom-28 -left-24 h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
-
             <div className="relative flex h-full flex-col justify-between gap-10">
               <div>
                 <p className="inline-flex rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-azur-700">

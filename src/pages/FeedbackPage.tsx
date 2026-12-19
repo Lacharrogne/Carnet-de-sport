@@ -79,7 +79,7 @@ export default function FeedbackPage({
   const [error, setError] = useState('')
 
   useEffect(() => {
-    document.title = 'Votre avis — Carnet de sport'
+    document.title = 'Ton avis · Carnet de sport'
   }, [])
 
   useEffect(() => {

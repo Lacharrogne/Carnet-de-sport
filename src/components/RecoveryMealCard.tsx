@@ -19,8 +19,6 @@ export default function RecoveryMealCard({ workouts }: RecoveryMealCardProps) {
 
   return (
     <section className="relative overflow-hidden rounded-[2rem] border border-orange-300/25 bg-orange-100 p-5 shadow-2xl sm:p-6">
-      <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-orange-400/15 blur-3xl" />
-
       <div className="relative">
         <p className="text-xs font-black uppercase tracking-[0.24em] text-orange-700">
           Récupération

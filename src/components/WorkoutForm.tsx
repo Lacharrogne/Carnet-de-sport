@@ -206,7 +206,7 @@ export default function WorkoutForm({
     } else if (cleanedDuration === undefined || cleanedDuration <= 0) {
       void showAlert({
         message:
-          'Ajoute une durée valide — par exemple 45, 27:58 ou 27,5 minutes.',
+          'Ajoute une durée valide, par exemple 45, 27:58 ou 27,5 minutes.',
       })
       return
     }

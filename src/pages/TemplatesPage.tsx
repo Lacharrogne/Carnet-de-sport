@@ -57,7 +57,7 @@ export default function TemplatesPage({
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
                 Crée des modèles réutilisables (PUSH, PULL, footing…), puis
-                démarre une séance ou planifie-la en un clic, déjà pré-remplie.
+                démarre une séance ou planifie-la directement, déjà pré-remplie.
                 Tu peux aussi enregistrer n’importe quelle séance comme modèle
                 depuis son détail.
               </p>
@@ -173,7 +173,7 @@ function TemplateCard({
   const handleDelete = async () => {
     const confirmed = await confirm({
       title: 'Supprimer le modèle',
-      message: `Voulez-vous vraiment supprimer le modèle « ${template.name} » ?`,
+      message: `Tu veux vraiment supprimer le modèle « ${template.name} » ?`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })
@@ -197,7 +197,7 @@ function TemplateCard({
         </div>
 
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
-          {category?.emoji ?? '✨'}
+          {category?.emoji ?? '🏅'}
         </div>
       </div>
 
