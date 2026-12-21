@@ -18,6 +18,7 @@ import { frenchDecimals } from '../../lib/numberInput'
 import { summarizeExercise } from '../../lib/exerciseSummary'
 import { toggleExerciseInList } from '../../lib/exercisePicker'
 import { ExercisePicker } from './ExercisePicker'
+import { ExerciseSliders } from './ExerciseSliders'
 
 export function StrengthExercisesEditor({
   exercises,
@@ -134,8 +135,10 @@ export function StrengthExercisesEditor({
 
     event.preventDefault()
 
-    const currentFieldIndex = strengthExerciseFieldOrder.indexOf(field)
-    const nextField = strengthExerciseFieldOrder[currentFieldIndex + 1]
+    // Les curseurs n'ont pas de champ texte : on saute au prochain champ tapé.
+    const nextField = strengthExerciseFieldOrder
+      .slice(strengthExerciseFieldOrder.indexOf(field) + 1)
+      .find((candidate) => fieldRefs.current[getFieldKey(exercise.id, candidate)])
 
     if (nextField) {
       focusField(exercise.id, nextField)
@@ -282,35 +285,14 @@ export function StrengthExercisesEditor({
                   </p>
                 ) : null}
 
-                <div className="mt-3 grid grid-cols-3 gap-2">
-                  <ExerciseTextField
-                    label="Séries"
-                    placeholder="3"
-                    inputMode="numeric"
-                    compact
-                    {...fieldProps(exercise, 'sets')}
-                  />
-                  <ExerciseTextField
-                    label="Reps"
-                    placeholder="8-10"
-                    compact
-                    {...fieldProps(exercise, 'reps')}
-                  />
-                  <ExerciseTextField
-                    label="Charge"
-                    placeholder="70 kg"
-                    compact
-                    {...fieldProps(exercise, 'weight')}
-                  />
-                </div>
+                <ExerciseSliders
+                  key={exercise.name}
+                  exercise={exercise}
+                  last={last}
+                  onField={(field, value) => updateExercise(exercise.id, field, value)}
+                />
 
-                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-[8rem_1fr]">
-                  <ExerciseTextField
-                    label="Repos"
-                    placeholder="2 min"
-                    compact
-                    {...fieldProps(exercise, 'rest')}
-                  />
+                <div className="mt-3">
                   <ExerciseTextField
                     label="Note (facultatif)"
                     placeholder="Ex : bonne amplitude"
@@ -374,7 +356,7 @@ export function StrengthExercisesEditor({
         </p>
       ) : exercises.length > 0 ? (
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          Touche un exercice pour le modifier. Entrée passe au champ suivant.
+          Touche un exercice pour le modifier. Glisse les curseurs, ou touche une valeur pour la taper (ex : 8-10 reps).
         </p>
       ) : null}
     </div>
