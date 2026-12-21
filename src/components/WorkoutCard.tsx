@@ -2,7 +2,9 @@ import type { ReactNode } from 'react'
 
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { estimateWorkoutCalories } from '../services/caloriesService'
-import { useBodyWeight } from '../context/bodyWeightContext'
+import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext'
+import { bodyweightHint } from '../lib/bodyweightLoad'
+import { displayRest, displayWeight } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
 import { frenchDecimals } from '../lib/numberInput'
 
@@ -259,6 +261,7 @@ function WorkoutDetailsList({
   compact: boolean
 }) {
   const details = workout.details
+  const loadedExercises = useWorkoutWithLoads(workout).details?.strengthExercises
 
   if (!details) {
     return null
@@ -270,7 +273,11 @@ function WorkoutDetailsList({
   if (hasStrengthExercises) {
     return (
       <div className="mt-4">
-        <StrengthExercisesPreview exercises={strengthExercises} compact={compact} />
+        <StrengthExercisesPreview
+          exercises={strengthExercises}
+          loadedExercises={loadedExercises ?? strengthExercises}
+          compact={compact}
+        />
       </div>
     )
   }
@@ -323,12 +330,15 @@ function WorkoutDetailsList({
 
 function StrengthExercisesPreview({
   exercises,
+  loadedExercises,
   compact,
 }: {
   exercises: StrengthExercise[]
+  loadedExercises: StrengthExercise[]
   compact: boolean
 }) {
-  const totalVolume = exercises.reduce((total, exercise) => {
+  const loadedById = new Map(loadedExercises.map((exercise) => [exercise.id, exercise]))
+  const totalVolume = loadedExercises.reduce((total, exercise) => {
     return total + getExerciseVolume(exercise)
   }, 0)
 
@@ -384,6 +394,7 @@ function StrengthExercisesPreview({
           <StrengthExercisePreviewItem
             key={exercise.id}
             exercise={exercise}
+            loaded={loadedById.get(exercise.id)}
           />
         ))}
       </div>
@@ -400,10 +411,13 @@ function StrengthExercisesPreview({
 
 function StrengthExercisePreviewItem({
   exercise,
+  loaded,
 }: {
   exercise: StrengthExercise
+  loaded?: StrengthExercise
 }) {
-  const volume = getExerciseVolume(exercise)
+  const volume = getExerciseVolume(loaded ?? exercise)
+  const hint = bodyweightHint(exercise, loaded)
 
   return (
     <article className="rounded-2xl border border-slate-900 bg-white p-3">
@@ -437,7 +451,10 @@ function StrengthExercisePreviewItem({
         ) : null}
 
         {exercise.weight ? (
-          <MiniStat label="Charge" value={formatWeight(exercise.weight)} />
+          <MiniStat
+            label="Charge"
+            value={hint ? `${formatWeight(exercise.weight)} (${hint})` : formatWeight(exercise.weight)}
+          />
         ) : null}
 
         {exercise.rest ? (
@@ -510,52 +527,12 @@ function formatDuration(minutes: number) {
   return `${hours} h ${remainingMinutes} min`
 }
 
-function formatWeight(value: string | number | null | undefined) {
-  if (value === null || value === undefined) {
-    return '—'
-  }
-
-  const trimmedValue = String(value).trim()
-
-  if (!trimmedValue) {
-    return '—'
-  }
-
-  const lowerValue = trimmedValue.toLowerCase()
-
-  if (
-    lowerValue.includes('kg') ||
-    lowerValue.includes('pdc') ||
-    lowerValue.includes('poids')
-  ) {
-    return frenchDecimals(trimmedValue)
-  }
-
-  return `${frenchDecimals(trimmedValue)} kg`
+function formatWeight(value: string | number | null | undefined): string {
+  return displayWeight(value)
 }
 
-function formatRest(value: string | number | null | undefined) {
-  if (value === null || value === undefined) {
-    return '—'
-  }
-
-  const trimmedValue = String(value).trim()
-
-  if (!trimmedValue) {
-    return '—'
-  }
-
-  const lowerValue = trimmedValue.toLowerCase()
-
-  if (
-    lowerValue.includes('s') ||
-    lowerValue.includes('min') ||
-    lowerValue.includes('mn')
-  ) {
-    return trimmedValue
-  }
-
-  return `${trimmedValue} min`
+function formatRest(value: string | number | null | undefined): string {
+  return displayRest(value)
 }
 
 function formatNumber(value: number) {
