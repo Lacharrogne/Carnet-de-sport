@@ -16,6 +16,8 @@ import {
 import { ExerciseTextField } from './WorkoutFormFields'
 import { frenchDecimals } from '../../lib/numberInput'
 import { summarizeExercise } from '../../lib/exerciseSummary'
+import { toggleExerciseInList } from '../../lib/exercisePicker'
+import { ExercisePicker } from './ExercisePicker'
 
 export function StrengthExercisesEditor({
   exercises,
@@ -29,6 +31,21 @@ export function StrengthExercisesEditor({
     if (exercises.length === 1) return exercises[0].id
     return exercises.find((exercise) => !exercise.weight.trim())?.id ?? null
   })
+  // Séance vide : on ouvre directement les cartes d'exercices.
+  const [pickerOpen, setPickerOpen] = useState(exercises.length === 0)
+
+  const toggleFromPicker = (name: string) => {
+    onChange(toggleExerciseInList(exercises, name, workouts, createId))
+  }
+
+  const closePicker = () => {
+    setPickerOpen(false)
+    // On déplie le premier exercice qui reste à remplir.
+    setOpenId(
+      exercises.find((exercise) => !exercise.reps.trim() && !exercise.weight.trim())?.id ??
+        null,
+    )
+  }
 
   const getFieldKey = (exerciseId: string, field: StrengthExerciseField) => {
     return `${exerciseId}-${field}`
@@ -164,21 +181,25 @@ export function StrengthExercisesEditor({
         </h3>
       </div>
 
-      {exercises.length === 0 ? (
+      {pickerOpen ? (
+        <ExercisePicker
+          exercises={exercises}
+          workouts={workouts}
+          onToggle={toggleFromPicker}
+          onDone={closePicker}
+        />
+      ) : exercises.length === 0 ? (
         <div className="mt-4 rounded-3xl border border-dashed border-slate-900 bg-white p-6 text-center">
-          <p className="text-3xl">🏋️</p>
-
-          <p className="mt-3 text-sm leading-6 text-slate-600">
-            Ajoute tes exercices un par un : développé couché, squat,
-            tractions…
+          <p className="text-sm leading-6 text-slate-600">
+            Aucun exercice pour l'instant.
           </p>
 
           <button
             type="button"
-            onClick={addExercise}
+            onClick={() => setPickerOpen(true)}
             className="mt-4 rounded-full bg-azur-500 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-600"
           >
-            + Ajouter un exercice
+            + Choisir des exercices
           </button>
         </div>
       ) : (
@@ -327,21 +348,35 @@ export function StrengthExercisesEditor({
             )
           })}
 
-          <li>
+          <li className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              className="w-full rounded-2xl border border-dashed border-azur-600 bg-azur-50 px-4 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-100"
+            >
+              + Ajouter des exercices
+            </button>
             <button
               type="button"
               onClick={addExercise}
-              className="w-full rounded-2xl border border-dashed border-azur-600 bg-azur-50 px-4 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-100"
+              className="rounded-2xl px-4 py-3 text-sm font-black text-slate-600 transition hover:bg-azur-50"
             >
-              + Ajouter un exercice
+              Saisir à la main
             </button>
           </li>
         </ol>
       )}
 
-      <p className="mt-3 text-xs leading-5 text-slate-500">
-        Touche un exercice pour le modifier. Entrée passe au champ suivant.
-      </p>
+      {pickerOpen ? (
+        <p className="mt-3 text-xs leading-5 text-slate-500">
+          Touche une carte pour l'ajouter à ta séance, touche-la encore pour la retirer.
+          Séries, reps et charge reprennent ta dernière fois.
+        </p>
+      ) : exercises.length > 0 ? (
+        <p className="mt-3 text-xs leading-5 text-slate-500">
+          Touche un exercice pour le modifier. Entrée passe au champ suivant.
+        </p>
+      ) : null}
     </div>
   )
 }
