@@ -80,6 +80,81 @@ const sidePlank = (arm: LimbAngles) =>
   })
 const SIDE_PLANK: ExerciseFigure = [sidePlank([24, 20]), sidePlank([-94, -92])]
 
+
+const LYING_HIP: readonly [number, number] = [64, 80]
+const lying = (torso: number, arms: readonly [LimbAngles, LimbAngles], legs: readonly [LimbAngles, LimbAngles]) =>
+  pose({ view: 'side', torso, arms, legs, anchor: ['hip', LYING_HIP], shoes: [0, 0] })
+const ALONG_BODY: readonly [LimbAngles, LimbAngles] = [[2, 0], [0, 0]]
+const HANDS_BEHIND_HEAD: readonly [LimbAngles, LimbAngles] = [[-150, 160], [-150, 160]]
+
+// Crunch inversé : les genoux viennent vers la poitrine, le bassin décolle.
+const REVERSE_CRUNCH: ExerciseFigure = [
+  lying(180, ALONG_BODY, [[-72, 8], [-68, 10]]),
+  lying(174, ALONG_BODY, [[-128, -40], [-124, -36]]),
+]
+
+// Crunch vélo : coude vers le genou opposé, jambes en pédalage.
+const BICYCLE_CRUNCH: ExerciseFigure = [
+  lying(-156, HANDS_BEHIND_HEAD, [[-12, -8], [-110, 0]]),
+  lying(-156, HANDS_BEHIND_HEAD, [[-110, 0], [-12, -8]]),
+]
+
+// Crunch à la poulie, à genoux : on enroule le buste vers le sol.
+const cableCrunch = (torso: number) =>
+  pose({
+    view: 'side',
+    torso,
+    faceDown: torso > -50,
+    arms: [[torso - 40, torso + 150], [torso - 36, torso + 154]],
+    legs: [[90, 180, 1, 0.9], [90, 180, 1, 0.9]],
+    anchor: ['knee', [44, FOOT_Y]],
+    props: (j) => [{ kind: 'cable', from: [j.knees[1][0] + 14, 12], to: j.hands[1], post: false }],
+  })
+const CABLE_CRUNCH: ExerciseFigure = [cableCrunch(-84), cableCrunch(-24)]
+
+// Redressement assis : du dos au sol jusqu'à assise.
+const SIT_UP: ExerciseFigure = [
+  lying(180, HANDS_BEHIND_HEAD, [[-44, 66], [-40, 68]]),
+  lying(-84, [[-50, 160], [-50, 160]], [[-44, 66], [-40, 68]]),
+]
+
+// V-up : bras et jambes se rejoignent au-dessus du bassin.
+const V_UP: ExerciseFigure = [
+  lying(180, [[182, 180], [178, 180]], [[2, 0], [-2, 0]]),
+  lying(-128, [[-52, -52], [-48, -48]], [[-52, -52], [-48, -48]]),
+]
+
+// Dead bug : sur le dos, un bras et la jambe opposée s'allongent.
+const DEAD_BUG: ExerciseFigure = [
+  lying(180, [[-92, -90], [-88, -90]], [[-92, 2], [-88, 0]]),
+  lying(180, [[-92, -90], [186, 182]], [[-92, 2], [-8, -4]]),
+]
+
+// Ciseaux : jambes tendues, elles se croisent en alternance.
+const FLUTTER_KICKS: ExerciseFigure = [
+  lying(180, ALONG_BODY, [[-10, -10], [-26, -26]]),
+  lying(180, ALONG_BODY, [[-26, -26], [-10, -10]]),
+]
+
+// Relevé de jambes au sol : jambes tendues jusqu'à la verticale.
+const LYING_LEG_RAISE: ExerciseFigure = [
+  lying(180, ALONG_BODY, [[-6, -6], [-4, -4]]),
+  lying(180, ALONG_BODY, [[-88, -88], [-86, -86]]),
+]
+
+// Toes to bar : suspendue, les pieds montent jusqu'à la barre.
+const TOES_TO_BAR: ExerciseFigure = [
+  hangingRaise([[92, 90], [88, 92]]),
+  pose({
+    view: 'side',
+    torso: -104,
+    arms: [[-82, -88], [-78, -86]],
+    legs: [[-60, -70], [-56, -66]],
+    anchor: ['hand', [58, 10]],
+    props: () => [{ kind: 'bar', from: [26, 10], to: [96, 10], posts: [28, 94] }],
+  }),
+]
+
 export const ABDOS_FIGURES: Record<string, ExerciseFigure> = {
   Crunch: CRUNCH,
   Gainage: PLANK,
@@ -87,4 +162,13 @@ export const ABDOS_FIGURES: Record<string, ExerciseFigure> = {
   'Roue abdominale': AB_WHEEL,
   'Russian twist': RUSSIAN_TWIST,
   'Planche latérale': SIDE_PLANK,
+  'Crunch inversé': REVERSE_CRUNCH,
+  'Crunch vélo': BICYCLE_CRUNCH,
+  'Crunch à la poulie': CABLE_CRUNCH,
+  'Redressement assis': SIT_UP,
+  'V-up': V_UP,
+  'Dead bug': DEAD_BUG,
+  Ciseaux: FLUTTER_KICKS,
+  'Relevé de jambes au sol': LYING_LEG_RAISE,
+  'Toes to bar': TOES_TO_BAR,
 }

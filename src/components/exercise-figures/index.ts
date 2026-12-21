@@ -2,8 +2,10 @@ import { normalizeExerciseName } from '../../lib/exercisePicker'
 import type { ExerciseFigure } from './figureTypes'
 import { ABDOS_FIGURES } from './abdos'
 import { BICEPS_FIGURES, TRICEPS_FIGURES } from './bras'
+import { CORPS_ENTIER_FIGURES } from './corpsEntier'
 import { DOS_FIGURES } from './dos'
 import { EPAULES_FIGURES } from './epaules'
+import { FESSIERS_FIGURES } from './fessiers'
 import { JAMBES_FIGURES } from './jambes'
 import { PECTORAUX_FIGURES } from './pectoraux'
 
@@ -18,7 +20,9 @@ export const EXERCISE_FIGURES: Record<string, ExerciseFigure> = {
   ...BICEPS_FIGURES,
   ...TRICEPS_FIGURES,
   ...JAMBES_FIGURES,
+  ...FESSIERS_FIGURES,
   ...ABDOS_FIGURES,
+  ...CORPS_ENTIER_FIGURES,
 }
 
 const byNormalizedName = new Map(

@@ -26,6 +26,12 @@ export type FigureProp =
   | { kind: 'roller'; at: Point; post?: boolean }
   /** Roue abdominale. */
   | { kind: 'wheel'; at: Point }
+  /** Kettlebell tenue par la poignée (`at` = la main). */
+  | { kind: 'kettlebell'; at: Point }
+  /** Médecine-ball. */
+  | { kind: 'ball'; at: Point }
+  /** Corde à sauter : d'une main à l'autre en passant par `through`. */
+  | { kind: 'rope'; from: Point; to: Point; through: Point }
 
 export type FigurePose = {
   /** `side` : de profil, tournée vers la droite. `front` : de face (ou vue de dessus). */

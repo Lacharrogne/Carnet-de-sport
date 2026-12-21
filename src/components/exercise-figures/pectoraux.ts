@@ -1,4 +1,5 @@
 import type { ExerciseFigure, FigurePose, FigureProp, Limb, Point } from './figureTypes'
+import { FOOT_Y, offset, pose, type Joints, type LimbAngles } from './poseBuilder'
 
 /** Bras ou jambe du fond : même geste, légèrement décalé. */
 const behind = (limb: Limb, dx = 2, dy = -1): Limb => [
@@ -166,6 +167,145 @@ const DIPS: ExerciseFigure = [
   },
 ]
 
+
+// Développé incliné aux haltères : même banc, un haltère dans chaque main.
+const inclinedDumbbells = (arm: Limb): FigurePose => ({
+  ...inclined(arm, arm[1]),
+  props: [INCLINE_BENCH, ...dumbbells(arm[1])],
+})
+const INCLINE_DUMBBELL_PRESS: ExerciseFigure = [
+  inclinedDumbbells([[47, 37], [48, 23]]),
+  inclinedDumbbells([[39, 60], [50, 41]]),
+]
+
+// Presse pectoraux, assise à la machine : les poignées partent devant soi.
+const seatBack = (j: Joints): FigureProp[] => [
+  { kind: 'bench', points: [offset(j.neck, -8, -4), offset(j.hip, -8, 6), offset(j.hip, 14, 6)], legs: [[offset(j.hip, 2, 6), [j.hip[0] + 2, 93]]] },
+]
+const chestPress = (arm: LimbAngles) =>
+  pose({
+    view: 'side',
+    torso: -92,
+    arms: [arm, arm],
+    legs: [[4, 92], [0, 90]],
+    anchor: ['hip', [44, 64]],
+    shoes: [0, 0],
+    props: (j) => [...seatBack(j), { kind: 'bar', from: offset(j.hands[1], 0, -4), to: offset(j.hands[1], 0, 4) }],
+  })
+const CHEST_PRESS: ExerciseFigure = [chestPress([156, 2]), chestPress([0, 0])]
+
+// Écarté incliné, de face : buste relevé sur le banc, les bras s'ouvrent.
+const inclineFly = (arms: readonly [LimbAngles, LimbAngles]) =>
+  pose({
+    view: 'front',
+    torsoLength: 20,
+    arms,
+    legs: [[120, 96, 0.6], [60, 84, 0.6]],
+    anchor: ['hip', [60, 66]],
+    props: (j) => [
+      { kind: 'bench', points: [[60, j.neck[1] - 6], [60, 72]], width: 16, legs: [[[60, 72], [60, 93]]] },
+      { kind: 'dumbbell', at: j.hands[0], angle: 90 },
+      { kind: 'dumbbell', at: j.hands[1], angle: 90 },
+    ],
+  })
+const INCLINE_FLY: ExerciseFigure = [
+  inclineFly([[176, 184], [4, -4]]),
+  inclineFly([[134, 40], [46, 140]]),
+]
+
+// Écarté à la poulie basse : les mains montent et se rejoignent devant la poitrine.
+const lowCableFly = (arms: readonly [LimbAngles, LimbAngles]) =>
+  pose({
+    view: 'front',
+    arms,
+    legs: [[98, 92], [82, 88]],
+    props: (j) => [
+      { kind: 'cable', from: [j.hip[0] - 46, 86], to: j.hands[0] },
+      { kind: 'cable', from: [j.hip[0] + 46, 86], to: j.hands[1] },
+    ],
+  })
+const LOW_CABLE_FLY: ExerciseFigure = [
+  lowCableFly([[128, 122], [52, 58]]),
+  lowCableFly([[74, -40], [106, -140]]),
+]
+
+// Pec deck, assise : avant-bras contre les coussins, on les ramène devant soi.
+const pecDeck = (arms: readonly [LimbAngles, LimbAngles]) =>
+  pose({
+    view: 'front',
+    arms,
+    legs: [[120, 94, 0.55], [60, 86, 0.55]],
+    anchor: ['hip', [60, 64]],
+    props: (j) => [
+      { kind: 'bench', points: [[46, 68], [74, 68]], legs: [[[60, 68], [60, 93]]] },
+      { kind: 'bar', from: j.elbows[0], to: j.hands[0] },
+      { kind: 'bar', from: j.elbows[1], to: j.hands[1] },
+    ],
+  })
+const PEC_DECK: ExerciseFigure = [
+  pecDeck([[182, -90], [-2, -90]]),
+  pecDeck([[40, -96, 0.9], [140, -84, 0.9]]),
+]
+
+// Pompes inclinées : mains sur un banc, corps droit en diagonale.
+const INCLINE_FEET: Point = [96, FOOT_Y]
+const inclinePushUpTop = pose({
+  view: 'side',
+  torso: -140,
+  faceDown: true,
+  arms: [[92, 90], [90, 90]],
+  legs: [[40, 40], [40, 40]],
+  anchor: ['foot', INCLINE_FEET],
+  shoes: [80, 80],
+})
+const inclineBench = (hand: Point): FigureProp => ({
+  kind: 'bench',
+  points: [[hand[0] - 12, hand[1] + 4], [hand[0] + 6, hand[1] + 4]],
+  legs: [[[hand[0] - 9, hand[1] + 4], [hand[0] - 9, 93]], [[hand[0] + 3, hand[1] + 4], [hand[0] + 3, 93]]],
+})
+const INCLINE_PUSH_UP: ExerciseFigure = [
+  { ...inclinePushUpTop, props: [inclineBench(inclinePushUpTop.arms[1][1])] },
+  pose({
+    view: 'side',
+    torso: -150,
+    faceDown: true,
+    arms: [[22, 129, 1, 1.18], [20, 129, 1, 1.18]],
+    legs: [[30, 30], [30, 30]],
+    anchor: ['foot', INCLINE_FEET],
+    shoes: [80, 80],
+    props: () => [inclineBench(inclinePushUpTop.arms[1][1])],
+  }),
+]
+
+// Pompes déclinées : pieds sur le banc, mains au sol.
+const declineTop = pose({
+  view: 'side',
+  torso: 165,
+  faceDown: true,
+  arms: [[92, 90], [90, 90]],
+  legs: [[-10, -10], [-10, -10]],
+  anchor: ['hand', [30, FOOT_Y + 1]],
+  shoes: [70, 70],
+})
+const declineBench = (foot: Point): FigureProp => ({
+  kind: 'bench',
+  points: [[foot[0] - 10, foot[1] + 5], [foot[0] + 8, foot[1] + 5]],
+  legs: [[[foot[0] - 7, foot[1] + 5], [foot[0] - 7, 93]], [[foot[0] + 5, foot[1] + 5], [foot[0] + 5, 93]]],
+})
+const DECLINE_PUSH_UP: ExerciseFigure = [
+  { ...declineTop, props: [declineBench(declineTop.legs[1][1])] },
+  pose({
+    view: 'side',
+    torso: 175,
+    faceDown: true,
+    arms: [[30, 138, 1, 0.95], [28, 138, 1, 0.95]],
+    legs: [[-16, -16], [-16, -16]],
+    anchor: ['foot', declineTop.legs[1][1]],
+    shoes: [70, 70],
+    props: () => [declineBench(declineTop.legs[1][1])],
+  }),
+]
+
 export const PECTORAUX_FIGURES: Record<string, ExerciseFigure> = {
   'Développé couché': BENCH_PRESS,
   'Développé incliné': INCLINE_PRESS,
@@ -175,4 +315,11 @@ export const PECTORAUX_FIGURES: Record<string, ExerciseFigure> = {
   'Écarté à la poulie': CABLE_FLY,
   Pompes: PUSH_UP,
   Dips: DIPS,
+  'Développé incliné haltères': INCLINE_DUMBBELL_PRESS,
+  'Presse pectoraux': CHEST_PRESS,
+  'Écarté incliné': INCLINE_FLY,
+  'Écarté poulie basse': LOW_CABLE_FLY,
+  'Pec deck': PEC_DECK,
+  'Pompes inclinées': INCLINE_PUSH_UP,
+  'Pompes déclinées': DECLINE_PUSH_UP,
 }

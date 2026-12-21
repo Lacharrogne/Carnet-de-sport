@@ -1,4 +1,4 @@
-import { EXERCISE_GROUPS } from '../data/exerciseLibrary'
+import { EXERCISE_GROUPS, FULL_BODY_ZONE } from '../data/exerciseLibrary'
 import { parseSportNumber } from './workoutTrendsService'
 import type { Workout } from '../types/workout'
 
@@ -25,7 +25,11 @@ for (const group of EXERCISE_GROUPS) {
   }
 }
 
-const ALL_ZONES = EXERCISE_GROUPS.map((group) => group.zone)
+// Les mouvements « corps entier » ne ciblent pas une zone : jamais signalés
+// comme négligés.
+const ALL_ZONES = EXERCISE_GROUPS.map((group) => group.zone).filter(
+  (zone) => zone !== FULL_BODY_ZONE,
+)
 
 /** Zone musculaire d'un exercice (correspondance exacte puis approchée). */
 function zoneForName(name: string): string | null {

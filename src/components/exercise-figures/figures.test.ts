@@ -33,6 +33,6 @@ describe('illustrations des exercices', () => {
 
   it('se retrouve sans tenir compte des accents ni de la casse', () => {
     expect(getExerciseFigure('ecarte COUCHE')).toBe(EXERCISE_FIGURES['Écarté couché'])
-    expect(getExerciseFigure('Squat sauté')).toBeUndefined()
+    expect(getExerciseFigure('Exercice inventé')).toBeUndefined()
   })
 })
