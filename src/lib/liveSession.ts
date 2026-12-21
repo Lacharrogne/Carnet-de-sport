@@ -148,6 +148,24 @@ export function summarizeExercise(exercise: LiveExercise): StrengthExercise | nu
   }
 }
 
+/**
+ * Modifie une série et reporte le changement sur les séries suivantes pas
+ * encore faites qui avaient la même valeur : monter la charge une fois suffit
+ * pour toute la suite, sans toucher à une série réglée autrement.
+ */
+export function cascadeSetChange(sets: LiveSet[], index: number, patch: Partial<Pick<LiveSet, 'reps' | 'weight'>>): LiveSet[] {
+  const before = sets[index]
+  if (!before) return sets
+  return sets.map((set, i) => {
+    if (i === index) return { ...set, ...patch }
+    if (i < index || set.done) return set
+    const next = { ...set }
+    if (patch.reps !== undefined && set.reps === before.reps) next.reps = patch.reps
+    if (patch.weight !== undefined && set.weight === before.weight) next.weight = patch.weight
+    return next
+  })
+}
+
 export function countDoneSets(session: LiveSession) {
   return session.exercises.reduce(
     (total, exercise) => total + exercise.sets.filter((set) => set.done).length,

@@ -4,6 +4,7 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 import {
   buildRestartChoices,
   buildWorkoutValues,
+  cascadeSetChange,
   createExercise,
   findLastPerformance,
   parseRestSeconds,
@@ -127,5 +128,24 @@ describe('buildRestartChoices', () => {
       ['Push', '2026-12-15'],
       ['Pull', undefined],
     ])
+  })
+})
+
+describe('cascadeSetChange', () => {
+  const sets = [
+    { reps: '8', weight: '60', done: true },
+    { reps: '8', weight: '60', done: false },
+    { reps: '8', weight: '60', done: false },
+    { reps: '6', weight: '70', done: false },
+  ]
+
+  it('reporte la nouvelle charge sur les séries suivantes identiques et pas faites', () => {
+    const next = cascadeSetChange(sets, 1, { weight: '62,5' })
+    expect(next.map((set) => set.weight)).toEqual(['60', '62,5', '62,5', '70'])
+  })
+
+  it('ne touche ni aux séries faites ni aux précédentes', () => {
+    const next = cascadeSetChange(sets, 2, { reps: '10' })
+    expect(next.map((set) => set.reps)).toEqual(['8', '8', '10', '6'])
   })
 })

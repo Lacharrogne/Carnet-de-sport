@@ -5,6 +5,7 @@ import { useDialogs } from '../context/dialogContext'
 import {
   buildRestartChoices,
   buildWorkoutValues,
+  cascadeSetChange,
   countDoneSets,
   createExercise,
   findLastPerformance,
@@ -15,14 +16,15 @@ import {
   type LiveSession,
 } from '../lib/liveSession'
 import type { Workout } from '../types/workout'
+import { PopSlider } from '../components/ui/PopSlider'
+import { LiveSetSliders } from '../components/live-session/LiveSetSliders'
+import { firstNumberIn, formatRest, REST_MAX, REST_MIN, REST_STEP, restZone } from '../lib/sliderValues'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 
 type LiveSessionPageProps = {
   workouts: Workout[]
   templates: WorkoutTemplate[]
 }
-
-const REST_CHOICES = [45, 60, 90, 120, 180, 240]
 
 function todayKey() {
   const now = new Date()
@@ -75,6 +77,8 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
   const [session, setSession] = useState<LiveSession | null>(() => loadLiveSession())
   const [now, setNow] = useState(() => Date.now())
   const [freeTitle, setFreeTitle] = useState('')
+  // Série dépliée par exercice (-1 : toutes repliées) ; absente = la prochaine à faire.
+  const [focusSet, setFocusSet] = useState<Record<string, number>>({})
 
   useEffect(() => {
     document.title = 'Séance en direct · Carnet de sport'
@@ -139,6 +143,13 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
 
   const toggleSet = (exercise: LiveExercise, index: number) => {
     const willBeDone = !exercise.sets[index].done
+    if (willBeDone) {
+      setFocusSet((previous) => {
+        const next = { ...previous }
+        delete next[exercise.id]
+        return next
+      })
+    }
     setSession((previous) => {
       if (!previous) return previous
       const exercises = previous.exercises.map((item) =>
@@ -277,6 +288,12 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
       <div className="mt-4 space-y-4">
         {session.exercises.map((exercise, exerciseIndex) => {
           const last = findLastPerformance(workouts, exercise.name)
+          const lastReps = last ? firstNumberIn(last.exercise.reps) : null
+          const lastWeightValue = last ? firstNumberIn(last.exercise.weight) : null
+          const lastWeight = lastWeightValue && lastWeightValue > 0 ? lastWeightValue : null
+          // Série ouverte : celle que la personne a touchée, sinon la première à faire.
+          const chosen = focusSet[exercise.id]
+          const activeSet = chosen !== undefined ? chosen : exercise.sets.findIndex((set) => !set.done)
           return (
             <section key={exercise.id} className="rounded-[1.75rem] border border-slate-900 bg-white p-4 sm:p-5">
               <div className="flex items-start gap-3">
@@ -287,18 +304,6 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                   aria-label={`Nom de l’exercice ${exerciseIndex + 1}`}
                   className="min-w-0 flex-1 rounded-xl bg-transparent px-1 py-1 text-lg font-black text-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
                 />
-                <select
-                  value={exercise.restSeconds}
-                  onChange={(event) => updateExercise(exercise.id, (item) => ({ ...item, restSeconds: Number(event.target.value) }))}
-                  aria-label="Temps de repos"
-                  className="shrink-0 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-slate-800 ring-1 ring-slate-900"
-                >
-                  {[...new Set([...REST_CHOICES, exercise.restSeconds])].sort((a, b) => a - b).map((seconds) => (
-                    <option key={seconds} value={seconds}>
-                      Repos {formatClock(seconds)}
-                    </option>
-                  ))}
-                </select>
               </div>
 
               {last && (
@@ -308,61 +313,88 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                 </p>
               )}
 
-              <div className="mt-3 grid grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)_3rem] items-center gap-2 px-1 text-xs font-black uppercase tracking-wide text-slate-500">
-                <span>#</span>
-                <span>Reps</span>
-                <span>Kg</span>
-                <span className="text-center">Fait</span>
+              <div className="mt-2">
+                <PopSlider
+                  label="Repos entre les séries"
+                  value={exercise.restSeconds}
+                  min={REST_MIN}
+                  max={REST_MAX}
+                  step={REST_STEP}
+                  format={formatRest}
+                  onChange={(value) => updateExercise(exercise.id, (item) => ({ ...item, restSeconds: value }))}
+                  zone={restZone}
+                />
               </div>
 
-              <ul className="mt-1 space-y-2">
-                {exercise.sets.map((set, index) => (
-                  <li
-                    key={index}
-                    className={`grid grid-cols-[2rem_minmax(0,1fr)_minmax(0,1fr)_3rem] items-center gap-2 rounded-2xl px-1 py-1 transition ${
-                      set.done ? 'bg-emerald-400/10' : ''
-                    }`}
-                  >
-                    <span className="text-center font-black text-slate-600">{index + 1}</span>
-                    <input
-                      value={set.reps}
-                      inputMode="numeric"
-                      onChange={(event) =>
-                        updateExercise(exercise.id, (item) => ({
-                          ...item,
-                          sets: item.sets.map((s, i) => (i === index ? { ...s, reps: event.target.value } : s)),
-                        }))
-                      }
-                      aria-label={`Répétitions, série ${index + 1}`}
-                      placeholder="8"
-                      className="w-full rounded-xl bg-white px-3 py-2.5 text-center font-black text-slate-900 ring-1 ring-slate-900 outline-none focus:shadow-md"
-                    />
-                    <input
-                      value={set.weight}
-                      inputMode="decimal"
-                      onChange={(event) =>
-                        updateExercise(exercise.id, (item) => ({
-                          ...item,
-                          sets: item.sets.map((s, i) => (i === index ? { ...s, weight: event.target.value } : s)),
-                        }))
-                      }
-                      aria-label={`Charge en kg, série ${index + 1}`}
-                      placeholder="—"
-                      className="w-full rounded-xl bg-white px-3 py-2.5 text-center font-black text-slate-900 ring-1 ring-slate-900 outline-none focus:shadow-md"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => toggleSet(exercise, index)}
-                      aria-pressed={set.done}
-                      aria-label={set.done ? `Série ${index + 1} faite, annuler` : `Valider la série ${index + 1}`}
-                      className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full text-lg font-black transition ${
-                        set.done ? 'bg-emerald-400 text-slate-950' : 'bg-white text-slate-600 ring-1 ring-slate-900 hover:ring-emerald-400/60'
-                      }`}
-                    >
-                      ✓
-                    </button>
-                  </li>
-                ))}
+              <ul className="mt-3 space-y-2">
+                {exercise.sets.map((set, index) => {
+                  const isCurrent = index === activeSet
+                  const summary = [
+                    set.reps.trim() ? `${set.reps.trim()} reps` : null,
+                    set.weight.trim()
+                      ? firstNumberIn(set.weight) === 0
+                        ? 'Poids du corps'
+                        : `${set.weight.trim().replace('.', ',')} kg`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
+                  return (
+                    <li key={index}>
+                      <div
+                        className={`grid grid-cols-[2.25rem_minmax(0,1fr)_3rem] items-center gap-2 rounded-2xl px-1 py-1 transition ${
+                          set.done ? 'bg-emerald-400/10' : isCurrent ? 'bg-azur-50' : ''
+                        }`}
+                      >
+                        <span
+                          className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-black ${
+                            isCurrent ? 'bg-azur-500 text-white' : 'bg-slate-100 text-slate-600'
+                          }`}
+                        >
+                          {index + 1}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setFocusSet((previous) => ({ ...previous, [exercise.id]: isCurrent ? -1 : index }))}
+                          aria-expanded={isCurrent}
+                          aria-label={`Série ${index + 1} : ${summary || 'à régler'}. ${isCurrent ? 'Replier' : 'Modifier'}`}
+                          className="min-w-0 truncate rounded-xl px-2 py-2 text-left font-black text-slate-900 transition hover:bg-azur-50"
+                        >
+                          {summary || <span className="font-semibold text-slate-500">À régler</span>}
+                          {!isCurrent ? <span className="ml-2 text-xs font-bold text-azur-700">Modifier</span> : null}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleSet(exercise, index)}
+                          aria-pressed={set.done}
+                          aria-label={set.done ? `Série ${index + 1} faite, annuler` : `Valider la série ${index + 1}`}
+                          className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full text-lg font-black transition ${
+                            set.done ? 'live-set-done bg-emerald-400 text-slate-950' : 'bg-white text-slate-600 ring-1 ring-slate-900 hover:ring-emerald-400/60'
+                          }`}
+                        >
+                          ✓
+                        </button>
+                      </div>
+
+                      {isCurrent ? (
+                        <LiveSetSliders
+                          key={`${exercise.id}-${index}-${exercise.name}`}
+                          set={set}
+                          setNumber={index + 1}
+                          lastReps={lastReps}
+                          lastWeight={lastWeight}
+                          onChange={(patch) =>
+                            updateExercise(exercise.id, (item) => ({
+                              ...item,
+                              sets: cascadeSetChange(item.sets, index, patch),
+                            }))
+                          }
+                          onValidate={() => toggleSet(exercise, index)}
+                        />
+                      ) : null}
+                    </li>
+                  )
+                })}
               </ul>
 
               <div className="mt-3 flex flex-wrap gap-2">
