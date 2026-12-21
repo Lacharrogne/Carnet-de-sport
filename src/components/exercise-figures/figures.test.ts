@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { EXERCISE_NAMES } from '../../data/exerciseLibrary'
+import { FLOOR_Y, FRAME_RATIO, MIN_FRAME_WIDTH, figureBounds, figureViewBox } from './figureGeometry'
 import { EXERCISE_FIGURES, getExerciseFigure } from './index'
 
 describe('illustrations des exercices', () => {
@@ -10,17 +11,23 @@ describe('illustrations des exercices', () => {
     }
   })
 
-  it('reste dans le cadre de 120 × 100', () => {
-    for (const figure of Object.values(EXERCISE_FIGURES)) {
-      for (const pose of figure) {
-        const points = [pose.neck, pose.hip, ...pose.arms.flat(), ...pose.legs.flat()]
-        for (const [x, y] of points) {
-          expect(x).toBeGreaterThanOrEqual(0)
-          expect(x).toBeLessThanOrEqual(120)
-          expect(y).toBeGreaterThanOrEqual(0)
-          expect(y).toBeLessThanOrEqual(100)
-        }
-      }
+  it('couvre toute la bibliothèque', () => {
+    for (const name of EXERCISE_NAMES) {
+      expect(getExerciseFigure(name), name).toBeDefined()
+    }
+  })
+
+  it('cadre chaque illustration aux proportions des cartes, sol en bas', () => {
+    for (const [name, figure] of Object.entries(EXERCISE_FIGURES)) {
+      const [x, y, width, height] = figureViewBox(figure)
+      const box = figureBounds(figure)
+      expect(width / height, name).toBeCloseTo(FRAME_RATIO, 5)
+      expect(width, name).toBeGreaterThanOrEqual(MIN_FRAME_WIDTH)
+      expect(x, name).toBeLessThanOrEqual(box.minX)
+      expect(x + width, name).toBeGreaterThanOrEqual(box.maxX)
+      expect(y, name).toBeLessThanOrEqual(box.minY)
+      expect(y + height, name).toBeCloseTo(box.maxY, 5)
+      expect(box.maxY, name).toBeGreaterThanOrEqual(FLOOR_Y)
     }
   })
 

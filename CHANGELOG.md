@@ -12,11 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-21
 
-### Choisir ses exercices en cartes illustrées (essai : pectoraux) (#66)
+### Choisir ses exercices en cartes illustrées (#66)
 
-- **Ce qui change** : dans une séance de musculation, les exercices se choisissent dans des cartes rangées par groupe musculaire (Pectoraux, Dos, Épaules…), avec une recherche qui fouille tous les groupes et un onglet « Tes habituels » (les exercices que tu fais le plus). Un toucher ajoute l'exercice, un second le retire. Séries, reps, charge et repos reprennent ta dernière fois. Les 8 exercices des pectoraux montrent Chloé qui fait le mouvement en deux positions ; les autres ont un pictogramme en attendant. « Saisir à la main » reste possible, et un exercice absent de la liste s'ajoute depuis la recherche.
-- **Pourquoi** : demande de rendre l'ajout d'exercices plus visuel et plus rapide qu'une saisie au clavier. Les pectoraux servent d'essai pour valider le dessin avant les 6 autres groupes.
-- **À savoir** : Chloé est un « pantin » SVG (`src/components/exercise-figures/`) : une illustration, c'est deux positions (cou, bassin, coudes, mains, genoux, pieds dans un cadre 120 × 100) plus le matériel, pas un dessin à refaire. Un test vérifie que chaque illustration porte un nom de `exerciseLibrary.ts` et reste dans le cadre : renommer un exercice de la bibliothèque oblige à renommer son illustration. L'animation ne tourne qu'au survol, au focus clavier et quelques secondes après un ajout, et jamais avec « réduire les animations ».
+- **Ce qui change** : dans une séance de musculation, les exercices se choisissent dans des cartes rangées par groupe musculaire (Pectoraux, Dos, Épaules, Biceps, Triceps, Jambes, Abdominaux), avec une recherche qui fouille tous les groupes et un onglet « Tes habituels » (les exercices que tu fais le plus). Un toucher ajoute l'exercice, un second le retire. Séries, reps, charge et repos reprennent ta dernière fois. Les 47 exercices de la bibliothèque montrent Chloé qui fait le mouvement en deux positions. « Saisir à la main » reste possible, et un exercice absent de la liste s'ajoute depuis la recherche.
+- **Pourquoi** : demande de rendre l'ajout d'exercices plus visuel et plus rapide qu'une saisie au clavier. Un essai sur les pectoraux a validé le dessin avant les autres groupes.
+- **À savoir** : Chloé est un « pantin » SVG (`src/components/exercise-figures/`, un fichier par groupe). Une illustration se décrit par angles avec `pose()` (`poseBuilder.ts`) : les longueurs du buste et des membres restent fixes, donc les proportions aussi. Le cadre de chaque carte est calculé (`figureGeometry.ts`) : Chloé et son matériel centrés, sol en bas, ce qui passe sous le sol est coupé. Les tests vérifient que chaque exercice de `exerciseLibrary.ts` a son illustration : ajouter ou renommer un exercice oblige à dessiner ou renommer la sienne. L'animation ne tourne qu'au survol, au focus clavier et quelques secondes après un ajout, et jamais avec « réduire les animations ». Sur mobile, les boutons de groupe passent à la ligne au lieu de défiler, pour que les 8 restent visibles.
 
 ## 2026-12-19
 

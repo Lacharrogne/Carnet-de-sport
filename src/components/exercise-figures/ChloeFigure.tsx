@@ -1,3 +1,18 @@
+import {
+  FLOOR_BOTTOM,
+  FLOOR_Y,
+  HEAD_RADIUS,
+  add,
+  direction,
+  figureViewBox,
+  headCenter,
+  hipPoints,
+  scale,
+  shoulderPoints,
+  sub,
+  torsoUp,
+  unit,
+} from './figureGeometry'
 import type { ExerciseFigure, FigurePose, FigureProp, Limb, Point } from './figureTypes'
 
 /**
@@ -20,16 +35,6 @@ const SKIN_FAR = '#F2C2A8'
 const HAIR = '#7B4A2C'
 const BLUSH = '#FF8AC8'
 
-const HEAD_RADIUS = 11.5
-const FLOOR_Y = 93
-
-const sub = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]]
-const add = (a: Point, b: Point): Point => [a[0] + b[0], a[1] + b[1]]
-const scale = (a: Point, k: number): Point => [a[0] * k, a[1] * k]
-const unit = (a: Point): Point => {
-  const length = Math.hypot(a[0], a[1]) || 1
-  return [a[0] / length, a[1] / length]
-}
 const path = (points: readonly Point[]) =>
   points.map(([x, y], index) => `${index === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')
 
@@ -48,12 +53,16 @@ function Arm({ from, limb, skin }: { from: Point; limb: Limb; skin: string }) {
   return <Stroke points={[from, limb[0], limb[1]]} width={6} color={skin} />
 }
 
-function Leg({ from, limb, color }: { from: Point; limb: Limb; color: string }) {
+function Leg({ from, limb, color, shoe }: { from: Point; limb: Limb; color: string; shoe?: number }) {
   const foot = limb[1]
   return (
     <>
       <Stroke points={[from, limb[0], foot]} width={7.5} color={color} />
-      <circle cx={foot[0]} cy={foot[1]} r={3.6} fill="#FFFFFF" stroke={INK} strokeWidth={2.2} />
+      {shoe === undefined ? (
+        <circle cx={foot[0]} cy={foot[1]} r={3.6} fill="#FFFFFF" stroke={INK} strokeWidth={2.2} />
+      ) : (
+        <Stroke points={[foot, add(foot, scale(direction(shoe), 5))]} width={4.5} color="#FFFFFF" />
+      )}
     </>
   )
 }
@@ -109,6 +118,38 @@ function Prop({ prop }: { prop: FigureProp }) {
           <circle cx={prop.at[0]} cy={prop.at[1]} r={2.6} fill={METAL} stroke={INK} strokeWidth={1.5} />
         </>
       )
+    case 'longbar': {
+      const along = unit(sub(prop.to, prop.from))
+      const start = sub(prop.from, scale(along, 12))
+      const end = add(prop.to, scale(along, 12))
+      const angle = (Math.atan2(along[1], along[0]) * 180) / Math.PI
+      return (
+        <>
+          <Stroke points={[start, end]} width={2} color={METAL} />
+          {[start, end].map(([x, y], index) => (
+            <rect
+              key={index}
+              x={x - 2.5}
+              y={y - 8}
+              width={5}
+              height={16}
+              rx={1.8}
+              transform={`rotate(${angle.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`}
+              fill={PLATE}
+              stroke={INK}
+              strokeWidth={2}
+            />
+          ))}
+        </>
+      )
+    }
+    case 'wheel':
+      return (
+        <>
+          <circle cx={prop.at[0]} cy={prop.at[1]} r={5.5} fill={PLATE} stroke={INK} strokeWidth={2.2} />
+          <circle cx={prop.at[0]} cy={prop.at[1]} r={1.8} fill={METAL} />
+        </>
+      )
     case 'dumbbell':
       if (prop.angle === undefined) {
         return (
@@ -128,7 +169,9 @@ function Prop({ prop }: { prop: FigureProp }) {
     case 'cable':
       return (
         <>
-          <path d={path([[prop.from[0], prop.from[1]], [prop.from[0], FLOOR_Y]])} stroke={METAL} strokeWidth={3} strokeLinecap="round" />
+          {prop.post === false ? null : (
+            <path d={path([[prop.from[0], prop.from[1]], [prop.from[0], FLOOR_Y]])} stroke={METAL} strokeWidth={3} strokeLinecap="round" />
+          )}
           <path d={path([prop.from, prop.to])} stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
           <circle cx={prop.from[0]} cy={prop.from[1]} r={3.2} fill={METAL} stroke={INK} strokeWidth={1.8} />
         </>
@@ -145,7 +188,9 @@ function Prop({ prop }: { prop: FigureProp }) {
     case 'roller':
       return (
         <>
-          <path d={path([prop.at, [prop.at[0], FLOOR_Y]])} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+          {prop.post === false ? null : (
+            <path d={path([prop.at, [prop.at[0], FLOOR_Y]])} stroke={INK} strokeWidth={3} strokeLinecap="round" />
+          )}
           <circle cx={prop.at[0]} cy={prop.at[1]} r={4.5} fill={HEADBAND} stroke={INK} strokeWidth={2.2} />
         </>
       )
@@ -156,8 +201,8 @@ function Prop({ prop }: { prop: FigureProp }) {
 const isHeld = (prop: FigureProp) => prop.kind === 'barbell' || prop.kind === 'dumbbell'
 
 function Pose({ pose }: { pose: FigurePose }) {
-  const up = unit(sub(pose.neck, pose.hip))
-  const head = add(pose.neck, scale(up, 14))
+  const up = torsoUp(pose)
+  const head = headCenter(pose)
   const angle = (Math.atan2(up[1], up[0]) * 180) / Math.PI + 90
   const props = pose.props ?? []
   const background = props.filter((prop) => !isHeld(prop))
@@ -170,16 +215,16 @@ function Pose({ pose }: { pose: FigurePose }) {
   )
 
   if (pose.view === 'side') {
-    const shoulder = sub(pose.neck, scale(up, 3))
+    const [shoulder] = shoulderPoints(pose)
     const [farArm, nearArm] = pose.arms
     const [farLeg, nearLeg] = pose.legs
     return (
       <>
         {background.map((prop, index) => <Prop key={index} prop={prop} />)}
-        <Leg from={pose.hip} limb={farLeg} color={LEGGINGS_FAR} />
+        <Leg from={pose.hip} limb={farLeg} color={LEGGINGS_FAR} shoe={pose.shoes?.[0] ?? undefined} />
         <Arm from={shoulder} limb={farArm} skin={SKIN_FAR} />
         <Stroke points={[pose.neck, pose.hip]} width={13} color={SHIRT} />
-        <Leg from={pose.hip} limb={nearLeg} color={LEGGINGS} />
+        <Leg from={pose.hip} limb={nearLeg} color={LEGGINGS} shoe={pose.shoes?.[1] ?? undefined} />
         {headNode}
         <Arm from={shoulder} limb={nearArm} skin={SKIN} />
         {held.map((prop, index) => <Prop key={index} prop={prop} />)}
@@ -188,9 +233,8 @@ function Pose({ pose }: { pose: FigurePose }) {
   }
 
   // De face : épaules et hanches écartées de part et d'autre du buste.
-  const across: Point = [-up[1], up[0]]
-  const shoulders: [Point, Point] = [sub(pose.neck, scale(across, 7)), add(pose.neck, scale(across, 7))]
-  const hips: [Point, Point] = [sub(pose.hip, scale(across, 4)), add(pose.hip, scale(across, 4))]
+  const shoulders = shoulderPoints(pose)
+  const hips = hipPoints(pose)
   return (
     <>
       {background.map((prop, index) => <Prop key={index} prop={prop} />)}
@@ -213,20 +257,29 @@ type ChloeFigureProps = {
 }
 
 export function ChloeFigure({ figure, animate = false, className = '' }: ChloeFigureProps) {
+  const [x, y, width, height] = figureViewBox(figure)
+  // Identifiant tiré du cadre : deux figures au même cadre partagent la même
+  // découpe, sans risque de se couper l'une l'autre.
+  const clipId = `figure-sol-${[x, y, width].map((value) => Math.round(value * 10)).join('_')}`
   return (
     <svg
-      viewBox="0 0 120 100"
+      viewBox={`${x.toFixed(1)} ${y.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}`}
       aria-hidden="true"
       focusable="false"
       className={`exercise-figure ${className}`}
       data-animate={animate ? 'true' : undefined}
     >
-      <path d={`M6 ${FLOOR_Y} L114 ${FLOOR_Y}`} stroke={FLOOR} strokeWidth={3} strokeLinecap="round" />
-      <g className="exercise-figure-a">
-        <Pose pose={figure[0]} />
-      </g>
-      <g className="exercise-figure-b">
-        <Pose pose={figure[1]} />
+      <path d={`M${(x + 4).toFixed(1)} ${FLOOR_Y} L${(x + width - 4).toFixed(1)} ${FLOOR_Y}`} stroke={FLOOR} strokeWidth={3} strokeLinecap="round" />
+      <clipPath id={clipId}>
+        <rect x={x} y={y} width={width} height={FLOOR_BOTTOM - y} />
+      </clipPath>
+      <g clipPath={`url(#${clipId})`}>
+        <g className="exercise-figure-a">
+          <Pose pose={figure[0]} />
+        </g>
+        <g className="exercise-figure-b">
+          <Pose pose={figure[1]} />
+        </g>
       </g>
     </svg>
   )

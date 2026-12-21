@@ -152,14 +152,14 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
       </label>
 
       {trimmedQuery ? null : (
-        <div className="-mx-3 mt-3 flex gap-2 overflow-x-auto px-3 pb-1 sm:-mx-4 sm:px-4">
+        <div className="mt-3 flex flex-wrap gap-2">
           {zones.map((name) => (
             <button
               key={name}
               type="button"
               aria-pressed={zone === name}
               onClick={() => setZone(name)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-black transition ${
+              className={`rounded-full px-3.5 py-2 text-sm font-black transition sm:px-4 ${
                 zone === name
                   ? 'border border-slate-900 bg-azur-500 text-white'
                   : 'border border-slate-900 bg-white text-slate-800 hover:bg-azur-50'
