@@ -575,3 +575,29 @@ html[data-playful='off'] .pop-slider-bubble {
     transition: none !important;
   }
 }
+
+/* Séance en direct : la série validée fait un petit bond, le panneau s'ouvre en douceur. */
+.live-set-done {
+  animation: pop-slider-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.live-set-panel {
+  animation: pop-slider-rise-panel 0.2s ease-out;
+}
+
+@keyframes pop-slider-rise-panel {
+  from { transform: translateY(-4px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+html[data-playful='off'] .live-set-done,
+html[data-playful='off'] .live-set-panel {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-set-done,
+  .live-set-panel {
+    animation: none !important;
+  }
+}

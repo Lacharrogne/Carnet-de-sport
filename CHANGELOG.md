@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-21
 
+### Séance en direct : curseurs pour reps, charge et repos (#69)
+
+- **Ce qui change** : en séance en direct, la série en cours s'ouvre avec deux curseurs (répétitions, charge) et un gros bouton « Série faite ». Une fois validée, la suivante s'ouvre toute seule ; les autres restent en ligne compacte (« 6 reps · 72,5 kg »), qu'on touche pour les modifier. Le repos de chaque exercice se règle aussi au curseur, au lieu d'une liste déroulante. Changer la charge ou les reps de la série en cours met à jour les séries suivantes pas encore faites qui avaient la même valeur. Le losange jaune de la dernière fois et la fête quand on le dépasse sont repris.
+- **Pourquoi** : demande d'avoir les curseurs aussi pendant la séance, où l'on saisit au pouce entre deux séries.
+- **À savoir** : une seule série dépliée à la fois pour garder l'écran court. Charge à 0 = poids du corps, écrite « 0 », que le résumé de fin de séance lit déjà comme « sans charge ». Report sur les séries suivantes : `cascadeSetChange` dans `src/lib/liveSession.ts` (testé).
+
 ### Curseurs pour séries, reps, charge, repos, durée, intensité et ressenti (#68)
 
 - **Ce qui change** : dans une séance, séries, répétitions, charge et repos se règlent au curseur, avec des boutons − et + (maintenus, ils accélèrent). La durée, l'intensité et le ressenti de la séance aussi : l'intensité a un éclair qui grossit, le ressenti un visage qui sourit plus ou moins. La valeur saute à chaque cran, une bulle suit le doigt, et un repère dit ce que la valeur veut dire (« Force », « Prise de muscle », « Récup longue »…). Un losange jaune marque la dernière fois ; le dépasser en charge fait jaillir 💪🔥⭐ et affiche « +2,5 kg sur la dernière fois ». Toucher la valeur permet de la taper (« 8-10 », « 62,5 », « 27:58 »).
