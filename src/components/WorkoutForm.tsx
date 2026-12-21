@@ -13,11 +13,8 @@ import type {
 import {
   formatDecimal,
   parseDuration,
-  sanitizeDurationInput,
 } from '../lib/numberInput'
 import {
-  intensityOptions,
-  feelingOptions,
   trendOptions,
   getInitialDetails,
   type WorkoutDraft,
@@ -28,6 +25,7 @@ import {
   cleanWorkoutDetails,
 } from './workout-form/workoutFormHelpers'
 import { SportSpecificFields } from './workout-form/SportSpecificFields'
+import { DurationSlider, FeelingSlider, IntensitySlider } from './workout-form/SessionSliders'
 import { toDateKey } from '../lib/chartData'
 
 type WorkoutFormProps = {
@@ -284,12 +282,8 @@ export default function WorkoutForm({
           </select>
         </label>
 
-        <div
-          className={`grid gap-3 md:col-span-2 md:gap-5 ${
-            isTemplate ? 'grid-cols-1' : 'grid-cols-2'
-          }`}
-        >
         {isTemplate ? null : (
+        <div className="md:col-span-2">
         <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">Date</span>
 
@@ -300,63 +294,17 @@ export default function WorkoutForm({
             className="w-full min-w-0 rounded-2xl border-2 border-slate-900 bg-white px-3 py-3 text-slate-900 outline-none transition focus:shadow-md"
           />
         </label>
+        </div>
         )}
 
-        <label className="block min-w-0 space-y-2">
-          <span className="text-sm font-bold text-slate-800">
-            {isTemplate ? 'Durée prévue (min, facultatif)' : 'Durée (min)'}
-          </span>
-
-          <input
-            type="text"
-            inputMode="decimal"
-            value={duration}
-            onChange={(event) =>
-              setDuration(sanitizeDurationInput(event.target.value))
-            }
-            placeholder="Ex : 45"
-            className="w-full min-w-0 rounded-2xl border-2 border-slate-900 bg-white px-3 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
-          />
-        </label>
+        <div className="md:col-span-2">
+          <DurationSlider value={duration} onChange={setDuration} optional={isTemplate} />
         </div>
 
         {isTemplate ? null : (
-        <div className="grid grid-cols-2 gap-3 md:col-span-2 md:gap-5">
-        <label className="block min-w-0 space-y-2">
-          <span className="text-sm font-bold text-slate-800">Intensité</span>
-
-          <select
-            value={intensity}
-            onChange={(event) =>
-              setIntensity(event.target.value as WorkoutIntensity)
-            }
-            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
-          >
-            {intensityOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="block min-w-0 space-y-2">
-          <span className="text-sm font-bold text-slate-800">Ressenti</span>
-
-          <select
-            value={feeling}
-            onChange={(event) =>
-              setFeeling(event.target.value as WorkoutFeeling)
-            }
-            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
-          >
-            {feelingOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 md:col-span-2">
+          <IntensitySlider value={intensity} onChange={setIntensity} />
+          <FeelingSlider value={feeling} onChange={setFeeling} />
         </div>
         )}
       </div>

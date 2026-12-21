@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-21
 
+### Curseurs pour séries, reps, charge, repos, durée, intensité et ressenti (#68)
+
+- **Ce qui change** : dans une séance, séries, répétitions, charge et repos se règlent au curseur, avec des boutons − et + (maintenus, ils accélèrent). La durée, l'intensité et le ressenti de la séance aussi : l'intensité a un éclair qui grossit, le ressenti un visage qui sourit plus ou moins. La valeur saute à chaque cran, une bulle suit le doigt, et un repère dit ce que la valeur veut dire (« Force », « Prise de muscle », « Récup longue »…). Un losange jaune marque la dernière fois ; le dépasser en charge fait jaillir 💪🔥⭐ et affiche « +2,5 kg sur la dernière fois ». Toucher la valeur permet de la taper (« 8-10 », « 62,5 », « 27:58 »).
+- **Pourquoi** : demande de rendre la saisie plus rapide au pouce, plus visuelle et plus ludique que des champs texte.
+- **À savoir** : les champs restent du texte en base, aucune migration : le curseur écrit « 62,5 », « 1 min 30 », « Poids du corps » (charge à 0), que les calculs relisent déjà. Logique pure et testée dans `src/lib/sliderValues.ts` (le repos écrit est relu à l'identique par la séance en direct). Le composant `src/components/ui/PopSlider.tsx` pose un vrai `<input type="range">` transparent sur le dessin : clavier et lecteur d'écran marchent. Animations coupées par « réduire les animations » et par le réglage ludique ; la vibration n'existe que sur Android. La plage de charge est fixée à l'ouverture de l'exercice (selon la dernière fois) pour ne pas bouger sous le doigt.
+
 ### 114 exercices illustrés, avec Fessiers et Corps entier (#67)
 
 - **Ce qui change** : la bibliothèque passe de 47 à 114 exercices, chacun avec Chloé qui fait le mouvement. Deux groupes apparaissent : **Fessiers** (hip thrust, pont fessier, kickback, ruade arrière, abducteurs…) et **Corps entier** (burpees, kettlebell swing, thruster, wall ball, box jump, mountain climbers, jumping jacks, corde à sauter, épaulé, arraché, marche du fermier). Les autres groupes s'enrichissent aussi : variantes aux haltères, à la poulie et à la machine, pompes inclinées, déclinées, piquées, diamant, squat avant, goblet, bulgare, pistol, nordic curl, crunch inversé, V-up, dead bug, toes to bar, etc. Sur mobile, les boutons de groupe sont un peu plus petits pour tenir sur quatre lignes.
