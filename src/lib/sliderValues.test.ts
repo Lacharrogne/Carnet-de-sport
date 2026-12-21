@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   compareToLast,
+  displayRest,
+  displayWeight,
   firstNumberIn,
   formatDuration,
   formatRest,
@@ -81,6 +83,17 @@ describe('valeurs des curseurs', () => {
     expect(textSaysMore('8-10', 8, '8 reps')).toBe(true)
     expect(textSaysMore('27:58', 30, '30 min')).toBe(true)
     expect(textSaysMore('300', 240, '4 h')).toBe(true)
+  })
+
+  it('affiche repos et charge notés à la main sans contresens', () => {
+    expect(displayRest('90')).toBe('1 min 30')
+    expect(displayRest('2')).toBe('2 min')
+    expect(displayRest('2 min')).toBe('2 min')
+    expect(displayRest('')).toBe('—')
+    expect(displayWeight('0')).toBe('Poids du corps')
+    expect(displayWeight('62.5')).toBe('62,5 kg')
+    expect(displayWeight('70 kg')).toBe('70 kg')
+    expect(displayWeight('Poids du corps')).toBe('Poids du corps')
   })
 
   it('compare avec la dernière fois', () => {

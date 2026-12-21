@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react'
@@ -26,7 +27,8 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Footer from './components/Footer'
 import SubscriptionGate from './components/SubscriptionGate'
 import TrialBanner from './components/TrialBanner'
-import { BodyWeightContext } from './context/bodyWeightContext'
+import { BodyWeightContext, BodyWeightHistoryContext } from './context/bodyWeightContext'
+import { withBodyweightLoads } from './lib/bodyweightLoad'
 import { useEntitlement } from './hooks/useEntitlement'
 import { ENFORCE_TRIAL } from './config/subscription'
 import { WORKOUTS } from './data/workouts'
@@ -760,11 +762,24 @@ function AppShell() {
     !entitlement.hasAccess &&
     location.pathname !== '/auth'
 
+  // Pour les statistiques : pompes, tractions, dips… comptent avec le poids
+  // de la personne (pesée du jour de la séance). Jamais enregistré, jamais
+  // utilisé pour préremplir un formulaire.
+  const bodyWeightHistory = useMemo(
+    () => ({ entries: bodyWeightEntries, fallback: healthProfile.weight }),
+    [bodyWeightEntries, healthProfile.weight],
+  )
+  const statsWorkouts = useMemo(
+    () => workouts.map((workout) => withBodyweightLoads(workout, bodyWeightEntries, healthProfile.weight)),
+    [workouts, bodyWeightEntries, healthProfile.weight],
+  )
+
   const shouldShowDemoBanner =
     !user && !isAuthLoading && location.pathname !== '/auth'
 
   return (
     <BodyWeightContext.Provider value={healthProfile.weight}>
+    <BodyWeightHistoryContext.Provider value={bodyWeightHistory}>
       <AppNavigation
         user={user}
         isAuthLoading={isAuthLoading}
@@ -851,7 +866,7 @@ function AppShell() {
               path="/"
               element={
                 <DashboardPage
-                  workouts={workouts}
+                  workouts={statsWorkouts}
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
                   onWeeklyGoalChange={setWeeklyGoal}
@@ -940,7 +955,7 @@ function AppShell() {
               path="/progress"
               element={
                 <ProgressPage
-                  workouts={workouts}
+                  workouts={statsWorkouts}
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
                   healthProfile={healthProfile}
@@ -969,7 +984,7 @@ function AppShell() {
               path="/body"
               element={
                 <BodyPage
-                  workouts={workouts}
+                  workouts={statsWorkouts}
                   profile={healthProfile}
                   onProfileChange={setHealthProfile}
                   weightEntries={bodyWeightEntries}
@@ -1019,7 +1034,7 @@ function AppShell() {
               path="/challenges"
               element={
                 <ChallengesPage
-                  workouts={workouts}
+                  workouts={statsWorkouts}
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
                 />
@@ -1055,6 +1070,7 @@ function AppShell() {
           {location.pathname !== '/auth' && <InstallPrompt />}
         </>
       )}
+    </BodyWeightHistoryContext.Provider>
     </BodyWeightContext.Provider>
   )
 }

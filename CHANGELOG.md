@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-21
 
+### Exercices au poids du corps : ton poids compte dans les statistiques (#70)
+
+- **Ce qui change** : pompes, tractions, dips, pistol squat (et leurs variantes) comptent désormais avec ton poids dans le volume, les records, la progression et l'équilibre musculaire. Le poids pris est celui de ta pesée du jour de la séance ou d'avant, sinon ta première pesée, sinon le poids du profil. Un lest noté s'ajoute (tractions « 10 » = ton poids + 10 kg). Sur le détail d'une séance et sur les cartes, la charge affiche « Poids du corps » avec « ≈ 72,6 kg avec ton poids » en dessous. Au passage, un repos noté « 90 » s'affiche « 1 min 30 » (il s'affichait « 90 min ») et une charge à 0 s'affiche « Poids du corps » (au lieu de « 0 kg »).
+- **Pourquoi** : demande que « Poids du corps » se calcule avec le poids entré par l'utilisateur, au lieu de compter pour 0 kg.
+- **À savoir** : la part du corps soulevée suit les mesures usuelles (pompes 64 %, inclinées 50 %, déclinées 70 %, tractions et dips environ 100 %, tractions australiennes 55 %) dans `BODYWEIGHT_SHARE` (`src/lib/bodyweightLoad.ts`, testé). Seuls ces exercices sont concernés : un squat noté « 20 kg » parle des haltères, rien n'y est ajouté. Rien n'est enregistré : `App.tsx` passe une copie enrichie (`statsWorkouts`) aux pages Accueil, Progrès, Défis et Corps ; le formulaire, la séance en direct, l'export et « Dernière fois » gardent la saisie brute. Détail et cartes passent par `useWorkoutWithLoads` (`bodyWeightContext.ts`). Une nouvelle pesée met à jour les anciennes statistiques.
+
 ### Séance en direct : curseurs pour reps, charge et repos (#69)
 
 - **Ce qui change** : en séance en direct, la série en cours s'ouvre avec deux curseurs (répétitions, charge) et un gros bouton « Série faite ». Une fois validée, la suivante s'ouvre toute seule ; les autres restent en ligne compacte (« 6 reps · 72,5 kg »), qu'on touche pour les modifier. Le repos de chaque exercice se règle aussi au curseur, au lieu d'une liste déroulante. Changer la charge ou les reps de la série en cours met à jour les séries suivantes pas encore faites qui avaient la même valeur. Le losange jaune de la dernière fois et la fête quand on le dépasse sont repris.

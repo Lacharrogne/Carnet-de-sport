@@ -69,6 +69,32 @@ export function formatRest(seconds: number): string {
   return rest === 0 ? `${minutes} min` : `${minutes} min ${String(rest).padStart(2, '0')}`
 }
 
+/**
+ * Repos tel que noté, pour l'affichage : « 90 » → « 1 min 30 » (un nombre
+ * seul au-delà de 10 est en secondes), « 2 » → « 2 min », le reste tel quel.
+ */
+export function displayRest(text: string | number | null | undefined): string {
+  const trimmed = String(text ?? '').trim()
+  if (!trimmed) return '—'
+  if (/^\d+([.,]\d+)?$/.test(trimmed)) {
+    const value = Number(trimmed.replace(',', '.'))
+    return value <= 10 ? `${frenchNumber(value)} min` : formatRest(value)
+  }
+  return trimmed
+}
+
+/** Charge telle que notée, pour l'affichage : « 0 » → « Poids du corps », « 62.5 » → « 62,5 kg ». */
+export function displayWeight(text: string | number | null | undefined): string {
+  const trimmed = String(text ?? '').trim()
+  if (!trimmed) return '—'
+  if (/poids du corps|pdc/i.test(trimmed)) return 'Poids du corps'
+  if (/^\d+([.,]\d+)?$/.test(trimmed)) {
+    const value = Number(trimmed.replace(',', '.'))
+    return value === 0 ? 'Poids du corps' : `${frenchNumber(value)} kg`
+  }
+  return trimmed
+}
+
 // ---------------------------------------------------------------------------
 // Durée de séance (minutes)
 // ---------------------------------------------------------------------------

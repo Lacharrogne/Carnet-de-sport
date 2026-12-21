@@ -4,7 +4,9 @@ import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { estimateWorkoutCalories } from '../services/caloriesService'
-import { useBodyWeight } from '../context/bodyWeightContext'
+import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext'
+import { bodyweightHint } from '../lib/bodyweightLoad'
+import { displayRest, displayWeight } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
 import {
   getDistanceUnit,
@@ -96,6 +98,8 @@ export default function WorkoutDetailPage({
 
   const trend = trendConfig[workout.trend] ?? trendConfig.stable
   const strengthExercises = workout.details?.strengthExercises ?? []
+  // Charge réelle (poids du corps compris) pour les calculs ; l'affichage garde la saisie.
+  const loadedExercises = useWorkoutWithLoads(workout).details?.strengthExercises ?? strengthExercises
   const otherDetails = getOtherDetailsItems(workout)
 
   const formattedDate = new Intl.DateTimeFormat('fr-FR', {
@@ -207,7 +211,7 @@ export default function WorkoutDetailPage({
         <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-6">
             {strengthExercises.length > 0 ? (
-              <StrengthExercisesSection exercises={strengthExercises} />
+              <StrengthExercisesSection exercises={strengthExercises} loadedExercises={loadedExercises} />
             ) : null}
 
             {otherDetails.length > 0 ? (
@@ -226,7 +230,7 @@ export default function WorkoutDetailPage({
           <aside className="space-y-5 xl:sticky xl:top-24 xl:self-start">
             <PerformanceSummaryPanel
               workout={workout}
-              exercises={strengthExercises}
+              exercises={loadedExercises}
               trend={trend}
             />
           </aside>
@@ -234,7 +238,7 @@ export default function WorkoutDetailPage({
 
         <WorkoutAnalysisSection
           workout={workout}
-          exercises={strengthExercises}
+          exercises={loadedExercises}
         />
       </section>
     </main>
@@ -430,10 +434,13 @@ function WorkoutAnalysisSection({
 
 function StrengthExercisesSection({
   exercises,
+  loadedExercises,
 }: {
   exercises: StrengthExercise[]
+  loadedExercises: StrengthExercise[]
 }) {
-  const totalVolume = getTotalVolume(exercises)
+  const loadedById = new Map(loadedExercises.map((exercise) => [exercise.id, exercise]))
+  const totalVolume = getTotalVolume(loadedExercises)
 
   return (
     <section className="overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-400/5 p-5 shadow-2xl sm:p-6">
@@ -473,7 +480,9 @@ function StrengthExercisesSection({
 
           <tbody>
             {exercises.map((exercise) => {
-              const exerciseVolume = getExerciseVolume(exercise)
+              const loaded = loadedById.get(exercise.id)
+              const exerciseVolume = getExerciseVolume(loaded ?? exercise)
+              const hint = bodyweightHint(exercise, loaded)
 
               return (
                 <tr
@@ -502,6 +511,9 @@ function StrengthExercisesSection({
 
                   <td className="px-3 py-4 text-center font-black text-sky-800">
                     {formatWeight(exercise.weight)}
+                    {hint ? (
+                      <span className="block text-xs font-bold text-slate-500">{hint}</span>
+                    ) : null}
                   </td>
 
                   <td className="px-3 py-4 text-center font-black text-sky-800">
@@ -1045,39 +1057,11 @@ function formatDuration(minutes: number): string {
 }
 
 function formatWeight(value: string | number | null | undefined): string {
-  if (value === null || value === undefined) {
-    return '—'
-  }
-
-  const trimmedValue = String(value).trim()
-
-  if (!trimmedValue) {
-    return '—'
-  }
-
-  if (/^\d+([,.]\d+)?$/.test(trimmedValue)) {
-    return `${frenchDecimals(trimmedValue)} kg`
-  }
-
-  return frenchDecimals(trimmedValue)
+  return displayWeight(value)
 }
 
 function formatRest(value: string | number | null | undefined): string {
-  if (value === null || value === undefined) {
-    return '—'
-  }
-
-  const trimmedValue = String(value).trim()
-
-  if (!trimmedValue) {
-    return '—'
-  }
-
-  if (/^\d+([,.]\d+)?$/.test(trimmedValue)) {
-    return `${trimmedValue} min`
-  }
-
-  return trimmedValue
+  return displayRest(value)
 }
 
 function formatNumber(value: number): string {
