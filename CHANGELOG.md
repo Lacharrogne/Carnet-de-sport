@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-21
 
+### 114 exercices illustrés, avec Fessiers et Corps entier (#67)
+
+- **Ce qui change** : la bibliothèque passe de 47 à 114 exercices, chacun avec Chloé qui fait le mouvement. Deux groupes apparaissent : **Fessiers** (hip thrust, pont fessier, kickback, ruade arrière, abducteurs…) et **Corps entier** (burpees, kettlebell swing, thruster, wall ball, box jump, mountain climbers, jumping jacks, corde à sauter, épaulé, arraché, marche du fermier). Les autres groupes s'enrichissent aussi : variantes aux haltères, à la poulie et à la machine, pompes inclinées, déclinées, piquées, diamant, squat avant, goblet, bulgare, pistol, nordic curl, crunch inversé, V-up, dead bug, toes to bar, etc. Sur mobile, les boutons de groupe sont un peu plus petits pour tenir sur quatre lignes.
+- **Pourquoi** : demande d'avoir le plus d'exercices possible. La liste vient des exercices courants en salle, au poids du corps et en cross-training, recoupés sur des sites de référence (Decathlon Conseil Sport, Toute la nutrition, MuscleWiki, Basic-Fit…).
+- **À savoir** : aucun ancien nom n'a changé, pour que l'historique, les records et les progrès retrouvent leurs séances. Seul le **Hip thrust** change de groupe (Jambes vers Fessiers) : les séances passées qui en contiennent comptent désormais pour les fessiers dans l'équilibre musculaire. Le groupe « Corps entier » (`FULL_BODY_ZONE`) n'est jamais signalé comme « négligé ». Nouveaux accessoires dessinables : kettlebell, médecine-ball et corde à sauter (`figureTypes.ts`). Avec l'ancrage par défaut (pied au sol), Chloé est placée autour de x = 0 : le matériel doit se positionner par rapport aux articulations (`j.hip[0] + …`), sinon il sort du cadre.
+
 ### Choisir ses exercices en cartes illustrées (#66)
 
 - **Ce qui change** : dans une séance de musculation, les exercices se choisissent dans des cartes rangées par groupe musculaire (Pectoraux, Dos, Épaules, Biceps, Triceps, Jambes, Abdominaux), avec une recherche qui fouille tous les groupes et un onglet « Tes habituels » (les exercices que tu fais le plus). Un toucher ajoute l'exercice, un second le retire. Séries, reps, charge et repos reprennent ta dernière fois. Les 47 exercices de la bibliothèque montrent Chloé qui fait le mouvement en deux positions. « Saisir à la main » reste possible, et un exercice absent de la liste s'ajoute depuis la recherche.

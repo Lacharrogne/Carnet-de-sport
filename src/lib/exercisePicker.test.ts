@@ -50,12 +50,13 @@ describe('normalizeExerciseName', () => {
 describe('searchExercises', () => {
   it('trouve un exercice à partir de débuts de mots, sans accents', () => {
     const names = searchExercises('dev inc', EXERCISE_GROUPS).map((c) => c.name)
-    expect(names).toEqual(['Développé incliné'])
+    expect(names).toEqual(['Développé incliné', 'Développé incliné haltères'])
   })
 
   it('cherche aussi par groupe musculaire', () => {
     const results = searchExercises('pectoraux', EXERCISE_GROUPS)
-    expect(results.length).toBe(8)
+    const chest = EXERCISE_GROUPS.find((group) => group.zone === 'Pectoraux')
+    expect(results.length).toBe(chest?.exercises.length)
     expect(results.every((c) => c.zone === 'Pectoraux')).toBe(true)
   })
 

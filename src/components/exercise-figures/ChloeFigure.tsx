@@ -150,6 +150,42 @@ function Prop({ prop }: { prop: FigureProp }) {
           <circle cx={prop.at[0]} cy={prop.at[1]} r={1.8} fill={METAL} />
         </>
       )
+    case 'kettlebell':
+      return (
+        <>
+          <path
+            d={`M${(prop.at[0] - 3.5).toFixed(1)} ${(prop.at[1] + 4).toFixed(1)} Q${prop.at[0].toFixed(1)} ${(prop.at[1] - 4).toFixed(1)} ${(prop.at[0] + 3.5).toFixed(1)} ${(prop.at[1] + 4).toFixed(1)}`}
+            fill="none"
+            stroke={INK}
+            strokeWidth={2.4}
+            strokeLinecap="round"
+          />
+          <circle cx={prop.at[0]} cy={prop.at[1] + 7.5} r={5.5} fill={PLATE} stroke={INK} strokeWidth={2.2} />
+        </>
+      )
+    case 'ball':
+      return (
+        <>
+          <circle cx={prop.at[0]} cy={prop.at[1]} r={7} fill={HEADBAND} stroke={INK} strokeWidth={2.4} />
+          <path d={`M${(prop.at[0] - 7).toFixed(1)} ${prop.at[1].toFixed(1)} L${(prop.at[0] + 7).toFixed(1)} ${prop.at[1].toFixed(1)}`} stroke={INK} strokeWidth={1.4} />
+        </>
+      )
+    case 'rope': {
+      // Point de contrôle choisi pour que la courbe passe par `through`.
+      const control: Point = [
+        2 * prop.through[0] - (prop.from[0] + prop.to[0]) / 2,
+        2 * prop.through[1] - (prop.from[1] + prop.to[1]) / 2,
+      ]
+      return (
+        <path
+          d={`M${prop.from[0].toFixed(1)} ${prop.from[1].toFixed(1)} Q${control[0].toFixed(1)} ${control[1].toFixed(1)} ${prop.to[0].toFixed(1)} ${prop.to[1].toFixed(1)}`}
+          fill="none"
+          stroke={INK}
+          strokeWidth={1.6}
+          strokeLinecap="round"
+        />
+      )
+    }
     case 'dumbbell':
       if (prop.angle === undefined) {
         return (
@@ -198,7 +234,11 @@ function Prop({ prop }: { prop: FigureProp }) {
 }
 
 /** Les accessoires tenus en main se dessinent par-dessus le corps. */
-const isHeld = (prop: FigureProp) => prop.kind === 'barbell' || prop.kind === 'dumbbell'
+const isHeld = (prop: FigureProp) =>
+  prop.kind === 'barbell' ||
+  prop.kind === 'dumbbell' ||
+  prop.kind === 'kettlebell' ||
+  prop.kind === 'ball'
 
 function Pose({ pose }: { pose: FigurePose }) {
   const up = torsoUp(pose)

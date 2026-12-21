@@ -1,5 +1,5 @@
 import type { ExerciseFigure, FigureProp } from './figureTypes'
-import { offset, pose, type Joints, type LimbAngles } from './poseBuilder'
+import { FOOT_Y, offset, pose, type Joints, type LimbAngles } from './poseBuilder'
 
 const STAND_SIDE: readonly [LimbAngles, LimbAngles] = [[92, 90], [88, 90]]
 const STAND_FRONT: readonly [LimbAngles, LimbAngles] = [[96, 90], [84, 90]]
@@ -159,12 +159,134 @@ const BENCH_DIP: ExerciseFigure = [
   benchDip([168, 62], [[20, 56], [16, 58]]),
 ]
 
+
+// Curl concentré : assise, le coude calé contre l'intérieur de la cuisse.
+const concentration = (forearm: number) =>
+  pose({
+    view: 'side',
+    torso: -58,
+    arms: [[60, 80, 0.7, 0.7], [84, forearm]],
+    legs: [[-4, 94], [0, 90]],
+    anchor: ['hip', [42, 70]],
+    shoes: [0, 0],
+    props: (j) => [
+      { kind: 'bench', points: [[28, 76], [52, 76]], legs: [[[40, 76], [40, 93]]] },
+      { kind: 'dumbbell', at: j.hands[1] },
+    ],
+  })
+const CONCENTRATION_CURL: ExerciseFigure = [concentration(92), concentration(-84)]
+
+// Curl à la poulie, de profil : le câble part du bas, devant soi.
+const cableCurl = (arm: LimbAngles) =>
+  pose({
+    view: 'side',
+    arms: [arm, arm],
+    legs: STAND_SIDE,
+    shoes: [0, 0],
+    props: (j) => [
+      { kind: 'cable', from: [j.hip[0] + 30, 86], to: j.hands[1] },
+      { kind: 'bar', from: offset(j.hands[1], 0, -4), to: offset(j.hands[1], 0, 4) },
+    ],
+  })
+const CABLE_CURL: ExerciseFigure = [cableCurl([92, 82]), cableCurl([92, -60])]
+
+// Curl araignée : à plat ventre sur le banc incliné, bras pendants.
+const spider = (forearm: number) =>
+  pose({
+    view: 'side',
+    torso: -34,
+    faceDown: true,
+    arms: [[92, forearm], [88, forearm]],
+    legs: [[100, 84], [96, 86]],
+    anchor: ['foot', [30, FOOT_Y]],
+    shoes: [0, 0],
+    props: (j) => [
+      { kind: 'bench', points: [offset(j.hip, 5, 8), offset(j.neck, 4, 8)], legs: [[offset(j.hip, 8, 8), [j.hip[0] + 8, 93]]] },
+      { kind: 'dumbbell', at: j.hands[1] },
+    ],
+  })
+const SPIDER_CURL: ExerciseFigure = [spider(92), spider(-60)]
+
+// Curl inversé, de profil : prise par-dessus, la barre monte vers les épaules.
+const reverseCurl = (arm: LimbAngles) =>
+  pose({ view: 'side', arms: [arm, arm], legs: STAND_SIDE, shoes: [0, 0], props: barbellIn })
+const REVERSE_CURL: ExerciseFigure = [reverseCurl([92, 88]), reverseCurl([92, -62])]
+
+// Curl poignets : avant-bras posés sur les cuisses, seuls les poignets bougent.
+const wristCurl = (bar: readonly [number, number]) =>
+  pose({
+    view: 'side',
+    torso: -66,
+    arms: [[72, 4, 0.9], [70, 2, 0.9]],
+    legs: [[2, 94], [-2, 90]],
+    anchor: ['hip', [40, 68]],
+    shoes: [0, 0],
+    props: (j) => [
+      { kind: 'bench', points: [[26, 74], [50, 74]], legs: [[[38, 74], [38, 93]]] },
+      { kind: 'barbell', at: offset(j.hands[1], bar[0], bar[1]) },
+    ],
+  })
+const WRIST_CURL: ExerciseFigure = [wristCurl([3, 5]), wristCurl([4, -4])]
+
+// Extension nuque à la poulie : dos à la poulie, les bras se tendent devant.
+const overheadCable = (arm: LimbAngles) =>
+  pose({
+    view: 'side',
+    torso: -62,
+    arms: [arm, arm],
+    legs: [[70, 96], [104, 84]],
+    shoes: [0, 0],
+    props: (j) => [
+      { kind: 'cable', from: [j.hip[0] - 26, 62], to: j.hands[1] },
+      { kind: 'bar', from: offset(j.hands[1], 0, -4), to: offset(j.hands[1], 0, 4) },
+    ],
+  })
+const OVERHEAD_CABLE_EXTENSION: ExerciseFigure = [overheadCable([-66, 176]), overheadCable([-40, -36])]
+
+// Pompes diamant : mains rapprochées sous la poitrine, coudes le long du corps.
+const DIAMOND_FEET: readonly [number, number] = [100, FOOT_Y]
+const diamond = (torso: number, arm: LimbAngles, leg: number) =>
+  pose({
+    view: 'side',
+    torso,
+    faceDown: true,
+    arms: [arm, arm],
+    legs: [[leg, leg], [leg, leg]],
+    anchor: ['foot', DIAMOND_FEET],
+    shoes: [80, 80],
+  })
+const DIAMOND_PUSH_UP: ExerciseFigure = [
+  diamond(-160, [96, 94], 20),
+  diamond(-172, [26, 150, 1, 0.9], 9),
+]
+
+// Développé couché prise serrée : coudes le long du corps à la descente.
+const closeGrip = (arm: LimbAngles) =>
+  pose({
+    view: 'side',
+    torso: 180,
+    arms: [arm, arm],
+    legs: [[22, 98], [18, 100]],
+    anchor: ['hip', [70, 62]],
+    shoes: [0, 0],
+    props: (j) => [
+      { kind: 'bench', points: [[28, 69], [80, 69]], legs: [[[34, 69], [34, 93]], [[74, 69], [74, 93]]] },
+      ...barbellIn(j),
+    ],
+  })
+const CLOSE_GRIP_BENCH: ExerciseFigure = [closeGrip([-88, -90]), closeGrip([64, -76])]
+
 export const BICEPS_FIGURES: Record<string, ExerciseFigure> = {
   'Curl barre': BARBELL_CURL,
   'Curl haltères': DUMBBELL_CURL,
   'Curl marteau': HAMMER_CURL,
   'Curl pupitre': PREACHER_CURL,
   'Curl incliné': INCLINE_CURL,
+  'Curl concentré': CONCENTRATION_CURL,
+  'Curl à la poulie': CABLE_CURL,
+  'Curl araignée': SPIDER_CURL,
+  'Curl inversé': REVERSE_CURL,
+  'Curl poignets': WRIST_CURL,
 }
 
 export const TRICEPS_FIGURES: Record<string, ExerciseFigure> = {
@@ -173,4 +295,7 @@ export const TRICEPS_FIGURES: Record<string, ExerciseFigure> = {
   'Extension nuque': OVERHEAD_EXTENSION,
   Kickback: KICKBACK,
   'Dips triceps': BENCH_DIP,
+  'Extension nuque à la poulie': OVERHEAD_CABLE_EXTENSION,
+  'Pompes diamant': DIAMOND_PUSH_UP,
+  'Développé couché prise serrée': CLOSE_GRIP_BENCH,
 }

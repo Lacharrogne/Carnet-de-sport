@@ -89,6 +89,12 @@ function propPoints(prop: FigureProp): [Point, number][] {
       return [[prop.at, 6]]
     case 'wheel':
       return [[prop.at, 7]]
+    case 'kettlebell':
+      return [[prop.at, 3], [[prop.at[0], prop.at[1] + 7], 7.5]]
+    case 'ball':
+      return [[prop.at, 9]]
+    case 'rope':
+      return [[prop.from, 2], [prop.to, 2], [prop.through, 3]]
   }
 }
 
