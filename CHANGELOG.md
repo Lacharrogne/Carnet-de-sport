@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Durées totales justes et comparaisons plus claires (#78)
+
+- **Ce qui change** : le temps total est le même partout (« 1 h 17 » et « 77 min », plus « 1 h 18 » d'un côté et « 77 min » de l'autre). La page Progression n'affiche plus « 2 h 27.97 ». Les comparaisons disent « par rapport à la semaine précédente », sans pourcentage quand il n'y a rien à comparer.
+- **Pourquoi** : essai complet sur la vraie base. Depuis que les secondes sont gardées, chaque écran arrondissait à sa façon, et une première semaine affichait « +100 % ».
+- **À savoir** : tout total de minutes passe par `wholeTotal` avant l'affichage. Une minute entamée ne compte pas, pour ne pas annoncer un objectif atteint trop tôt.
+
 ### Séances avec des secondes acceptées, curseurs plus précis (#77)
 
 - **Ce qui change** : une séance de 25:23 s'enregistre, dans les séances comme dans le planning, et ses secondes sont gardées et affichées (« 25 min 23 s »). Les curseurs avancent plus finement : durée à la minute, distance à 100 m (25 m en natation), dénivelé au mètre (5 m sur les longs parcours), allure à la seconde, vitesse à 0,1 km/h, charge au demi-kilo, repos par 5 s, intervalles à la seconde. Les petites valeurs prennent plus de place sur la piste ; − et + avancent d'un cran, puis accélèrent si on les garde appuyés.

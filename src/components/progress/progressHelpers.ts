@@ -1,3 +1,4 @@
+import { wholeTotal } from '../../lib/dbValues'
 import { formatDuration } from '../../lib/sliderValues'
 import { SPORT_CATEGORIES } from '../../data/sportOptions'
 import { type WeeklyBucket } from '../../services/workoutTrendsService'
@@ -67,17 +68,18 @@ export function formatMetricValue(metric: TrendMetric, value: number) {
   return formatCompactDuration(value)
 }
 
-export function formatCompactDuration(minutes: number) {
+export function formatCompactDuration(exact: number) {
+  const minutes = wholeTotal(exact)
   if (minutes <= 0) {
     return '0'
   }
 
   if (minutes < 60) {
-    return `${Math.round(minutes)} min`
+    return `${minutes} min`
   }
 
   const hours = Math.floor(minutes / 60)
-  const remainingMinutes = Math.round(minutes % 60)
+  const remainingMinutes = minutes % 60
 
   return remainingMinutes === 0
     ? `${hours} h`
