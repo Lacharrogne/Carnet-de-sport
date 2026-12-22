@@ -4,32 +4,37 @@ import WorkoutForm from '../components/WorkoutForm'
 import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
-import type { WorkoutFormValues } from '../types/workout'
+import { displayWeight } from '../lib/sliderValues'
+import type { Workout, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { frenchDecimals } from '../lib/numberInput'
 
 type TemplatesPageProps = {
   templates: WorkoutTemplate[]
+  workouts: Workout[]
   onBack: () => void
   onCreateWorkoutClick: () => void
-  onStartFromTemplate: (template: WorkoutTemplate) => void
-  onSaveTemplate: (name: string, values: WorkoutFormValues) => void
+  onStartFromTemplate: (templateId: string) => void
+  onEditTemplate: (templateId: string) => void
+  onSaveTemplate: (name: string, values: WorkoutFormValues) => Promise<boolean>
   onDeleteTemplate: (templateId: string) => void
 }
 
 export default function TemplatesPage({
   templates,
+  workouts,
   onBack,
   onCreateWorkoutClick,
   onStartFromTemplate,
+  onEditTemplate,
   onSaveTemplate,
   onDeleteTemplate,
 }: TemplatesPageProps) {
   const [isCreating, setIsCreating] = useState(false)
 
-  const handleSubmit = (values: WorkoutFormValues) => {
-    onSaveTemplate(values.title || 'Modèle sans nom', values)
-    setIsCreating(false)
+  const handleSubmit = async (values: WorkoutFormValues) => {
+    const saved = await onSaveTemplate(values.title, values)
+    if (saved) setIsCreating(false)
   }
 
   return (
@@ -57,7 +62,7 @@ export default function TemplatesPage({
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
                 Crée des modèles réutilisables (PUSH, PULL, footing…), puis
-                démarre une séance ou planifie-la directement, déjà pré-remplie.
+                démarre une séance en ajustant tes charges, ou planifie-la.
                 Tu peux aussi enregistrer n’importe quelle séance comme modèle
                 depuis son détail.
               </p>
@@ -95,7 +100,8 @@ export default function TemplatesPage({
             <WorkoutForm
               mode="template"
               submitLabel="Enregistrer le modèle"
-              onSubmit={handleSubmit}
+              workouts={workouts}
+              onSubmit={(values) => void handleSubmit(values)}
               onCancel={() => setIsCreating(false)}
             />
           </section>
@@ -132,7 +138,8 @@ export default function TemplatesPage({
               <TemplateCard
                 key={template.id}
                 template={template}
-                onStart={() => onStartFromTemplate(template)}
+                onStart={() => onStartFromTemplate(template.id)}
+                onEdit={() => onEditTemplate(template.id)}
                 onDelete={() => onDeleteTemplate(template.id)}
               />
             ))}
@@ -146,10 +153,12 @@ export default function TemplatesPage({
 function TemplateCard({
   template,
   onStart,
+  onEdit,
   onDelete,
 }: {
   template: WorkoutTemplate
   onStart: () => void
+  onEdit: () => void
   onDelete: () => void
 }) {
   const { confirm } = useDialogs()
@@ -223,7 +232,12 @@ function TemplateCard({
                 {exercise.name || 'Exercice'}
               </span>
               <span className="shrink-0 text-slate-500">
-                {[exercise.sets, exercise.reps].filter(Boolean).join(' × ')}
+                {[
+                  [exercise.sets, exercise.reps].filter(Boolean).join(' × '),
+                  exercise.weight.trim() ? displayWeight(exercise.weight) : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
               </span>
             </li>
           ))}
@@ -242,7 +256,11 @@ function TemplateCard({
 
       <div className="mt-auto flex items-center gap-2 pt-5">
         <Button onClick={onStart} className="flex-1">
-          ▶ Démarrer une séance
+          Démarrer
+        </Button>
+
+        <Button variant="secondary" onClick={onEdit}>
+          Modifier
         </Button>
 
         <button

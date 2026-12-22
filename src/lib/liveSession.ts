@@ -231,6 +231,8 @@ export type RestartChoice = {
   key: string
   title: string
   exercises: StrengthExercise[]
+  /** Modèle d'origine : ses charges se règlent avant de démarrer. */
+  templateId?: string
   /** Date de la dernière séance de ce nom ; absente pour un modèle jamais fait. */
   lastDate?: string
 }
@@ -273,7 +275,12 @@ export function buildRestartChoices(
     const key = normalizeName(template.name)
     if (!key || seen.has(key) || !hasNamedExercise(exercises)) continue
     seen.add(key)
-    choices.push({ key: `t-${template.id}`, title: template.name.trim(), exercises: exercises ?? [] })
+    choices.push({
+      key: `t-${template.id}`,
+      title: template.name.trim(),
+      exercises: exercises ?? [],
+      templateId: template.id,
+    })
   }
 
   return choices.slice(0, limit)

@@ -66,7 +66,7 @@ export default function WorkoutForm({
   // un modèle). Il survit à un rechargement quand on quitte l'appli.
   const isNewWorkout = !isTemplate && (keepDraft ?? !initialValues)
   const draftOrigin = initialValues
-    ? `${initialValues.title}|${initialValues.category}`
+    ? `${initialValues.title}|${initialValues.category}|${JSON.stringify(initialValues.details ?? {})}`
     : ''
   const [draft] = useState<WorkoutDraft | null>(() => {
     if (!isNewWorkout) return null
