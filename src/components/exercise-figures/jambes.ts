@@ -27,7 +27,7 @@ const squat = (torso: number, legs: readonly [LimbAngles, LimbAngles]) =>
 const SQUAT: ExerciseFigure = [squat(-86, STAND_SIDE), squat(-50, [[16, 110], [12, 112]])]
 
 // Presse à cuisses : dos sur le siège incliné, les jambes poussent le plateau.
-const legPress = (legs: readonly [LimbAngles, LimbAngles]) => {
+export const legPress = (legs: readonly [LimbAngles, LimbAngles], point = 0) => {
   const shin = legs[1][1]
   return pose({
     view: 'side',
@@ -35,9 +35,9 @@ const legPress = (legs: readonly [LimbAngles, LimbAngles]) => {
     arms: [[60, 20, 0.8, 0.8], [56, 16, 0.8, 0.8]],
     legs,
     anchor: ['hip', [44, 72]],
-    shoes: [shin - 90, shin - 90],
+    shoes: [shin - 90 + point, shin - 90 + point],
     props: (j) => {
-      const plate = along(j.feet[1], shin, 4)
+      const plate = along(j.feet[1], shin, 4 + point / 12)
       return [
         {
           kind: 'bench',

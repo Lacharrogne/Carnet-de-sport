@@ -20,7 +20,7 @@ const FLAT_BENCH: FigureProp = {
 }
 const FLAT_LEGS: readonly [Limb, Limb] = [[[87, 66], [90, 91]], [[90, 66], [95, 91]]]
 
-function lying(arm: Limb, held: (hand: Point) => FigureProp[]): FigurePose {
+export function lying(arm: Limb, held: (hand: Point) => FigureProp[]): FigurePose {
   const arms = both(arm)
   return {
     view: 'side',
@@ -54,7 +54,7 @@ const INCLINE_BENCH: FigureProp = {
   points: [[33, 55], [65, 77], [84, 77]],
   legs: [[[46, 64], [46, 93]], [[80, 77], [80, 93]]],
 }
-const inclined = (arm: Limb, bar: Point): FigurePose => ({
+export const inclined = (arm: Limb, bar: Point): FigurePose => ({
   view: 'side',
   neck: [44, 50],
   hip: [68, 67],

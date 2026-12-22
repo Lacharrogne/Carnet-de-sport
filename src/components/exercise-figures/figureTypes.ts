@@ -24,6 +24,8 @@ export type FigureProp =
   | { kind: 'bar'; from: Point; to: Point; posts?: readonly number[] }
   /** Boudin de maintien (pieds, chevilles), avec ou sans montant. */
   | { kind: 'roller'; at: Point; post?: boolean }
+  /** Pile de poids d'une machine, centrée sur `x` ; `lift` : hauteur des plaques soulevées. */
+  | { kind: 'stack'; x: number; lift?: number }
   /** Roue abdominale. */
   | { kind: 'wheel'; at: Point }
   /** Kettlebell tenue par la poignée (`at` = la main). */

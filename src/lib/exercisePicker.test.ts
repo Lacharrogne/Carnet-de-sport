@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { EXERCISE_GROUPS } from '../data/exerciseLibrary'
+import { EXERCISE_GROUPS, EXERCISE_NAMES, MACHINE_NAMES } from '../data/exerciseLibrary'
 import type { StrengthExercise, Workout } from '../types/workout'
 import {
   createExerciseFromHistory,
@@ -50,7 +50,23 @@ describe('normalizeExerciseName', () => {
 describe('searchExercises', () => {
   it('trouve un exercice à partir de débuts de mots, sans accents', () => {
     const names = searchExercises('dev inc', EXERCISE_GROUPS).map((c) => c.name)
-    expect(names).toEqual(['Développé incliné', 'Développé incliné haltères'])
+    expect(names).toEqual([
+      'Développé incliné',
+      'Développé incliné haltères',
+      'Développé incliné machine',
+      'Développé incliné à la Smith',
+    ])
+  })
+
+  it('trouve les machines même quand leur nom ne le dit pas', () => {
+    const names = searchExercises('machine pecto', EXERCISE_GROUPS).map((c) => c.name)
+    expect(names).toContain('Pec deck')
+    expect(names).not.toContain('Pompes')
+  })
+
+  it('ne liste que des machines de la bibliothèque, sans doublon de nom', () => {
+    for (const name of MACHINE_NAMES) expect(EXERCISE_NAMES).toContain(name)
+    expect(new Set(EXERCISE_NAMES.map(normalizeExerciseName)).size).toBe(EXERCISE_NAMES.length)
   })
 
   it('cherche aussi par groupe musculaire', () => {

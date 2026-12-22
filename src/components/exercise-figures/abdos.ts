@@ -1,5 +1,5 @@
 import type { ExerciseFigure } from './figureTypes'
-import { FOOT_Y, middle, offset, pose, type LimbAngles } from './poseBuilder'
+import { FOOT_Y, middle, offset, pose, swapped, type LimbAngles } from './poseBuilder'
 
 // Crunch, allongée au sol : les épaules décollent, mains derrière la tête.
 const crunch = (torso: number, arm: LimbAngles) =>
@@ -165,10 +165,11 @@ export const ABDOS_FIGURES: Record<string, ExerciseFigure> = {
   'Crunch inversé': REVERSE_CRUNCH,
   'Crunch vélo': BICYCLE_CRUNCH,
   'Crunch à la poulie': CABLE_CRUNCH,
-  'Redressement assis': SIT_UP,
+  // Position d'arrivée d'abord : au départ, elles ressemblent au crunch et au relevé de jambes.
+  'Redressement assis': swapped(SIT_UP),
   'V-up': V_UP,
   'Dead bug': DEAD_BUG,
   Ciseaux: FLUTTER_KICKS,
   'Relevé de jambes au sol': LYING_LEG_RAISE,
-  'Toes to bar': TOES_TO_BAR,
+  'Toes to bar': swapped(TOES_TO_BAR),
 }

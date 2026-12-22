@@ -1,5 +1,5 @@
 import type { ExerciseFigure, FigureProp } from './figureTypes'
-import { FOOT_Y, offset, pose, type Joints, type LimbAngles } from './poseBuilder'
+import { FOOT_Y, offset, pose, swapped, type Joints, type LimbAngles } from './poseBuilder'
 
 const STAND_SIDE: readonly [LimbAngles, LimbAngles] = [[92, 90], [88, 90]]
 const STAND_FRONT: readonly [LimbAngles, LimbAngles] = [[96, 90], [84, 90]]
@@ -147,6 +147,7 @@ export const CORPS_ENTIER_FIGURES: Record<string, ExerciseFigure> = {
   'Jumping jacks': JUMPING_JACKS,
   'Corde à sauter': JUMP_ROPE,
   Épaulé: POWER_CLEAN,
-  Arraché: SNATCH,
+  // Barre au-dessus de la tête d'abord : au départ, elle ressemble à l'épaulé.
+  Arraché: swapped(SNATCH),
   'Marche du fermier': FARMER_WALK,
 }

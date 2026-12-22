@@ -274,7 +274,8 @@ const closeGrip = (arm: LimbAngles) =>
       ...barbellIn(j),
     ],
   })
-const CLOSE_GRIP_BENCH: ExerciseFigure = [closeGrip([-88, -90]), closeGrip([64, -76])]
+// Barre à la poitrine d'abord : au repos, la carte se distingue de « Barre au front ».
+const CLOSE_GRIP_BENCH: ExerciseFigure = [closeGrip([64, -76]), closeGrip([-88, -90])]
 
 export const BICEPS_FIGURES: Record<string, ExerciseFigure> = {
   'Curl barre': BARBELL_CURL,
