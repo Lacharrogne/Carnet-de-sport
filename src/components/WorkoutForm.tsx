@@ -11,7 +11,7 @@ import type {
   WorkoutTrend,
 } from '../types/workout'
 import {
-  formatDecimal,
+  formatDurationInput,
   parseDuration,
 } from '../lib/numberInput'
 import {
@@ -87,7 +87,7 @@ export default function WorkoutForm({
     draft
       ? draft.duration
       : initialValues?.duration
-        ? formatDecimal(initialValues.duration)
+        ? formatDurationInput(initialValues.duration)
         : '',
   )
   const [intensity, setIntensity] = useState<WorkoutIntensity>(
@@ -158,7 +158,7 @@ export default function WorkoutForm({
     setCategory(initialValues?.category ?? 'musculation')
     setDate(initialValues?.date ?? today)
     setDuration(
-      initialValues?.duration ? formatDecimal(initialValues.duration) : '',
+      initialValues?.duration ? formatDurationInput(initialValues.duration) : '',
     )
     setIntensity(initialValues?.intensity ?? 'Moyenne')
     setFeeling(initialValues?.feeling ?? 'Bon')

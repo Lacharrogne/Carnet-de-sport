@@ -1,3 +1,4 @@
+import { formatDuration } from '../../lib/sliderValues'
 import { useState } from 'react'
 
 import type { SportShare } from '../../lib/chartData'
@@ -11,13 +12,6 @@ import ChartTooltip from './ChartTooltip'
  */
 
 const MIN_SHARE_FOR_LABEL = 0.09
-
-function formatMinutes(minutes: number) {
-  if (minutes < 60) return `${minutes} min`
-  const hours = Math.floor(minutes / 60)
-  const rest = minutes % 60
-  return rest ? `${hours} h ${String(rest).padStart(2, '0')}` : `${hours} h`
-}
 
 const percent = (share: number) => `${Math.round(share * 100)} %`
 
@@ -38,7 +32,7 @@ export default function SportMixBar({ mix }: { mix: SportShare[] }) {
           className="flex h-7 w-full gap-[2px] rounded-[6px] bg-white"
           role="img"
           aria-label={`Temps par sport : ${mix
-            .map((item) => `${item.label} ${percent(item.share)} (${formatMinutes(item.minutes)})`)
+            .map((item) => `${item.label} ${percent(item.share)} (${formatDuration(item.minutes)})`)
             .join(', ')}`}
         >
           {mix.map((item, index) => (
@@ -59,7 +53,7 @@ export default function SportMixBar({ mix }: { mix: SportShare[] }) {
 
         {hovered && active !== null && (
           <ChartTooltip x={centers[active]} y={0}>
-            <p className="text-sm font-black text-slate-900">{formatMinutes(hovered.minutes)}</p>
+            <p className="text-sm font-black text-slate-900">{formatDuration(hovered.minutes)}</p>
             <p>
               {hovered.emoji} {hovered.label} · {percent(hovered.share)}
             </p>
@@ -78,7 +72,7 @@ export default function SportMixBar({ mix }: { mix: SportShare[] }) {
               {item.emoji} {item.label}
             </span>
             <span className="shrink-0 font-semibold text-slate-600">
-              {formatMinutes(item.minutes)}
+              {formatDuration(item.minutes)}
               {item.share < MIN_SHARE_FOR_LABEL ? ` · ${percent(item.share)}` : ''}
             </span>
           </li>

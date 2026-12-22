@@ -1,3 +1,4 @@
+import { formatExactDuration } from '../lib/sliderValues'
 import { useState } from 'react'
 
 import WorkoutForm from '../components/WorkoutForm'
@@ -168,7 +169,7 @@ function TemplateCard({
 
   const meta: string[] = []
   if (payload.duration > 0) {
-    meta.push(`${frenchDecimals(payload.duration)} min`)
+    meta.push(formatExactDuration(payload.duration))
   }
 
   if (exercises.length > 0) {

@@ -1,3 +1,4 @@
+import { wholeTotal } from '../lib/dbValues'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
@@ -75,9 +76,9 @@ export function getDailyMissions({
     return workout.date === todayDateKey
   })
 
-  const todayDuration = todayWorkouts.reduce((total, workout) => {
-    return total + workout.duration
-  }, 0)
+  const todayDuration = wholeTotal(
+    todayWorkouts.reduce((total, workout) => total + workout.duration, 0),
+  )
 
   const todayWorkoutCount = todayWorkouts.length
 

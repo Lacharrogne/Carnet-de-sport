@@ -10,7 +10,11 @@ import {
   parseRest,
   repsZone,
   restZone,
+  formatExactDuration,
+  repeatTarget,
+  shareOfValue,
   snapToStep,
+  valueAtShare,
   textSaysMore,
 } from './sliderValues'
 import { parseRestSeconds } from './liveSession'
@@ -93,5 +97,36 @@ describe('valeurs des curseurs', () => {
     expect(compareToLast(60, 60)).toBe('same')
     expect(compareToLast(50, 60)).toBe('less')
     expect(compareToLast(50, null)).toBeNull()
+  })
+})
+
+describe('précision des curseurs', () => {
+  it('atteint chaque cran d’une longue plage courbe', () => {
+    // 2 000 points de piste (voir PopSlider), 250 crans de 0,1 km.
+    const reached = new Set<number>()
+    for (let point = 0; point <= 2000; point += 1) reached.add(snapToStep(valueAtShare(point / 2000, 0.1, 25, 1.6), 0.1, 25, 0.1))
+    expect(reached.size).toBe(250)
+    for (const value of [0.1, 3.6, 12, 25]) expect(valueAtShare(shareOfValue(value, 0.1, 25, 1.6), 0.1, 25, 1.6)).toBeCloseTo(value, 6)
+  })
+
+  it('donne plus de place aux petites valeurs', () => {
+    expect(shareOfValue(5, 0, 25, 1.6)).toBeGreaterThan(0.35)
+    expect(shareOfValue(5, 0, 25)).toBe(0.2)
+  })
+
+  it('accélère sur des valeurs rondes quand on garde + appuyé', () => {
+    expect(repeatTarget(3.6, 1, 0.1, 2, 25)).toBeCloseTo(3.7)
+    expect(repeatTarget(4.6, 1, 0.1, 12, 25)).toBeCloseTo(5)
+    expect(repeatTarget(5, 1, 0.1, 12, 25)).toBeCloseTo(5.5)
+    expect(repeatTarget(5.2, -1, 0.1, 12, 25)).toBeCloseTo(5)
+    expect(repeatTarget(-423, 1, 1, 12, 360)).toBe(-420)
+    expect(repeatTarget(8, 1, 1, 12, 29)).toBe(9)
+  })
+
+  it('écrit les secondes d’une séance', () => {
+    expect(formatExactDuration(25.38)).toBe('25 min 23 s')
+    expect(formatExactDuration(45)).toBe('45 min')
+    expect(formatExactDuration(61.5)).toBe('1 h 01 min 30 s')
+    expect(formatExactDuration(59.999)).toBe('1 h')
   })
 })

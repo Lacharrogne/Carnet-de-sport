@@ -7,7 +7,7 @@ import { getLastPerformance, overloadStep, type LastPerformance } from '../servi
 import type { StrengthExercise, Workout, WorkoutDetails, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { formatAssistance, lessAssistance } from './assistance'
-import { formatDecimal, parseDuration } from './numberInput'
+import { formatDurationInput, parseDuration } from './numberInput'
 import { firstNumberIn, frenchNumber } from './sliderValues'
 import { paceToSave } from './sportSliders'
 
@@ -18,7 +18,7 @@ export function settingsFromTemplate(template: WorkoutTemplate, workouts: Workou
   const { payload, category } = template
   const details = getInitialDetails({ ...payload, category })
   return {
-    duration: payload.duration > 0 ? formatDecimal(payload.duration) : '',
+    duration: payload.duration > 0 ? formatDurationInput(payload.duration) : '',
     details: {
       ...details,
       ...(details.strengthExercises

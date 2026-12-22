@@ -24,7 +24,7 @@ import {
   paceZone,
   parsePace,
 } from '../../lib/sportSliders'
-import { firstNumberIn, formatDuration, formatRest, parseRest } from '../../lib/sliderValues'
+import { firstNumberIn, formatDuration, formatRest, LONG_RANGE_CURVE, parseRest } from '../../lib/sliderValues'
 import type { SportCategoryId, Workout } from '../../types/workout'
 import { PopSlider } from '../ui/PopSlider'
 
@@ -88,6 +88,7 @@ export function DistanceSlider({ category, workouts, value, onChange }: NumberSl
         min={range.min}
         max={range.max}
         step={range.step}
+        curve={LONG_RANGE_CURVE}
         format={format}
         text={{ ...text, placeholder: String(range.resting) }}
         onChange={onChange}
@@ -118,6 +119,7 @@ export function ElevationSlider({ category, workouts, value, onChange }: NumberS
         min={range.min}
         max={range.max}
         step={range.step}
+        curve={LONG_RANGE_CURVE}
         format={format}
         text={{ ...text, placeholder: String(range.resting) }}
         onChange={onChange}
@@ -239,9 +241,10 @@ export function IntervalSliders({ value, onChange, exercises = 1 }: IntervalSlid
           label="Effort"
           value={interval?.work ?? null}
           restingValue={DEFAULT_INTERVAL.work}
-          min={10}
+          min={5}
           max={Math.max(300, interval?.work ?? 0)}
-          step={5}
+          step={1}
+          curve={LONG_RANGE_CURVE}
           format={formatRest}
           onChange={(work) => update({ work })}
           tone={() => 'hot'}
@@ -252,7 +255,8 @@ export function IntervalSliders({ value, onChange, exercises = 1 }: IntervalSlid
           restingValue={DEFAULT_INTERVAL.rest}
           min={0}
           max={Math.max(180, interval?.rest ?? 0)}
-          step={5}
+          step={1}
+          curve={LONG_RANGE_CURVE}
           format={(rest) => (rest === 0 ? 'Sans repos' : formatRest(rest))}
           onChange={(rest) => update({ rest })}
           tone={() => 'calm'}
@@ -276,7 +280,7 @@ export function HoldSlider({ value, onChange }: FactSliderProps) {
       label="Temps par posture"
       value={parseRest(value ?? '')}
       restingValue={45}
-      min={10}
+      min={5}
       max={300}
       step={5}
       format={formatRest}

@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import type { WorkoutFeeling, WorkoutIntensity } from '../../types/workout'
 import { PopSlider } from '../ui/PopSlider'
 import type { SliderZone } from '../../lib/sliderValues'
-import { formatDuration } from '../../lib/sliderValues'
+import { formatDuration, LONG_RANGE_CURVE } from '../../lib/sliderValues'
 import { parseDuration, sanitizeDurationInput } from '../../lib/numberInput'
 import { feelingOptions, intensityOptions } from './workoutFormHelpers'
 
@@ -58,24 +59,29 @@ type DurationSliderProps = {
   optional?: boolean
 }
 
-/** Durée de la séance : curseur de 5 min à 4 h, ou saisie libre (ex : 27:58). */
+/** Durée de la séance : curseur à la minute jusqu'à 4 h, ou saisie libre (ex : 27:58). */
 export function DurationSlider({ value, onChange, optional = false }: DurationSliderProps) {
   const minutes = parseDuration(value)
+  // Sortie de plus de 4 h : la plage s'agrandit, sans rétrécir sous le doigt.
+  const [max, setMax] = useState(240)
+  if (minutes !== undefined && minutes > max && minutes <= 1440) setMax(Math.ceil(minutes / 60) * 60 + 60)
   return (
     <PopSlider
       large
       label={optional ? 'Durée prévue (facultatif)' : 'Durée'}
       value={minutes ?? null}
       restingValue={45}
-      min={5}
-      max={240}
-      step={5}
+      min={1}
+      max={max}
+      step={1}
+      curve={LONG_RANGE_CURVE}
       format={formatDuration}
       onChange={(next) => onChange(String(next))}
       text={{
         value,
         onChange: (next) => onChange(sanitizeDurationInput(next)),
-        inputMode: 'decimal',
+        // Clavier complet : le pavé numérique du téléphone n'a pas les deux-points.
+        inputMode: 'text',
         placeholder: '45',
       }}
       emptyLabel={optional ? 'Libre' : 'À régler'}

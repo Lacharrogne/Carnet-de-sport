@@ -1,3 +1,4 @@
+import { formatDuration } from '../lib/sliderValues'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
@@ -648,20 +649,6 @@ function EmptyState({
   )
 }
 
-function formatDuration(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
-}
 
 function getTodayDate() {
   const today = new Date()

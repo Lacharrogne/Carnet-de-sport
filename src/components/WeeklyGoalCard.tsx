@@ -1,3 +1,4 @@
+import { wholeTotal } from '../lib/dbValues'
 import { useState } from 'react'
 
 import type { WeeklyGoal } from '../types/weeklyGoal'
@@ -20,7 +21,7 @@ export default function WeeklyGoalCard({
   )
   const [errorMessage, setErrorMessage] = useState('')
 
-  const weeklyMinutes = getCurrentWeekDuration(workouts)
+  const weeklyMinutes = wholeTotal(getCurrentWeekDuration(workouts))
   const progress =
     weeklyGoal.targetMinutes > 0
       ? Math.min(
@@ -46,10 +47,15 @@ export default function WeeklyGoalCard({
   }
 
   const handleSave = () => {
-    const newTarget = Number(targetMinutes)
+    const newTarget = Math.round(Number(targetMinutes))
 
     if (!targetMinutes || Number.isNaN(newTarget) || newTarget <= 0) {
       setErrorMessage('Ajoute un objectif supérieur à 0 minute.')
+      return
+    }
+
+    if (newTarget > 10080) {
+      setErrorMessage('Une semaine ne compte que 10 080 minutes.')
       return
     }
 

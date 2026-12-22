@@ -1,3 +1,4 @@
+import { formatExactDuration } from '../lib/sliderValues'
 import { ECOSYSTEM_LINKS } from '../config/ecosystemLinks'
 import { getRecoveryWorkout, RECOVERY_RECIPES_PATH } from '../lib/recovery'
 import type { Workout } from '../types/workout'
@@ -29,7 +30,7 @@ export default function RecoveryMealCard({ workouts }: RecoveryMealCardProps) {
         </h2>
 
         <p className="mt-3 text-sm leading-7 text-slate-700">
-          « {workout.title} » : {workout.duration} min. Un repas riche en
+          « {workout.title} » : {formatExactDuration(workout.duration)}. Un repas riche en
           protéines aide tes muscles à récupérer. Le {recipes.name} t’en
           propose, triés pour toi.
         </p>

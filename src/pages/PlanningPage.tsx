@@ -7,7 +7,7 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { TemplateChips } from '../components/templates/TemplateChips'
 import { plannedFormFromTemplate } from '../lib/templateToPlanned'
 import type { SportCategoryId, StrengthExercise, Workout } from '../types/workout'
-import { parseDecimal, parseDuration } from '../lib/numberInput'
+import { formatDurationInput, parseDecimal, parseDuration } from '../lib/numberInput'
 import { dropComputedPace, paceToSave } from '../lib/sportSliders'
 import {
   createId,
@@ -29,8 +29,9 @@ type PlanningPageProps = {
   workouts?: Workout[]
   /** Modèles de séance, pour pré-remplir une séance prévue en un clic. */
   templates?: WorkoutTemplate[]
-  onAddPlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
-  onUpdatePlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
+  /** Résout `false` si l'enregistrement a échoué : la saisie reste à l'écran. */
+  onAddPlannedWorkout: (plannedWorkout: PlannedWorkout) => Promise<boolean>
+  onUpdatePlannedWorkout: (plannedWorkout: PlannedWorkout) => Promise<boolean>
   onDeletePlannedWorkout: (plannedWorkoutId: string) => void | Promise<void>
   onCompletePlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
 }
@@ -156,7 +157,7 @@ export default function PlanningPage({
     setTitle(plannedWorkout.title)
     setCategory(plannedWorkout.category)
     setDate(plannedWorkout.date)
-    setDuration(String(plannedWorkout.duration))
+    setDuration(formatDurationInput(plannedWorkout.duration))
     setObjective(plannedWorkout.objective ?? '')
 
     setExercises(details?.exercises ?? '')
@@ -217,13 +218,11 @@ export default function PlanningPage({
     setIsSubmitting(true)
 
     try {
-      if (isEditing) {
-        await onUpdatePlannedWorkout(plannedWorkoutToSave)
-      } else {
-        await onAddPlannedWorkout(plannedWorkoutToSave)
-      }
+      const hasSaved = isEditing
+        ? await onUpdatePlannedWorkout(plannedWorkoutToSave)
+        : await onAddPlannedWorkout(plannedWorkoutToSave)
 
-      resetForm()
+      if (hasSaved) resetForm()
     } finally {
       setIsSubmitting(false)
     }

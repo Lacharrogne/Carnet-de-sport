@@ -1,3 +1,4 @@
+import { formatExactDuration } from '../lib/sliderValues'
 import Button from './ui/Button'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { PlannedWorkout } from '../types/plannedWorkout'
@@ -78,7 +79,7 @@ export default function NextPlannedWorkoutCard({
             {sportCategory?.label ?? nextPlannedWorkout.category}
           </InfoPill>
 
-          <InfoPill>{formatDuration(nextPlannedWorkout.duration)}</InfoPill>
+          <InfoPill>{formatExactDuration(nextPlannedWorkout.duration)}</InfoPill>
 
           <InfoPill>{formatDate(nextPlannedWorkout.date)}</InfoPill>
         </div>
@@ -195,20 +196,6 @@ function formatDate(date: string) {
   }).format(getDateFromString(date))
 }
 
-function formatDuration(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
-}
 
 function getTodayDate() {
   const today = new Date()

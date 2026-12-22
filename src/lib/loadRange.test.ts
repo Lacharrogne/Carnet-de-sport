@@ -15,11 +15,11 @@ describe('plage du curseur de charge', () => {
     expect(MACHINE_NAMES.filter((name) => !named.includes(name))).toEqual(['Relevé de genoux chaise romaine'])
   })
 
-  it('va assez haut dès la première fois, au kilo près sur une pile', () => {
-    expect(loadRange('Dips à la machine', 0)).toMatchObject({ max: 200, step: 1 })
-    expect(loadRange('presse a cuisses', 0)).toMatchObject({ max: 500, step: 2.5 })
+  it('va assez haut dès la première fois, au demi-kilo près', () => {
+    expect(loadRange('Dips à la machine', 0)).toMatchObject({ max: 200, step: 0.5 })
+    expect(loadRange('presse a cuisses', 0)).toMatchObject({ max: 500, step: 0.5 })
     expect(loadRange('Élévations latérales', 0).max).toBe(40)
-    expect(loadRange('Ma machine perso', 0)).toMatchObject({ max: 155, step: 1 })
+    expect(loadRange('Ma machine perso', 0)).toMatchObject({ max: 155, step: 0.5 })
   })
 
   it('s’agrandit quand la charge connue approche du bout', () => {
@@ -29,9 +29,9 @@ describe('plage du curseur de charge', () => {
   })
 
   it('choisit un cran qui tombe juste sur la charge connue', () => {
-    expect(loadRange('Squat', 72.5).step).toBe(2.5)
-    expect(loadRange('Squat', 73).step).toBe(1)
-    expect(loadRange('Tirage vertical', 62.5).step).toBe(0.5)
+    expect(loadRange('Squat', 72.5).step).toBe(0.5)
+    expect(loadRange('Squat', 73).step).toBe(0.5)
+    expect(loadRange('Tirage vertical', 61.25).step).toBe(0.25)
   })
 })
 

@@ -61,7 +61,7 @@ export async function upsertMeasurement(
 
   for (const field of MEASUREMENT_FIELDS) {
     const value = entry[field.key]
-    row[COLUMN[field.key]] = typeof value === 'number' ? value : null
+    row[COLUMN[field.key]] = typeof value === 'number' && value >= 0.1 && value < 1000 ? value : null
   }
 
   const { error } = await supabase

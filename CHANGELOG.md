@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Séances avec des secondes acceptées, curseurs plus précis (#77)
+
+- **Ce qui change** : une séance de 25:23 s'enregistre, dans les séances comme dans le planning, et ses secondes sont gardées et affichées (« 25 min 23 s »). Les curseurs avancent plus finement : durée à la minute, distance à 100 m (25 m en natation), dénivelé au mètre (5 m sur les longs parcours), allure à la seconde, vitesse à 0,1 km/h, charge au demi-kilo, repos par 5 s, intervalles à la seconde. Les petites valeurs prennent plus de place sur la piste ; − et + avancent d'un cran, puis accélèrent si on les garde appuyés.
+- **Pourquoi** : la modification d'une séance échouait avec « Vérifie ta connexion » alors que la connexion marchait. La base ne prend que des minutes entières et refusait « 25,38 ».
+- **À savoir** : la durée exacte est rangée dans `details.exactDuration`, la colonne reste entière (aucune migration) ; tout passe par `src/lib/dbValues.ts`. Même contrôle pour l'objectif hebdo, la taille, l'âge, la pesée et les mensurations, dont certains échouaient sans aucun message. Le planning garde la saisie si l'enregistrement échoue, le poids cible accepte la virgule, et les messages d'échec ne parlent de connexion que si c'est la cause.
+
 ### Modèles dans l'ajout de séance, et curseurs de charge à la hauteur des machines (#76)
 
 - **Ce qui change** : la page « Ajouter une séance » propose tes modèles en haut du formulaire, un toucher remplit le nom, la durée et les exercices. Le curseur de charge va maintenant jusqu'au maximum habituel de chaque exercice (200 kg pour les dips à la machine, 155 kg pour les tirages, 500 kg pour la presse à cuisses…) et avance de 1 kg sur les machines à pile, pour tomber juste sur 73 kg.

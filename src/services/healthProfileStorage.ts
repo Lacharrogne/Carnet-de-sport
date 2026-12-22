@@ -1,5 +1,6 @@
 import { supabase } from './supabaseClient'
 import type { HealthProfile } from '../types/health'
+import { wholeBetween } from '../lib/dbValues'
 
 export const DEFAULT_HEALTH_PROFILE: HealthProfile = {
   height: 175,
@@ -41,12 +42,12 @@ function mapHealthProfileToUpsert(
 ): HealthProfileRow {
   return {
     user_id: userId,
-    height_cm: profile.height,
+    height_cm: wholeBetween(profile.height, 1, 300, DEFAULT_HEALTH_PROFILE.height),
     weight_kg: profile.weight,
-    age: profile.age,
+    age: wholeBetween(profile.age, 1, 120, DEFAULT_HEALTH_PROFILE.age),
     activity_level: profile.activityLevel,
     main_goal: profile.goal,
-    goal_weight_kg: profile.goalWeight > 0 ? profile.goalWeight : null,
+    goal_weight_kg: profile.goalWeight > 0 && profile.goalWeight < 1000 ? profile.goalWeight : null,
     updated_at: new Date().toISOString(),
   }
 }

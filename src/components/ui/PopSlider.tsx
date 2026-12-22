@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { burstFrom, isPlayfulActive } from '../../lib/playful'
-import { snapToStep, textSaysMore, type SliderZone } from '../../lib/sliderValues'
+import { repeatTarget, shareOfValue, snapToStep, textSaysMore, valueAtShare, type SliderZone } from '../../lib/sliderValues'
 
 /** Taille du bouton glissant, reprise par le CSS du curseur natif (`.pop-slider-input`). */
 const THUMB = 32
+/** Finesse de la piste quand elle est courbe : bien plus que de pixels à l'écran. */
+const TRACK = 2000
 
 type TextEntry = {
   /** Texte libre actuel (« 8-10 », « 2 min 30 »…), affiché tel quel s'il existe. */
@@ -20,6 +22,8 @@ export type PopSliderProps = {
   min: number
   max: number
   step: number
+  /** Plus de 1 : les petites valeurs prennent plus de place sur la piste (longues plages). */
+  curve?: number
   /** Position du curseur tant que la valeur n'est pas réglée. */
   restingValue?: number
   format: (value: number) => string
@@ -77,6 +81,7 @@ export function PopSlider({
   min,
   max,
   step,
+  curve = 1,
   restingValue,
   format,
   onChange,
@@ -92,7 +97,7 @@ export function PopSlider({
 }: PopSliderProps) {
   const isSet = value !== null
   const position = snapToStep(value ?? restingValue ?? (min + max) / 2, min, max, step)
-  const percent = max > min ? ((position - min) / (max - min)) * 100 : 0
+  const percent = shareOfValue(position, min, max, curve) * 100
   const currentZone = isSet && zone ? zone(position) : null
 
   const [dragging, setDragging] = useState(false)
@@ -149,13 +154,13 @@ export function PopSlider({
   const stopRepeat = () => window.clearTimeout(repeatTimer.current)
   const startRepeat = (direction: 1 | -1) => {
     commit(latest.current + direction * step)
-    const again = (delay: number) => {
+    const again = (delay: number, count: number) => {
       repeatTimer.current = window.setTimeout(() => {
-        commit(latest.current + direction * step)
-        again(70)
+        commit(repeatTarget(latest.current, direction, step, count, max - min))
+        again(70, count + 1)
       }, delay)
     }
-    again(380)
+    again(380, 0)
   }
 
   const shownText = text && textSaysMore(text.value, position, format(position)) ? text.value.trim() : null
@@ -259,7 +264,7 @@ export function PopSlider({
               aria-hidden="true"
               title={marker.label}
               className="pointer-events-none absolute -top-1 flex -translate-x-1/2 flex-col items-center"
-              style={{ left: `calc(${THUMB / 2}px + (100% - ${THUMB}px) * ${(marker.value - min) / (max - min)})` }}
+              style={{ left: `calc(${THUMB / 2}px + (100% - ${THUMB}px) * ${shareOfValue(marker.value, min, max, curve)})` }}
             >
               <span className="h-2.5 w-2.5 rotate-45 rounded-[3px] border-2 border-slate-900 bg-amber-300" />
               <span className="h-2 w-0.5 bg-slate-900" />
@@ -299,13 +304,24 @@ export function PopSlider({
 
           <input
             type="range"
-            min={min}
-            max={max}
-            step={step}
-            value={position}
+            min={curve === 1 ? min : 0}
+            max={curve === 1 ? max : TRACK}
+            step={curve === 1 ? step : 1}
+            value={curve === 1 ? position : Math.round((percent / 100) * TRACK)}
             aria-label={label}
             aria-valuetext={isSet ? format(position) : emptyLabel}
-            onChange={(event) => commit(Number(event.target.value))}
+            onChange={(event) => {
+              const raw = Number(event.target.value)
+              commit(curve === 1 ? raw : valueAtShare(raw / TRACK, min, max, curve))
+            }}
+            onKeyDown={(event) => {
+              // Piste courbe : les flèches avancent d'un vrai cran, pas d'un point de piste.
+              if (curve === 1) return
+              const crans = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[event.key]
+              if (crans === undefined) return
+              event.preventDefault()
+              commit(latest.current + crans * step)
+            }}
             onPointerDown={() => {
               setDragging(true)
               // Un simple toucher sur le curseur gris valide la valeur proposée.

@@ -1,3 +1,4 @@
+import { formatDuration } from '../lib/sliderValues'
 import { useMemo, useState } from 'react'
 
 import WorkoutCard from '../components/WorkoutCard'
@@ -490,19 +491,4 @@ function normalizeText(value: string) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim()
-}
-
-function formatDuration(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
 }

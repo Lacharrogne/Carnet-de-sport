@@ -1,3 +1,4 @@
+import { saveAdvice } from './lib/dbValues'
 import {
   Suspense,
   lazy,
@@ -381,7 +382,7 @@ function AppShell() {
     } catch (error) {
       console.error(errorMessage, error)
 
-      void showAlert({ message: "La modification n'a pas pu être enregistrée. Vérifie ta connexion et réessaie dans un instant." })
+      void showAlert({ message: `La modification n'a pas pu être enregistrée. ${saveAdvice(error)}` })
 
       return false
     }
@@ -411,7 +412,7 @@ function AppShell() {
     } catch (error) {
       console.error(errorMessage, error)
 
-      void showAlert({ message: "La modification du planning n'a pas pu être enregistrée. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: `La modification du planning n'a pas pu être enregistrée. ${saveAdvice(error)}` })
 
       return false
     }
@@ -504,7 +505,7 @@ function AppShell() {
   const handleAddPlannedWorkout = async (plannedWorkout: PlannedWorkout) => {
     const nextPlannedWorkouts = [plannedWorkout, ...plannedWorkouts]
 
-    await savePlannedWorkoutsSafely(
+    return savePlannedWorkoutsSafely(
       nextPlannedWorkouts,
       'Erreur lors de la sauvegarde de la séance prévue :',
     )
@@ -521,7 +522,7 @@ function AppShell() {
       return updatedPlannedWorkout
     })
 
-    await savePlannedWorkoutsSafely(
+    return savePlannedWorkoutsSafely(
       nextPlannedWorkouts,
       'Erreur lors de la modification de la séance prévue :',
     )
@@ -622,7 +623,7 @@ function AppShell() {
         error,
       )
 
-      void showAlert({ message: "La séance prévue n'a pas pu être validée. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: `La séance prévue n'a pas pu être validée. ${saveAdvice(error)}` })
     }
   }
 
@@ -661,7 +662,7 @@ function AppShell() {
     } catch (error) {
       console.error('Erreur lors de l’enregistrement de la pesée :', error)
 
-      void showAlert({ message: "La pesée n'a pas pu être enregistrée. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: `La pesée n'a pas pu être enregistrée. ${saveAdvice(error)}` })
     }
   }
 
@@ -1048,12 +1049,8 @@ function AppShell() {
                   plannedWorkouts={plannedWorkouts}
                   workouts={workouts}
                   templates={templates}
-                  onAddPlannedWorkout={(plannedWorkout) => {
-                    void handleAddPlannedWorkout(plannedWorkout)
-                  }}
-                  onUpdatePlannedWorkout={(plannedWorkout) => {
-                    void handleUpdatePlannedWorkout(plannedWorkout)
-                  }}
+                  onAddPlannedWorkout={(plannedWorkout) => handleAddPlannedWorkout(plannedWorkout)}
+                  onUpdatePlannedWorkout={(plannedWorkout) => handleUpdatePlannedWorkout(plannedWorkout)}
                   onDeletePlannedWorkout={(plannedWorkoutId) => {
                     void handleDeletePlannedWorkout(plannedWorkoutId)
                   }}

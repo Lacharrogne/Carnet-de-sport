@@ -1,3 +1,4 @@
+import { wholeTotal } from '../lib/dbValues'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
@@ -41,13 +42,13 @@ export function getChallenges({
   const upcomingPlannedWorkouts = getUpcomingPlannedWorkouts(plannedWorkouts)
   const streakStats = getStreakStats(workouts)
 
-  const weeklyMinutes = weeklyWorkouts.reduce((total, workout) => {
-    return total + workout.duration
-  }, 0)
+  const weeklyMinutes = wholeTotal(
+    weeklyWorkouts.reduce((total, workout) => total + workout.duration, 0),
+  )
 
-  const totalMinutes = workouts.reduce((total, workout) => {
-    return total + workout.duration
-  }, 0)
+  const totalMinutes = wholeTotal(
+    workouts.reduce((total, workout) => total + workout.duration, 0),
+  )
 
   const weeklySports = new Set(
     weeklyWorkouts.map((workout) => {

@@ -5,6 +5,7 @@ import {
   firstNumberIn,
   formatRest,
   frenchNumber,
+  LONG_RANGE_CURVE,
   parseRest,
   repsZone,
   REST_MAX,
@@ -65,6 +66,7 @@ export function WeightSlider({ exercise, last, onField }: ExerciseSlidersProps) 
       min={0}
       max={range.max}
       step={range.step}
+      curve={LONG_RANGE_CURVE}
       format={(value) => (assisted ? formatAssistance(value) : value === 0 ? BODYWEIGHT : `${frenchNumber(value)} kg`)}
       onChange={(value) => onField('weight', value === 0 && !assisted ? BODYWEIGHT : frenchNumber(value))}
       zone={(value) => loadZone(value, lastWeight, assisted)}

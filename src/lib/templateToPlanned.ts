@@ -1,7 +1,7 @@
 import type { StrengthExercise, WorkoutDetails } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { getInitialDetails } from '../components/workout-form/workoutFormHelpers'
-import { formatDecimal } from './numberInput'
+import { formatDecimal, formatDurationInput } from './numberInput'
 
 /** Valeurs du formulaire de planning, telles que saisies (texte). */
 export type PlannedFormFromTemplate = {
@@ -34,7 +34,7 @@ export function plannedFormFromTemplate(
   return {
     title: template.name,
     category: template.category,
-    duration: payload.duration > 0 ? formatDecimal(payload.duration) : '',
+    duration: payload.duration > 0 ? formatDurationInput(payload.duration) : '',
     objective: payload.notes ?? '',
     exercises: details.exercises ?? '',
     distance: formatDecimal(details.distance),

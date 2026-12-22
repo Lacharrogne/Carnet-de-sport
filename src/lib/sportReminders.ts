@@ -1,3 +1,4 @@
+import { formatDuration } from './sliderValues'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { Workout } from '../types/workout'
 import { getWeekMinutes } from './achievements'
@@ -26,7 +27,7 @@ export function buildSportReminders(
     reminders.push({
       id: `today-${planned.id}`,
       emoji: '💪',
-      text: `C’est le jour : ${planned.title} (${planned.duration} min)`,
+      text: `C’est le jour : ${planned.title} (${formatDuration(planned.duration)})`,
       to: '/planning',
     })
   }
@@ -35,7 +36,7 @@ export function buildSportReminders(
     reminders.push({
       id: `tomorrow-${planned.id}`,
       emoji: '📅',
-      text: `Demain : ${planned.title} (${planned.duration} min)`,
+      text: `Demain : ${planned.title} (${formatDuration(planned.duration)})`,
       to: '/planning',
     })
   }

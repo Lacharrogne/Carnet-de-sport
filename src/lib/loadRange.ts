@@ -17,10 +17,9 @@ const UNKNOWN = { kind: 'stack', max: 155 } as const
 
 export type LoadRange = { max: number; step: number; resting: number }
 
-/** Plus grand cran sur lequel la charge connue tombe juste (72,5 → 2,5 ; 73 → 1 ; 11,25 → 0,5 au plus fin). */
-function stepFor(kind: LoadKind, reference: number): number {
-  const steps = kind === 'plates' ? [2.5, 1, 0.5] : [1, 0.5]
-  return steps.find((step) => Number.isInteger(Math.round((reference / step) * 1000) / 1000)) ?? 0.5
+/** Demi-kilo partout ; quart de kilo si la charge connue en a besoin (61,25 kg). */
+function stepFor(reference: number): number {
+  return Number.isInteger(Math.round(reference * 200) / 100) ? 0.5 : 0.25
 }
 
 /**
@@ -29,9 +28,9 @@ function stepFor(kind: LoadKind, reference: number): number {
  */
 export function loadRange(exerciseName: string, reference: number): LoadRange {
   const key = normalizeExerciseName(exerciseName)
-  const { kind, max } = LOAD_BY_NAME.get(key) ?? (LIBRARY.has(key) ? LIGHT : UNKNOWN)
+  const { max } = LOAD_BY_NAME.get(key) ?? (LIBRARY.has(key) ? LIGHT : UNKNOWN)
   const needed = reference > max * 0.9 ? Math.ceil((reference * 1.2) / 10) * 10 : 0
-  return { max: Math.max(max, needed), step: stepFor(kind, reference), resting: Math.round(max / 5) }
+  return { max: Math.max(max, needed), step: stepFor(reference), resting: Math.round(max / 5) }
 }
 
 /**

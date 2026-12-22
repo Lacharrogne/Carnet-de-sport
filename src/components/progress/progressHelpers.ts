@@ -1,3 +1,4 @@
+import { formatDuration } from '../../lib/sliderValues'
 import { SPORT_CATEGORIES } from '../../data/sportOptions'
 import { type WeeklyBucket } from '../../services/workoutTrendsService'
 import { type ChartPoint } from '../charts/WeeklyBarChart'
@@ -183,20 +184,6 @@ export function formatDistanceForCategory(categoryId: string, distance: number) 
   return `${formatNumber(distance, 1)} km`
 }
 
-export function formatDuration(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
-}
 
 export function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
@@ -280,3 +267,5 @@ export function getEndOfWeek() {
 export function getDateFromString(date: string) {
   return new Date(`${date}T00:00:00`)
 }
+
+export { formatDuration }
