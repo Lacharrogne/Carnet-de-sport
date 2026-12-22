@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import WorkoutForm from '../components/WorkoutForm'
 import Button from '../components/ui/Button'
 import type { Workout, WorkoutFormValues } from '../types/workout'
@@ -8,6 +9,8 @@ type NewWorkoutPageProps = {
   onSubmit: (values: WorkoutFormValues) => void
   onCancel: () => void
   workouts?: Workout[]
+  /** Choix d'un modèle, au-dessus du formulaire. */
+  templatePicker?: ReactNode
 }
 
 export default function NewWorkoutPage({
@@ -16,6 +19,7 @@ export default function NewWorkoutPage({
   onSubmit,
   onCancel,
   workouts,
+  templatePicker,
 }: NewWorkoutPageProps) {
   return (
     <main className="min-h-screen text-slate-900">
@@ -39,6 +43,7 @@ export default function NewWorkoutPage({
         </header>
 
         <section className="rounded-[2rem] border border-slate-900 bg-white p-4 sm:p-6">
+          {templatePicker ? <div className="mb-6">{templatePicker}</div> : null}
           <WorkoutForm
             initialValues={initialValues}
             submitLabel={submitLabel}

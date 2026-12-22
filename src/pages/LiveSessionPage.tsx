@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useDialogs } from '../context/dialogContext'
-import { displayLoad, isAssisted } from '../lib/assistance'
+import { displayLoad } from '../lib/assistance'
 import {
   buildRestartChoices,
   buildWorkoutValues,
@@ -358,7 +358,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                           setNumber={index + 1}
                           lastReps={lastReps}
                           lastWeight={lastWeight}
-                          assisted={isAssisted(exercise.name)}
+                          exerciseName={exercise.name}
                           onChange={(patch) =>
                             updateExercise(exercise.id, (item) => ({
                               ...item,

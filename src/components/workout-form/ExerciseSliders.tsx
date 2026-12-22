@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { StrengthExercise } from '../../types/workout'
 import type { LastPerformance } from '../../services/progressiveOverloadService'
 import { PopSlider } from '../ui/PopSlider'
@@ -14,7 +13,8 @@ import {
   restZone,
   setsZone,
 } from '../../lib/sliderValues'
-import { formatAssistance, isAssisted, loadRange, loadZone } from '../../lib/assistance'
+import { formatAssistance, isAssisted, loadZone } from '../../lib/assistance'
+import { useLoadRange } from '../../lib/loadRange'
 import type { StrengthExerciseField } from './workoutFormHelpers'
 
 const BODYWEIGHT = 'Poids du corps'
@@ -55,14 +55,13 @@ export function WeightSlider({ exercise, last, onField }: ExerciseSlidersProps) 
   const weightValue = isBodyweight(exercise.weight) ? 0 : firstNumberIn(exercise.weight)
   const lastWeight = last && last.weight > 0 ? last.weight : null
 
-  // Plage de charge fixée à l'ouverture : elle ne doit pas bouger sous le doigt.
-  const [range] = useState(() => loadRange(Math.max(lastWeight ?? 0, weightValue ?? 0), assisted))
+  const { range, onTyped } = useLoadRange(exercise.name, Math.max(lastWeight ?? 0, weightValue ?? 0))
 
   return (
     <PopSlider
       label={assisted ? 'Aide de la machine' : 'Charge'}
       value={weightValue}
-      restingValue={lastWeight ?? Math.round(range.max / 4)}
+      restingValue={lastWeight ?? range.resting}
       min={0}
       max={range.max}
       step={range.step}
@@ -72,7 +71,10 @@ export function WeightSlider({ exercise, last, onField }: ExerciseSlidersProps) 
       marker={lastWeight !== null ? { value: lastWeight, label: `Dernière fois : ${frenchNumber(lastWeight)} kg` } : null}
       text={{
         value: exercise.weight,
-        onChange: (value) => onField('weight', value),
+        onChange: (value) => {
+          onTyped(firstNumberIn(value))
+          onField('weight', value)
+        },
         inputMode: 'decimal',
         placeholder: assisted ? '25' : '62,5',
       }}

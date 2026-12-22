@@ -1,3 +1,4 @@
+import { parseDuration } from '../../lib/numberInput'
 import { type KeyboardEvent } from 'react'
 import { dropComputedPace } from '../../lib/sportSliders'
 import type {
@@ -189,6 +190,25 @@ export function draftHasContent(draft: WorkoutDraft | null): boolean {
       draft.notes.trim() ||
       draft.improvementIdea.trim() ||
       (draft.details && Object.keys(draft.details).length > 0),
+  )
+}
+
+/** La saisie en cours contient-elle autre chose que ce qui était prérempli ? */
+export function draftDiffers(draft: WorkoutDraft | null, initialValues?: WorkoutFormValues): boolean {
+  if (!draft || !draftHasContent(draft)) return false
+  if (!initialValues) return true
+  const content = (details: WorkoutDetails) =>
+    JSON.stringify([
+      { ...details, strengthExercises: undefined },
+      (details.strengthExercises ?? []).map((exercise) => ({ ...exercise, id: '' })),
+    ])
+  return (
+    draft.title !== initialValues.title ||
+    draft.category !== initialValues.category ||
+    (parseDuration(draft.duration) ?? 0) !== initialValues.duration ||
+    draft.notes !== initialValues.notes ||
+    draft.improvementIdea !== initialValues.improvementIdea ||
+    content(draft.details) !== content(getInitialDetails(initialValues))
   )
 }
 

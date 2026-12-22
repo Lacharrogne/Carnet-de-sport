@@ -5,7 +5,7 @@
  */
 import type { StrengthExercise } from '../types/workout'
 import { normalizeExerciseName } from './exercisePicker'
-import { compareToLast, displayWeight, firstNumberIn, frenchNumber, weightRange, type SliderZone } from './sliderValues'
+import { compareToLast, displayWeight, firstNumberIn, frenchNumber, type SliderZone } from './sliderValues'
 
 export const ASSISTED_NAMES = ['Tractions assistées', 'Dips assistés']
 
@@ -34,11 +34,6 @@ export function displayLoad(exercise: Pick<StrengthExercise, 'name' | 'weight'>)
   if (/poids du corps|pdc/i.test(exercise.weight)) return formatAssistance(0)
   const value = /^\s*\d+([.,]\d+)?\s*(kg)?\s*$/i.test(exercise.weight) ? firstNumberIn(exercise.weight) : null
   return value === null ? displayWeight(exercise.weight) : formatAssistance(value)
-}
-
-/** Bornes du curseur : l'aide va facilement jusqu'à 80 kg, même la première fois. */
-export function loadRange(reference: number, assisted: boolean) {
-  return weightRange(assisted ? Math.max(50, reference) : reference)
 }
 
 /** Petit message sous le curseur : ce que la valeur change par rapport à la dernière fois. */

@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import type { LiveSet } from '../../lib/liveSession'
 import { PopSlider } from '../ui/PopSlider'
-import { formatAssistance, loadRange, loadZone } from '../../lib/assistance'
+import { formatAssistance, isAssisted, loadZone } from '../../lib/assistance'
+import { useLoadRange } from '../../lib/loadRange'
 import { firstNumberIn, frenchNumber, repsZone } from '../../lib/sliderValues'
 
 type LiveSetSlidersProps = {
@@ -10,8 +10,7 @@ type LiveSetSlidersProps = {
   /** Ce qui a été fait la dernière fois (reps, charge), pour le repère jaune. */
   lastReps: number | null
   lastWeight: number | null
-  /** Machine à assistance : le poids noté aide au lieu de charger. */
-  assisted: boolean
+  exerciseName: string
   onChange: (patch: Partial<LiveSet>) => void
   onValidate: () => void
 }
@@ -20,10 +19,10 @@ type LiveSetSlidersProps = {
  * Curseurs de la série en cours. Charge à 0 = poids du corps : on écrit « 0 »,
  * que le résumé de fin de séance lit comme « sans charge ».
  */
-export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, assisted, onChange, onValidate }: LiveSetSlidersProps) {
+export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, exerciseName, onChange, onValidate }: LiveSetSlidersProps) {
   const weightValue = firstNumberIn(set.weight)
-  // Plage fixée à l'ouverture de la série : elle ne bouge pas sous le doigt.
-  const [range] = useState(() => loadRange(Math.max(lastWeight ?? 0, weightValue ?? 0), assisted))
+  const assisted = isAssisted(exerciseName)
+  const { range, onTyped } = useLoadRange(exerciseName, Math.max(lastWeight ?? 0, weightValue ?? 0))
 
   return (
     <div className="live-set-panel mt-1 rounded-2xl border-2 border-azur-500 bg-azur-50 p-3">
@@ -44,7 +43,7 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, assisted,
         <PopSlider
           label={`${assisted ? 'Aide' : 'Charge'}, série ${setNumber}`}
           value={weightValue}
-          restingValue={lastWeight ?? Math.round(range.max / 4)}
+          restingValue={lastWeight ?? range.resting}
           min={0}
           max={range.max}
           step={range.step}
@@ -52,7 +51,15 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, assisted,
           onChange={(value) => onChange({ weight: frenchNumber(value) })}
           zone={(value) => loadZone(value, lastWeight, assisted)}
           marker={lastWeight ? { value: lastWeight, label: `Dernière fois : ${frenchNumber(lastWeight)} kg` } : null}
-          text={{ value: set.weight, onChange: (value) => onChange({ weight: value }), inputMode: 'decimal', placeholder: assisted ? '25' : '62,5' }}
+          text={{
+            value: set.weight,
+            onChange: (value) => {
+              onTyped(firstNumberIn(value))
+              onChange({ weight: value })
+            },
+            inputMode: 'decimal',
+            placeholder: assisted ? '25' : '62,5',
+          }}
         />
       </div>
 

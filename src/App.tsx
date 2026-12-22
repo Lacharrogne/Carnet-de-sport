@@ -925,6 +925,7 @@ function AppShell() {
               path="/workouts/new"
               element={
                 <NewWorkoutRoute
+                  templates={templates}
                   workouts={workouts}
                   onSubmit={(values) => {
                     void handleAddWorkout(values)

@@ -1,10 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
+import { TemplateChips } from '../components/templates/TemplateChips'
 import { plannedFormFromTemplate } from '../lib/templateToPlanned'
 import type { SportCategoryId, StrengthExercise, Workout } from '../types/workout'
 import { parseDecimal, parseDuration } from '../lib/numberInput'
@@ -345,54 +345,12 @@ export default function PlanningPage({
 
             <div className="mt-6 space-y-5">
               {!isEditing ? (
-                templates.length > 0 ? (
-                  <div>
-                    <p className="text-sm font-bold text-slate-800">
-                      Partir d’un modèle
-                    </p>
-
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {templates.map((template) => {
-                        const sport = SPORT_CATEGORIES.find(
-                          (item) => item.id === template.category,
-                        )
-                        const isApplied = appliedTemplateId === template.id
-
-                        return (
-                          <button
-                            key={template.id}
-                            type="button"
-                            onClick={() => applyTemplate(template)}
-                            aria-pressed={isApplied}
-                            className={`max-w-full truncate rounded-full border-2 border-slate-900 px-4 py-2 text-sm font-black transition ${
-                              isApplied
-                                ? 'bg-azur-500 text-white'
-                                : 'bg-white text-slate-900 hover:bg-azur-50'
-                            }`}
-                          >
-                            {sport?.emoji ?? '🏅'} {template.name}
-                          </button>
-                        )
-                      })}
-                    </div>
-
-                    <p className="mt-2 text-xs leading-5 text-slate-500">
-                      Le nom, le sport, la durée et les exercices sont
-                      pré-remplis. Il ne reste qu’à choisir la date.
-                    </p>
-                  </div>
-                ) : (
-                  <p className="rounded-2xl bg-azur-50 px-4 py-3 text-sm leading-6 text-slate-700">
-                    Astuce :{' '}
-                    <Link
-                      to="/templates"
-                      className="font-black text-azur-700 underline"
-                    >
-                      crée des modèles
-                    </Link>{' '}
-                    (PUSH, footing…) pour ne pas retaper tes séances à chaque fois.
-                  </p>
-                )
+                <TemplateChips
+                  templates={templates}
+                  appliedId={appliedTemplateId}
+                  onApply={applyTemplate}
+                  hint="Le nom, le sport, la durée et les exercices sont pré-remplis. Il ne reste qu’à choisir la date."
+                />
               ) : null}
 
               <label className="block space-y-2">
