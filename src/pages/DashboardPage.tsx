@@ -463,6 +463,13 @@ function QuickActions({
           to="/seance-live"
           title="Séance en direct"
           text="Muscu : coche tes séries, le repos se chronomètre."
+          icon="🏋️"
+        />
+
+        <ActionLink
+          to="/minuteur"
+          title="Minuteur"
+          text="HIIT et fractionné : effort, repos et tours annoncés par un bip."
           icon="⏱️"
         />
 
