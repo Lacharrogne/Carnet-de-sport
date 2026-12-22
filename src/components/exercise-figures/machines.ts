@@ -515,7 +515,43 @@ const captainsChair = (legs: Pair) =>
   })
 const CAPTAINS_CHAIR: ExerciseFigure = [captainsChair([[94, 96], [90, 94]]), captainsChair([[-18, 80], [-14, 82]])]
 
+// ---------------------------------------------------------------------------
+// Machines à assistance : à genoux sur la plateforme qui pousse vers le haut
+// ---------------------------------------------------------------------------
+
+const assisted = (arm: LimbAngles, grip: Point, lift: number, bar: Props, torso: number) =>
+  pose({
+    view: 'side',
+    torso,
+    arms: twice(arm),
+    legs: [[88, 178], [84, 176]],
+    anchor: ['grip', grip],
+    props: (j) => {
+      const y = j.knees[1][1] + 7
+      return [
+        stack(100, lift),
+        { kind: 'stick', from: [j.knees[1][0], y], to: [93, y], width: 2.5 },
+        { kind: 'bench', points: [[j.knees[1][0] - 22, y], [j.knees[1][0] + 5, y]] },
+        ...bar(j),
+      ]
+    },
+  })
+const PULL_GRIP: Point = [58, -6]
+const pullGrip: Props = () => [{ kind: 'bar', from: [52, -6], to: [80, -6], posts: [80] }]
+const ASSISTED_PULL_UP: ExerciseFigure = [
+  assisted([-84, -86], PULL_GRIP, 14, pullGrip, -90),
+  assisted([62, -84], PULL_GRIP, 0, pullGrip, -94),
+]
+const DIP_GRIP: Point = [58, 46]
+const dipGrip: Props = () => [{ kind: 'bar', from: [50, 46], to: [80, 46], posts: [80] }]
+const ASSISTED_DIP: ExerciseFigure = [
+  assisted([92, 84], DIP_GRIP, 0, dipGrip, -88),
+  assisted([164, 62], DIP_GRIP, 14, dipGrip, -80),
+]
+
 export const MACHINE_FIGURES: Record<string, ExerciseFigure> = {
+  'Tractions assistées': ASSISTED_PULL_UP,
+  'Dips assistés': ASSISTED_DIP,
   'Développé incliné machine': INCLINE_MACHINE,
   'Développé décliné machine': DECLINE_MACHINE,
   'Développé couché à la Smith': SMITH_BENCH,

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useDialogs } from '../context/dialogContext'
+import { displayLoad, isAssisted } from '../lib/assistance'
 import {
   buildRestartChoices,
   buildWorkoutValues,
@@ -287,7 +288,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               {last && (
                 <p className="mt-1 px-1 text-sm font-semibold text-azur-700">
                   Dernière fois ({formatShortDate(last.date)}) : {last.exercise.sets || '?'} × {last.exercise.reps || '?'}
-                  {last.exercise.weight ? ` · ${last.exercise.weight.replace('.', ',')} kg` : ''}
+                  {last.exercise.weight ? ` · ${displayLoad(last.exercise)}` : ''}
                 </p>
               )}
 
@@ -309,11 +310,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                   const isCurrent = index === activeSet
                   const summary = [
                     set.reps.trim() ? `${set.reps.trim()} reps` : null,
-                    set.weight.trim()
-                      ? firstNumberIn(set.weight) === 0
-                        ? 'Poids du corps'
-                        : `${set.weight.trim().replace('.', ',')} kg`
-                      : null,
+                    set.weight.trim() ? displayLoad({ name: exercise.name, weight: set.weight }) : null,
                   ]
                     .filter(Boolean)
                     .join(' · ')
@@ -339,7 +336,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                           className="min-w-0 truncate rounded-xl px-2 py-2 text-left font-black text-slate-900 transition hover:bg-azur-50"
                         >
                           {summary || <span className="font-semibold text-slate-500">À régler</span>}
-                          {!isCurrent ? <span className="ml-2 text-xs font-bold text-azur-700">Modifier</span> : null}
+                          {!isCurrent ? <span className={`ml-2 text-xs font-bold text-azur-700 ${summary.length > 20 ? 'hidden sm:inline' : ''}`}>Modifier</span> : null}
                         </button>
                         <button
                           type="button"
@@ -361,6 +358,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                           setNumber={index + 1}
                           lastReps={lastReps}
                           lastWeight={lastWeight}
+                          assisted={isAssisted(exercise.name)}
                           onChange={(patch) =>
                             updateExercise(exercise.id, (item) => ({
                               ...item,

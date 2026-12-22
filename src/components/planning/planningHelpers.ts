@@ -1,3 +1,4 @@
+import { isAssisted } from '../../lib/assistance'
 import { programOneLine } from '../../lib/programText'
 import type { PlannedWorkout } from '../../types/plannedWorkout'
 import type {
@@ -242,7 +243,8 @@ export function getPlannedExerciseVolume(exercise: StrengthExercise) {
   const reps = parseSportNumber(exercise.reps)
   const weight = parseSportNumber(exercise.weight)
 
-  if (!sets || !reps || !weight) {
+  // Sur une machine à assistance, le poids noté n'est pas une charge.
+  if (!sets || !reps || !weight || isAssisted(exercise.name)) {
     return 0
   }
 

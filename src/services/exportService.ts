@@ -1,3 +1,4 @@
+import { isAssisted } from '../lib/assistance'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { BodyWeightEntry } from '../types/bodyWeight'
 import type { Workout } from '../types/workout'
@@ -50,7 +51,7 @@ function summarizeExercises(workout: Workout): string {
         const parts = [exercise.name.trim()]
         const setsReps = [exercise.sets, exercise.reps].filter(Boolean).join('×')
         if (setsReps) parts.push(setsReps)
-        if (exercise.weight) parts.push(`@${exercise.weight}`)
+        if (exercise.weight) parts.push(isAssisted(exercise.name) ? `(aide ${exercise.weight})` : `@${exercise.weight}`)
         return parts.join(' ')
       })
       .join(' | ')

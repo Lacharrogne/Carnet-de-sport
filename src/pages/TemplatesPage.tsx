@@ -4,7 +4,7 @@ import WorkoutForm from '../components/WorkoutForm'
 import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
-import { displayWeight } from '../lib/sliderValues'
+import { displayLoad } from '../lib/assistance'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { frenchDecimals } from '../lib/numberInput'
@@ -234,7 +234,7 @@ function TemplateCard({
               <span className="shrink-0 text-slate-500">
                 {[
                   [exercise.sets, exercise.reps].filter(Boolean).join(' × '),
-                  exercise.weight.trim() ? displayWeight(exercise.weight) : '',
+                  exercise.weight.trim() ? displayLoad(exercise) : '',
                 ]
                   .filter(Boolean)
                   .join(' · ')}

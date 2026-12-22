@@ -5,6 +5,7 @@ import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { estimateWorkoutCalories } from '../services/caloriesService'
 import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext'
+import { displayLoad } from '../lib/assistance'
 import { bodyweightHint } from '../lib/bodyweightLoad'
 import { displayRest, displayWeight } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
@@ -510,7 +511,7 @@ function StrengthExercisesSection({
                   </td>
 
                   <td className="px-3 py-4 text-center font-black text-sky-800">
-                    {formatWeight(exercise.weight)}
+                    {displayLoad(exercise)}
                     {hint ? (
                       <span className="block text-xs font-bold text-slate-500">{hint}</span>
                     ) : null}
@@ -534,7 +535,9 @@ function StrengthExercisesSection({
 
       <div className="space-y-3 md:hidden">
         {exercises.map((exercise) => {
-          const exerciseVolume = getExerciseVolume(exercise)
+          const loaded = loadedById.get(exercise.id)
+          const exerciseVolume = getExerciseVolume(loaded ?? exercise)
+          const hint = bodyweightHint(exercise, loaded)
 
           return (
             <article
@@ -572,7 +575,10 @@ function StrengthExercisesSection({
                   value={formatDisplayValue(exercise.reps)}
                 />
 
-                <MiniStat label="Charge" value={formatWeight(exercise.weight)} />
+                <MiniStat
+                  label="Charge"
+                  value={hint ? `${displayLoad(exercise)} (${hint})` : displayLoad(exercise)}
+                />
 
                 <MiniStat label="Repos" value={formatRest(exercise.rest)} />
               </div>

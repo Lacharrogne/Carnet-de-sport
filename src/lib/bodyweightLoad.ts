@@ -1,5 +1,6 @@
 import type { BodyWeightEntry } from '../types/bodyWeight'
 import type { StrengthExercise, Workout } from '../types/workout'
+import { isAssisted } from './assistance'
 import { normalizeExerciseName } from './exercisePicker'
 import { firstNumberIn, frenchNumber } from './sliderValues'
 
@@ -18,8 +19,10 @@ export const BODYWEIGHT_SHARE: Record<string, number> = {
   'Pompes piquées': 0.7,
   'Pompes en poirier': 0.9,
   Dips: 0.95,
+  'Dips assistés': 0.95,
   'Dips triceps': 0.6,
   Tractions: 1,
+  'Tractions assistées': 1,
   'Tractions supination': 1,
   'Tractions australiennes': 0.55,
   'Pistol squat': 0.85,
@@ -50,16 +53,23 @@ export function bodyWeightOn(date: string, entries: BodyWeightEntry[], fallback:
 /**
  * Charge réellement soulevée : pour un exercice au poids du corps, la part du
  * poids corporel plus le lest éventuel (« 10 » = 10 kg de lest ; vide,
- * « 0 » ou « Poids du corps » = sans lest). Sinon, la charge notée.
+ * « 0 » ou « Poids du corps » = sans lest). Sur une machine à assistance, le
+ * poids noté s'enlève au lieu de s'ajouter. Sinon, la charge notée.
  */
 export function effectiveLoad(exerciseName: string, weightText: string, bodyWeight: number): number {
   const noted = /poids du corps|pdc/i.test(weightText) ? 0 : firstNumberIn(weightText) ?? 0
   const share = bodyweightShare(exerciseName)
+  if (isAssisted(exerciseName)) return Math.max(0, Math.round((bodyWeight * (share ?? 1) - noted) * 10) / 10)
   if (share === null || bodyWeight <= 0) return noted
   return Math.round((bodyWeight * share + noted) * 10) / 10
 }
 
 function withLoad(exercise: StrengthExercise, bodyWeight: number): StrengthExercise {
+  if (isAssisted(exercise.name)) {
+    // Sans pesée ou sans aide notée, pas de charge : l'aide ne doit jamais passer pour un record.
+    const load = exercise.weight.trim() ? effectiveLoad(exercise.name, exercise.weight, bodyWeight) : 0
+    return { ...exercise, weight: load > 0 ? frenchNumber(load) : '' }
+  }
   if (bodyweightShare(exercise.name) === null || bodyWeight <= 0) return exercise
   return { ...exercise, weight: frenchNumber(effectiveLoad(exercise.name, exercise.weight, bodyWeight)) }
 }
@@ -67,6 +77,7 @@ function withLoad(exercise: StrengthExercise, bodyWeight: number): StrengthExerc
 /** « ≈ 70 kg avec ton poids » quand la charge réelle diffère de la charge notée. */
 export function bodyweightHint(noted: StrengthExercise, loaded: StrengthExercise | undefined): string | null {
   if (!loaded || loaded.weight === noted.weight) return null
+  if (isAssisted(noted.name)) return loaded.weight ? `≈ ${loaded.weight} kg soulevés` : null
   return `≈ ${loaded.weight} kg avec ton poids`
 }
 
@@ -81,7 +92,7 @@ export function withBodyweightLoads(workout: Workout, entries: BodyWeightEntry[]
   if (!exercises || exercises.length === 0) return workout
   if (!exercises.some((exercise) => bodyweightShare(exercise.name) !== null)) return workout
   const bodyWeight = bodyWeightOn(workout.date, entries, fallback)
-  if (bodyWeight <= 0) return workout
+  if (bodyWeight <= 0 && !exercises.some((exercise) => isAssisted(exercise.name))) return workout
   return {
     ...workout,
     details: { ...workout.details, strengthExercises: exercises.map((exercise) => withLoad(exercise, bodyWeight)) },

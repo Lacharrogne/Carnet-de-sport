@@ -1,4 +1,5 @@
 import type { StrengthExercise } from '../types/workout'
+import { displayLoad, isAssisted } from './assistance'
 
 /**
  * Résumé d'une ligne d'un exercice de musculation, pour la liste repliée
@@ -20,7 +21,9 @@ export function summarizeExercise(exercise: StrengthExercise): string {
     parts.push(`${reps} reps`)
   }
 
-  if (weight) {
+  if (weight && isAssisted(exercise.name)) {
+    parts.push(displayLoad(exercise))
+  } else if (weight) {
     parts.push(/^[\d.,\s]+$/.test(weight) ? `${weight} kg` : weight)
   }
 

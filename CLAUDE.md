@@ -90,6 +90,7 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Minuteur** (`/minuteur`, HIIT et fractionné) : `src/pages/IntervalTimerPage.tsx`, écrans dans `src/components/live-session/Interval*.tsx`, déroulé pur et testé dans `src/lib/intervalTimer.ts` (horodatages, jamais de compteur), bips dans `src/lib/timerSound.ts`.
 - **Modèles** : `/templates` (liste, création), `/templates/:id/edit` (`EditTemplatePage`), `/templates/:id/start` (`StartTemplatePage` : réglages du jour avant la séance, cartes dans `src/components/templates/`), propositions de charge pures et testées dans `src/lib/templateAdjust.ts`.
 - **Poids du corps** : `src/lib/bodyweightLoad.ts` (part du corps soulevée par exercice, pesée du jour de la séance, testé). Seules les statistiques le voient : `statsWorkouts` dans `App.tsx` et `useWorkoutWithLoads` ; formulaires et stockage gardent la saisie brute.
+- **Machines à assistance** (tractions et dips assistés) : `src/lib/assistance.ts`, testé. Le poids noté est l'aide de la machine : charge réelle = poids du corps moins l'aide, progression = moins d'aide. Toujours afficher une charge avec `displayLoad(exercise)`, jamais `displayWeight(exercise.weight)`, et ne jamais utiliser l'aide notée comme une charge.
 - **Démo** : `src/data/*` (séances, planning et pesées d'exemple).
 - **Liens vers les autres carnets** : `src/config/ecosystemLinks.ts` (un seul
   fichier).
