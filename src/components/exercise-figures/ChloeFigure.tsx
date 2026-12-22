@@ -2,6 +2,7 @@ import {
   FLOOR_BOTTOM,
   FLOOR_Y,
   HEAD_RADIUS,
+  STACK_TOP,
   add,
   direction,
   figureViewBox,
@@ -174,6 +175,27 @@ function Prop({ prop }: { prop: FigureProp }) {
               fill={PLATE}
               stroke={INK}
               strokeWidth={2}
+            />
+          ))}
+        </>
+      )
+    }
+    case 'stack': {
+      const lift = prop.lift ?? 0
+      return (
+        <>
+          <path d={`M${prop.x - 8} ${FLOOR_Y} V${STACK_TOP} H${prop.x + 8} V${FLOOR_Y}`} fill="none" stroke={METAL} strokeWidth={3} strokeLinejoin="round" />
+          {Array.from({ length: 7 }, (_, index) => (
+            <rect
+              key={index}
+              x={prop.x - 6}
+              y={FLOOR_Y - 5 * (index + 1) - (index >= 4 ? lift : 0)}
+              width={12}
+              height={4.6}
+              rx={1}
+              fill={index === 4 ? HEADBAND : PLATE}
+              stroke={INK}
+              strokeWidth={1.4}
             />
           ))}
         </>

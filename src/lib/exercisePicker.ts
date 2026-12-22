@@ -2,7 +2,7 @@
  * Logique du sélecteur d'exercices en cartes : recherche, exercices
  * habituels et pré-remplissage depuis la dernière séance. Pur et testé.
  */
-import type { ExerciseGroup } from '../data/exerciseLibrary'
+import { isMachineExercise, type ExerciseGroup } from '../data/exerciseLibrary'
 import type { StrengthExercise, Workout } from '../types/workout'
 
 export type ExerciseChoice = {
@@ -30,7 +30,8 @@ export function flattenGroups(groups: ExerciseGroup[]): ExerciseChoice[] {
 /**
  * Recherche dans tous les groupes à la fois. Chaque mot tapé doit se
  * retrouver dans le nom ou le groupe (« dev inc » trouve « Développé incliné »,
- * « pecto » trouve tous les exercices des pectoraux).
+ * « pecto » trouve tous les exercices des pectoraux, « machine dos » les
+ * machines du dos même si leur nom ne le dit pas).
  */
 export function searchExercises(
   query: string,
@@ -40,7 +41,7 @@ export function searchExercises(
   if (words.length === 0) return []
 
   return flattenGroups(groups).filter((choice) => {
-    const haystack = normalizeExerciseName(`${choice.name} ${choice.zone}`)
+    const haystack = normalizeExerciseName(`${choice.name} ${choice.zone} ${isMachineExercise(choice.name) ? 'machine' : ''}`)
     return words.every((word) => haystack.includes(word))
   })
 }

@@ -18,6 +18,7 @@ import { CORPS_ENTIER_FIGURES } from './corpsEntier'
 import { DOS_FIGURES } from './dos'
 import { EPAULES_FIGURES } from './epaules'
 import { FESSIERS_FIGURES } from './fessiers'
+import { MACHINE_FIGURES } from './machines'
 import { JAMBES_FIGURES } from './jambes'
 import { PECTORAUX_FIGURES } from './pectoraux'
 
@@ -35,6 +36,7 @@ export const EXERCISE_FIGURES: Record<string, ExerciseFigure> = {
   ...FESSIERS_FIGURES,
   ...ABDOS_FIGURES,
   ...CORPS_ENTIER_FIGURES,
+  ...MACHINE_FIGURES,
 }
 
 const byNormalizedName = new Map(

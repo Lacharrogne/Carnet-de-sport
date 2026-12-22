@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
 
-import { EXERCISE_GROUPS } from '../../data/exerciseLibrary'
+import { EXERCISE_GROUPS, isMachineExercise } from '../../data/exerciseLibrary'
 import {
   getUsualExercises,
   hasExactMatch,
@@ -95,6 +95,7 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
     [usual],
   )
   const [zone, setZone] = useState(() => (usual.length >= 3 ? USUAL : EXERCISE_GROUPS[0].zone))
+  const [machinesOnly, setMachinesOnly] = useState(false)
   const [query, setQuery] = useState('')
   const [justAdded, setJustAdded] = useState<string | null>(null)
 
@@ -106,7 +107,7 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
   }, [justAdded])
 
   const trimmedQuery = query.trim()
-  const choices: ExerciseChoice[] = trimmedQuery
+  const found: ExerciseChoice[] = trimmedQuery
     ? searchExercises(trimmedQuery, EXERCISE_GROUPS)
     : zone === USUAL
       ? usual
@@ -114,7 +115,8 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
           name,
           zone,
         }))
-  const canAddCustom = trimmedQuery.length >= 2 && !hasExactMatch(trimmedQuery, choices)
+  const choices = machinesOnly ? found.filter((choice) => isMachineExercise(choice.name)) : found
+  const canAddCustom = trimmedQuery.length >= 2 && !hasExactMatch(trimmedQuery, found)
 
   const toggle = (name: string) => {
     if (!isExerciseSelected(exercises, name)) setJustAdded(name)
@@ -171,6 +173,28 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
         </div>
       )}
 
+      <button
+        type="button"
+        role="switch"
+        aria-checked={machinesOnly}
+        onClick={() => setMachinesOnly(!machinesOnly)}
+        className="mt-3 flex items-center gap-2 rounded-full py-1 pr-2 text-left text-sm font-black text-slate-900"
+      >
+        <span
+          aria-hidden="true"
+          className={`flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-slate-900 px-0.5 transition-colors ${
+            machinesOnly ? 'bg-azur-500' : 'bg-slate-100'
+          }`}
+        >
+          <span
+            className={`h-4 w-4 rounded-full border-2 border-slate-900 bg-white transition-transform ${
+              machinesOnly ? 'translate-x-5' : ''
+            }`}
+          />
+        </span>
+        Machines et poulies
+      </button>
+
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
         {choices.map((choice) => (
           <ExerciseCard
@@ -199,8 +223,10 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
         ) : null}
       </div>
 
-      {trimmedQuery && choices.length === 0 && !canAddCustom ? (
-        <p className="mt-3 text-sm text-slate-600">Aucun exercice ne correspond.</p>
+      {choices.length === 0 && !canAddCustom ? (
+        <p className="mt-3 text-sm text-slate-600">
+          {machinesOnly ? 'Aucune machine ici.' : 'Aucun exercice ne correspond.'}
+        </p>
       ) : null}
 
       <button

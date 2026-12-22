@@ -7,6 +7,8 @@
 import type { ExerciseFigure, FigurePose, FigureProp, Point } from './figureTypes'
 
 export const FLOOR_Y = 93
+/** Haut du cadre d'une pile de poids. */
+export const STACK_TOP = 38
 /** Bas du trait de sol : rien n'est dessiné en dessous. */
 export const FLOOR_BOTTOM = FLOOR_Y + 2
 export const HEAD_RADIUS = 11.5
@@ -87,6 +89,8 @@ function propPoints(prop: FigureProp): [Point, number][] {
       return [[prop.from, 4], [prop.to, 4]]
     case 'roller':
       return [[prop.at, 6]]
+    case 'stack':
+      return [[[prop.x, STACK_TOP], 10], [[prop.x, FLOOR_Y], 10]]
     case 'wheel':
       return [[prop.at, 7]]
     case 'kettlebell':

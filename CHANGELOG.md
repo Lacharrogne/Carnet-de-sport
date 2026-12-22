@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### 40 machines de musculation en plus, et un filtre pour les trouver (#74)
+
+- **Ce qui change** : 40 machines, poulies et exercices au cadre Smith rejoignent le choix d'exercices, dans tous les groupes musculaires (tirages prise serrée, supination, à un bras, rowing assis, pull-over, développés incliné et décliné à la machine, Smith, presse horizontale, belt squat, hip thrust machine…). Chacune a son illustration animée, avec une pile de poids qui se soulève. Un interrupteur « Machines et poulies » filtre le groupe affiché ou la recherche, et chercher « machine » trouve aussi celles dont le nom ne le dit pas (pec deck, leg extension).
+- **Pourquoi** : demande d'ajouter des machines, par exemple de tirage et de pectoraux.
+- **À savoir** : aucun exercice existant n'est renommé, l'historique reste intact. Les machines à assistance (tractions et dips assistés) ne sont pas ajoutées : plus on met de poids, plus c'est facile, donc les records et « +2,5 kg » seraient à l'envers. Quatre anciennes cartes changent d'image au repos, car elles étaient identiques à une voisine (développé couché prise serrée, redressement assis, toes to bar, arraché). Aucune migration.
+
 ### Modifier un modèle, et ajuster ses charges avant de démarrer (#73)
 
 - **Ce qui change** : chaque modèle a un bouton « Modifier » (nom, sport, exercices, durée, consignes). « Démarrer » ouvre d'abord un écran de réglage : pour chaque exercice, la dernière fois, deux propositions (même charge, ou un cran de plus) et le curseur ; séries, reps et repos se déplient. Pour les autres sports, on règle la durée et le programme. Une case permet de garder ces réglages dans le modèle. En musculation, on part ensuite en direct ou on note la séance faite. La liste des modèles affiche aussi les charges.

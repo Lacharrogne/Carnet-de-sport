@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { EXERCISE_NAMES } from '../../data/exerciseLibrary'
+import { EXERCISE_GROUPS, EXERCISE_NAMES } from '../../data/exerciseLibrary'
 import { FLOOR_Y, FRAME_RATIO, MIN_FRAME_WIDTH, figureBounds, figureViewBox } from './figureGeometry'
 import { SPORT_ACTIVITIES, SWIM_STROKES } from '../../data/sportActivities'
 import type { SportCategoryId } from '../../types/workout'
@@ -30,6 +30,17 @@ describe('illustrations des exercices', () => {
       expect(y, name).toBeLessThanOrEqual(box.minY)
       expect(y + height, name).toBeCloseTo(box.maxY, 5)
       expect(box.maxY, name).toBeGreaterThanOrEqual(FLOOR_Y)
+    }
+  })
+
+  it('se distingue au repos des autres exercices du même groupe', () => {
+    for (const { zone, exercises } of EXERCISE_GROUPS) {
+      const byPose = new Map<string, string[]>()
+      for (const name of exercises) {
+        const resting = JSON.stringify(getExerciseFigure(name)?.[0])
+        byPose.set(resting, [...(byPose.get(resting) ?? []), name])
+      }
+      expect([...byPose.values()].filter((names) => names.length > 1), zone).toEqual([])
     }
   })
 
