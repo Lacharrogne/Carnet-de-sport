@@ -12,7 +12,6 @@ import {
   restZone,
   snapToStep,
   textSaysMore,
-  weightRange,
 } from './sliderValues'
 import { parseRestSeconds } from './liveSession'
 
@@ -57,13 +56,6 @@ describe('valeurs des curseurs', () => {
     expect(formatDuration(45)).toBe('45 min')
     expect(formatDuration(90)).toBe('1 h 30')
     expect(formatDuration(120)).toBe('2 h')
-  })
-
-  it('adapte la plage de charge à la dernière fois', () => {
-    expect(weightRange(null)).toEqual({ max: 40, step: 1 })
-    expect(weightRange(12)).toEqual({ max: 40, step: 1 })
-    expect(weightRange(80)).toEqual({ max: 130, step: 2.5 })
-    expect(weightRange(500).max).toBe(400)
   })
 
   it('donne le repère de chaque zone', () => {

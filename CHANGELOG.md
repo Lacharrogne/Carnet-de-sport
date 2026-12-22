@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Modèles dans l'ajout de séance, et curseurs de charge à la hauteur des machines (#76)
+
+- **Ce qui change** : la page « Ajouter une séance » propose tes modèles en haut du formulaire, un toucher remplit le nom, la durée et les exercices. Le curseur de charge va maintenant jusqu'au maximum habituel de chaque exercice (200 kg pour les dips à la machine, 155 kg pour les tirages, 500 kg pour la presse à cuisses…) et avance de 1 kg sur les machines à pile, pour tomber juste sur 73 kg.
+- **Pourquoi** : on ne pouvait pas partir d'un modèle depuis l'ajout de séance, et tous les curseurs s'arrêtaient à 40 kg tant qu'aucune charge n'était connue.
+- **À savoir** : les maximums sont dans `src/data/exerciseLoads.ts`, tirés des fiches de fabricants (pile lourde) ou d'une machine voisine quand la fiche n'a pas été trouvée. Une valeur tapée plus haut agrandit le curseur. Si une saisie est déjà commencée, une confirmation est demandée avant de la remplacer par un modèle. Aucune migration.
+
 ### Tractions et dips assistés, comptés dans le bon sens (#75)
 
 - **Ce qui change** : deux exercices de plus, « Tractions assistées » et « Dips assistés », illustrés à genoux sur la plateforme. Tu notes l'aide de la machine (« 25 kg d'aide ») ; le volume, les records et les graphiques comptent ton poids moins cette aide. Le carnet propose d'enlever 5 kg d'aide au lieu d'ajouter du poids, dans le formulaire, les modèles et la séance en direct, où la série la moins aidée est retenue.

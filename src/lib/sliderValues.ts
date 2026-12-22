@@ -109,21 +109,6 @@ export function formatDuration(minutes: number): string {
 }
 
 // ---------------------------------------------------------------------------
-// Charge
-// ---------------------------------------------------------------------------
-
-/**
- * Bornes du curseur de charge, calculées une fois à l'ouverture de l'exercice
- * (pas pendant le glissement, sinon le curseur fuirait sous le doigt).
- * Petites charges (haltères) : pas de 1 kg ; au-delà : pas de 2,5 kg.
- */
-export function weightRange(reference: number | null): { max: number; step: number } {
-  const base = reference && reference > 0 ? reference : 0
-  const max = Math.max(40, Math.ceil((base * 1.6) / 10) * 10)
-  return { max: Math.min(400, max), step: max <= 40 ? 1 : 2.5 }
-}
-
-// ---------------------------------------------------------------------------
 // Zones : ce que la valeur choisie veut dire
 // ---------------------------------------------------------------------------
 

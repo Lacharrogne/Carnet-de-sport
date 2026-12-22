@@ -1,5 +1,11 @@
 import { lazy } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useDialogs } from '../context/dialogContext'
+import { todayKey } from '../lib/clock'
+import { settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
+import type { WorkoutTemplate } from '../types/workoutTemplate'
+import { TemplateChips } from './templates/TemplateChips'
+import { clearWorkoutDraft, draftDiffers, loadWorkoutDraft } from './workout-form/workoutFormHelpers'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 
 const EditWorkoutPage = lazy(() => import('../pages/EditWorkoutPage'))
@@ -9,24 +15,62 @@ const NewWorkoutPage = lazy(() => import('../pages/NewWorkoutPage'))
 const WorkoutDetailPage = lazy(() => import('../pages/WorkoutDetailPage'))
 
 export type NewWorkoutRouteProps = {
+  templates: WorkoutTemplate[]
   workouts: Workout[]
   onSubmit: (values: WorkoutFormValues) => void
   onCancel: () => void
 }
 
-export function NewWorkoutRoute({ workouts, onSubmit, onCancel }: NewWorkoutRouteProps) {
+export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: NewWorkoutRouteProps) {
   const location = useLocation()
-  const initialValues = (
-    location.state as { initialValues?: WorkoutFormValues } | null
-  )?.initialValues
+  const navigate = useNavigate()
+  const { confirm } = useDialogs()
+  const { initialValues, templateId } =
+    (location.state as { initialValues?: WorkoutFormValues; templateId?: string } | null) ?? {}
+
+  /** Remplit le formulaire avec le modèle, dans l'historique de navigation pour survivre à un rechargement. */
+  const applyTemplate = async (template: WorkoutTemplate) => {
+    if (draftDiffers(loadWorkoutDraft(), initialValues)) {
+      const replace = await confirm({
+        title: 'Remplacer ta saisie ?',
+        message: `Ce que tu as déjà rempli sera remplacé par le modèle « ${template.name} ».`,
+        confirmLabel: 'Remplacer',
+        cancelLabel: 'Annuler',
+      })
+      if (!replace) return
+    }
+    clearWorkoutDraft()
+    navigate('/workouts/new', {
+      replace: true,
+      preventScrollReset: true,
+      state: {
+        templateId: template.id,
+        initialValues: valuesFromSettings(template, settingsFromTemplate(template, workouts), todayKey()),
+      },
+    })
+  }
+
+  // Séance déjà faite en direct, prévue ou dupliquée : pas de modèle à proposer.
+  const canUseTemplate = !initialValues || Boolean(templateId)
 
   return (
     <NewWorkoutPage
+      key={location.key}
       initialValues={initialValues}
       submitLabel={initialValues ? 'Enregistrer la séance' : undefined}
       onSubmit={onSubmit}
       onCancel={onCancel}
       workouts={workouts}
+      templatePicker={
+        canUseTemplate ? (
+          <TemplateChips
+            templates={templates}
+            appliedId={templateId ?? null}
+            onApply={(template) => void applyTemplate(template)}
+            hint="Le nom, la durée et les exercices se remplissent. Tu ajustes ensuite tes charges."
+          />
+        ) : null
+      }
     />
   )
 }
