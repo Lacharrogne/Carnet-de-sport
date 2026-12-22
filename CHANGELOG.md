@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-22
+
+### Tous les sports : cartes illustrées et curseurs (#71)
+
+- **Ce qui change** : les 11 sports autres que la musculation ont à leur tour des cartes à toucher avec Chloé (footing, côtes, home trainer, crawl, burpees, chien tête en bas, moulinette, boxe…), soit 94 cartes. Distance, dénivelé, allure ou vitesse se règlent au curseur, avec le repère de la dernière fois dans ce sport. L'allure se calcule toute seule avec la distance et la durée ; on peut toujours la régler. Le HIIT et le fractionné ont des curseurs tours, effort et repos avec le temps total, le yoga un temps par posture, l'escalade le nombre de voies et la cotation max. Les zones travaillées se choisissent en pastilles, musculation comprise. Le planning et les modèles ont les mêmes écrans, et la durée du planning passe au curseur.
+- **Pourquoi** : demande d'étendre à tous les sports les cartes et curseurs de la musculation ; ces sports n'avaient que des champs de texte.
+- **À savoir** : rien ne change en base. Cartes et réglages s'écrivent dans le programme (`details.exercises`) en texte lisible : une ligne de noms, des lignes « Format : 8 tours, 40 s d'effort, 20 s de repos », puis les précisions. Un ancien texte libre reste intact dans « Précisions ». Une allure enregistrée qui ne fait que redire distance et durée est de nouveau calculée quand on modifie la séance. La séance en direct reste réservée à la musculation.
+
 ## 2026-12-21
 
 ### Exercices au poids du corps : ton poids compte dans les statistiques (#70)

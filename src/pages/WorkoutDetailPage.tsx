@@ -601,7 +601,7 @@ function OtherDetailsSection({ items }: { items: OtherDetailItem[] }) {
               {item.label}
             </p>
 
-            <p className="mt-2 break-words font-black text-slate-900">
+            <p className="mt-2 whitespace-pre-line break-words font-black text-slate-900">
               {item.value}
             </p>
           </div>

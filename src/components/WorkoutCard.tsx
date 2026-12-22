@@ -4,6 +4,7 @@ import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { estimateWorkoutCalories } from '../services/caloriesService'
 import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext'
 import { bodyweightHint } from '../lib/bodyweightLoad'
+import { programOneLine } from '../lib/programText'
 import { displayRest, displayWeight } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
 import { frenchDecimals } from '../lib/numberInput'
@@ -283,7 +284,7 @@ function WorkoutDetailsList({
   }
 
   const items = [
-    details.exercises ? `Exercices : ${details.exercises}` : null,
+    details.exercises ? `Programme : ${programOneLine(details.exercises)}` : null,
     details.sets ? `${details.sets} séries` : null,
     details.reps ? `${details.reps} reps` : null,
     details.weight ? `Charge : ${formatWeight(details.weight)}` : null,

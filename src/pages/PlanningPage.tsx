@@ -6,8 +6,9 @@ import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { plannedFormFromTemplate } from '../lib/templateToPlanned'
-import type { SportCategoryId, StrengthExercise } from '../types/workout'
-import { parseDuration, sanitizeDurationInput } from '../lib/numberInput'
+import type { SportCategoryId, StrengthExercise, Workout } from '../types/workout'
+import { parseDecimal, parseDuration } from '../lib/numberInput'
+import { dropComputedPace, paceToSave } from '../lib/sportSliders'
 import {
   createId,
   buildWorkoutDetails,
@@ -18,11 +19,14 @@ import {
   formatDate,
   formatDuration,
 } from '../components/planning/planningHelpers'
+import { DurationSlider } from '../components/workout-form/SessionSliders'
 import { SportSpecificFields } from '../components/planning/SportSpecificFields'
 import { PlannedWorkoutCard } from '../components/planning/PlannedWorkoutCard'
 
 type PlanningPageProps = {
   plannedWorkouts: PlannedWorkout[]
+  /** Séances faites, pour les repères « dernière fois » des curseurs. */
+  workouts?: Workout[]
   /** Modèles de séance, pour pré-remplir une séance prévue en un clic. */
   templates?: WorkoutTemplate[]
   onAddPlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
@@ -33,6 +37,7 @@ type PlanningPageProps = {
 
 export default function PlanningPage({
   plannedWorkouts,
+  workouts = [],
   templates = [],
   onAddPlannedWorkout,
   onUpdatePlannedWorkout,
@@ -143,7 +148,9 @@ export default function PlanningPage({
   }
 
   const handleEditClick = (plannedWorkout: PlannedWorkout) => {
-    const details = plannedWorkout.details
+    const details =
+      plannedWorkout.details &&
+      dropComputedPace(plannedWorkout.category, plannedWorkout.details, plannedWorkout.duration)
 
     setEditingPlannedWorkoutId(plannedWorkout.id)
     setTitle(plannedWorkout.title)
@@ -188,7 +195,9 @@ export default function PlanningPage({
       category,
       exercises,
       distance,
-      pace,
+      // Allure non réglée : celle que donnent la distance et la durée.
+      pace:
+        paceToSave(category, { pace, distance: parseDecimal(distance) }, cleanedDuration) ?? '',
       swimmingStyle,
       elevation,
       bodyZones,
@@ -417,7 +426,7 @@ export default function PlanningPage({
                 </select>
               </label>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5">
                 <label className="block space-y-2">
                   <span className="text-sm font-bold text-slate-800">Date</span>
 
@@ -429,22 +438,7 @@ export default function PlanningPage({
                   />
                 </label>
 
-                <label className="block space-y-2">
-                  <span className="text-sm font-bold text-slate-800">
-                    Durée prévue
-                  </span>
-
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    value={duration}
-                    onChange={(event) =>
-                      setDuration(sanitizeDurationInput(event.target.value))
-                    }
-                    placeholder="Ex : 45, 27:58 ou 27,5"
-                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
-                  />
-                </label>
+                <DurationSlider value={duration} onChange={setDuration} />
               </div>
 
               <label className="block space-y-2">
@@ -463,6 +457,8 @@ export default function PlanningPage({
 
               <SportSpecificFields
                 category={category}
+                minutes={parseDuration(duration)}
+                workouts={workouts}
                 exercises={exercises}
                 distance={distance}
                 pace={pace}
