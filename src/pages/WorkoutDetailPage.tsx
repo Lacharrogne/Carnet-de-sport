@@ -176,7 +176,7 @@ export default function WorkoutDetailPage({
                     {workout.title}
                   </h1>
 
-                  <p className="mt-2 capitalize text-sm leading-6 text-slate-600 sm:text-base">
+                  <p className="mt-2 first-letter:uppercase text-sm leading-6 text-slate-600 sm:text-base">
                     {formattedDate}
                   </p>
                 </div>

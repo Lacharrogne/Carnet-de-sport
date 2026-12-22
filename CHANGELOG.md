@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Deux appareils ouverts n'effacent plus de séances (#79)
+
+- **Ce qui change** : enregistrer une séance sur le téléphone ne supprime plus celle ajoutée entre-temps sur l'ordinateur, pareil pour le planning. La date d'une séance s'écrit « Mardi 22 décembre » et non « Décembre ».
+- **Pourquoi** : chaque enregistrement renvoyait tout le carnet, puis supprimait en base les séances absentes de l'écran. Une séance ajoutée ailleurs passait pour une séance supprimée.
+- **À savoir** : `diffById` (`src/lib/syncDiff.ts`, testé) compare l'état d'avant et celui d'après : seules les séances modifiées sont envoyées, seules celles que la personne a enlevées sont supprimées. Une séance ajoutée ailleurs s'affiche après un rechargement. Les séances déjà effacées ainsi ne peuvent pas être retrouvées par l'appli.
+
 ### Durées totales justes et comparaisons plus claires (#78)
 
 - **Ce qui change** : le temps total est le même partout (« 1 h 17 » et « 77 min », plus « 1 h 18 » d'un côté et « 77 min » de l'autre). La page Progression n'affiche plus « 2 h 27.97 ». Les comparaisons disent « par rapport à la semaine précédente », sans pourcentage quand il n'y a rien à comparer.

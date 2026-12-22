@@ -376,13 +376,13 @@ function AppShell() {
     }
 
     try {
-      await saveRemoteWorkouts(nextWorkouts, user.id)
+      await saveRemoteWorkouts(workouts, nextWorkouts, user.id)
       setWorkouts(nextWorkouts)
       return true
     } catch (error) {
       console.error(errorMessage, error)
 
-      void showAlert({ message: `La modification n'a pas pu être enregistrée. ${saveAdvice(error)}` })
+      void showAlert({ message: `Tes séances n'ont pas pu être enregistrées. ${saveAdvice(error)}` })
 
       return false
     }
@@ -406,7 +406,7 @@ function AppShell() {
     }
 
     try {
-      await saveRemotePlannedWorkouts(nextPlannedWorkouts, user.id)
+      await saveRemotePlannedWorkouts(plannedWorkouts, nextPlannedWorkouts, user.id)
       setPlannedWorkouts(nextPlannedWorkouts)
       return true
     } catch (error) {
@@ -609,8 +609,8 @@ function AppShell() {
 
     try {
       await Promise.all([
-        saveRemoteWorkouts(nextWorkouts, user.id),
-        saveRemotePlannedWorkouts(nextPlannedWorkouts, user.id),
+        saveRemoteWorkouts(workouts, nextWorkouts, user.id),
+        saveRemotePlannedWorkouts(plannedWorkouts, nextPlannedWorkouts, user.id),
       ])
 
       setWorkouts(nextWorkouts)
