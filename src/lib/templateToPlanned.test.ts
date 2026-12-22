@@ -47,13 +47,22 @@ describe('plannedFormFromTemplate', () => {
     const run = template({
       category: 'course',
       duration: 42.5,
-      details: { distance: 8.5, pace: '5:00' },
+      details: { distance: 8.5, pace: '4:30' },
     })
     const result = plannedFormFromTemplate({ ...run, category: 'course' }, () => 'x')
 
     expect(result.duration).toBe('42,5')
     expect(result.distance).toBe('8,5')
-    expect(result.pace).toBe('5:00')
+    expect(result.pace).toBe('4:30')
     expect(result.strengthExercises).toEqual([])
+  })
+
+  it('laisse recalculer une allure qui ne fait que redire distance et durée', () => {
+    const run = template({
+      category: 'course',
+      duration: 42.5,
+      details: { distance: 8.5, pace: '5:00' },
+    })
+    expect(plannedFormFromTemplate(run, () => 'x').pace).toBe('')
   })
 })

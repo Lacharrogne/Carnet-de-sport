@@ -29,6 +29,7 @@ const HEADBAND = 'var(--color-amber-300)'
 const METAL = 'var(--color-slate-400)'
 const PLATE = 'var(--color-slate-700)'
 const PAD = 'var(--color-slate-300)'
+const WATER = 'var(--color-azur-300)'
 const FLOOR = 'var(--color-slate-200)'
 const SKIN = '#FFD8C2'
 const SKIN_FAR = '#F2C2A8'
@@ -96,6 +97,41 @@ function FrontHead() {
       <ellipse cx={-7} cy={6.5} rx={2.4} ry={1.4} fill={BLUSH} opacity={0.8} />
       <ellipse cx={7} cy={6.5} rx={2.4} ry={1.4} fill={BLUSH} opacity={0.8} />
       <path d="M-2 7.5 Q0 9.5 2 7.5" fill="none" stroke={INK} strokeWidth={1.4} strokeLinecap="round" />
+    </>
+  )
+}
+
+/** Roues, cadre et rayons d'un vélo vu de profil. */
+function Bike({ rear, front, crank, seat, bar, pedal, spin = 0 }: Extract<FigureProp, { kind: 'bike' }>) {
+  const wheels = [rear, front].map((hub) => (
+    <g key={hub[0]} transform={`translate(${hub[0].toFixed(1)} ${hub[1].toFixed(1)}) rotate(${spin})`}>
+      <circle r={13} fill="#FFFFFF" stroke={INK} strokeWidth={3} />
+      <path d="M-11 0 H11 M0 -11 V11" stroke={METAL} strokeWidth={1.4} />
+      <circle r={2.4} fill={INK} />
+    </g>
+  ))
+  return (
+    <>
+      {wheels}
+      <Stroke points={[rear, crank, seat, rear]} width={1.8} color={HEADBAND} />
+      <Stroke points={[seat, bar, crank]} width={1.8} color={HEADBAND} />
+      <Stroke points={[bar, front]} width={1.8} color={HEADBAND} />
+      <path d={path([add(seat, [-5, -1]), add(seat, [5, -1])])} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d={path([crank, pedal])} stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
+      <circle cx={crank[0]} cy={crank[1]} r={3.4} fill={METAL} stroke={INK} strokeWidth={1.8} />
+    </>
+  )
+}
+
+/** Eau : une nappe bleue translucide dont la surface ondule. */
+function Water({ y, from, to, shift = 0 }: Extract<FigureProp, { kind: 'water' }>) {
+  const start = from - 30 + shift
+  let surface = `M${start} ${y}`
+  for (let x = start; x < to + 30; x += 14) surface += ` q3.5 -3.5 7 0 t7 0`
+  return (
+    <>
+      <path d={`${surface} V${FLOOR_Y + 2} H${start} Z`} fill={WATER} opacity={0.55} />
+      <path d={surface} fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" />
     </>
   )
 }
@@ -186,6 +222,41 @@ function Prop({ prop }: { prop: FigureProp }) {
         />
       )
     }
+    case 'stick':
+      return <Stroke points={[prop.from, prop.to]} width={prop.width ?? 1.5} color={prop.tone === 'sun' ? HEADBAND : METAL} />
+    case 'bike':
+      return <Bike {...prop} />
+    case 'water':
+      return <Water {...prop} />
+    case 'hold':
+      return (
+        <ellipse cx={prop.at[0]} cy={prop.at[1]} rx={4.4} ry={3.4} fill={prop.tone === 'azur' ? WATER : HEADBAND} stroke={INK} strokeWidth={2} />
+      )
+    case 'pack':
+      return (
+        <g transform={`translate(${prop.at[0].toFixed(1)} ${prop.at[1].toFixed(1)}) rotate(${(prop.angle + 90).toFixed(1)})`}>
+          <rect x={-8} y={-12} width={14} height={24} rx={5} fill={HEADBAND} stroke={INK} strokeWidth={2.4} />
+          <path d="M-8 -4 H6" stroke={INK} strokeWidth={1.6} />
+        </g>
+      )
+    case 'racket': {
+      const head = add(prop.at, scale(direction(prop.angle), 16))
+      return (
+        <>
+          <Stroke points={[prop.at, add(prop.at, scale(direction(prop.angle), 9))]} width={2} color={METAL} />
+          <ellipse
+            cx={head[0]}
+            cy={head[1]}
+            rx={8}
+            ry={6}
+            transform={`rotate(${prop.angle} ${head[0].toFixed(1)} ${head[1].toFixed(1)})`}
+            fill="#FFFFFF"
+            stroke={INK}
+            strokeWidth={2.4}
+          />
+        </>
+      )
+    }
     case 'dumbbell':
       if (prop.angle === undefined) {
         return (
@@ -238,7 +309,17 @@ const isHeld = (prop: FigureProp) =>
   prop.kind === 'barbell' ||
   prop.kind === 'dumbbell' ||
   prop.kind === 'kettlebell' ||
-  prop.kind === 'ball'
+  prop.kind === 'ball' ||
+  prop.kind === 'racket' ||
+  prop.kind === 'water'
+
+/** Dos arrondi : quelques points sur la courbe qui passe par `through`. */
+const curve = (from: Point, through: Point, to: Point): Point[] => {
+  const control = sub(scale(through, 2), scale(add(from, to), 0.5))
+  return [0, 0.2, 0.4, 0.6, 0.8, 1].map((t) =>
+    add(add(scale(from, (1 - t) ** 2), scale(control, 2 * t * (1 - t))), scale(to, t ** 2)),
+  )
+}
 
 function Pose({ pose }: { pose: FigurePose }) {
   const up = torsoUp(pose)
@@ -263,7 +344,7 @@ function Pose({ pose }: { pose: FigurePose }) {
         {background.map((prop, index) => <Prop key={index} prop={prop} />)}
         <Leg from={pose.hip} limb={farLeg} color={LEGGINGS_FAR} shoe={pose.shoes?.[0] ?? undefined} />
         <Arm from={shoulder} limb={farArm} skin={SKIN_FAR} />
-        <Stroke points={[pose.neck, pose.hip]} width={13} color={SHIRT} />
+        <Stroke points={pose.spine ? curve(pose.neck, pose.spine, pose.hip) : [pose.neck, pose.hip]} width={13} color={SHIRT} />
         <Leg from={pose.hip} limb={nearLeg} color={LEGGINGS} shoe={pose.shoes?.[1] ?? undefined} />
         {headNode}
         <Arm from={shoulder} limb={nearArm} skin={SKIN} />

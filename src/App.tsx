@@ -1000,6 +1000,7 @@ function AppShell() {
               element={
                 <PlanningPage
                   plannedWorkouts={plannedWorkouts}
+                  workouts={workouts}
                   templates={templates}
                   onAddPlannedWorkout={(plannedWorkout) => {
                     void handleAddPlannedWorkout(plannedWorkout)

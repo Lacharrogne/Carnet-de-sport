@@ -1,4 +1,5 @@
 import { type KeyboardEvent } from 'react'
+import { dropComputedPace } from '../../lib/sportSliders'
 import type {
   SportCategoryId,
   StrengthExercise,
@@ -124,7 +125,7 @@ export function getInitialDetails(initialValues?: WorkoutFormValues): WorkoutDet
     }
   }
 
-  return details
+  return dropComputedPace(initialValues.category, details, initialValues.duration)
 }
 
 /**
@@ -194,6 +195,8 @@ export function draftHasContent(draft: WorkoutDraft | null): boolean {
 export type SportSpecificFieldsProps = {
   category: SportCategoryId
   details: WorkoutDetails
+  /** Durée de la séance en minutes, pour calculer l'allure. */
+  minutes: number | undefined
   workouts: Workout[]
   onChange: <Key extends keyof WorkoutDetails>(
     key: Key,
@@ -230,27 +233,6 @@ export type ExerciseTextFieldProps = {
   inputMode?: 'text' | 'numeric' | 'decimal'
   /** Version resserrée (petite étiquette, champ plus bas) pour les listes. */
   compact?: boolean
-}
-
-export type TextFieldProps = {
-  label: string
-  value: string
-  placeholder: string
-  onChange: (value: string) => void
-}
-
-export type TextAreaFieldProps = {
-  label: string
-  value: string
-  placeholder: string
-  onChange: (value: string) => void
-}
-
-export type NumberDetailFieldProps = {
-  label: string
-  value?: number
-  placeholder: string
-  onChange: (value: number | undefined) => void
 }
 
 export function cleanWorkoutDetails(

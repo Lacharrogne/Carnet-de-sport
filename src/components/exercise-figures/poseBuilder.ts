@@ -4,8 +4,8 @@
  * l'autre. Angles en degrés : 0 = vers la droite, 90 = vers le bas,
  * -90 = vers le haut, 180 = vers la gauche. De profil, Chloé regarde à droite.
  */
-import { FLOOR_Y, add, direction, hipPoints, scale, shoulderPoints, sub } from './figureGeometry'
-import type { FigurePose, FigureProp, Limb, Point } from './figureTypes'
+import { FLOOR_Y, add, direction, hipPoints, scale, shoulderPoints, sub, unit } from './figureGeometry'
+import type { ExerciseFigure, FigurePose, FigureProp, Limb, Point } from './figureTypes'
 
 export const TORSO = 26
 export const UPPER_ARM = 14
@@ -127,3 +127,67 @@ export const middle = (a: Point, b: Point): Point => [(a[0] + b[0]) / 2, (a[1] +
 
 /** Décale un point, pour poser un accessoire un peu à côté d'une main. */
 export const offset = (point: Point, dx: number, dy: number): Point => [point[0] + dx, point[1] + dy]
+
+/** Deux segments qui relient `from` à `target` ; `bend` choisit le côté du coude ou du genou. */
+function reach(from: Point, target: Point, upper: number, lower: number, bend: 1 | -1): Limb {
+  const gap = sub(target, from)
+  const distance = Math.min(Math.hypot(gap[0], gap[1]) || 0.01, upper + lower - 0.01)
+  const towards = unit(gap)
+  const cosine = (upper ** 2 + distance ** 2 - lower ** 2) / (2 * upper * distance)
+  const angle = bend * Math.acos(Math.max(-1, Math.min(1, cosine)))
+  const base = Math.atan2(towards[1], towards[0])
+  const joint = add(from, [Math.cos(base + angle) * upper, Math.sin(base + angle) * upper])
+  return [joint, add(from, scale(towards, distance))]
+}
+
+export type RigSpec = {
+  view?: 'side' | 'front'
+  hip: Point
+  torso: number
+  torsoLength?: number
+  hands: readonly [Point, Point]
+  feet: readonly [Point, Point]
+  /** Côté du coude et du genou : par défaut, coudes vers l'arrière et genoux vers l'avant. */
+  elbows?: readonly [1 | -1, 1 | -1]
+  knees?: readonly [1 | -1, 1 | -1]
+  shoes?: readonly [number | null, number | null]
+  faceDown?: boolean
+  props?: readonly FigureProp[]
+}
+
+/**
+ * Construire une position en plaçant les mains et les pieds (sur un guidon,
+ * des prises, des pédales) : coudes et genoux se plient pour les atteindre.
+ */
+export function rig(spec: RigSpec): FigurePose {
+  const view = spec.view ?? 'side'
+  const base = {
+    view,
+    hip: spec.hip,
+    neck: add(spec.hip, scale(direction(spec.torso), spec.torsoLength ?? TORSO)),
+  }
+  const shoulders = shoulderPoints(base)
+  const hips = hipPoints(base)
+  const elbows = spec.elbows ?? [1, 1]
+  const knees = spec.knees ?? [-1, -1]
+  return {
+    ...base,
+    faceDown: spec.faceDown,
+    shoes: spec.shoes,
+    arms: [
+      reach(shoulders[0], spec.hands[0], UPPER_ARM, FOREARM, elbows[0]),
+      reach(shoulders[1], spec.hands[1], UPPER_ARM, FOREARM, elbows[1]),
+    ],
+    legs: [
+      reach(hips[0], spec.feet[0], THIGH, SHIN, knees[0]),
+      reach(hips[1], spec.feet[1], THIGH, SHIN, knees[1]),
+    ],
+    props: spec.props,
+  }
+}
+
+/**
+ * Inverse les deux positions. La première est celle qu'on voit au repos sur la
+ * carte : elle doit suffire à reconnaître l'activité (la posture tenue, pas l'entrée).
+ */
+export const swapped = ([start, end]: ExerciseFigure): ExerciseFigure => [end, start]

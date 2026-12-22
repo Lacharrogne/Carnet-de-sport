@@ -1,3 +1,4 @@
+import { programOneLine } from '../../lib/programText'
 import type { PlannedWorkout } from '../../types/plannedWorkout'
 import type {
   SportCategoryId,
@@ -12,14 +13,6 @@ export function createId() {
   }
 
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
-
-export type TextFieldProps = {
-  label: string
-  value: string
-  placeholder: string
-  onChange: (value: string) => void
-  type?: 'text' | 'number'
 }
 
 export function buildWorkoutDetails({
@@ -227,7 +220,7 @@ export function getPlannedWorkoutDetailItems(plannedWorkout: PlannedWorkout) {
   if (details.exercises) {
     items.push({
       label: 'Programme',
-      value: truncateText(details.exercises),
+      value: truncateText(programOneLine(details.exercises)),
     })
   }
 

@@ -24,6 +24,7 @@ import {
   draftHasContent,
   cleanWorkoutDetails,
 } from './workout-form/workoutFormHelpers'
+import { paceToSave } from '../lib/sportSliders'
 import { SportSpecificFields } from './workout-form/SportSpecificFields'
 import { DurationSlider, FeelingSlider, IntensitySlider } from './workout-form/SessionSliders'
 import { toDateKey } from '../lib/chartData'
@@ -219,7 +220,11 @@ export default function WorkoutForm({
       notes: notes.trim(),
       improvementIdea: improvementIdea.trim(),
       trend,
-      details: cleanWorkoutDetails(category, details),
+      details: cleanWorkoutDetails(category, {
+        ...details,
+        // Allure non réglée : celle que donnent la distance et la durée.
+        pace: paceToSave(category, details, cleanedDuration),
+      }),
     })
 
     // Séance enregistrée : on efface le brouillon.
@@ -312,6 +317,7 @@ export default function WorkoutForm({
       <SportSpecificFields
         category={category}
         details={details}
+        minutes={parseDuration(duration)}
         workouts={workouts}
         onChange={updateDetail}
       />

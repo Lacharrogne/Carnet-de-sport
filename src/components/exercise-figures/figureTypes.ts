@@ -32,6 +32,18 @@ export type FigureProp =
   | { kind: 'ball'; at: Point }
   /** Corde à sauter : d'une main à l'autre en passant par `through`. */
   | { kind: 'rope'; from: Point; to: Point; through: Point }
+  /** Bâton de marche, ski, pagaie, corde d'assurage : un trait droit. */
+  | { kind: 'stick'; from: Point; to: Point; width?: number; tone?: 'metal' | 'sun' }
+  /** Vélo : moyeux des roues, pédalier, selle, guidon ; `spin` tourne les rayons. */
+  | { kind: 'bike'; rear: Point; front: Point; crank: Point; seat: Point; bar: Point; pedal: Point; spin?: number }
+  /** Eau : recouvre tout ce qui est sous la surface `y`. */
+  | { kind: 'water'; y: number; from: number; to: number; shift?: number }
+  /** Prise d'escalade. */
+  | { kind: 'hold'; at: Point; tone?: 'azur' | 'sun' }
+  /** Sac à dos, centré sur `at`, incliné comme le buste. */
+  | { kind: 'pack'; at: Point; angle: number }
+  /** Raquette : la main en `at`, le tamis dans la direction `angle`. */
+  | { kind: 'racket'; at: Point; angle: number }
 
 export type FigurePose = {
   /** `side` : de profil, tournée vers la droite. `front` : de face (ou vue de dessus). */
@@ -40,6 +52,8 @@ export type FigurePose = {
   hip: Point
   /** De profil, visage vers le sol (pompes, gainage). */
   faceDown?: boolean
+  /** Milieu du buste, pour un dos rond ou creusé (yoga). */
+  spine?: Point
   /** De profil : [bras du fond, bras devant]. De face : [gauche, droite] de l'image. */
   arms: readonly [Limb, Limb]
   legs: readonly [Limb, Limb]

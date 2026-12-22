@@ -95,6 +95,18 @@ function propPoints(prop: FigureProp): [Point, number][] {
       return [[prop.at, 9]]
     case 'rope':
       return [[prop.from, 2], [prop.to, 2], [prop.through, 3]]
+    case 'stick':
+      return [[prop.from, 3], [prop.to, 3]]
+    case 'bike':
+      return [[prop.rear, 15], [prop.front, 15], [prop.seat, 5], [prop.bar, 4]]
+    case 'water':
+      return [[[prop.from, prop.y], 0], [[prop.to, prop.y], 0]]
+    case 'hold':
+      return [[prop.at, 5]]
+    case 'pack':
+      return [[prop.at, 13]]
+    case 'racket':
+      return [[prop.at, 2], [add(prop.at, scale(direction(prop.angle), 17)), 8]]
   }
 }
 
