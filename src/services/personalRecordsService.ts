@@ -1,3 +1,4 @@
+import { formatDuration, formatExactDuration } from '../lib/sliderValues'
 import type { Workout } from '../types/workout'
 import { getSessionStrengthVolume, parseSportNumber } from './workoutTrendsService'
 
@@ -242,7 +243,7 @@ function getRunningRecords(workouts: Workout[]): PersonalRecord[] {
       id: 'run-duration',
       icon: '⏱️',
       label: 'Plus longue sortie',
-      value: formatDuration(longestDuration.value),
+      value: formatExactDuration(longestDuration.value),
       detail: longestDuration.workout.title,
       date: longestDuration.workout.date,
     })
@@ -292,7 +293,7 @@ function getBikeRecords(workouts: Workout[]): PersonalRecord[] {
       id: 'bike-duration',
       icon: '⏱️',
       label: 'Plus longue sortie',
-      value: formatDuration(longestDuration.value),
+      value: formatExactDuration(longestDuration.value),
       detail: longestDuration.workout.title,
       date: longestDuration.workout.date,
     })
@@ -366,7 +367,7 @@ function getSwimRecords(workouts: Workout[]): PersonalRecord[] {
       id: 'swim-duration',
       icon: '⏱️',
       label: 'Plus longue séance',
-      value: formatDuration(longestDuration.value),
+      value: formatExactDuration(longestDuration.value),
       detail: longestDuration.workout.title,
       date: longestDuration.workout.date,
     })
@@ -386,7 +387,7 @@ function getGlobalRecords(workouts: Workout[]): PersonalRecord[] {
       id: 'global-longest',
       icon: '⏱️',
       label: 'Séance la plus longue',
-      value: formatDuration(longestSession.value),
+      value: formatExactDuration(longestSession.value),
       detail: longestSession.workout.title,
       date: longestSession.workout.date,
     })
@@ -546,20 +547,6 @@ function formatPace(secondsPerKm: number) {
   return `${minutes}'${String(seconds).padStart(2, '0')}"`
 }
 
-function formatDuration(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
-}
 
 function formatNumber(value: number, maximumFractionDigits = 0) {
   return new Intl.NumberFormat('fr-FR', {

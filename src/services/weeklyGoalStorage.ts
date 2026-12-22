@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient'
+import { wholeBetween } from '../lib/dbValues'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 
 export const DEFAULT_WEEKLY_GOAL: WeeklyGoal = {
@@ -19,7 +20,7 @@ function mapWeeklyGoalRowToWeeklyGoal(row: WeeklyGoalRow): WeeklyGoal {
 function mapWeeklyGoalToUpsert(weeklyGoal: WeeklyGoal, userId: string) {
   return {
     user_id: userId,
-    target_minutes: weeklyGoal.targetMinutes,
+    target_minutes: wholeBetween(weeklyGoal.targetMinutes, 1, 10080, DEFAULT_WEEKLY_GOAL.targetMinutes),
   }
 }
 

@@ -7,7 +7,7 @@ import { estimateWorkoutCalories } from '../services/caloriesService'
 import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext'
 import { displayLoad } from '../lib/assistance'
 import { bodyweightHint } from '../lib/bodyweightLoad'
-import { displayRest, displayWeight } from '../lib/sliderValues'
+import { displayRest, displayWeight, formatExactDuration } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
 import {
   getDistanceUnit,
@@ -184,7 +184,7 @@ export default function WorkoutDetailPage({
 
               <div className="mt-6 flex flex-wrap gap-2">
                 <Badge>{category?.label ?? 'Autre'}</Badge>
-                <Badge>{formatDuration(workout.duration)}</Badge>
+                <Badge>{formatExactDuration(workout.duration)}</Badge>
                 <Badge>Intensité {workout.intensity}</Badge>
                 <Badge>Ressenti {workout.feeling}</Badge>
               </div>
@@ -274,7 +274,7 @@ function PerformanceSummaryPanel({
       </p>
 
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <StatCard label="Durée" value={formatDuration(workout.duration)} />
+        <StatCard label="Durée" value={formatExactDuration(workout.duration)} />
         <StatCard label="Intensité" value={`${workout.intensity}`} />
         <StatCard label="Ressenti" value={`${workout.feeling}`} />
 
@@ -1047,20 +1047,6 @@ function formatDisplayValue(value: string | number | null | undefined): string {
   return trimmedValue || '—'
 }
 
-function formatDuration(minutes: number): string {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
-}
 
 function formatWeight(value: string | number | null | undefined): string {
   return displayWeight(value)

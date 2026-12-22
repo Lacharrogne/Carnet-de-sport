@@ -1,3 +1,4 @@
+import { frenchNumber } from '../lib/sliderValues'
 import { isAssisted } from '../lib/assistance'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { BodyWeightEntry } from '../types/bodyWeight'
@@ -84,7 +85,7 @@ export function exportWorkoutsToCsv(workouts: Workout[]) {
       workout.date,
       workout.title,
       categoryLabel(workout.category),
-      String(workout.duration ?? ''),
+      frenchNumber(workout.duration ?? 0),
       workout.intensity,
       workout.feeling,
       workout.trend,

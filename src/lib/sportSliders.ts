@@ -15,30 +15,31 @@ type DistanceSetting = SliderRange & {
 }
 
 const DISTANCES: Partial<Record<SportCategoryId, DistanceSetting>> = {
-  course: { min: 0.5, max: 25, step: 0.5, resting: 5, zones: [6, 14] },
-  trail: { min: 1, max: 50, step: 1, resting: 12, zones: [12, 28] },
-  marche: { min: 0.5, max: 20, step: 0.5, resting: 5, zones: [5, 12] },
-  randonnee: { min: 1, max: 35, step: 0.5, resting: 12, zones: [9, 18] },
-  velo: { min: 1, max: 120, step: 1, resting: 30, zones: [30, 75] },
-  vtt: { min: 1, max: 60, step: 1, resting: 20, zones: [18, 35] },
-  natation: { min: 50, max: 4000, step: 50, resting: 1000, zones: [900, 2000] },
+  course: { min: 0.1, max: 25, step: 0.1, resting: 5, zones: [6, 14] },
+  trail: { min: 0.1, max: 50, step: 0.1, resting: 12, zones: [12, 28] },
+  marche: { min: 0.1, max: 20, step: 0.1, resting: 5, zones: [5, 12] },
+  randonnee: { min: 0.1, max: 35, step: 0.1, resting: 12, zones: [9, 18] },
+  velo: { min: 0.1, max: 120, step: 0.1, resting: 30, zones: [30, 75] },
+  vtt: { min: 0.1, max: 60, step: 0.1, resting: 20, zones: [18, 35] },
+  natation: { min: 25, max: 4000, step: 25, resting: 1000, zones: [900, 2000] },
 }
 
 const ELEVATIONS: Partial<Record<SportCategoryId, DistanceSetting>> = {
-  course: { min: 0, max: 500, step: 10, resting: 50, zones: [60, 200] },
-  trail: { min: 0, max: 3000, step: 50, resting: 500, zones: [400, 1200] },
-  marche: { min: 0, max: 500, step: 10, resting: 50, zones: [60, 200] },
-  randonnee: { min: 0, max: 2000, step: 50, resting: 500, zones: [350, 900] },
-  velo: { min: 0, max: 2500, step: 50, resting: 300, zones: [300, 1000] },
-  vtt: { min: 0, max: 2000, step: 50, resting: 400, zones: [300, 900] },
-  escalade: { min: 0, max: 400, step: 10, resting: 80, zones: [60, 160] },
+  course: { min: 0, max: 500, step: 1, resting: 50, zones: [60, 200] },
+  trail: { min: 0, max: 3000, step: 5, resting: 500, zones: [400, 1200] },
+  marche: { min: 0, max: 500, step: 1, resting: 50, zones: [60, 200] },
+  randonnee: { min: 0, max: 2000, step: 5, resting: 500, zones: [350, 900] },
+  velo: { min: 0, max: 2500, step: 5, resting: 300, zones: [300, 1000] },
+  vtt: { min: 0, max: 2000, step: 5, resting: 400, zones: [300, 900] },
+  escalade: { min: 0, max: 400, step: 1, resting: 80, zones: [60, 160] },
 }
 
 /** Agrandit la plage quand la séance (ou la dernière fois) la dépasse. */
 function stretch(range: DistanceSetting, references: readonly (number | null | undefined)[]): DistanceSetting {
   const highest = Math.max(0, ...references.map((value) => value ?? 0))
   if (highest <= range.max) return range
-  const span = range.step * 10
+  // Fin de plage ronde : 55 km plutôt que 51.
+  const span = range.max / 5
   return { ...range, max: Math.ceil((highest * 1.2) / span) * span }
 }
 
@@ -87,13 +88,13 @@ export type PaceSetting = {
 }
 
 const PACES: Partial<Record<SportCategoryId, PaceSetting>> = {
-  course: { kind: 'per-km', slow: 540, fast: 180, step: 5, resting: 360, zones: [390, 315] },
-  trail: { kind: 'per-km', slow: 900, fast: 240, step: 10, resting: 480, zones: [540, 420] },
-  marche: { kind: 'per-km', slow: 1200, fast: 480, step: 10, resting: 720, zones: [780, 630] },
-  randonnee: { kind: 'per-km', slow: 1500, fast: 600, step: 15, resting: 900, zones: [1080, 840] },
-  velo: { kind: 'speed', slow: 8, fast: 45, step: 0.5, resting: 22, zones: [18, 27] },
-  vtt: { kind: 'speed', slow: 5, fast: 35, step: 0.5, resting: 14, zones: [12, 18] },
-  natation: { kind: 'per-100m', slow: 240, fast: 60, step: 5, resting: 130, zones: [150, 110] },
+  course: { kind: 'per-km', slow: 540, fast: 180, step: 1, resting: 360, zones: [390, 315] },
+  trail: { kind: 'per-km', slow: 900, fast: 240, step: 1, resting: 480, zones: [540, 420] },
+  marche: { kind: 'per-km', slow: 1200, fast: 480, step: 1, resting: 720, zones: [780, 630] },
+  randonnee: { kind: 'per-km', slow: 1500, fast: 600, step: 1, resting: 900, zones: [1080, 840] },
+  velo: { kind: 'speed', slow: 8, fast: 45, step: 0.1, resting: 22, zones: [18, 27] },
+  vtt: { kind: 'speed', slow: 5, fast: 35, step: 0.1, resting: 14, zones: [12, 18] },
+  natation: { kind: 'per-100m', slow: 240, fast: 60, step: 1, resting: 130, zones: [150, 110] },
 }
 
 export function paceSetting(category: SportCategoryId): PaceSetting | null {

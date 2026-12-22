@@ -1,9 +1,9 @@
+import { formatExactDuration } from '../../lib/sliderValues'
 import { SPORT_CATEGORIES } from '../../data/sportOptions'
 import type { PlannedWorkout } from '../../types/plannedWorkout'
 import {
   getPlannedWorkoutDetailItems,
   formatDate,
-  formatDuration,
 } from './planningHelpers'
 
 export function PlannedWorkoutCard({
@@ -78,7 +78,7 @@ export function PlannedWorkoutCard({
             </span>
 
             <span className="rounded-full bg-azur-50 px-3 py-1 text-sm text-slate-900">
-              {formatDuration(plannedWorkout.duration)}
+              {formatExactDuration(plannedWorkout.duration)}
             </span>
           </div>
 

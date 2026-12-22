@@ -51,7 +51,7 @@ describe('plannedFormFromTemplate', () => {
     })
     const result = plannedFormFromTemplate({ ...run, category: 'course' }, () => 'x')
 
-    expect(result.duration).toBe('42,5')
+    expect(result.duration).toBe('42:30')
     expect(result.distance).toBe('8,5')
     expect(result.pace).toBe('4:30')
     expect(result.strengthExercises).toEqual([])

@@ -1,3 +1,4 @@
+import { wholeTotal } from '../lib/dbValues'
 import { useMemo, useState, type ChangeEvent } from 'react'
 
 import Button from '../components/ui/Button'
@@ -375,6 +376,8 @@ const mobilityWorkouts = workouts.filter((workout) => {
                   label="Taille en cm"
                   value={profile.height}
                   min={1}
+                  max={300}
+                  whole
                   onChange={(value) => updateProfileField('height', value)}
                 />
 
@@ -382,6 +385,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                   label="Poids en kg"
                   value={profile.weight}
                   min={1}
+                  max={500}
                   onChange={(value) => updateProfileField('weight', value)}
                 />
 
@@ -389,6 +393,8 @@ const mobilityWorkouts = workouts.filter((workout) => {
                   label="Âge"
                   value={profile.age}
                   min={1}
+                  max={120}
+                  whole
                   onChange={(value) => updateProfileField('age', value)}
                 />
 
@@ -454,7 +460,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
 
                 <InfoCard
                   title="Activité totale"
-                  value={`${bodyStats.totalDuration} min`}
+                  value={`${wholeTotal(bodyStats.totalDuration)} min`}
                   description="Temps total enregistré dans tes séances."
                 />
 
@@ -537,12 +543,20 @@ function WeightTrackingSection({
 
   const projection = getWeightProjection(sorted, goalWeight)
 
+  const [weightError, setWeightError] = useState('')
+  // Texte tel que tapé : « 68, » doit rester affiché avant « 68,5 ».
+  const [goalText, setGoalText] = useState(() => formatDecimal(goalWeight > 0 ? goalWeight : undefined))
+  const shownGoal = (parseDecimal(goalText) ?? 0) === goalWeight ? goalText : formatDecimal(goalWeight > 0 ? goalWeight : undefined)
+
   const handleAdd = () => {
     const parsed = Number(weightInput.replace(',', '.'))
 
-    if (!date || Number.isNaN(parsed) || parsed <= 0) {
+    if (!date || !(parsed >= 20 && parsed <= 500)) {
+      setWeightError('Indique une date et un poids entre 20 et 500 kg.')
       return
     }
+
+    setWeightError('')
 
     onAddEntry({
       id: `w-${date}`,
@@ -655,6 +669,10 @@ function WeightTrackingSection({
               </label>
             </div>
 
+            {weightError ? (
+              <p role="alert" className="mt-3 text-sm font-bold text-red-700">{weightError}</p>
+            ) : null}
+
             <Button size="lg" fullWidth onClick={handleAdd} className="mt-4">
               Enregistrer la pesée
             </Button>
@@ -666,11 +684,13 @@ function WeightTrackingSection({
               <input
                 type="text"
                 inputMode="decimal"
-                value={goalWeight > 0 ? String(goalWeight) : ''}
+                value={shownGoal}
                 placeholder="Ex : 68"
                 onChange={(event) => {
-                  const parsed = Number(event.target.value.replace(',', '.'))
-                  onGoalWeightChange(Number.isNaN(parsed) ? 0 : parsed)
+                  const typed = sanitizeDecimalInput(event.target.value)
+                  if ((parseDecimal(typed) ?? 0) > 500) return
+                  setGoalText(typed)
+                  onGoalWeightChange(parseDecimal(typed) ?? 0)
                 }}
                 className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
               />
@@ -987,6 +1007,9 @@ type NumberFieldProps = {
   label: string
   value: number
   min?: number
+  max: number
+  /** Nombre entier : la base refuse une taille ou un âge à virgule. */
+  whole?: boolean
   onChange: (value: number) => void
 }
 
@@ -994,15 +1017,18 @@ function NumberField({
   label,
   value,
   min = 1,
+  max,
+  whole = false,
   onChange,
 }: NumberFieldProps) {
+  const accept = (typed: number) => Math.min(max, whole ? Math.round(typed) : typed)
   const [fieldState, setFieldState] = useState(() => ({
     inputValue: formatDecimal(value),
     syncedValue: value,
   }))
 
   const inputValue =
-    fieldState.syncedValue === value ? fieldState.inputValue : String(value)
+    fieldState.syncedValue === value ? fieldState.inputValue : formatDecimal(value)
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     const nextValue = event.target.value
@@ -1019,7 +1045,9 @@ function NumberField({
     const parsedValue = parseDecimal(nextValue)
 
     if (parsedValue !== undefined) {
-      onChange(parsedValue)
+      const accepted = accept(parsedValue)
+      setFieldState({ inputValue: nextValue, syncedValue: accepted })
+      onChange(accepted)
     }
   }
 
@@ -1036,12 +1064,13 @@ function NumberField({
       return
     }
 
+    const accepted = accept(parsedValue)
     setFieldState({
-      inputValue: formatDecimal(parsedValue),
-      syncedValue: parsedValue,
+      inputValue: formatDecimal(accepted),
+      syncedValue: accepted,
     })
 
-    onChange(parsedValue)
+    onChange(accepted)
   }
 
   return (

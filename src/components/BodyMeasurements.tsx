@@ -65,12 +65,13 @@ export default function BodyMeasurements() {
     for (const field of MEASUREMENT_FIELDS) {
       const raw = values[field.key].trim().replace(',', '.')
       const parsed = Number(raw)
-      if (raw && !Number.isNaN(parsed) && parsed > 0) {
-        entry[field.key] = parsed
+      // Au millimètre, comme la base ; au-delà de 3 m, c'est une faute de frappe.
+      if (raw && parsed >= 0.1 && parsed <= 300) {
+        entry[field.key] = Math.round(parsed * 10) / 10
         hasValue = true
       }
     }
-    if (!hasValue) return
+    if (!hasValue || !date) return
     addEntry(entry)
     setValues({ waist: '', chest: '', arm: '', thigh: '', hips: '' })
   }

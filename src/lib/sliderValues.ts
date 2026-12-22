@@ -22,6 +22,36 @@ export function snapToStep(value: number, min: number, max: number, step: number
   return Math.round(Math.min(max, snapped) * 100) / 100
 }
 
+/** Courbe des longues plages (durée, distance, dénivelé, charge). */
+export const LONG_RANGE_CURVE = 1.6
+
+/**
+ * Place d'une valeur sur la piste (0 à 1). Avec une courbe de plus de 1, le
+ * début de la plage prend plus de place : sur 25 km, on règle 5,3 km sans
+ * viser au pixel, et le bout reste accessible.
+ */
+export function shareOfValue(value: number, min: number, max: number, curve = 1): number {
+  if (max <= min) return 0
+  return Math.min(1, Math.max(0, (value - min) / (max - min))) ** (1 / curve)
+}
+
+/** L'inverse de `shareOfValue`. */
+export function valueAtShare(share: number, min: number, max: number, curve = 1): number {
+  return min + Math.min(1, Math.max(0, share)) ** curve * (max - min)
+}
+
+/**
+ * Valeur suivante quand on garde − ou + appuyé : cran par cran d'abord, puis
+ * par 5 crans sur des valeurs rondes quand la plage est longue.
+ */
+export function repeatTarget(value: number, direction: 1 | -1, step: number, count: number, span: number): number {
+  if (count < 10 || span / step < 60) return value + direction * step
+  const stride = step * 5
+  const steps = value / stride
+  const from = direction > 0 ? Math.floor(steps + 1e-6) : Math.ceil(steps - 1e-6)
+  return (from + direction) * stride
+}
+
 /** Nombre à la française, sans zéro inutile : 62.5 → « 62,5 », 60 → « 60 ». */
 export function frenchNumber(value: number): string {
   return String(Math.round(value * 100) / 100).replace('.', ',')
@@ -44,9 +74,9 @@ export function textSaysMore(text: string, value: number, formatted: string): bo
 // Repos
 // ---------------------------------------------------------------------------
 
-export const REST_MIN = 15
+export const REST_MIN = 5
 export const REST_MAX = 300
-export const REST_STEP = 15
+export const REST_STEP = 5
 
 /** Texte de repos en secondes (« 2 min », « 1 min 30 », « 90 s », « 90 »). `null` si vide. */
 export function parseRest(text: string): number | null {
@@ -106,6 +136,17 @@ export function formatDuration(minutes: number): string {
   const hours = Math.floor(total / 60)
   const rest = total % 60
   return rest === 0 ? `${hours} h` : `${hours} h ${String(rest).padStart(2, '0')}`
+}
+
+/** Durée d'une séance, secondes comprises : 27.97 → « 27 min 58 s », 61.5 → « 1 h 01 min 30 s ». */
+export function formatExactDuration(minutes: number): string {
+  const total = Math.max(0, Math.round(minutes * 60))
+  const seconds = total % 60
+  if (seconds === 0) return formatDuration(total / 60)
+  const whole = Math.floor(total / 60)
+  const tail = `${String(seconds).padStart(2, '0')} s`
+  if (whole < 60) return whole === 0 ? `${seconds} s` : `${whole} min ${tail}`
+  return `${Math.floor(whole / 60)} h ${String(whole % 60).padStart(2, '0')} min ${tail}`
 }
 
 // ---------------------------------------------------------------------------

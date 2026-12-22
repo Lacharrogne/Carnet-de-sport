@@ -64,6 +64,15 @@ export function parseDuration(raw: string): number | undefined {
   return parseDecimal(trimmed)
 }
 
+/** Durée pour l'édition, comme sur une montre : 25.38 → « 25:23 », 45 → « 45 ». */
+export function formatDurationInput(minutes: number | undefined): string {
+  if (minutes === undefined || !Number.isFinite(minutes) || minutes <= 0) return ''
+  const total = Math.round(minutes * 60)
+  const seconds = total % 60
+  const whole = Math.floor(total / 60)
+  return seconds === 0 ? String(whole) : `${whole}:${String(seconds).padStart(2, '0')}`
+}
+
 /** Ne garde que ce qui peut composer une durée (chiffres, séparateurs, `:`). */
 export function sanitizeDurationInput(raw: string): string {
   return raw.replace(/[^\d.,:]/g, '')

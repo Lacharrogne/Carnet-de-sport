@@ -6,7 +6,7 @@ import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext
 import { displayLoad } from '../lib/assistance'
 import { bodyweightHint } from '../lib/bodyweightLoad'
 import { programOneLine } from '../lib/programText'
-import { displayRest, displayWeight } from '../lib/sliderValues'
+import { displayRest, displayWeight, formatExactDuration } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
 import { frenchDecimals } from '../lib/numberInput'
 
@@ -166,7 +166,7 @@ export default function WorkoutCard({
 
         <div className="mt-4 flex flex-wrap gap-2">
           <InfoPill>{category?.label ?? 'Autre'}</InfoPill>
-          <InfoPill>{formatDuration(workout.duration)}</InfoPill>
+          <InfoPill>{formatExactDuration(workout.duration)}</InfoPill>
           <InfoPill>Intensité {formatLabel(workout.intensity)}</InfoPill>
 
           {calories > 0 ? (
@@ -514,20 +514,6 @@ function formatDisplayValue(value: string | number | null | undefined) {
   return trimmedValue || '—'
 }
 
-function formatDuration(minutes: number) {
-  if (minutes < 60) {
-    return `${minutes} min`
-  }
-
-  const hours = Math.floor(minutes / 60)
-  const remainingMinutes = minutes % 60
-
-  if (remainingMinutes === 0) {
-    return `${hours} h`
-  }
-
-  return `${hours} h ${remainingMinutes} min`
-}
 
 function formatWeight(value: string | number | null | undefined): string {
   return displayWeight(value)

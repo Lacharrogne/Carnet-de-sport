@@ -1,3 +1,4 @@
+import { formatDuration } from '../../lib/sliderValues'
 import { useState } from 'react'
 
 import type { WeekdayProfile } from '../../lib/chartData'
@@ -11,13 +12,6 @@ import ChartTooltip from './ChartTooltip'
  */
 
 const PLOT_HEIGHT = 140
-
-function formatMinutes(minutes: number) {
-  if (minutes < 60) return `${minutes} min`
-  const hours = Math.floor(minutes / 60)
-  const rest = minutes % 60
-  return rest ? `${hours} h ${String(rest).padStart(2, '0')}` : `${hours} h`
-}
 
 export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfile; weeks: number }) {
   const [active, setActive] = useState<number | null>(null)
@@ -35,7 +29,7 @@ export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfi
     <div>
       <p className="text-base font-semibold text-slate-700">
         Ton jour fort : <span className="font-black text-slate-900">le {best.name}</span>, avec{' '}
-        {formatMinutes(best.minutes)} sur les {weeks} dernières semaines.
+        {formatDuration(best.minutes)} sur les {weeks} dernières semaines.
       </p>
 
       <div className="relative mt-6 flex gap-2" onPointerLeave={() => setActive(null)}>
@@ -66,14 +60,14 @@ export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfi
                     key={day.label}
                     className="relative flex items-end justify-center"
                     onPointerEnter={() => setActive(index)}
-                    aria-label={`${day.name} : ${formatMinutes(day.minutes)}, ${day.sessions} séance${day.sessions > 1 ? 's' : ''}`}
+                    aria-label={`${day.name} : ${formatDuration(day.minutes)}, ${day.sessions} séance${day.sessions > 1 ? 's' : ''}`}
                   >
                     {isBest && (
                       <span
                         className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-black text-slate-900"
                         style={{ bottom: `calc(${height}% + 4px)` }}
                       >
-                        {formatMinutes(day.minutes)}
+                        {formatDuration(day.minutes)}
                       </span>
                     )}
                     <span
@@ -98,7 +92,7 @@ export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfi
 
           {hovered && active !== null && (
             <ChartTooltip x={((active + 0.5) / 7) * 100} y={Math.max(8, 100 - (hovered.minutes / top) * 100) * (PLOT_HEIGHT / (PLOT_HEIGHT + 24))}>
-              <p className="text-sm font-black text-slate-900">{formatMinutes(hovered.minutes)}</p>
+              <p className="text-sm font-black text-slate-900">{formatDuration(hovered.minutes)}</p>
               <p className="first-letter:uppercase">
                 {hovered.name} · {hovered.sessions} séance{hovered.sessions > 1 ? 's' : ''}
               </p>

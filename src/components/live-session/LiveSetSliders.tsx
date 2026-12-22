@@ -2,7 +2,7 @@ import type { LiveSet } from '../../lib/liveSession'
 import { PopSlider } from '../ui/PopSlider'
 import { formatAssistance, isAssisted, loadZone } from '../../lib/assistance'
 import { useLoadRange } from '../../lib/loadRange'
-import { firstNumberIn, frenchNumber, repsZone } from '../../lib/sliderValues'
+import { firstNumberIn, frenchNumber, LONG_RANGE_CURVE, repsZone } from '../../lib/sliderValues'
 
 type LiveSetSlidersProps = {
   set: LiveSet
@@ -47,6 +47,7 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, exerciseN
           min={0}
           max={range.max}
           step={range.step}
+          curve={LONG_RANGE_CURVE}
           format={(value) => (assisted ? formatAssistance(value) : value === 0 ? 'Poids du corps' : `${frenchNumber(value)} kg`)}
           onChange={(value) => onChange({ weight: frenchNumber(value) })}
           zone={(value) => loadZone(value, lastWeight, assisted)}

@@ -1,3 +1,4 @@
+import { wholeTotal } from '../lib/dbValues'
 import { getChallenges } from './challengeService'
 import { getDailyMissions } from './missionService'
 import type { PlannedWorkout } from '../types/plannedWorkout'
@@ -17,9 +18,9 @@ export function getSportProfileXp({
   plannedWorkouts,
   weeklyGoal,
 }: GetSportProfileXpParams) {
-  const totalDuration = workouts.reduce((total, workout) => {
-    return total + workout.duration
-  }, 0)
+  const totalDuration = wholeTotal(
+    workouts.reduce((total, workout) => total + workout.duration, 0),
+  )
 
   const recordCount = workouts.filter((workout) => {
     return workout.trend === 'record'

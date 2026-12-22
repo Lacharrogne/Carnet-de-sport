@@ -1,5 +1,6 @@
 import { supabase } from './supabaseClient'
 import type { Workout } from '../types/workout'
+import { packDuration, unpackDuration } from '../lib/dbValues'
 
 type WorkoutRow = {
   id: string
@@ -26,38 +27,40 @@ function logSupabaseError(label: string, error: unknown) {
 }
 
 function mapWorkoutRowToWorkout(row: WorkoutRow): Workout {
+  const { minutes, details } = unpackDuration(row.duration_minutes, row.details)
   return {
     id: row.id,
     title: row.title,
     category: row.sport,
     date: row.date,
-    duration: row.duration_minutes,
+    duration: minutes,
     intensity: row.intensity,
     feeling: row.feeling,
     notes: row.notes ?? '',
     improvementIdea: row.improvement ?? '',
     trend: row.progress,
-    details: row.details ?? undefined,
+    details,
     source: row.source ?? undefined,
     externalId: row.external_id ?? undefined,
   }
 }
 
 function mapWorkoutToInsert(workout: Workout, userId: string): WorkoutRow {
+  const { minutes, details } = packDuration(workout.duration, workout.details)
   return {
     id: workout.id,
     user_id: userId,
     title: workout.title,
     sport: workout.category,
     date: workout.date,
-    duration_minutes: workout.duration,
+    duration_minutes: minutes,
     intensity: workout.intensity,
     feeling: workout.feeling,
     progress: workout.trend,
     notes: workout.notes,
     improvement: workout.improvementIdea,
     is_record: workout.trend === 'record',
-    details: workout.details ?? {},
+    details: details ?? {},
   }
 }
 
