@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import { packDuration, unpackDuration } from '../lib/dbValues'
+import { diffById } from '../lib/syncDiff'
 
 type PlannedWorkoutRow = {
   id: string
@@ -69,39 +70,41 @@ export async function getRemotePlannedWorkouts(userId: string) {
 }
 
 /**
- * Synchronise le planning avec Supabase de façon sûre : upsert d'abord, puis
- * suppression des seules séances prévues qui ont disparu (jamais de « tout
- * effacer avant de réécrire »).
+ * Enregistre le planning : écrit d'abord ce qui a changé, puis supprime
+ * seulement ce que la personne a enlevé. On ne renvoie jamais toute la liste,
+ * sinon une ligne ajoutée depuis un autre appareil serait effacée.
  */
 export async function saveRemotePlannedWorkouts(
-  plannedWorkouts: PlannedWorkout[],
+  previous: PlannedWorkout[],
+  next: PlannedWorkout[],
   userId: string,
 ) {
-  const rows = plannedWorkouts.map((plannedWorkout) =>
-    mapPlannedWorkoutToInsert(plannedWorkout, userId),
-  )
+  const { changed, removedIds } = diffById(previous, next)
 
-  if (rows.length > 0) {
-    const { error: upsertError } = await supabase
+  if (changed.length > 0) {
+    const { error } = await supabase
       .from('planned_workouts')
-      .upsert(rows, { onConflict: 'id' })
+      .upsert(
+        changed.map((item) => mapPlannedWorkoutToInsert(item, userId)),
+        { onConflict: 'id' },
+      )
 
-    if (upsertError) {
-      throw upsertError
+    if (error) {
+      console.error('Erreur enregistrement planning Supabase :', error)
+      throw error
     }
   }
 
-  const keptIds = rows.map((row) => row.id)
-  const cleanup = supabase
-    .from('planned_workouts')
-    .delete()
-    .eq('user_id', userId)
-  const { error: deleteError } =
-    keptIds.length > 0
-      ? await cleanup.not('id', 'in', `(${keptIds.join(',')})`)
-      : await cleanup
+  if (removedIds.length > 0) {
+    const { error } = await supabase
+      .from('planned_workouts')
+      .delete()
+      .eq('user_id', userId)
+      .in('id', removedIds)
 
-  if (deleteError) {
-    throw deleteError
+    if (error) {
+      console.error('Erreur enregistrement planning Supabase :', error)
+      throw error
+    }
   }
 }

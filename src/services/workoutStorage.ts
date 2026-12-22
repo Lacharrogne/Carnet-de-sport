@@ -1,6 +1,7 @@
 import { supabase } from './supabaseClient'
 import type { Workout } from '../types/workout'
 import { packDuration, unpackDuration } from '../lib/dbValues'
+import { diffById } from '../lib/syncDiff'
 
 type WorkoutRow = {
   id: string
@@ -82,41 +83,41 @@ export async function getRemoteWorkouts(userId: string) {
 }
 
 /**
- * Synchronise l'ensemble des séances de l'utilisateur avec Supabase.
- *
- * Stratégie « sûre » : on met d'abord à jour/insère (upsert) les séances
- * voulues, PUIS on supprime uniquement celles qui ont disparu. Ainsi, si
- * quelque chose échoue, on n'a jamais effacé les données avant de les réécrire
- * (contrairement à l'ancien « tout supprimer puis tout réinsérer »).
+ * Enregistre les séances : écrit d'abord ce qui a changé, puis supprime
+ * seulement ce que la personne a enlevé. On ne renvoie jamais toute la liste,
+ * sinon une ligne ajoutée depuis un autre appareil serait effacée.
  */
 export async function saveRemoteWorkouts(
-  workouts: Workout[],
+  previous: Workout[],
+  next: Workout[],
   userId: string,
 ) {
-  const rows = workouts.map((workout) => mapWorkoutToInsert(workout, userId))
+  const { changed, removedIds } = diffById(previous, next)
 
-  // 1) Upsert des séances voulues (jamais de perte de données).
-  if (rows.length > 0) {
-    const { error: upsertError } = await supabase
+  if (changed.length > 0) {
+    const { error } = await supabase
       .from('workouts')
-      .upsert(rows, { onConflict: 'id' })
+      .upsert(
+        changed.map((item) => mapWorkoutToInsert(item, userId)),
+        { onConflict: 'id' },
+      )
 
-    if (upsertError) {
-      logSupabaseError('Erreur enregistrement séances Supabase :', upsertError)
-      throw upsertError
+    if (error) {
+      console.error('Erreur enregistrement séances Supabase :', error)
+      throw error
     }
   }
 
-  // 2) Suppression des seules séances qui ne sont plus présentes.
-  const keptIds = rows.map((row) => row.id)
-  const cleanup = supabase.from('workouts').delete().eq('user_id', userId)
-  const { error: deleteError } =
-    keptIds.length > 0
-      ? await cleanup.not('id', 'in', `(${keptIds.join(',')})`)
-      : await cleanup
+  if (removedIds.length > 0) {
+    const { error } = await supabase
+      .from('workouts')
+      .delete()
+      .eq('user_id', userId)
+      .in('id', removedIds)
 
-  if (deleteError) {
-    logSupabaseError('Erreur nettoyage séances Supabase :', deleteError)
-    throw deleteError
+    if (error) {
+      console.error('Erreur enregistrement séances Supabase :', error)
+      throw error
+    }
   }
 }
