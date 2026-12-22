@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Minuteur pour le HIIT et le fractionné (#72)
+
+- **Ce qui change** : une nouvelle page « Minuteur », accessible depuis l'accueil et depuis la séance en direct, déroule effort, repos et tours. On choisit le sport (HIIT, course, trail, vélo, VTT), un format tout prêt (Tabata, 30/30…) ou réglé au curseur, et les exercices du circuit en HIIT. Pendant la séance : grand compte à rebours, Chloé qui fait l'exercice en cours ou montre le suivant, bips et vibrations (« 3, 2, 1 », début d'effort, début de repos), pause, étape précédente ou suivante, son à couper. À la fin, le formulaire s'ouvre prérempli. Un format déjà fait ou un modèle se relance d'un toucher.
+- **Pourquoi** : la séance en direct ne servait qu'à la musculation.
+- **À savoir** : si on s'arrête avant la fin, seuls les tours terminés sont notés. Le temps suit l'horloge du téléphone : une page rechargée reprend au bon endroit (12 h), mais les bips ne sonnent pas écran verrouillé ou appli en arrière-plan, d'où l'écran gardé allumé. Le téléphone n'autorise le son qu'après un toucher. La natation n'est pas proposée. Rien ne change en base.
+
 ### Tous les sports : cartes illustrées et curseurs (#71)
 
 - **Ce qui change** : les 11 sports autres que la musculation ont à leur tour des cartes à toucher avec Chloé (footing, côtes, home trainer, crawl, burpees, chien tête en bas, moulinette, boxe…), soit 94 cartes. Distance, dénivelé, allure ou vitesse se règlent au curseur, avec le repère de la dernière fois dans ce sport. L'allure se calcule toute seule avec la distance et la durée ; on peut toujours la régler. Le HIIT et le fractionné ont des curseurs tours, effort et repos avec le temps total, le yoga un temps par posture, l'escalade le nombre de voies et la cotation max. Les zones travaillées se choisissent en pastilles, musculation comprise. Le planning et les modèles ont les mêmes écrans, et la durée du planning passe au curseur.

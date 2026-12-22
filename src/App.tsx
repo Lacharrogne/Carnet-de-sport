@@ -44,6 +44,7 @@ import {
 // l'ouverture de l'app ne télécharge plus les treize pages d'un seul bloc.
 const AuthPage = lazy(() => import('./pages/AuthPage'))
 const FeedbackPage = lazy(() => import('./pages/FeedbackPage'))
+const IntervalTimerPage = lazy(() => import('./pages/IntervalTimerPage'))
 const LiveSessionPage = lazy(() => import('./pages/LiveSessionPage'))
 const BodyPage = lazy(() => import('./pages/BodyPage'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage'))
@@ -1050,6 +1051,11 @@ function AppShell() {
             <Route
               path="/seance-live"
               element={<LiveSessionPage workouts={workouts} templates={templates} />}
+            />
+
+            <Route
+              path="/minuteur"
+              element={<IntervalTimerPage workouts={workouts} templates={templates} />}
             />
 
             <Route

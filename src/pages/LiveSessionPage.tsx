@@ -15,8 +15,11 @@ import {
   type LiveExercise,
   type LiveSession,
 } from '../lib/liveSession'
+import { formatClock, todayKey } from '../lib/clock'
+import { useScreenAwake } from '../lib/useScreenAwake'
 import type { Workout } from '../types/workout'
 import { PopSlider } from '../components/ui/PopSlider'
+import { LiveModeTabs } from '../components/live-session/LiveModeTabs'
 import { LiveSetSliders } from '../components/live-session/LiveSetSliders'
 import { firstNumberIn, formatRest, REST_MAX, REST_MIN, REST_STEP, restZone } from '../lib/sliderValues'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
@@ -24,20 +27,6 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 type LiveSessionPageProps = {
   workouts: Workout[]
   templates: WorkoutTemplate[]
-}
-
-function todayKey() {
-  const now = new Date()
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-}
-
-function formatClock(totalSeconds: number) {
-  const seconds = Math.max(0, Math.round(totalSeconds))
-  const hours = Math.floor(seconds / 3600)
-  const minutes = Math.floor((seconds % 3600) / 60)
-  const rest = String(seconds % 60).padStart(2, '0')
-  return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`
 }
 
 function formatShortDate(date: string) {
@@ -111,24 +100,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
     return () => window.clearInterval(timer)
   }, [isActive])
 
-  // Garde l'écran allumé pendant la séance (si le navigateur le permet).
-  const wakeLock = useRef<{ release: () => Promise<void> } | null>(null)
-  useEffect(() => {
-    if (!isActive) return
-    const nav = navigator as Navigator & {
-      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> }
-    }
-    nav.wakeLock
-      ?.request('screen')
-      .then((lock) => {
-        wakeLock.current = lock
-      })
-      .catch(() => undefined)
-    return () => {
-      void wakeLock.current?.release().catch(() => undefined)
-      wakeLock.current = null
-    }
-  }, [isActive])
+  useScreenAwake(isActive)
 
   // Une seule liste, sans doublon : dernière séance de ce nom, sinon le modèle.
   const restartChoices = useMemo(() => buildRestartChoices(workouts, templates), [workouts, templates])
@@ -205,6 +177,8 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
   if (!session) {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
+        <LiveModeTabs />
+
         <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Séance en direct</p>
           <h1 className="mt-2 text-2xl font-black leading-tight text-slate-900 sm:text-4xl">
