@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { estimateWorkoutCalories } from '../services/caloriesService'
 import { useBodyWeight, useWorkoutWithLoads } from '../context/bodyWeightContext'
+import { displayLoad } from '../lib/assistance'
 import { bodyweightHint } from '../lib/bodyweightLoad'
 import { programOneLine } from '../lib/programText'
 import { displayRest, displayWeight } from '../lib/sliderValues'
@@ -454,7 +455,7 @@ function StrengthExercisePreviewItem({
         {exercise.weight ? (
           <MiniStat
             label="Charge"
-            value={hint ? `${formatWeight(exercise.weight)} (${hint})` : formatWeight(exercise.weight)}
+            value={hint ? `${displayLoad(exercise)} (${hint})` : displayLoad(exercise)}
           />
         ) : null}
 

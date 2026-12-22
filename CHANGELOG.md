@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Tractions et dips assistés, comptés dans le bon sens (#75)
+
+- **Ce qui change** : deux exercices de plus, « Tractions assistées » et « Dips assistés », illustrés à genoux sur la plateforme. Tu notes l'aide de la machine (« 25 kg d'aide ») ; le volume, les records et les graphiques comptent ton poids moins cette aide. Le carnet propose d'enlever 5 kg d'aide au lieu d'ajouter du poids, dans le formulaire, les modèles et la séance en direct, où la série la moins aidée est retenue.
+- **Pourquoi** : sur ces machines, plus on met de poids, plus c'est facile. Sans règle à part, les records et les objectifs auraient été à l'envers.
+- **À savoir** : sans pesée ni poids dans le profil, ces exercices ne comptent pas dans le volume ni les records, plutôt que d'y compter l'aide. Corrigé au passage : sur téléphone, le détail d'une séance oubliait le poids du corps dans le volume de chaque exercice (tractions, pompes, dips), alors que l'ordinateur le comptait. Aucune migration.
+
 ### 40 machines de musculation en plus, et un filtre pour les trouver (#74)
 
 - **Ce qui change** : 40 machines, poulies et exercices au cadre Smith rejoignent le choix d'exercices, dans tous les groupes musculaires (tirages prise serrée, supination, à un bras, rowing assis, pull-over, développés incliné et décliné à la machine, Smith, presse horizontale, belt squat, hip thrust machine…). Chacune a son illustration animée, avec une pile de poids qui se soulève. Un interrupteur « Machines et poulies » filtre le groupe affiché ou la recherche, et chercher « machine » trouve aussi celles dont le nom ne le dit pas (pec deck, leg extension).

@@ -1,4 +1,6 @@
 import { parseSportNumber } from './workoutTrendsService'
+import { formatAssistance, isAssisted, lessAssistance } from '../lib/assistance'
+import { frenchNumber } from '../lib/sliderValues'
 import type { Workout } from '../types/workout'
 
 /**
@@ -14,8 +16,10 @@ export type LastPerformance = {
   date: string
   sets: number
   reps: number
+  /** Charge notée ; sur une machine à assistance, le poids que la machine enlève. */
   weight: number
   oneRepMax: number | null
+  assisted?: boolean
 }
 
 function normalize(name: string): string {
@@ -65,7 +69,8 @@ export function getLastPerformance(
       sets,
       reps,
       weight,
-      oneRepMax: estimateOneRepMax(weight, reps),
+      oneRepMax: isAssisted(exerciseName) ? null : estimateOneRepMax(weight, reps),
+      assisted: isAssisted(exerciseName),
     }
   }
 
@@ -79,6 +84,9 @@ export function overloadStep(weight: number): number {
 
 /** Petit objectif de progression, jamais culpabilisant. */
 export function getOverloadSuggestion(last: LastPerformance): string {
+  if (last.weight > 0 && last.assisted) {
+    return `Vise ${frenchNumber(last.weight - lessAssistance(last.weight))} kg d'aide en moins ou +1 rép 💪`
+  }
   if (last.weight > 0) {
     const step = overloadStep(last.weight)
     return `Vise +${String(step).replace('.', ',')} kg ou +1 rép 💪`
@@ -94,6 +102,7 @@ export function formatLastPerformance(last: LastPerformance): string {
   const parts: string[] = []
   if (last.sets > 0 && last.reps > 0) parts.push(`${last.sets} × ${last.reps}`)
   else if (last.reps > 0) parts.push(`${last.reps} rép`)
-  if (last.weight > 0) parts.push(`@ ${String(last.weight).replace('.', ',')} kg`)
+  if (last.weight > 0 && last.assisted) parts.push(`avec ${formatAssistance(last.weight)}`)
+  else if (last.weight > 0) parts.push(`@ ${String(last.weight).replace('.', ',')} kg`)
   return parts.join(' ')
 }

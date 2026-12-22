@@ -1,3 +1,4 @@
+import { isAssisted } from './assistance'
 import type { StrengthExercise, Workout, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 
@@ -128,12 +129,17 @@ export function summarizeExercise(exercise: LiveExercise): StrengthExercise | nu
   const reps = done.map((set) => firstNumber(set.reps) ?? 0)
   const weights = done.map((set) => firstNumber(set.weight) ?? 0)
   const averageReps = Math.round(reps.reduce((total, value) => total + value, 0) / done.length)
-  const maxWeight = Math.max(...weights)
+  const assisted = isAssisted(exercise.name)
+  // Sur une machine à assistance, la meilleure série est la moins aidée.
+  const noted = done.map((set) => firstNumber(set.weight)).filter((value) => value !== null && value !== undefined)
+  const weight = assisted
+    ? noted.length > 0 ? formatNumber(Math.min(...noted)) : ''
+    : Math.max(...weights) ? formatNumber(Math.max(...weights)) : ''
 
   const detail = done
     .map((_set, index) => {
       const r = reps[index] ? formatNumber(reps[index]) : '?'
-      return weights[index] ? `${r} × ${formatNumber(weights[index])} kg` : `${r} reps`
+      return weights[index] ? `${r} × ${formatNumber(weights[index])} kg${assisted ? " d'aide" : ''}` : `${r} reps`
     })
     .join(' · ')
 
@@ -142,7 +148,7 @@ export function summarizeExercise(exercise: LiveExercise): StrengthExercise | nu
     name: exercise.name.trim(),
     sets: String(done.length),
     reps: averageReps ? String(averageReps) : '',
-    weight: maxWeight ? formatNumber(maxWeight) : '',
+    weight,
     rest: `${exercise.restSeconds} s`,
     notes: done.length > 1 ? `Détail : ${detail}` : '',
   }

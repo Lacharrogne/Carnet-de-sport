@@ -6,6 +6,7 @@ import { cleanWorkoutDetails, getInitialDetails } from '../components/workout-fo
 import { getLastPerformance, overloadStep, type LastPerformance } from '../services/progressiveOverloadService'
 import type { StrengthExercise, Workout, WorkoutDetails, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
+import { formatAssistance, lessAssistance } from './assistance'
 import { formatDecimal, parseDuration } from './numberInput'
 import { firstNumberIn, frenchNumber } from './sliderValues'
 import { paceToSave } from './sportSliders'
@@ -44,9 +45,20 @@ export function mainField(exercise: StrengthExercise, last: LastPerformance | nu
 
 export type AdjustSuggestion = { label: string; field: MainField; value: string }
 
-/** Deux propositions d'après la dernière séance : refaire pareil, ou un cran de plus. */
+/** Deux propositions d'après la dernière séance : refaire pareil, ou un cran de plus (un cran d'aide en moins sur une machine à assistance). */
 export function adjustSuggestions(last: LastPerformance | null): AdjustSuggestion[] {
   if (!last) return []
+  if (last.weight > 0 && last.assisted) {
+    const less = lessAssistance(last.weight)
+    return [
+      { label: `Comme la dernière fois : ${formatAssistance(last.weight)}`, field: 'weight', value: frenchNumber(last.weight) },
+      {
+        label: less === 0 ? 'Essayer sans aide' : `${frenchNumber(last.weight - less)} kg de moins : ${formatAssistance(less)}`,
+        field: 'weight',
+        value: frenchNumber(less),
+      },
+    ]
+  }
   if (last.weight > 0) {
     const step = overloadStep(last.weight)
     const more = frenchNumber(last.weight + step)
