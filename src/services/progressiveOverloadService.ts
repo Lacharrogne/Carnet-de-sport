@@ -72,10 +72,15 @@ export function getLastPerformance(
   return null
 }
 
+/** Cran de progression raisonnable : 2,5 kg sur une charge lourde, 1 kg sinon. */
+export function overloadStep(weight: number): number {
+  return weight >= 40 ? 2.5 : 1
+}
+
 /** Petit objectif de progression, jamais culpabilisant. */
 export function getOverloadSuggestion(last: LastPerformance): string {
   if (last.weight > 0) {
-    const step = last.weight >= 40 ? 2.5 : 1
+    const step = overloadStep(last.weight)
     return `Vise +${String(step).replace('.', ',')} kg ou +1 rép 💪`
   }
   if (last.reps > 0) {

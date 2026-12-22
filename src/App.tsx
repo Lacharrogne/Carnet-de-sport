@@ -47,6 +47,8 @@ const FeedbackPage = lazy(() => import('./pages/FeedbackPage'))
 const IntervalTimerPage = lazy(() => import('./pages/IntervalTimerPage'))
 const LiveSessionPage = lazy(() => import('./pages/LiveSessionPage'))
 const BodyPage = lazy(() => import('./pages/BodyPage'))
+const EditTemplatePage = lazy(() => import('./pages/EditTemplatePage'))
+const StartTemplatePage = lazy(() => import('./pages/StartTemplatePage'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage'))
 const ChallengesPage = lazy(() => import('./pages/ChallengesPage'))
 const DashboardPage = lazy(() => import('./pages/DashboardPage'))
@@ -95,6 +97,7 @@ import {
   deleteRemoteWorkoutTemplate,
   getRemoteWorkoutTemplates,
   saveRemoteWorkoutTemplate,
+  updateRemoteWorkoutTemplate,
 } from './services/workoutTemplateStorage'
 
 import { DEMO_BODY_WEIGHT_ENTRIES } from './data/bodyWeightEntries'
@@ -697,20 +700,15 @@ function AppShell() {
     navigate('/workouts/new', { state: { initialValues } })
   }
 
-  const handleStartFromTemplate = (template: WorkoutTemplate) => {
-    const initialValues: WorkoutFormValues = {
-      ...template.payload,
-      date: getTodayDateKey(),
-    }
-
-    navigate('/workouts/new', { state: { initialValues } })
-  }
-
-  const handleSaveTemplate = async (name: string, values: WorkoutFormValues) => {
+  /** Résout `false` si l'enregistrement a échoué, pour garder la saisie à l'écran. */
+  const handleSaveTemplate = async (
+    name: string,
+    values: WorkoutFormValues,
+  ): Promise<boolean> => {
     const cleanName = name.trim()
 
     if (!cleanName) {
-      return
+      return false
     }
 
     const template: WorkoutTemplate = {
@@ -722,16 +720,38 @@ function AppShell() {
 
     if (!user) {
       setTemplates((current) => [template, ...current])
-      return
+      return true
     }
 
     try {
       const saved = await saveRemoteWorkoutTemplate(template, user.id)
       setTemplates((current) => [saved, ...current])
+      return true
     } catch (error) {
       console.error('Erreur lors de l’enregistrement du modèle :', error)
 
       void showAlert({ message: "Le modèle n'a pas pu être enregistré. Vérifie ta connexion et réessaie." })
+      return false
+    }
+  }
+
+  const handleUpdateTemplate = async (template: WorkoutTemplate): Promise<boolean> => {
+    const replace = (next: WorkoutTemplate) =>
+      setTemplates((current) => current.map((item) => (item.id === next.id ? next : item)))
+
+    if (!user) {
+      replace(template)
+      return true
+    }
+
+    try {
+      replace(await updateRemoteWorkoutTemplate(template, user.id))
+      return true
+    } catch (error) {
+      console.error('Erreur lors de la modification du modèle :', error)
+
+      void showAlert({ message: "Le modèle n'a pas pu être modifié. Vérifie ta connexion et réessaie." })
+      return false
     }
   }
 
@@ -970,13 +990,37 @@ function AppShell() {
               element={
                 <TemplatesPage
                   templates={templates}
+                  workouts={workouts}
                   onBack={() => navigate('/')}
                   onCreateWorkoutClick={() => navigate('/workouts/new')}
-                  onStartFromTemplate={handleStartFromTemplate}
+                  onStartFromTemplate={(templateId) => navigate(`/templates/${templateId}/start`)}
+                  onEditTemplate={(templateId) => navigate(`/templates/${templateId}/edit`)}
                   onSaveTemplate={handleSaveTemplate}
                   onDeleteTemplate={(templateId) => {
                     void handleDeleteTemplate(templateId)
                   }}
+                />
+              }
+            />
+
+            <Route
+              path="/templates/:templateId/start"
+              element={
+                <StartTemplatePage
+                  templates={templates}
+                  workouts={workouts}
+                  onUpdateTemplate={handleUpdateTemplate}
+                />
+              }
+            />
+
+            <Route
+              path="/templates/:templateId/edit"
+              element={
+                <EditTemplatePage
+                  templates={templates}
+                  workouts={workouts}
+                  onUpdateTemplate={handleUpdateTemplate}
                 />
               }
             />

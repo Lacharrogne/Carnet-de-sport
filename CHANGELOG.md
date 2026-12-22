@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-22
 
+### Modifier un modèle, et ajuster ses charges avant de démarrer (#73)
+
+- **Ce qui change** : chaque modèle a un bouton « Modifier » (nom, sport, exercices, durée, consignes). « Démarrer » ouvre d'abord un écran de réglage : pour chaque exercice, la dernière fois, deux propositions (même charge, ou un cran de plus) et le curseur ; séries, reps et repos se déplient. Pour les autres sports, on règle la durée et le programme. Une case permet de garder ces réglages dans le modèle. En musculation, on part ensuite en direct ou on note la séance faite. La liste des modèles affiche aussi les charges.
+- **Pourquoi** : un modèle ne pouvait qu'être supprimé puis recréé, et le démarrer reprenait ses valeurs sans rien proposer.
+- **À savoir** : une charge vide dans le modèle est remplie avec la dernière fois. Modifier un modèle ne change ni les séances enregistrées, ni le planning. Le brouillon d'une séance n'est repris que si les réglages de départ sont identiques, sinon les nouvelles charges seraient ignorées. Si l'enregistrement d'un modèle échoue, le formulaire reste ouvert avec la saisie. Aucune migration.
+
 ### Minuteur pour le HIIT et le fractionné (#72)
 
 - **Ce qui change** : une nouvelle page « Minuteur », accessible depuis l'accueil et depuis la séance en direct, déroule effort, repos et tours. On choisit le sport (HIIT, course, trail, vélo, VTT), un format tout prêt (Tabata, 30/30…) ou réglé au curseur, et les exercices du circuit en HIIT. Pendant la séance : grand compte à rebours, Chloé qui fait l'exercice en cours ou montre le suivant, bips et vibrations (« 3, 2, 1 », début d'effort, début de repos), pause, étape précédente ou suivante, son à couper. À la fin, le formulaire s'ouvre prérempli. Un format déjà fait ou un modèle se relance d'un toucher.

@@ -149,7 +149,7 @@ export type WorkoutDraft = {
   improvementIdea: string
   details: WorkoutDetails
   /**
-   * D'où part la saisie (« titre|catégorie » du modèle ou de la séance
+   * D'où part la saisie (« titre|catégorie|détails » du modèle ou de la séance
    * prévue, vide pour une séance vierge). Un brouillon n'est repris que si
    * l'on repart de la même origine.
    */

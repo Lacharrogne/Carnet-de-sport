@@ -62,6 +62,30 @@ export async function saveRemoteWorkoutTemplate(
   return mapRowToTemplate(data as WorkoutTemplateRow)
 }
 
+export async function updateRemoteWorkoutTemplate(
+  template: WorkoutTemplate,
+  userId: string,
+): Promise<WorkoutTemplate> {
+  const { data, error } = await supabase
+    .from('workout_templates')
+    .update({
+      name: template.name,
+      category: template.category,
+      payload: template.payload,
+    })
+    .eq('id', template.id)
+    .eq('user_id', userId)
+    .select()
+    .single()
+
+  if (error) {
+    console.error('Erreur modification d’un modèle Supabase :', error)
+    throw error
+  }
+
+  return mapRowToTemplate(data as WorkoutTemplateRow)
+}
+
 export async function deleteRemoteWorkoutTemplate(
   templateId: string,
   userId: string,

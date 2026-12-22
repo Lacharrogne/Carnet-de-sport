@@ -197,7 +197,11 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                   <li key={choice.key} className="min-w-0">
                     <button
                       type="button"
-                      onClick={() => setSession(sessionFromStrengthExercises(choice.title, choice.exercises))}
+                      onClick={() =>
+                        choice.templateId
+                          ? navigate(`/templates/${choice.templateId}/start`)
+                          : setSession(sessionFromStrengthExercises(choice.title, choice.exercises))
+                      }
                       className="w-full rounded-2xl bg-white px-3 py-2.5 text-left ring-1 ring-slate-900 transition hover:bg-azur-50"
                     >
                       <p className="truncate font-black text-slate-900">{choice.title}</p>
