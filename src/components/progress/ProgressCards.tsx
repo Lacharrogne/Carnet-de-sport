@@ -388,7 +388,7 @@ export function ComparisonBlock({
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
-      <p className="mt-1 text-xs text-slate-500">vs {data.label} précédent(e)</p>
+      <p className="mt-1 text-xs text-slate-500">par rapport {data.label === 'semaine' ? 'à la semaine précédente' : 'au mois précédent'}</p>
 
       <div className="mt-4 space-y-2.5">
         {metrics.map((metric) => (
@@ -403,7 +403,8 @@ export function ComparisonBlock({
               <span className="text-sm font-black text-slate-900">
                 {metric.value}
               </span>
-              <DeltaBadge percent={deltaPercent(metric.cur, metric.prev)} />
+              {/* Sans base de comparaison, « +100 % » ne voudrait rien dire. */}
+              {metric.prev > 0 && <DeltaBadge percent={deltaPercent(metric.cur, metric.prev)} />}
             </span>
           </div>
         ))}

@@ -1,3 +1,4 @@
+import { wholeTotal } from './dbValues'
 import type { Workout } from '../types/workout'
 
 /**
@@ -244,7 +245,8 @@ export function durationTicks(maxMinutes: number, maxSteps = 3): number[] {
 }
 
 /** « 0 », « 30 min », « 1 h », « 1 h 30 » pour un axe. */
-export function formatDurationTick(minutes: number): string {
+export function formatDurationTick(exact: number): string {
+  const minutes = wholeTotal(exact)
   if (minutes === 0) return '0'
   if (minutes < 60) return `${minutes} min`
   const hours = Math.floor(minutes / 60)

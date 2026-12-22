@@ -1,3 +1,4 @@
+import { wholeTotal } from './dbValues'
 /**
  * Curseurs du formulaire de séance : lecture et écriture des valeurs.
  *
@@ -131,7 +132,7 @@ export function displayWeight(text: string | number | null | undefined): string 
 
 /** 45 → « 45 min », 90 → « 1 h 30 », 120 → « 2 h ». */
 export function formatDuration(minutes: number): string {
-  const total = Math.max(0, Math.round(minutes))
+  const total = Math.max(0, wholeTotal(minutes))
   if (total < 60) return `${total} min`
   const hours = Math.floor(total / 60)
   const rest = total % 60
