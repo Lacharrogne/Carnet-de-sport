@@ -174,6 +174,12 @@ function AppShell() {
   }, [])
 
   const handleSignOut = async () => {
+    // Sans réseau, la demande resterait en suspens puis déconnecterait plus tard, par surprise.
+    if (!navigator.onLine) {
+      void showAlert({ message: 'La déconnexion a besoin du réseau. Réessaie une fois connecté.' })
+      return
+    }
+
     const { waiting } = waitingChanges
     if (waiting > 0) {
       const confirmed = await confirm({

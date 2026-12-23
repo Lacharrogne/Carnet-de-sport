@@ -12,6 +12,15 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Déconnexion et pages manquantes, sans réseau (#88)
+
+- **Ce qui change** : sans réseau, « Se déconnecter » dit tout de suite que ce
+  n'est pas possible. Progrès, corps, défis, outils, profil et modification d'un
+  modèle s'ouvrent aussi hors ligne. Une page pas gardée sur l'appareil affiche
+  « Page indisponible sans réseau » au lieu de « Oups, un petit accroc ».
+- **Pourquoi** : la déconnexion restait en suspens puis se faisait plus tard, au
+  retour du réseau. Défaut trouvé dans le budget, présent ici aussi.
+
 ### Le carnet s'ouvre et enregistre sans réseau (#87)
 
 - **Ce qui change** : après une première ouverture en ligne, l'appli s'ouvre

@@ -13,6 +13,12 @@ const PAGES = [
   () => import('../pages/TemplatesPage'),
   () => import('../pages/StartTemplatePage'),
   () => import('../pages/PlanningPage'),
+  () => import('../pages/EditTemplatePage'),
+  () => import('../pages/ProgressPage'),
+  () => import('../pages/BodyPage'),
+  () => import('../pages/ChallengesPage'),
+  () => import('../pages/ToolsPage'),
+  () => import('../pages/ProfilePage'),
 ]
 
 /** Code, polices et images de l'appli. */
