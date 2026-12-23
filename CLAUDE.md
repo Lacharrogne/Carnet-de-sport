@@ -78,6 +78,7 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
   passe aux pages en props, avec les routes.
 - **Stockage** : `src/services/*Storage.ts` (Supabase : seules les différences calculées par `src/lib/syncDiff.ts` sont envoyées, et seules les lignes enlevées par la personne sont supprimées ; ne jamais supprimer « ce qui n'est pas à l'écran », une autre session a pu l'ajouter) ; le client Supabase et le stockage SSO sont dans
   `src/services/` (pas dans `lib/` comme ailleurs).
+- **Mensurations hors ligne** : `src/lib/accountSync.ts` (testé, identique dans les recettes) envoie les différences avec le dernier état confirmé, gardé sur l'appareil ; branché par `src/lib/measurementsSync.ts`.
 - **Valeurs envoyées à la base** : `src/lib/dbValues.ts` (testé). Les durées, l'objectif, la taille et l'âge sont des colonnes **entières** : passer par `packDuration` / `wholeBetween`, jamais un décimal brut. Message d'échec : `saveAdvice(error)`.
 - **Calculs** : `src/services/*Service.ts` (séries, records, progression,
   équilibre musculaire, calories, XP…) et `src/lib/*` (séance en direct,

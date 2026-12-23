@@ -12,6 +12,20 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Les mensurations notées sans réseau ne se perdent plus (#85)
+
+- **Ce qui change** : une mensuration ajoutée ou supprimée hors ligne part vers
+  le compte dès que le réseau revient, même si l'appli a été fermée. La page se
+  met aussi à jour quand un autre appareil a ajouté une mesure. La mention
+  « Enregistré sur cet appareil », devenue fausse, disparaît.
+- **Pourquoi** : un envoi raté n'était jamais retenté, et le compte écrasait la
+  mesure à la réouverture. Sur un appareil partagé, les mensurations d'une
+  personne pouvaient aussi rejoindre le compte vide de la suivante.
+- **À savoir** : `src/lib/accountSync.ts` garde sur l'appareil le dernier état
+  confirmé par le compte et son propriétaire. Fichier identique dans le carnet
+  de recettes : une modification se reporte dans les deux.
+
+
 ### Une séance en direct terminée ne peut plus se perdre (#84)
 
 - **Ce qui change** : « Terminer » enregistre tout de suite la séance dans le

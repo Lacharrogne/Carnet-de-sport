@@ -3,93 +3,43 @@ import {
   MEASUREMENTS_CHANGE_EVENT,
   readMeasurements,
   replaceLocalMeasurements,
-  type BodyMeasurementEntry,
 } from '../services/measurementsStorage'
 import {
   deleteMeasurement,
   fetchMeasurements,
   upsertMeasurement,
 } from '../services/bodyMeasurementsService'
-import { diffMeasurements, hasAnyMeasure } from './measurementsDiff'
+import { createAccountSync } from './accountSync'
+import { applyMeasurementOp, diffMeasurements } from './measurementsDiff'
+import { onReturn } from './onReturn'
 
 /**
- * Synchronise les mensurations avec le compte.
- *
- * L'écran reste instantané : on continue d'écrire sur l'appareil, et cette
- * couche répercute ensuite les changements, date par date.
- *
- * À la connexion :
- *  - si le compte a déjà des mensurations, elles font foi ;
- *  - s'il n'en a aucune et que l'appareil en contient, celles-ci sont
- *    **poussées vers le compte** — personne ne perd son historique.
+ * Synchronise les mensurations avec le compte. L'écran écrit sur l'appareil ;
+ * `accountSync` envoie les différences, date par date, et garde ce qui n'a pas
+ * pu partir, même si l'appli est fermée entre-temps.
  *
  * Module initialisé au chargement (importé par `main.tsx`).
  */
-
-let currentUserId: string | null = null
-let synced: BodyMeasurementEntry[] | null = null
-let applyingRemote = false
-
-function applyRemote(apply: () => void) {
-  applyingRemote = true
-  try {
-    apply()
-  } finally {
-    applyingRemote = false
-  }
-}
-
-async function hydrateFromAccount(userId: string) {
-  const remote = await fetchMeasurements(userId)
-
-  // Lecture impossible : on garde l'appareil et on ne pousse rien, pour ne pas
-  // écraser le compte sur la foi d'une information incomplète.
-  if (remote === null) return
-
-  const local = readMeasurements()
-
-  if (remote.length === 0 && local.length > 0) {
-    for (const entry of local) {
-      if (hasAnyMeasure(entry)) {
-        await upsertMeasurement(userId, entry)
-      }
-    }
-    synced = local
-    return
-  }
-
-  applyRemote(() => replaceLocalMeasurements(remote))
-  synced = remote
-}
-
-async function pushDiff(userId: string, next: BodyMeasurementEntry[]) {
-  const ops = diffMeasurements(synced, next)
-  synced = next
-
-  for (const op of ops) {
-    if (op.type === 'set') {
-      await upsertMeasurement(userId, op.entry)
-    } else {
-      await deleteMeasurement(userId, op.date)
-    }
-  }
-}
+const sync = createAccountSync({
+  storageKey: 'cs-measurements-synced',
+  read: readMeasurements,
+  write: replaceLocalMeasurements,
+  fetch: fetchMeasurements,
+  send: (userId, op) =>
+    op.type === 'set' ? upsertMeasurement(userId, op.entry) : deleteMeasurement(userId, op.date),
+  diff: diffMeasurements,
+  apply: applyMeasurementOp,
+  merge: (base, local, remote) => diffMeasurements(base, local).reduce(applyMeasurementOp, remote),
+  isEmpty: (entries) => entries.length === 0,
+})
 
 if (typeof window !== 'undefined') {
-  window.addEventListener(MEASUREMENTS_CHANGE_EVENT, () => {
-    if (applyingRemote || !currentUserId) return
-    void pushDiff(currentUserId, readMeasurements())
-  })
+  window.addEventListener(MEASUREMENTS_CHANGE_EVENT, () => void sync.localChanged())
+  onReturn((isIdle) => void sync.refresh(isIdle))
+  // Réseau revenu : on envoie ce qui attendait, sans toucher à l'écran.
+  window.addEventListener('online', () => void sync.refresh(() => false))
 
   supabase.auth.onAuthStateChange((_event, session) => {
-    const userId = session?.user?.id ?? null
-    if (userId === currentUserId) return
-
-    currentUserId = userId
-    synced = null
-
-    if (userId) {
-      void hydrateFromAccount(userId)
-    }
+    void sync.setUser(session?.user?.id ?? null)
   })
 }
