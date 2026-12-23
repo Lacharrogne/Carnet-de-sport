@@ -1,3 +1,4 @@
+import { readAllRows } from '../lib/readAllRows'
 import { supabase } from './supabaseClient'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import { packDuration, unpackDuration } from '../lib/dbValues'
@@ -53,17 +54,15 @@ function mapPlannedWorkoutToInsert(
 }
 
 export async function getRemotePlannedWorkouts(userId: string) {
-  const { data, error } = await supabase
-    .from('planned_workouts')
-    .select('*')
-    .eq('user_id', userId)
-    .order('date', { ascending: true })
+  const data = await readAllRows<PlannedWorkoutRow>((from, to) => supabase
+      .from('planned_workouts')
+      .select('*')
+      .eq('user_id', userId)
+      .order('date', { ascending: true })
+      .order('id')
+      .range(from, to))
 
-  if (error) {
-    throw error
-  }
-
-  return (data ?? []).map((row) =>
+  return data.map((row) =>
     mapPlannedWorkoutRowToPlannedWorkout(row as PlannedWorkoutRow),
   )
 }
