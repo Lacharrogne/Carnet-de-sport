@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Titres et menus lisibles par un lecteur d'écran (#89)
+
+- **Ce qui change** : les titres des modèles et des exercices suivent l'ordre de la page, les menus du pied de page et le bandeau de démo ont un nom.
+- **Pourquoi** : contrôle automatique d'accessibilité passé sur toutes les pages, sur téléphone.
+
 ### Déconnexion et pages manquantes, sans réseau (#88)
 
 - **Ce qui change** : sans réseau, « Se déconnecter » dit tout de suite que ce

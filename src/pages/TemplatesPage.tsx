@@ -191,9 +191,9 @@ function TemplateCard({
             {category?.label ?? 'Autre'}
           </p>
 
-          <h3 className="mt-2 line-clamp-2 break-words text-xl leading-tight text-slate-900">
+          <h2 className="mt-2 line-clamp-2 break-words text-xl leading-tight text-slate-900">
             {template.name}
-          </h3>
+          </h2>
         </div>
 
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-azur-50 text-2xl ring-1 ring-slate-900">
