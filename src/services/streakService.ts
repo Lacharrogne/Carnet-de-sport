@@ -1,3 +1,4 @@
+import { getDateKey } from '../lib/dateKeys'
 import type { Workout } from '../types/workout'
 
 export type StreakStats = {
@@ -61,14 +62,6 @@ export function getStreakStats(workouts: Workout[]): StreakStats {
     lastWorkoutLabel: getLastWorkoutLabel(workoutDays[0]),
     hasWorkoutToday,
   }
-}
-
-function getDateKey(date: Date) {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-
-  return `${year}-${month}-${day}`
 }
 
 function getLastWorkoutLabel(date: string) {

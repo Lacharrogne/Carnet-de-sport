@@ -1,3 +1,8 @@
+import {
+  getUserAvatarUrl,
+  getUserDisplayName,
+  getUserMetadata,
+} from '../lib/userDisplay'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
@@ -20,15 +25,6 @@ type ProfilePageProps = {
   onUserUpdate: (user: User) => void
   workouts?: Workout[]
   bodyWeightEntries?: BodyWeightEntry[]
-}
-
-type UserMetadata = {
-  display_name?: string
-  full_name?: string
-  name?: string
-  avatar_url?: string
-  avatar_path?: string
-  picture?: string
 }
 
 export default function ProfilePage({
@@ -348,28 +344,6 @@ function ProfileForm({
       </section>
     </main>
   )
-}
-
-function getUserMetadata(user: User | null): UserMetadata {
-  return (user?.user_metadata ?? {}) as UserMetadata
-}
-
-function getUserDisplayName(user: User | null) {
-  const metadata = getUserMetadata(user)
-
-  return (
-    metadata.display_name ||
-    metadata.full_name ||
-    metadata.name ||
-    user?.email?.split('@')[0] ||
-    'Sportif'
-  )
-}
-
-function getUserAvatarUrl(user: User | null) {
-  const metadata = getUserMetadata(user)
-
-  return metadata.avatar_url || metadata.picture || ''
 }
 
 function getUserAvatarPath(user: User | null) {

@@ -1,3 +1,4 @@
+import { getUserAvatarUrl, getUserDisplayName } from '../lib/userDisplay'
 import { useCallback, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
@@ -11,14 +12,6 @@ type AppNavigationProps = {
   user: User | null
   isAuthLoading: boolean
   onSignOut: () => void | Promise<void>
-}
-
-type UserMetadata = {
-  display_name?: string
-  full_name?: string
-  name?: string
-  avatar_url?: string
-  picture?: string
 }
 
 type MenuLink = { to: string; label: string; description: string; icon: string }
@@ -311,28 +304,6 @@ function Avatar({ avatarUrl, displayName }: { avatarUrl: string; displayName: st
       )}
     </span>
   )
-}
-
-function getUserMetadata(user: User | null): UserMetadata {
-  return (user?.user_metadata ?? {}) as UserMetadata
-}
-
-function getUserDisplayName(user: User | null) {
-  const metadata = getUserMetadata(user)
-
-  return (
-    metadata.display_name ||
-    metadata.full_name ||
-    metadata.name ||
-    user?.email?.split('@')[0] ||
-    'Sportif'
-  )
-}
-
-function getUserAvatarUrl(user: User | null) {
-  const metadata = getUserMetadata(user)
-
-  return metadata.avatar_url || metadata.picture || ''
 }
 
 function getInitials(name: string) {

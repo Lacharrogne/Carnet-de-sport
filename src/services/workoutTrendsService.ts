@@ -1,4 +1,6 @@
-import type { StrengthExercise, Workout } from '../types/workout'
+import { getExerciseVolume } from '../lib/sportNumbers'
+import { getDateKey } from '../lib/dateKeys'
+import type { Workout } from '../types/workout'
 import { estimateWorkoutCalories } from './caloriesService'
 
 /** Un « bucket » = une semaine calendaire (démarrant le lundi). */
@@ -120,33 +122,6 @@ export function getSessionStrengthVolume(workout: Workout) {
   }, 0)
 }
 
-function getExerciseVolume(exercise: StrengthExercise) {
-  const sets = parseSportNumber(exercise.sets)
-  const reps = parseSportNumber(exercise.reps)
-  const weight = parseSportNumber(exercise.weight)
-
-  if (!sets || !reps || !weight) {
-    return 0
-  }
-
-  return sets * reps * weight
-}
-
-export function parseSportNumber(value: string | number | null | undefined) {
-  if (value === null || value === undefined) {
-    return 0
-  }
-
-  const normalizedValue = String(value).trim().replace(',', '.')
-  const match = normalizedValue.match(/\d+(\.\d+)?/)
-
-  if (!match) {
-    return 0
-  }
-
-  return Number(match[0])
-}
-
 /** Lundi 00:00 de la semaine contenant `date`. */
 function getMonday(date: Date) {
   const monday = new Date(date)
@@ -162,14 +137,6 @@ function getMonday(date: Date) {
 
 function parseDate(date: string) {
   return new Date(`${date}T00:00:00`)
-}
-
-function getDateKey(date: Date) {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-
-  return `${year}-${month}-${day}`
 }
 
 function formatShort(date: Date) {

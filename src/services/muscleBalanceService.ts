@@ -1,5 +1,5 @@
 import { EXERCISE_GROUPS, FULL_BODY_ZONE } from '../data/exerciseLibrary'
-import { parseSportNumber } from './workoutTrendsService'
+import { parseSportNumber } from '../lib/sportNumbers'
 import type { Workout } from '../types/workout'
 
 export type MuscleZoneStat = {

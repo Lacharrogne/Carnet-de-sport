@@ -1,3 +1,4 @@
+import { getTodayDate } from '../lib/dateKeys'
 import { formatExactDuration } from '../lib/sliderValues'
 import Button from './ui/Button'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
@@ -194,14 +195,6 @@ function formatDate(date: string) {
     day: '2-digit',
     month: 'short',
   }).format(getDateFromString(date))
-}
-
-
-function getTodayDate() {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-
-  return today
 }
 
 function getDateFromString(date: string) {

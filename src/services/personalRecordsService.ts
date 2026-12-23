@@ -1,6 +1,7 @@
+import { estimateOneRepMax, parseSportNumber } from '../lib/sportNumbers'
 import { formatDuration, formatExactDuration } from '../lib/sliderValues'
 import type { Workout } from '../types/workout'
-import { getSessionStrengthVolume, parseSportNumber } from './workoutTrendsService'
+import { getSessionStrengthVolume } from './workoutTrendsService'
 
 export type PersonalRecord = {
   id: string
@@ -188,15 +189,6 @@ function getStrengthRecords(workouts: Workout[]): PersonalRecord[] {
   }
 
   return records
-}
-
-/** Formule d'Epley : 1RM ≈ poids × (1 + reps / 30). */
-function estimateOneRepMax(weight: number, reps: number) {
-  if (reps <= 1) {
-    return weight
-  }
-
-  return weight * (1 + reps / 30)
 }
 
 // --- Endurance -----------------------------------------------------------
@@ -546,7 +538,6 @@ function formatPace(secondsPerKm: number) {
 
   return `${minutes}'${String(seconds).padStart(2, '0')}"`
 }
-
 
 function formatNumber(value: number, maximumFractionDigits = 0) {
   return new Intl.NumberFormat('fr-FR', {

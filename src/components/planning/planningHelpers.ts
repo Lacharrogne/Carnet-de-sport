@@ -1,3 +1,5 @@
+import { hasWorkoutDetails, createId } from '../workout-form/workoutFormHelpers'
+import { parseSportNumber } from '../../lib/sportNumbers'
 import { formatDuration } from '../../lib/sliderValues'
 import { isAssisted } from '../../lib/assistance'
 import { programOneLine } from '../../lib/programText'
@@ -8,14 +10,6 @@ import type {
   WorkoutDetails,
 } from '../../types/workout'
 import { getSportDetailMode } from '../../utils/sportDetails'
-
-export function createId() {
-  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-    return crypto.randomUUID()
-  }
-
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
 
 export function buildWorkoutDetails({
   category,
@@ -117,16 +111,6 @@ const detailMode = getSportDetailMode(category)
   }
 
   return hasWorkoutDetails(cleanedDetails) ? cleanedDetails : undefined
-}
-
-export function hasWorkoutDetails(details: WorkoutDetails) {
-  return Object.values(details).some((value) => {
-    if (Array.isArray(value)) {
-      return value.length > 0
-    }
-
-    return value !== undefined && value !== null && value !== ''
-  })
 }
 
 export function getPlannedWorkoutDetailItems(plannedWorkout: PlannedWorkout) {
@@ -286,21 +270,6 @@ export function parseOptionalNumber(value: string) {
   return number
 }
 
-export function parseSportNumber(value: string | number | null | undefined) {
-  if (value === null || value === undefined) {
-    return 0
-  }
-
-  const normalizedValue = String(value).trim().replace(',', '.')
-  const match = normalizedValue.match(/\d+(\.\d+)?/)
-
-  if (!match) {
-    return 0
-  }
-
-  return Number(match[0])
-}
-
 export function formatOptionalValue(value: string | number | null | undefined) {
   if (value === null || value === undefined) {
     return ''
@@ -317,15 +286,6 @@ export function truncateText(value: string, maxLength = 80) {
   return `${value.slice(0, maxLength).trim()}...`
 }
 
-export function getTodayDateKey() {
-  const today = new Date()
-  const year = today.getFullYear()
-  const month = String(today.getMonth() + 1).padStart(2, '0')
-  const day = String(today.getDate()).padStart(2, '0')
-
-  return `${year}-${month}-${day}`
-}
-
 export function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
     day: 'numeric',
@@ -333,7 +293,6 @@ export function formatDate(date: string) {
     year: 'numeric',
   }).format(new Date(`${date}T00:00:00`))
 }
-
 
 export function formatNumber(value: number) {
   return new Intl.NumberFormat('fr-FR', {

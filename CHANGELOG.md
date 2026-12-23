@@ -12,6 +12,17 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Grand ménage : pages découpées, fonctions en double regroupées (#92)
+
+- **Ce qui change** : rien à l'écran. La page Corps passe de 1 127 à
+  environ 500 lignes et le détail d'une séance de 1 082 à 224 : leurs morceaux
+  ont chacun leur fichier. Les dates, le volume, le 1RM estimé et le nom de la
+  personne sont calculés à un seul endroit.
+- **Pourquoi** : le calcul d'une date de calendrier existait en sept exemplaires. Une
+  correction faite à un endroit pouvait en oublier six autres.
+- **À savoir** : les champs prévus pour Strava ne sont plus lus par l'appli. Les
+  colonnes correspondantes restent en base, sans effet.
+
 ### Plus de 1 000 séances ou pesées : rien ne disparaît (#91)
 
 - **Ce qui change** : séances, planning et pesées sont lus en entier, même au-delà

@@ -1,7 +1,7 @@
 # 🏃 Carnet de sport
 
-Votre forme, enfin suivie : planifiez vos séances, suivez vos progrès et gardez
-le rythme. Un carnet d'entraînement clair qui vous motive sans vous juger.
+Un carnet d'entraînement pour planifier ses séances, noter ses charges et suivre
+ses progrès.
 
 Fait partie de l'écosystème **[Les Carnets](https://lescarnets.app)** (un seul
 compte, un seul abonnement débloque tous les carnets). Identité : « Pop autocollant »,

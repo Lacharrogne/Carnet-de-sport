@@ -25,5 +25,3 @@ export function seriesText(slot: number): string {
 export const ACTIVITY_RAMP = ['#f3ede6', '#dfe5ff', '#c2ccff', '#8fa2ff', '#4361ff'] as const
 
 export const INK = '#22183a'
-export const INK_SECONDARY = '#554b6a'
-export const GRID = '#e4dce6'

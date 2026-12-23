@@ -1,4 +1,4 @@
-import { parseSportNumber } from './workoutTrendsService'
+import { parseSportNumber } from '../lib/sportNumbers'
 import { formatAssistance, isAssisted, lessAssistance } from '../lib/assistance'
 import { frenchNumber } from '../lib/sliderValues'
 import type { Workout } from '../types/workout'

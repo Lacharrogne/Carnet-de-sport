@@ -1,3 +1,4 @@
+import { getExerciseVolume } from '../../lib/sportNumbers'
 import { wholeTotal } from '../../lib/dbValues'
 import { formatDuration } from '../../lib/sliderValues'
 import { SPORT_CATEGORIES } from '../../data/sportOptions'
@@ -133,33 +134,6 @@ export function getTotalStrengthVolume(exercises: StrengthExercise[]) {
   }, 0)
 }
 
-export function getExerciseVolume(exercise: StrengthExercise) {
-  const sets = parseSportNumber(exercise.sets)
-  const reps = parseSportNumber(exercise.reps)
-  const weight = parseSportNumber(exercise.weight)
-
-  if (!sets || !reps || !weight) {
-    return 0
-  }
-
-  return sets * reps * weight
-}
-
-export function parseSportNumber(value: string | number | null | undefined) {
-  if (value === null || value === undefined) {
-    return 0
-  }
-
-  const normalizedValue = String(value).trim().replace(',', '.')
-  const match = normalizedValue.match(/\d+(\.\d+)?/)
-
-  if (!match) {
-    return 0
-  }
-
-  return Number(match[0])
-}
-
 export function formatGlobalDistance(distanceKm: number, swimmingMeters: number) {
   if (distanceKm <= 0 && swimmingMeters <= 0) {
     return '—'
@@ -185,7 +159,6 @@ export function formatDistanceForCategory(categoryId: string, distance: number) 
 
   return `${formatNumber(distance, 1)} km`
 }
-
 
 export function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
@@ -235,35 +208,6 @@ export function getAutomaticAdvice({
   }
 
   return 'Ta progression est positive. Continue à garder une bonne régularité et note ce que tu peux améliorer après chaque séance.'
-}
-
-export function getTodayDate() {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-
-  return today
-}
-
-export function getStartOfWeek() {
-  const today = getTodayDate()
-  const day = today.getDay()
-  const diff = day === 0 ? -6 : 1 - day
-
-  const startOfWeek = new Date(today)
-  startOfWeek.setDate(today.getDate() + diff)
-  startOfWeek.setHours(0, 0, 0, 0)
-
-  return startOfWeek
-}
-
-export function getEndOfWeek() {
-  const startOfWeek = getStartOfWeek()
-  const endOfWeek = new Date(startOfWeek)
-
-  endOfWeek.setDate(startOfWeek.getDate() + 6)
-  endOfWeek.setHours(23, 59, 59, 999)
-
-  return endOfWeek
 }
 
 export function getDateFromString(date: string) {
