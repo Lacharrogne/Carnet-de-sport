@@ -1,3 +1,4 @@
+import { readAllRows } from '../lib/readAllRows'
 import { supabase } from './supabaseClient'
 import type { Workout } from '../types/workout'
 import { packDuration, unpackDuration } from '../lib/dbValues'
@@ -20,10 +21,6 @@ type WorkoutRow = {
   external_id?: string | null
   created_at?: string
   updated_at?: string
-}
-
-function logSupabaseError(label: string, error: unknown) {
-  console.error(label, error)
 }
 
 function mapWorkoutRowToWorkout(row: WorkoutRow): Workout {
@@ -65,18 +62,15 @@ function mapWorkoutToInsert(workout: Workout, userId: string): WorkoutRow {
 }
 
 export async function getRemoteWorkouts(userId: string) {
-  const { data, error } = await supabase
-    .from('workouts')
-    .select('*')
-    .eq('user_id', userId)
-    .order('date', { ascending: false })
+  const data = await readAllRows<WorkoutRow>((from, to) => supabase
+      .from('workouts')
+      .select('*')
+      .eq('user_id', userId)
+      .order('date', { ascending: false })
+      .order('id')
+      .range(from, to))
 
-  if (error) {
-    logSupabaseError('Erreur récupération séances Supabase :', error)
-    throw error
-  }
-
-  return (data ?? []).map((row) =>
+  return data.map((row) =>
     mapWorkoutRowToWorkout(row as WorkoutRow),
   )
 }

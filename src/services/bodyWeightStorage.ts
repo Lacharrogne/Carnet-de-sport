@@ -1,3 +1,4 @@
+import { readAllRows } from '../lib/readAllRows'
 import { supabase } from './supabaseClient'
 import type { BodyWeightEntry } from '../types/bodyWeight'
 
@@ -22,18 +23,15 @@ function mapRowToEntry(row: BodyWeightRow): BodyWeightEntry {
 export async function getRemoteBodyWeightEntries(
   userId: string,
 ): Promise<BodyWeightEntry[]> {
-  const { data, error } = await supabase
-    .from('body_weight_entries')
-    .select('*')
-    .eq('user_id', userId)
-    .order('date', { ascending: true })
+  const data = await readAllRows<BodyWeightRow>((from, to) => supabase
+      .from('body_weight_entries')
+      .select('*')
+      .eq('user_id', userId)
+      .order('date', { ascending: true })
+      .order('id')
+      .range(from, to))
 
-  if (error) {
-    console.error('Erreur récupération des pesées Supabase :', error)
-    throw error
-  }
-
-  return (data as BodyWeightRow[] | null)?.map(mapRowToEntry) ?? []
+  return data.map(mapRowToEntry)
 }
 
 /**

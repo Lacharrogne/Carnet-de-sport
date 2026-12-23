@@ -12,6 +12,16 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Plus de 1 000 séances ou pesées : rien ne disparaît (#91)
+
+- **Ce qui change** : séances, planning et pesées sont lus en entier, même au-delà
+  de 1 000 lignes.
+- **Pourquoi** : la base rend au plus 1 000 lignes par lecture, sans le dire. Les
+  pesées et le planning étant lus du plus ancien au plus récent, ce sont les
+  nouvelles entrées qui auraient cessé de s'afficher.
+- **À savoir** : `src/lib/readAllRows.ts` (testé), identique dans les trois
+  carnets. Toute nouvelle liste qui grandit avec le temps passe par lui.
+
 ### Pesées et mesures : une confirmation avant de supprimer (#90)
 
 - **Ce qui change** : supprimer une pesée ou des mensurations demande
