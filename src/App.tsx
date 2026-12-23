@@ -1,3 +1,4 @@
+import { onReturn } from './lib/onReturn'
 import { saveAdvice } from './lib/dbValues'
 import {
   Suspense,
@@ -337,6 +338,31 @@ function AppShell() {
       isMounted = false
     }
   }, [userId, syncRetryKey])
+
+  // Un autre appareil a pu ajouter des séances : on les relit au retour, sauf
+  // si un formulaire est ouvert.
+  useEffect(() => {
+    if (!userId || !hasLoadedRemoteData) {
+      return
+    }
+
+    return onReturn((isIdle) => {
+      if (document.querySelector('form')) {
+        return
+      }
+
+      Promise.all([getRemoteWorkouts(userId), getRemotePlannedWorkouts(userId)])
+        .then(([remoteWorkouts, remotePlannedWorkouts]) => {
+          if (isIdle() && currentUserIdRef.current === userId) {
+            setWorkouts(remoteWorkouts)
+            setPlannedWorkouts(remotePlannedWorkouts)
+          }
+        })
+        .catch(() => {
+          // Pas de réseau au retour : on garde ce qui est affiché.
+        })
+    })
+  }, [userId, hasLoadedRemoteData])
 
   useEffect(() => {
     if (!user || !hasLoadedRemoteData) {
