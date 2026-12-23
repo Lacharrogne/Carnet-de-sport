@@ -1,3 +1,4 @@
+import UnfinishedWorkoutCard from '../components/UnfinishedWorkoutCard'
 import { formatDuration } from '../lib/sliderValues'
 import { useMemo, useState } from 'react'
 
@@ -89,6 +90,7 @@ export default function WorkoutsPage({
     <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
 
+        <UnfinishedWorkoutCard />
         <header className="pop-hero">
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>

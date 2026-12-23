@@ -8,8 +8,8 @@ export function formatClock(totalSeconds: number) {
   return hours > 0 ? `${hours}:${String(minutes).padStart(2, '0')}:${rest}` : `${minutes}:${rest}`
 }
 
-export function todayKey() {
-  const now = new Date()
+export function todayKey(at: number = Date.now()) {
+  const now = new Date(at)
   const pad = (value: number) => String(value).padStart(2, '0')
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }

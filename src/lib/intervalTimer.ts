@@ -1,6 +1,6 @@
 /**
  * Séance d'intervalles chronométrée (HIIT, fractionné) : déroulé des étapes,
- * position à un instant donné, et séance prête à relire dans le formulaire.
+ * position à un instant donné, et séance prête à enregistrer.
  * Le temps vient d'horodatages, pas d'un compteur : un écran verrouillé ne
  * décale rien. Pur et testé, sauf la sauvegarde locale en fin de fichier.
  */
@@ -68,6 +68,8 @@ export function buildSteps({ category, activities, interval }: TimerConfig): Tim
 }
 
 export type TimerSession = {
+  /** Identifiant de la séance enregistrée : un nouvel essai ne crée pas de doublon. */
+  workoutId?: string
   config: TimerConfig
   /** Temps écoulé avant la reprise en cours, en ms. */
   elapsedBefore: number
@@ -191,7 +193,8 @@ export function buildTimerChoices(
 // ---------------------------------------------------------------------------
 
 const STORAGE_KEY = 'sport-interval-timer'
-const MAX_AGE_MS = 12 * 60 * 60 * 1000
+/** Un minuteur fini et pas encore enregistré reste proposé une semaine. */
+const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
 
 export function loadTimer(now: number = Date.now()): TimerSession | null {
   try {

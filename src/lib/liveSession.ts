@@ -5,8 +5,8 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 /**
  * Séance de musculation « en direct » : on coche chaque série, le minuteur de
  * repos part tout seul, et la fin de séance produit une séance ordinaire
- * (format `StrengthExercise`, texte) que la personne relit puis enregistre
- * par le formulaire habituel. Aucun nouveau champ en base.
+ * (format `StrengthExercise`, texte), enregistrée dès « Terminer ». La copie
+ * locale ne s'efface qu'une fois la séance en base. Aucun nouveau champ en base.
  */
 
 export type LiveSet = { reps: string; weight: string; done: boolean }
@@ -25,10 +25,15 @@ export type LiveSession = {
   exercises: LiveExercise[]
   /** Fin du repos en cours (horodatage), ou null. */
   restEndsAt?: number | null
+  /** Dernière série cochée (horodatage), pour une séance terminée plus tard. */
+  lastDoneAt?: number
+  /** Identifiant choisi au premier « Terminer » : un nouvel essai ne crée pas de doublon. */
+  workoutId?: string
 }
 
 export const DEFAULT_REST_SECONDS = 90
 const MAX_SETS = 12
+const MAX_AGE_MS = 12 * 60 * 60 * 1000
 
 export function createId() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
@@ -179,7 +184,19 @@ export function countDoneSets(session: LiveSession) {
   )
 }
 
-/** Séance prête à relire dans le formulaire habituel. */
+const IDLE_MS = 45 * 60_000
+const FALLBACK_MS = 60 * 60_000
+
+/**
+ * Heure de fin à retenir. Si « Terminer » a été oublié, la séance s'arrête à la
+ * dernière série cochée, pas à l'heure où l'on rouvre l'appli.
+ */
+export function sessionEnd(session: LiveSession, now: number): number {
+  if (session.lastDoneAt) return now - session.lastDoneAt > IDLE_MS ? session.lastDoneAt : now
+  return now - session.startedAt > MAX_AGE_MS ? session.startedAt + FALLBACK_MS : now
+}
+
+/** Séance prête à enregistrer. */
 export function buildWorkoutValues(
   session: LiveSession,
   now: number,
@@ -188,7 +205,7 @@ export function buildWorkoutValues(
   const strengthExercises = session.exercises
     .map(summarizeExercise)
     .filter((exercise): exercise is StrengthExercise => exercise !== null)
-  const minutes = Math.max(1, Math.round((now - session.startedAt) / 60_000))
+  const minutes = Math.max(1, Math.round((sessionEnd(session, now) - session.startedAt) / 60_000))
 
   return {
     title: session.title.trim() || 'Séance de musculation',
@@ -204,16 +221,17 @@ export function buildWorkoutValues(
   }
 }
 
-/** Sauvegarde locale de la séance en cours (survit à un rechargement, 12 h). */
+/** Sauvegarde locale : 12 h pour une séance vide, sans limite dès qu'une série est cochée. */
 const STORAGE_KEY = 'sport-live-session'
-const MAX_AGE_MS = 12 * 60 * 60 * 1000
 
 export function loadLiveSession(now: number = Date.now()): LiveSession | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const session = JSON.parse(raw) as LiveSession
-    if (!session || !Array.isArray(session.exercises) || now - session.startedAt > MAX_AGE_MS) {
+    const isExpired = (candidate: LiveSession) =>
+      now - candidate.startedAt > MAX_AGE_MS && countDoneSets(candidate) === 0
+    if (!session || !Array.isArray(session.exercises) || isExpired(session)) {
       localStorage.removeItem(STORAGE_KEY)
       return null
     }

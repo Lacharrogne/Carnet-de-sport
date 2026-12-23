@@ -25,7 +25,7 @@ import { burstAtCenter } from '../lib/playful'
 import { formatInterval } from '../lib/programText'
 import { playSignal, unlockSound } from '../lib/timerSound'
 import { useScreenAwake } from '../lib/useScreenAwake'
-import type { Workout } from '../types/workout'
+import type { Workout, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 
 const SOUND_KEY = 'sport-timer-sound'
@@ -41,13 +41,16 @@ function readSound() {
 type IntervalTimerPageProps = {
   workouts: Workout[]
   templates: WorkoutTemplate[]
+  /** Enregistre la séance terminée ; `false` si l'enregistrement a échoué. */
+  onSave: (values: WorkoutFormValues, workoutId: string) => Promise<boolean>
 }
 
-export default function IntervalTimerPage({ workouts, templates }: IntervalTimerPageProps) {
+export default function IntervalTimerPage({ workouts, templates, onSave }: IntervalTimerPageProps) {
   const navigate = useNavigate()
   const { confirm } = useDialogs()
   const [session, setSession] = useState<TimerSession | null>(() => loadTimer())
   const [now, setNow] = useState(() => Date.now())
+  const [saving, setSaving] = useState(false)
   const [sound, setSound] = useState(readSound)
 
   const config = session?.config
@@ -129,11 +132,18 @@ export default function IntervalTimerPage({ workouts, templates }: IntervalTimer
     }
   }
 
-  const save = (current: TimerSession, at: number) => {
-    const initialValues = timerToWorkout(current, at, todayKey())
+  const save = async (current: TimerSession, at: number) => {
+    if (saving) return
+    // Le minuteur reste sur le téléphone tant que la séance n'est pas enregistrée.
+    const workoutId = current.workoutId ?? crypto.randomUUID()
+    setSession({ ...current, workoutId })
+    setSaving(true)
+    const saved = await onSave(timerToWorkout(current, at, todayKey(current.savedAt)), workoutId)
+    setSaving(false)
+    if (!saved) return
     setSession(null)
     saveTimer(null)
-    navigate('/workouts/new', { state: { initialValues } })
+    navigate(`/workouts/${workoutId}`, { replace: true, state: { justSaved: true } })
   }
 
   const stop = async () => {
@@ -158,11 +168,11 @@ export default function IntervalTimerPage({ workouts, templates }: IntervalTimer
     }
     const finish = await confirm({
       title: 'Terminer la séance ?',
-      message: `${rounds} tour${rounds > 1 ? 's terminés' : ' terminé'}. Tu pourras relire la séance avant de l’enregistrer.`,
+      message: `${rounds} tour${rounds > 1 ? 's terminés' : ' terminé'}. La séance sera enregistrée dans ton carnet.`,
       confirmLabel: 'Terminer',
       cancelLabel: 'Continuer',
     })
-    if (finish) save(paused, at)
+    if (finish) await save(paused, at)
   }
 
   if (!session) return <IntervalSetup workouts={workouts} templates={templates} onStart={start} />
@@ -177,10 +187,11 @@ export default function IntervalTimerPage({ workouts, templates }: IntervalTimer
           <p className="mt-2 font-bold text-slate-700">{formatInterval(session.config.interval)}</p>
           <button
             type="button"
-            onClick={() => save(session, Date.now())}
+            onClick={() => void save(session, Date.now())}
+            disabled={saving}
             className="pop-btn pop-btn-primary pop-btn-lg mt-6 w-full"
           >
-            Relire et enregistrer
+            {saving ? 'Enregistrement…' : 'Enregistrer la séance'}
           </button>
           <button type="button" onClick={() => start(session.config)} className="pop-btn pop-btn-secondary mt-3 w-full">
             Refaire la même

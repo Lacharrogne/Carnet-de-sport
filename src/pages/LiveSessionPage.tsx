@@ -12,13 +12,14 @@ import {
   findLastPerformance,
   loadLiveSession,
   saveLiveSession,
+  sessionEnd,
   sessionFromStrengthExercises,
   type LiveExercise,
   type LiveSession,
 } from '../lib/liveSession'
 import { formatClock, todayKey } from '../lib/clock'
 import { useScreenAwake } from '../lib/useScreenAwake'
-import type { Workout } from '../types/workout'
+import type { Workout, WorkoutFormValues } from '../types/workout'
 import { PopSlider } from '../components/ui/PopSlider'
 import { LiveModeTabs } from '../components/live-session/LiveModeTabs'
 import { LiveSetSliders } from '../components/live-session/LiveSetSliders'
@@ -28,6 +29,8 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 type LiveSessionPageProps = {
   workouts: Workout[]
   templates: WorkoutTemplate[]
+  /** Enregistre la séance terminée ; `false` si l'enregistrement a échoué. */
+  onSave: (values: WorkoutFormValues, workoutId: string) => Promise<boolean>
 }
 
 function formatShortDate(date: string) {
@@ -61,11 +64,12 @@ function signalRestEnd() {
   }
 }
 
-export default function LiveSessionPage({ workouts, templates }: LiveSessionPageProps) {
+export default function LiveSessionPage({ workouts, templates, onSave }: LiveSessionPageProps) {
   const navigate = useNavigate()
   const { confirm } = useDialogs()
   const [session, setSession] = useState<LiveSession | null>(() => loadLiveSession())
   const [now, setNow] = useState(() => Date.now())
+  const [saving, setSaving] = useState(false)
   const [freeTitle, setFreeTitle] = useState('')
   // Série dépliée par exercice (-1 : toutes repliées) ; absente = la prochaine à faire.
   const [focusSet, setFocusSet] = useState<Record<string, number>>({})
@@ -133,6 +137,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
       return {
         ...previous,
         exercises,
+        lastDoneAt: willBeDone ? Date.now() : previous.lastDoneAt,
         restEndsAt: willBeDone ? Date.now() + exercise.restSeconds * 1000 : previous.restEndsAt,
       }
     })
@@ -145,7 +150,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
   }
 
   const finish = async () => {
-    if (!session) return
+    if (!session || saving) return
     if (countDoneSets(session) === 0) {
       const discard = await confirm({
         title: 'Aucune série cochée',
@@ -157,10 +162,30 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
       if (discard) setSession(null)
       return
     }
-    const initialValues = buildWorkoutValues(session, Date.now(), todayKey())
+    const left = session.exercises.reduce(
+      (total, exercise) => total + (exercise.name.trim() ? exercise.sets.filter((set) => !set.done).length : 0),
+      0,
+    )
+    if (left > 0) {
+      const ok = await confirm({
+        title: 'Terminer la séance ?',
+        message: `Il reste ${left} série${left > 1 ? 's non cochées' : ' non cochée'}. Seules les séries cochées seront enregistrées.`,
+        confirmLabel: 'Terminer',
+        cancelLabel: 'Continuer',
+      })
+      if (!ok) return
+    }
+    // La copie du téléphone reste en place tant que la séance n'est pas enregistrée.
+    const workoutId = session.workoutId ?? crypto.randomUUID()
+    const values = buildWorkoutValues(session, Date.now(), todayKey(session.startedAt))
+    setSession({ ...session, workoutId, restEndsAt: null })
+    setSaving(true)
+    const saved = await onSave(values, workoutId)
+    setSaving(false)
+    if (!saved) return
     setSession(null)
     saveLiveSession(null)
-    navigate('/workouts/new', { state: { initialValues } })
+    navigate(`/workouts/${workoutId}`, { replace: true, state: { justSaved: true } })
   }
 
   const abandon = async () => {
@@ -186,7 +211,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
             Coche tes séries, le carnet compte le repos
           </h1>
           <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
-            Chaque série cochée lance le minuteur de repos, et la séance s’enregistre à la fin.
+            Chaque série cochée lance le minuteur de repos, et « Terminer » enregistre la séance dans ton carnet.
           </p>
 
           {restartChoices.length > 0 && (
@@ -254,12 +279,12 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
           <div className="min-w-0">
             <p className="truncate font-black text-slate-900">{session.title}</p>
             <p className="text-sm font-semibold text-slate-600">
-              <span className="tabular-nums">{formatClock((now - session.startedAt) / 1000)}</span> · {doneSets} série
+              <span className="tabular-nums">{formatClock((sessionEnd(session, now) - session.startedAt) / 1000)}</span> · {doneSets} série
               {doneSets > 1 ? 's' : ''}
             </p>
           </div>
-          <button type="button" data-burst="🏆,🎉,💪,⚡" data-burst-count="16" onClick={() => void finish()} className="pop-btn pop-btn-primary shrink-0">
-            Terminer
+          <button type="button" onClick={() => void finish()} disabled={saving} className="pop-btn pop-btn-primary shrink-0">
+            {saving ? 'Enregistrement…' : 'Terminer'}
           </button>
         </div>
       </header>

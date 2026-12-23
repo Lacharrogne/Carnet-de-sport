@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { useDialogs } from '../context/dialogContext'
 import type {
@@ -21,6 +21,7 @@ import {
   loadWorkoutDraft,
   saveWorkoutDraft,
   clearWorkoutDraft,
+  draftDiffers,
   draftHasContent,
   cleanWorkoutDetails,
 } from './workout-form/workoutFormHelpers'
@@ -32,7 +33,8 @@ import { toDateKey } from '../lib/chartData'
 type WorkoutFormProps = {
   initialValues?: WorkoutFormValues
   submitLabel?: string
-  onSubmit: (values: WorkoutFormValues) => void
+  /** Rend `false` si l'enregistrement a échoué : le brouillon est alors gardé. */
+  onSubmit: (values: WorkoutFormValues) => unknown
   onCancel: () => void
   /** Historique des séances, pour la surcharge progressive (dernière perf). */
   workouts?: Workout[]
@@ -47,6 +49,8 @@ type WorkoutFormProps = {
    * elle part d'un modèle ou du planning). Désactivé par défaut en édition.
    */
   keepDraft?: boolean
+  /** Reprend le brouillon gardé sur le téléphone, d'où qu'il vienne. */
+  resumeDraft?: boolean
 }
 
 export default function WorkoutForm({
@@ -57,6 +61,7 @@ export default function WorkoutForm({
   workouts = [],
   mode = 'workout',
   keepDraft,
+  resumeDraft = false,
 }: WorkoutFormProps) {
   const isTemplate = mode === 'template'
   const { alert: showAlert } = useDialogs()
@@ -65,14 +70,18 @@ export default function WorkoutForm({
   // Brouillon uniquement pour une nouvelle séance (pas en édition ni pour
   // un modèle). Il survit à un rechargement quand on quitte l'appli.
   const isNewWorkout = !isTemplate && (keepDraft ?? !initialValues)
-  const draftOrigin = initialValues
+  const formOrigin = initialValues
     ? `${initialValues.title}|${initialValues.category}|${JSON.stringify(initialValues.details ?? {})}`
     : ''
   const [draft] = useState<WorkoutDraft | null>(() => {
     if (!isNewWorkout) return null
     const saved = loadWorkoutDraft()
-    return saved && (saved.origin ?? '') === draftOrigin ? saved : null
+    return saved && (resumeDraft || (saved.origin ?? '') === formOrigin) ? saved : null
   })
+  const draftOrigin = resumeDraft ? (draft?.origin ?? '') : formOrigin
+  // Le brouillon du téléphone vient de ce formulaire : lui seul peut l'effacer.
+  const ownsDraft = useRef(draft !== null)
+  const [saving, setSaving] = useState(false)
 
   const [title, setTitle] = useState(
     draft?.title ?? initialValues?.title ?? '',
@@ -132,11 +141,14 @@ export default function WorkoutForm({
       origin: draftOrigin,
     }
 
-    if (draftHasContent(current)) {
+    // Un formulaire prérempli mais pas touché ne remplace pas une saisie en attente.
+    if (ownsDraft.current ? draftHasContent(current) : draftDiffers(current, initialValues)) {
+      ownsDraft.current = true
       saveWorkoutDraft(current)
     }
   }, [
     isNewWorkout,
+    initialValues,
     title,
     category,
     date,
@@ -153,6 +165,7 @@ export default function WorkoutForm({
   const handleDiscardDraft = () => {
     // Repart de l'état initial : vierge, ou le modèle / la séance prévue.
     clearWorkoutDraft()
+    ownsDraft.current = false
     setShowDraftNotice(false)
     setTitle(initialValues?.title ?? '')
     setCategory(initialValues?.category ?? 'musculation')
@@ -183,8 +196,9 @@ export default function WorkoutForm({
     setDetails({})
   }
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (saving) return
 
     const cleanedTitle = title.trim()
     // Accepte « 28 », « 27:58 » et « 27,5 » (voir lib/numberInput).
@@ -210,7 +224,8 @@ export default function WorkoutForm({
       return
     }
 
-    onSubmit({
+    setSaving(true)
+    const result = await onSubmit({
       title: cleanedTitle,
       category,
       date,
@@ -227,14 +242,16 @@ export default function WorkoutForm({
       }),
     })
 
-    // Séance enregistrée : on efface le brouillon.
-    if (isNewWorkout) {
+    setSaving(false)
+
+    // On n'efface le brouillon qu'une fois la séance vraiment enregistrée.
+    if (isNewWorkout && ownsDraft.current && result !== false) {
       clearWorkoutDraft()
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={(event) => void handleSubmit(event)} className="space-y-6">
       {showDraftNotice && (
         <div className="flex flex-col gap-2 rounded-2xl border border-azur-500/30 bg-azur-500/10 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-azur-800">
@@ -387,9 +404,10 @@ export default function WorkoutForm({
 
         <button
           type="submit"
+          disabled={saving}
           className="pop-btn pop-btn-primary"
         >
-          {submitLabel}
+          {saving ? 'Enregistrement…' : submitLabel}
         </button>
       </div>
     </form>

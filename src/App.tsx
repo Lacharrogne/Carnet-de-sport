@@ -445,13 +445,13 @@ function AppShell() {
     }
   }
 
-  const handleAddWorkout = async (values: WorkoutFormValues) => {
-    const newWorkout: Workout = {
-      id: crypto.randomUUID(),
-      ...values,
-    }
-
-    const nextWorkouts = [newWorkout, ...workouts]
+  /** Enregistre une séance faite et la fête ; `false` si l'enregistrement a échoué. */
+  const addWorkout = async (values: WorkoutFormValues, workoutId: string) => {
+    const nextWorkouts = [
+      { id: workoutId, ...values },
+      // Même identifiant : un premier essai avait abouti sans qu'on le sache.
+      ...workouts.filter((workout) => workout.id !== workoutId),
+    ]
 
     const hasSaved = await saveWorkoutsSafely(
       nextWorkouts,
@@ -470,8 +470,14 @@ function AppShell() {
       } else {
         burstAtCenter(['💪', '⚡', '🔥', '🏆'], 18)
       }
-      navigate('/workouts')
     }
+    return hasSaved
+  }
+
+  const handleAddWorkout = async (values: WorkoutFormValues) => {
+    const hasSaved = await addWorkout(values, crypto.randomUUID())
+    if (hasSaved) navigate('/workouts')
+    return hasSaved
   }
 
   const handleEditWorkout = async (
@@ -954,9 +960,7 @@ function AppShell() {
                 <NewWorkoutRoute
                   templates={templates}
                   workouts={workouts}
-                  onSubmit={(values) => {
-                    void handleAddWorkout(values)
-                  }}
+                  onSubmit={handleAddWorkout}
                   onCancel={() => navigate('/workouts')}
                 />
               }
@@ -1114,12 +1118,12 @@ function AppShell() {
 
             <Route
               path="/seance-live"
-              element={<LiveSessionPage workouts={workouts} templates={templates} />}
+              element={<LiveSessionPage workouts={workouts} templates={templates} onSave={addWorkout} />}
             />
 
             <Route
               path="/minuteur"
-              element={<IntervalTimerPage workouts={workouts} templates={templates} />}
+              element={<IntervalTimerPage workouts={workouts} templates={templates} onSave={addWorkout} />}
             />
 
             <Route
