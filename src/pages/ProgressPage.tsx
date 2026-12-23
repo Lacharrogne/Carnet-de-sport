@@ -46,10 +46,9 @@ import {
   formatDate,
   formatNumber,
   getAutomaticAdvice,
-  getStartOfWeek,
-  getEndOfWeek,
   getDateFromString,
 } from '../components/progress/progressHelpers'
+import { getEndOfWeek, getStartOfWeek } from '../lib/dateKeys'
 import {
   LevelCard,
   Panel,

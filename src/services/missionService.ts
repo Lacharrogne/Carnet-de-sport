@@ -1,3 +1,4 @@
+import { getTodayDateKey } from '../lib/dateKeys'
 import { wholeTotal } from '../lib/dbValues'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
@@ -19,16 +20,6 @@ type GetDailyMissionsParams = {
   workouts: Workout[]
   plannedWorkouts: PlannedWorkout[]
   weeklyGoal?: WeeklyGoal
-}
-
-function getTodayDateKey() {
-  const today = new Date()
-
-  const year = today.getFullYear()
-  const month = String(today.getMonth() + 1).padStart(2, '0')
-  const day = String(today.getDate()).padStart(2, '0')
-
-  return `${year}-${month}-${day}`
 }
 
 function parseDate(date: string) {

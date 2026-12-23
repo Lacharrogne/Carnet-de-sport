@@ -17,8 +17,6 @@ type WorkoutRow = {
   improvement: string | null
   is_record?: boolean | null
   details?: Workout['details'] | null
-  source?: string | null
-  external_id?: string | null
   created_at?: string
   updated_at?: string
 }
@@ -37,8 +35,6 @@ function mapWorkoutRowToWorkout(row: WorkoutRow): Workout {
     improvementIdea: row.improvement ?? '',
     trend: row.progress,
     details,
-    source: row.source ?? undefined,
-    externalId: row.external_id ?? undefined,
   }
 }
 

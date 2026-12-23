@@ -1,5 +1,5 @@
+import { estimateOneRepMax, parseSportNumber } from '../lib/sportNumbers'
 import type { Workout } from '../types/workout'
-import { parseSportNumber } from './workoutTrendsService'
 
 export type ExercisePoint = {
   date: string
@@ -124,14 +124,6 @@ export function getExerciseProgression(
   }
 
   return points.sort((a, b) => a.date.localeCompare(b.date))
-}
-
-function estimateOneRepMax(weight: number, reps: number) {
-  if (reps <= 1) {
-    return weight
-  }
-
-  return weight * (1 + reps / 30)
 }
 
 function formatShort(date: string) {

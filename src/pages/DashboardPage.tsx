@@ -1,3 +1,4 @@
+import { getEndOfWeek, getStartOfWeek, getTodayDate } from '../lib/dateKeys'
 import { formatDuration } from '../lib/sliderValues'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -643,36 +644,6 @@ function EmptyState({
       </Button>
     </div>
   )
-}
-
-
-function getTodayDate() {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-
-  return today
-}
-
-function getStartOfWeek() {
-  const today = getTodayDate()
-  const day = today.getDay()
-  const diff = day === 0 ? -6 : 1 - day
-
-  const startOfWeek = new Date(today)
-  startOfWeek.setDate(today.getDate() + diff)
-  startOfWeek.setHours(0, 0, 0, 0)
-
-  return startOfWeek
-}
-
-function getEndOfWeek() {
-  const startOfWeek = getStartOfWeek()
-  const endOfWeek = new Date(startOfWeek)
-
-  endOfWeek.setDate(startOfWeek.getDate() + 6)
-  endOfWeek.setHours(23, 59, 59, 999)
-
-  return endOfWeek
 }
 
 function getDateFromString(date: string) {

@@ -11,15 +11,15 @@ import type { SportCategoryId, StrengthExercise, Workout } from '../types/workou
 import { formatDurationInput, parseDecimal, parseDuration } from '../lib/numberInput'
 import { dropComputedPace, paceToSave } from '../lib/sportSliders'
 import {
-  createId,
   buildWorkoutDetails,
   getPlannedWorkoutDetailItems,
   normalizeStrengthExercises,
   formatOptionalValue,
-  getTodayDateKey,
   formatDate,
   formatDuration,
 } from '../components/planning/planningHelpers'
+import { createId } from '../components/workout-form/workoutFormHelpers'
+import { getTodayDateKey } from '../lib/dateKeys'
 import { DurationSlider } from '../components/workout-form/SessionSliders'
 import { SportSpecificFields } from '../components/planning/SportSpecificFields'
 import { PlannedWorkoutCard } from '../components/planning/PlannedWorkoutCard'
