@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Message d'inscription plus clair (#81)
+
+- **Ce qui change** : après une inscription, le message dit de toucher le bouton de l'e-mail reçu et de regarder dans les indésirables s'il n'est pas là.
+- **Pourquoi** : les e-mails de confirmation peuvent arriver dans les indésirables, et rien ne le disait.
+
 ### Les séances se mettent à jour au retour dans l'appli (#80)
 
 - **Ce qui change** : quand on revient dans l'appli, les séances et le planning ajoutés sur un autre appareil apparaissent sans recharger la page.

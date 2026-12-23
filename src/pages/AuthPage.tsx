@@ -103,7 +103,7 @@ export default function AuthPage({
       }
 
       setMessage(
-        'Compte créé. Vérifie tes emails si Supabase demande une confirmation.',
+        'Compte créé ! Touche le bouton de l’e-mail qu’on vient de t’envoyer. Il n’est pas là ? Regarde dans les indésirables.',
       )
     } catch (error) {
       console.error('Erreur authentification :', error)
