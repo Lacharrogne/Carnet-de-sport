@@ -11,6 +11,7 @@ import WeeklyBarChart from '../components/charts/WeeklyBarChart'
 import { getWeeklyTrends } from '../services/workoutTrendsService'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
+import UnfinishedWorkoutCard from '../components/UnfinishedWorkoutCard'
 import type { Workout } from '../types/workout'
 import ChloeBust from '../components/playful/ChloeBust'
 import DailyReminder from '../components/playful/DailyReminder'
@@ -121,6 +122,7 @@ export default function DashboardPage({
     <main className="min-h-screen overflow-x-hidden text-slate-900">
       <DailyReminder reminders={dailyReminders} />
       <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
+        <UnfinishedWorkoutCard />
         <DashboardHero
           totalWorkouts={totalWorkouts}
           totalDuration={totalDuration}

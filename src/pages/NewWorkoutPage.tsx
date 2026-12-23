@@ -6,11 +6,14 @@ import type { Workout, WorkoutFormValues } from '../types/workout'
 type NewWorkoutPageProps = {
   initialValues?: WorkoutFormValues
   submitLabel?: string
-  onSubmit: (values: WorkoutFormValues) => void
+  /** `false` si l'enregistrement a échoué : la saisie est alors gardée. */
+  onSubmit: (values: WorkoutFormValues) => Promise<boolean>
   onCancel: () => void
   workouts?: Workout[]
   /** Choix d'un modèle, au-dessus du formulaire. */
   templatePicker?: ReactNode
+  /** Reprend le brouillon du téléphone, d'où qu'il vienne. */
+  resumeDraft?: boolean
 }
 
 export default function NewWorkoutPage({
@@ -20,6 +23,7 @@ export default function NewWorkoutPage({
   onCancel,
   workouts,
   templatePicker,
+  resumeDraft,
 }: NewWorkoutPageProps) {
   return (
     <main className="min-h-screen text-slate-900">
@@ -51,6 +55,7 @@ export default function NewWorkoutPage({
             onCancel={onCancel}
             workouts={workouts}
             keepDraft
+            resumeDraft={resumeDraft}
           />
         </section>
       </section>

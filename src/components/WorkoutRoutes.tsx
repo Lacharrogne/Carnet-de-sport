@@ -17,7 +17,7 @@ const WorkoutDetailPage = lazy(() => import('../pages/WorkoutDetailPage'))
 export type NewWorkoutRouteProps = {
   templates: WorkoutTemplate[]
   workouts: Workout[]
-  onSubmit: (values: WorkoutFormValues) => void
+  onSubmit: (values: WorkoutFormValues) => Promise<boolean>
   onCancel: () => void
 }
 
@@ -25,8 +25,8 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
   const location = useLocation()
   const navigate = useNavigate()
   const { confirm } = useDialogs()
-  const { initialValues, templateId } =
-    (location.state as { initialValues?: WorkoutFormValues; templateId?: string } | null) ?? {}
+  const { initialValues, templateId, resumeDraft } =
+    (location.state as { initialValues?: WorkoutFormValues; templateId?: string; resumeDraft?: boolean } | null) ?? {}
 
   /** Remplit le formulaire avec le modèle, dans l'historique de navigation pour survivre à un rechargement. */
   const applyTemplate = async (template: WorkoutTemplate) => {
@@ -50,8 +50,8 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
     })
   }
 
-  // Séance déjà faite en direct, prévue ou dupliquée : pas de modèle à proposer.
-  const canUseTemplate = !initialValues || Boolean(templateId)
+  // Séance dupliquée, ou saisie reprise : pas de modèle à proposer.
+  const canUseTemplate = !resumeDraft && (!initialValues || Boolean(templateId))
 
   return (
     <NewWorkoutPage
@@ -61,6 +61,7 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
       onSubmit={onSubmit}
       onCancel={onCancel}
       workouts={workouts}
+      resumeDraft={resumeDraft}
       templatePicker={
         canUseTemplate ? (
           <TemplateChips
@@ -150,6 +151,7 @@ export function WorkoutDetailRoute({
   onSaveTemplate,
 }: WorkoutDetailRouteProps) {
   const { workoutId } = useParams()
+  const justSaved = Boolean((useLocation().state as { justSaved?: boolean } | null)?.justSaved)
 
   const workout = workouts.find((item) => {
     return item.id === workoutId
@@ -186,6 +188,7 @@ export function WorkoutDetailRoute({
   return (
     <WorkoutDetailPage
       workout={workout}
+      justSaved={justSaved}
       onBack={onBack}
       onEdit={onEditWorkout}
       onDelete={onDeleteWorkout}

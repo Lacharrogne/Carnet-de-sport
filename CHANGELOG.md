@@ -12,6 +12,24 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Une séance en direct terminée ne peut plus se perdre (#84)
+
+- **Ce qui change** : « Terminer » enregistre tout de suite la séance dans le
+  carnet, puis l'ouvre pour ajuster la durée, l'intensité ou le ressenti. Même
+  chose pour le minuteur. S'il reste des séries non cochées, l'appli demande
+  confirmation. L'accueil et la page Séances affichent « Séance pas encore
+  enregistrée » quand une séance attend sur le téléphone.
+- **Pourquoi** : une séance faite à la salle n'apparaissait nulle part.
+  « Terminer » ouvrait seulement un long formulaire prérempli, avec le bouton
+  d'enregistrement tout en bas : en quittant avant, rien n'était enregistré et
+  rien ne le signalait.
+- **À savoir** : la copie du téléphone ne s'efface qu'après l'enregistrement
+  réussi, y compris pour le brouillon du formulaire (il partait même quand le
+  réseau manquait). Un nouvel essai reprend le même identifiant, donc pas de
+  doublon. Une séance avec au moins une série cochée n'expire plus après 12 h ;
+  si « Terminer » a été oublié, elle s'arrête à la dernière série cochée. Un
+  formulaire prérempli mais pas touché ne remplace plus un brouillon en attente.
+
 ### Le même style visuel dans les trois carnets (#83)
 
 - **Ce qui change** : barre du haut, menus déroulants, menu mobile, barre

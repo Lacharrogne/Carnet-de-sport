@@ -19,6 +19,8 @@ import { frenchDecimals } from '../lib/numberInput'
 
 type WorkoutDetailPageProps = {
   workout: Workout
+  /** On arrive d'une séance en direct ou d'un minuteur qui vient d'être enregistré. */
+  justSaved?: boolean
   onBack: () => void
   onEdit: (workoutId: string) => void
   onDelete?: (workoutId: string) => void
@@ -67,6 +69,7 @@ const trendConfig: Record<Workout['trend'], TrendConfig> = {
 
 export default function WorkoutDetailPage({
   workout,
+  justSaved = false,
   onBack,
   onEdit,
   onDelete,
@@ -113,6 +116,25 @@ export default function WorkoutDetailPage({
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
       <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
+        {justSaved ? (
+          <div
+            role="status"
+            className="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-900 bg-lime-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p className="text-sm leading-6 text-slate-800">
+              <strong className="font-black text-slate-900">Séance enregistrée.</strong> Tu peux ajuster la durée,
+              l’intensité et ton ressenti.
+            </p>
+            <button
+              type="button"
+              onClick={() => onEdit(workout.id)}
+              className="pop-btn pop-btn-secondary shrink-0 self-start sm:self-auto"
+            >
+              Ajuster
+            </button>
+          </div>
+        ) : null}
+
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Button variant="secondary" size="lg" onClick={onBack}>
             ← Retour au carnet

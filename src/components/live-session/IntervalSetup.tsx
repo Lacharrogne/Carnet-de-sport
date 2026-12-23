@@ -47,8 +47,8 @@ export function IntervalSetup({ workouts, templates, onStart }: IntervalSetupPro
           Règle tes tours, le minuteur fait le reste
         </h1>
         <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
-          Un bip et une vibration annoncent chaque effort et chaque repos. À la fin, la séance est
-          prête à enregistrer.
+          Un bip et une vibration annoncent chaque effort et chaque repos. À la fin, tu enregistres la
+          séance dans ton carnet.
         </p>
 
         {choices.length > 0 ? (
