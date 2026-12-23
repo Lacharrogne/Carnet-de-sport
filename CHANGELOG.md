@@ -12,6 +12,22 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Le carnet s'ouvre et enregistre sans réseau (#87)
+
+- **Ce qui change** : après une première ouverture en ligne, l'appli s'ouvre
+  tout de suite sur la dernière copie du carnet, même sans réseau. Séances et
+  planning s'enregistrent alors sur l'appareil et partent vers le compte au
+  retour du réseau. Un bandeau dit combien de changements attendent.
+- **Pourquoi** : à la salle, un réseau faible bloquait l'appli sur « Erreur de
+  synchronisation ». Avec une session de plus d'une heure, elle affichait même
+  la démo à la place du carnet, et la page gardée hors ligne restait celle du
+  jour de l'installation.
+- **À savoir** : une valeur refusée par la base est toujours signalée tout de
+  suite, seul un réseau absent met en attente. Pesées et modèles se consultent
+  hors ligne, mais ne se modifient pas. Si la même séance est modifiée sur deux
+  appareils, le dernier envoi l'emporte. À la déconnexion, la copie est effacée,
+  les changements en attente restent rangés pour cette personne.
+
 ### L'objectif et le profil ne se perdent plus sans réseau (#86)
 
 - **Ce qui change** : si l'objectif de la semaine ou le profil ne peut pas être

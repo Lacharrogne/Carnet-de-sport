@@ -1,7 +1,6 @@
 import { supabase } from './supabaseClient'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import { packDuration, unpackDuration } from '../lib/dbValues'
-import { diffById } from '../lib/syncDiff'
 
 type PlannedWorkoutRow = {
   id: string
@@ -74,13 +73,11 @@ export async function getRemotePlannedWorkouts(userId: string) {
  * seulement ce que la personne a enlevé. On ne renvoie jamais toute la liste,
  * sinon une ligne ajoutée depuis un autre appareil serait effacée.
  */
-export async function saveRemotePlannedWorkouts(
-  previous: PlannedWorkout[],
-  next: PlannedWorkout[],
+export async function sendRemotePlannedWorkouts(
+  changed: PlannedWorkout[],
+  removedIds: string[],
   userId: string,
 ) {
-  const { changed, removedIds } = diffById(previous, next)
-
   if (changed.length > 0) {
     const { error } = await supabase
       .from('planned_workouts')

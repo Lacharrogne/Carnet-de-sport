@@ -66,22 +66,16 @@ import {
   listenToAuthChanges,
   signOut,
 } from './services/authService'
-import { supabase } from './services/supabaseClient'
+import { readStoredUser } from './services/supabaseClient'
+import { plannedWorkoutList, workoutList } from './services/accountLists'
+import { forgetAccountCopy, keepAccountCopy, readAccountCopy } from './lib/accountCopy'
+import { prepareOffline } from './lib/offlineReady'
+import OfflineNotice from './components/OfflineNotice'
 
 import { healthProfileSetting, weeklyGoalSetting } from './services/accountSettings'
 import { DEFAULT_HEALTH_PROFILE } from './services/healthProfileStorage'
 
-import {
-  getRemotePlannedWorkouts,
-  saveRemotePlannedWorkouts,
-} from './services/plannedWorkoutStorage'
-
 import { DEFAULT_WEEKLY_GOAL } from './services/weeklyGoalStorage'
-
-import {
-  getRemoteWorkouts,
-  saveRemoteWorkouts,
-} from './services/workoutStorage'
 
 import {
   deleteRemoteBodyWeightEntry,
@@ -132,14 +126,17 @@ function AppShell() {
     })
   }, [location.pathname, location.search])
 
-  const [user, setUser] = useState<User | null>(null)
+  // Session gardée sur l'appareil : l'appli s'ouvre sans attendre le réseau.
+  const [user, setUser] = useState<User | null>(() => readStoredUser())
   // Compte actuellement chargé (undefined tant que la session n'est pas lue).
-  const currentUserIdRef = useRef<string | null | undefined>(undefined)
-  const [isAuthLoading, setIsAuthLoading] = useState(true)
+  const currentUserIdRef = useRef<string | null | undefined>(user?.id)
+  const [isAuthLoading, setIsAuthLoading] = useState(!user)
   const [hasLoadedRemoteData, setHasLoadedRemoteData] = useState(false)
   const [syncError, setSyncError] = useState('')
   const [syncRetryKey, setSyncRetryKey] = useState(0)
-
+  // Le compte n'a pas répondu : l'écran montre la copie de l'appareil.
+  const [isOffline, setIsOffline] = useState(false)
+  const [waitingChanges, setWaitingChanges] = useState({ waiting: 0, refused: 0 })
 
   const [workouts, setWorkouts] = useState<Workout[]>(WORKOUTS)
   const [plannedWorkouts, setPlannedWorkouts] = useState<PlannedWorkout[]>(DEMO_PLANNED_WORKOUTS)
@@ -168,13 +165,39 @@ function AppShell() {
     setIsProfileWaiting(false)
     setHasLoadedRemoteData(false)
     setSyncError('')
+    setIsOffline(false)
+    setWaitingChanges({ waiting: 0, refused: 0 })
+    workoutList.close()
+    plannedWorkoutList.close()
     void weeklyGoalSetting.disconnect()
     void healthProfileSetting.disconnect()
   }, [])
 
   const handleSignOut = async () => {
-    await signOut()
+    const { waiting } = waitingChanges
+    if (waiting > 0) {
+      const confirmed = await confirm({
+        title: 'Te déconnecter maintenant ?',
+        message: `${waiting} changement${waiting > 1 ? 's' : ''} pas encore envoyé${waiting > 1 ? 's' : ''} à ton compte. L’envoi se fera à ta prochaine connexion sur cet appareil.`,
+        confirmLabel: 'Me déconnecter',
+      })
+      if (!confirmed) return
+    }
 
+    try {
+      await signOut()
+    } catch (error) {
+      console.error('Erreur de déconnexion :', error)
+      void showAlert({ message: 'La déconnexion a besoin du réseau. Réessaie une fois connecté.' })
+      return
+    }
+
+    if (user) {
+      workoutList.forget(user.id)
+      plannedWorkoutList.forget(user.id)
+      forgetAccountCopy('weights', user.id)
+      forgetAccountCopy('templates', user.id)
+    }
     currentUserIdRef.current = null
     setUser(null)
     resetDemoData()
@@ -196,7 +219,8 @@ function AppShell() {
           return
         }
 
-        const currentUser = session?.user ?? null
+        // Session expirée et réseau absent : la personne reste connectée.
+        const currentUser = session?.user ?? readStoredUser()
 
         currentUserIdRef.current = currentUser?.id ?? null
         setUser(currentUser)
@@ -212,8 +236,10 @@ function AppShell() {
           return
         }
 
-        setUser(null)
-        resetDemoData()
+        const storedUser = readStoredUser()
+        currentUserIdRef.current = storedUser?.id ?? null
+        setUser(storedUser)
+        if (!storedUser) resetDemoData()
       })
       .finally(() => {
         if (!isMounted) {
@@ -223,12 +249,12 @@ function AppShell() {
         setIsAuthLoading(false)
       })
 
-    const subscription = listenToAuthChanges(async (_event, session) => {
+    const subscription = listenToAuthChanges(async (event, session) => {
       if (!isMounted) {
         return
       }
 
-      const nextUser = session?.user ?? null
+      const nextUser = session?.user ?? (event === 'SIGNED_OUT' ? null : readStoredUser())
       setIsAuthLoading(false)
 
       // Supabase émet un événement à chaque retour au premier plan (jeton
@@ -258,6 +284,22 @@ function AppShell() {
 
   const userId = user?.id ?? null
 
+  /** Affiche séances et planning tels que l'appareil les connaît. */
+  const showLists = useCallback(() => {
+    setWorkouts(workoutList.get())
+    setPlannedWorkouts(plannedWorkoutList.get())
+    const lists = [workoutList.status(), plannedWorkoutList.status()]
+    setWaitingChanges({
+      waiting: lists[0].waiting + lists[1].waiting,
+      refused: lists[0].refused + lists[1].refused,
+    })
+  }, [])
+
+  /** Envoie ce qui attend puis relit le compte ; lève une erreur s'il ne répond pas. */
+  const refreshLists = useCallback(async () => {
+    await Promise.all([workoutList.refresh(), plannedWorkoutList.refresh()])
+  }, [])
+
   useEffect(() => {
     if (!userId) {
       return
@@ -266,104 +308,170 @@ function AppShell() {
     const currentUserId = userId
     let isMounted = true
 
+    // Copie de l'appareil d'abord : l'appli s'ouvre tout de suite, même sans
+    // réseau, et le compte vient la compléter ensuite.
+    const hasWorkouts = workoutList.open(currentUserId)
+    const hasPlanned = plannedWorkoutList.open(currentUserId)
+    const settings = Promise.all([
+      weeklyGoalSetting.connect(currentUserId),
+      healthProfileSetting.connect(currentUserId),
+    ])
+    const hasCopy =
+      hasWorkouts &&
+      hasPlanned &&
+      weeklyGoalSetting.isReady(currentUserId) &&
+      healthProfileSetting.isReady(currentUserId)
+
+    const showAccount = () => {
+      showLists()
+      setWeeklyGoal(weeklyGoalSetting.get())
+      setHealthProfile(healthProfileSetting.get())
+      setHasLoadedRemoteData(true)
+    }
+
+    // Pesées et modèles : consultables sans réseau, mais pas modifiables.
+    const loadSecondaryLists = () =>
+      Promise.all([
+        getRemoteBodyWeightEntries(currentUserId).then(
+          (entries) => {
+            if (isMounted) setBodyWeightEntries(entries)
+          },
+          () => undefined,
+        ),
+        getRemoteWorkoutTemplates(currentUserId).then(
+          (remoteTemplates) => {
+            if (isMounted) setTemplates(remoteTemplates)
+          },
+          () => undefined,
+        ),
+      ])
+
     async function loadUserData() {
-      // Chargement résilient : une panne passagère (jeton expiré après un
-      // moment d'inactivité, micro-coupure réseau) ne doit pas bloquer toute
-      // l'app. On réessaie quelques fois en rafraîchissant la session.
-      const maxAttempts = 3
+      setBodyWeightEntries(readAccountCopy<BodyWeightEntry[]>('weights', currentUserId) ?? [])
+      setTemplates(readAccountCopy<WorkoutTemplate[]>('templates', currentUserId) ?? [])
+      if (hasCopy) {
+        showAccount()
+        if (!navigator.onLine) setIsOffline(true)
+      }
+
+      // Une panne passagère (jeton à renouveler, micro-coupure) ne doit pas
+      // bloquer l'appli : on réessaie quelques fois.
+      const maxAttempts = hasCopy ? 1 : 3
 
       for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
         try {
-          // Dès le 2e essai, on force un rafraîchissement du jeton d'accès.
-          if (attempt > 1) {
-            await supabase.auth.getSession()
-          }
-
-          const [
-            remoteWorkouts,
-            remotePlannedWorkouts,
-            remoteWeeklyGoal,
-            remoteHealthProfile,
-            remoteBodyWeightEntries,
-            remoteTemplates,
-          ] = await Promise.all([
-            getRemoteWorkouts(currentUserId),
-            getRemotePlannedWorkouts(currentUserId),
-            weeklyGoalSetting.connect(currentUserId),
-            healthProfileSetting.connect(currentUserId),
-            // Tolérant : si la table n'existe pas encore (migration non lancée),
-            // on démarre avec un historique vide plutôt que de bloquer l'app.
-            getRemoteBodyWeightEntries(currentUserId).catch(() => []),
-            getRemoteWorkoutTemplates(currentUserId).catch(() => []),
+          await Promise.all([
+            refreshLists(),
+            loadSecondaryLists(),
+            attempt === 1
+              ? settings
+              : Promise.all([
+                  weeklyGoalSetting.connect(currentUserId),
+                  healthProfileSetting.connect(currentUserId),
+                ]),
           ])
 
           if (!isMounted) {
             return
           }
 
-          setWorkouts(remoteWorkouts)
-          setPlannedWorkouts(remotePlannedWorkouts)
-          setWeeklyGoal(remoteWeeklyGoal)
-          setHealthProfile(remoteHealthProfile)
-          setBodyWeightEntries(remoteBodyWeightEntries)
-          setTemplates(remoteTemplates)
-          setHasLoadedRemoteData(true)
+          showAccount()
           setSyncError('')
+          setIsOffline(false)
+          void prepareOffline()
           return
         } catch (error) {
+          if (!isMounted) {
+            return
+          }
+
+          if (hasCopy) {
+            setIsOffline(true)
+            return
+          }
+
           console.error(
             `Erreur lors du chargement Supabase (essai ${attempt}/${maxAttempts}) :`,
             error,
           )
 
-          if (!isMounted) {
-            return
-          }
-
           if (attempt < maxAttempts) {
             // Backoff court avant de retenter.
             await new Promise((resolve) => setTimeout(resolve, attempt * 1200))
+            if (!isMounted) {
+              return
+            }
             continue
           }
 
           setSyncError(
-            'Impossible de charger les données Supabase pour le moment.',
+            'Ton compte ne répond pas. Vérifie ta connexion puis réessaie : après une première ouverture avec du réseau, ton carnet s’ouvrira aussi sans.',
           )
         }
       }
     }
 
+    settings.catch(() => undefined)
     void loadUserData()
 
     return () => {
       isMounted = false
     }
-  }, [userId, syncRetryKey])
+  }, [userId, syncRetryKey, refreshLists, showLists])
 
-  // Un autre appareil a pu ajouter des séances : on les relit au retour, sauf
-  // si un formulaire est ouvert.
+  // Pesées et modèles : la copie suit ce qui est affiché.
+  useEffect(() => {
+    if (userId && hasLoadedRemoteData) keepAccountCopy('weights', userId, bodyWeightEntries)
+  }, [userId, hasLoadedRemoteData, bodyWeightEntries])
+
+  useEffect(() => {
+    if (userId && hasLoadedRemoteData) keepAccountCopy('templates', userId, templates)
+  }, [userId, hasLoadedRemoteData, templates])
+
+  // Au retour du réseau ou dans l'appli : envoyer ce qui attend, puis relire ce
+  // qu'un autre appareil a pu ajouter.
+  const hasUnsent = isOffline || waitingChanges.waiting > 0
   useEffect(() => {
     if (!userId || !hasLoadedRemoteData) {
       return
     }
 
-    return onReturn((isIdle) => {
-      if (document.querySelector('form')) {
+    const stopWorkouts = workoutList.subscribe(showLists)
+    const stopPlanned = plannedWorkoutList.subscribe(showLists)
+    const refresh = () => {
+      if (isOffline) {
+        // Ouverte sans réseau : tout est à relire, pas seulement les séances.
+        void weeklyGoalSetting.refresh(() => true)
+        void healthProfileSetting.refresh(() => true)
+        setSyncRetryKey((currentValue) => currentValue + 1)
         return
       }
-
-      Promise.all([getRemoteWorkouts(userId), getRemotePlannedWorkouts(userId)])
-        .then(([remoteWorkouts, remotePlannedWorkouts]) => {
-          if (isIdle() && currentUserIdRef.current === userId) {
-            setWorkouts(remoteWorkouts)
-            setPlannedWorkouts(remotePlannedWorkouts)
-          }
-        })
-        .catch(() => {
-          // Pas de réseau au retour : on garde ce qui est affiché.
-        })
+      refreshLists().then(
+        () => undefined,
+        () => {
+          // Toujours pas de réseau : on garde ce qui est affiché.
+        },
+      )
+    }
+    const stopReturn = onReturn(() => {
+      if (!document.querySelector('form')) refresh()
     })
-  }, [userId, hasLoadedRemoteData])
+    window.addEventListener('online', refresh)
+    // L'événement « online » manque souvent sur un réseau faible.
+    const timer = hasUnsent
+      ? window.setInterval(() => {
+          if (document.visibilityState === 'visible' && navigator.onLine) refresh()
+        }, 45_000)
+      : undefined
+
+    return () => {
+      stopWorkouts()
+      stopPlanned()
+      stopReturn()
+      window.removeEventListener('online', refresh)
+      window.clearInterval(timer)
+    }
+  }, [userId, hasLoadedRemoteData, hasUnsent, isOffline, refreshLists, showLists])
 
   // Objectif et profil : affichés tels que l'appareil les garde, envoyés au
   // compte en arrière-plan. Un envoi raté repart au retour ou avec le réseau.
@@ -424,8 +532,8 @@ function AppShell() {
     }
 
     try {
-      await saveRemoteWorkouts(workouts, nextWorkouts, user.id)
-      setWorkouts(nextWorkouts)
+      await workoutList.save(workouts, nextWorkouts)
+      showLists()
       return true
     } catch (error) {
       console.error(errorMessage, error)
@@ -454,8 +562,8 @@ function AppShell() {
     }
 
     try {
-      await saveRemotePlannedWorkouts(plannedWorkouts, nextPlannedWorkouts, user.id)
-      setPlannedWorkouts(nextPlannedWorkouts)
+      await plannedWorkoutList.save(plannedWorkouts, nextPlannedWorkouts)
+      showLists()
       return true
     } catch (error) {
       console.error(errorMessage, error)
@@ -663,12 +771,10 @@ function AppShell() {
 
     try {
       await Promise.all([
-        saveRemoteWorkouts(workouts, nextWorkouts, user.id),
-        saveRemotePlannedWorkouts(plannedWorkouts, nextPlannedWorkouts, user.id),
+        workoutList.save(workouts, nextWorkouts),
+        plannedWorkoutList.save(plannedWorkouts, nextPlannedWorkouts),
       ])
-
-      setWorkouts(nextWorkouts)
-      setPlannedWorkouts(nextPlannedWorkouts)
+      showLists()
 
       navigate('/workouts')
     } catch (error) {
@@ -921,6 +1027,14 @@ function AppShell() {
       ) : (
         <>
           {shouldShowDemoBanner && <DemoModeBanner />}
+
+          {user && (
+            <OfflineNotice
+              isOffline={isOffline}
+              waiting={waitingChanges.waiting}
+              refused={waitingChanges.refused}
+            />
+          )}
 
           {user &&
             !entitlement.loading &&

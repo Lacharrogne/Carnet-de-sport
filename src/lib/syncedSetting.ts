@@ -108,6 +108,8 @@ export function createSyncedSetting<T extends object>(options: SyncedSettingOpti
       if (!sync.isReady(userId)) throw new Error(`Lecture de ${storageKey} impossible`)
       return state.value
     },
+    /** Cette personne a déjà été lue sur cet appareil. */
+    isReady: sync.isReady,
     disconnect() {
       // L'écran repasse à la démo : il ne doit plus rien recevoir de ce compte.
       listener = null
