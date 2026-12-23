@@ -36,20 +36,25 @@ function mapHealthProfileRowToHealthProfile(
   }
 }
 
+/** Colonnes à écrire : seulement celles des champs fournis, les autres restent telles quelles. */
 function mapHealthProfileToUpsert(
-  profile: HealthProfile,
+  profile: Partial<HealthProfile>,
   userId: string,
-): HealthProfileRow {
-  return {
-    user_id: userId,
-    height_cm: wholeBetween(profile.height, 1, 300, DEFAULT_HEALTH_PROFILE.height),
-    weight_kg: profile.weight,
-    age: wholeBetween(profile.age, 1, 120, DEFAULT_HEALTH_PROFILE.age),
-    activity_level: profile.activityLevel,
-    main_goal: profile.goal,
-    goal_weight_kg: profile.goalWeight > 0 && profile.goalWeight < 1000 ? profile.goalWeight : null,
-    updated_at: new Date().toISOString(),
+): Partial<HealthProfileRow> {
+  const row: Partial<HealthProfileRow> = { user_id: userId, updated_at: new Date().toISOString() }
+  const { height, weight, age, activityLevel, goal, goalWeight } = profile
+
+  if (height !== undefined) {
+    row.height_cm = wholeBetween(height, 1, 300, DEFAULT_HEALTH_PROFILE.height)
   }
+  if (weight !== undefined) row.weight_kg = weight
+  if (age !== undefined) row.age = wholeBetween(age, 1, 120, DEFAULT_HEALTH_PROFILE.age)
+  if (activityLevel !== undefined) row.activity_level = activityLevel
+  if (goal !== undefined) row.main_goal = goal
+  if (goalWeight !== undefined) {
+    row.goal_weight_kg = goalWeight > 0 && goalWeight < 1000 ? goalWeight : null
+  }
+  return row
 }
 
 export async function getRemoteHealthProfile(userId: string) {
@@ -72,7 +77,7 @@ export async function getRemoteHealthProfile(userId: string) {
 }
 
 export async function saveRemoteHealthProfile(
-  profile: HealthProfile,
+  profile: Partial<HealthProfile>,
   userId: string,
 ) {
   const row = mapHealthProfileToUpsert(profile, userId)

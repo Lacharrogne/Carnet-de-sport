@@ -17,10 +17,11 @@ function mapWeeklyGoalRowToWeeklyGoal(row: WeeklyGoalRow): WeeklyGoal {
   }
 }
 
-function mapWeeklyGoalToUpsert(weeklyGoal: WeeklyGoal, userId: string) {
+function mapWeeklyGoalToUpsert(weeklyGoal: Partial<WeeklyGoal>, userId: string) {
   return {
     user_id: userId,
-    target_minutes: wholeBetween(weeklyGoal.targetMinutes, 1, 10080, DEFAULT_WEEKLY_GOAL.targetMinutes),
+    target_minutes: wholeBetween(
+      weeklyGoal.targetMinutes ?? DEFAULT_WEEKLY_GOAL.targetMinutes, 1, 10080, DEFAULT_WEEKLY_GOAL.targetMinutes),
   }
 }
 
@@ -43,7 +44,7 @@ export async function getRemoteWeeklyGoal(userId: string) {
 }
 
 export async function saveRemoteWeeklyGoal(
-  weeklyGoal: WeeklyGoal,
+  weeklyGoal: Partial<WeeklyGoal>,
   userId: string,
 ) {
   const { error } = await supabase
