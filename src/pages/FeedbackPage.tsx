@@ -127,15 +127,15 @@ export default function FeedbackPage({
   if (status === 'sent') {
     return (
       <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
-        <div className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-10 text-center">
+        <div className="bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
           <p className="text-5xl" aria-hidden="true">💌</p>
-          <h1 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl mt-4">Merci !</h1>
+          <h1 className="pop-title mt-4">Merci&nbsp;!</h1>
           <p className="text-base leading-7 text-slate-700 mx-auto mt-3 max-w-md">Ton avis est bien arrivé. Chaque message est lu, et c’est comme ça que le carnet progresse.</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <button type="button" onClick={() => setStatus('idle')} className="inline-flex items-center justify-center rounded-full border border-slate-900 bg-white px-7 py-3.5 font-black text-slate-900 transition hover:bg-azur-50">
+            <button type="button" onClick={() => setStatus('idle')} className="pop-btn pop-btn-secondary">
               Envoyer un autre avis
             </button>
-            <Link to={fromPath ?? '/'} className="inline-flex items-center justify-center rounded-full bg-azur-400 px-7 py-3.5 font-black text-white transition hover:bg-azur-400 disabled:opacity-60">
+            <Link to={fromPath ?? '/'} className="pop-btn pop-btn-primary">
               Retour au tableau de bord
             </Link>
           </div>
@@ -146,14 +146,14 @@ export default function FeedbackPage({
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
-      <div className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-10">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Ton avis</p>
-        <h1 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl mt-3">Aide-nous à améliorer ton Carnet de sport</h1>
-        <p className="text-base leading-7 text-slate-700 mt-3 max-w-2xl">Un bug, une idée, un coup de cœur ? Chaque message est lu par la personne qui fabrique Les Carnets. Deux minutes suffisent.</p>
+      <div className="bg-white rounded-3xl shadow-md p-6 md:p-8">
+        <p className="pop-eyebrow">Ton avis</p>
+        <h1 className="pop-title mt-3">Aide-nous à améliorer ton Carnet de sport</h1>
+        <p className="text-base leading-7 text-slate-700 mt-3 max-w-2xl">Un bug, une idée, un coup de cœur&nbsp;? Chaque message est lu par la personne qui fabrique Les Carnets. Deux minutes suffisent.</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-7" noValidate>
           <fieldset>
-            <legend className="text-sm font-black text-slate-900">De quoi veux-tu nous parler ?</legend>
+            <legend className="text-sm font-black text-slate-900">De quoi veux-tu nous parler&nbsp;?</legend>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {KINDS.map((item) => (
                 <button
@@ -161,7 +161,7 @@ export default function FeedbackPage({
                   type="button"
                   onClick={() => setKind(item.value)}
                   aria-pressed={kind === item.value}
-                  className={kind === item.value ? 'flex flex-col items-center gap-1 rounded-2xl bg-azur-400 px-3 py-4 text-sm font-black text-white ring-2 ring-azur-300' : 'flex flex-col items-center gap-1 rounded-2xl bg-white px-3 py-4 text-sm font-bold text-slate-800 ring-1 ring-slate-900 transition hover:ring-azur-400/50'}
+                  className={`pop-choice flex flex-col items-center gap-1 px-3 py-4 text-sm ${kind === item.value ? 'is-active' : ''}`}
                 >
                   <span className="text-2xl" aria-hidden="true">{item.emoji}</span>
                   <span>{item.label}</span>
@@ -183,7 +183,7 @@ export default function FeedbackPage({
                   aria-label={`${value} sur 5`}
                   aria-pressed={rating !== null && value <= rating}
                   className={`h-11 w-11 rounded-full text-3xl leading-none transition ${
-                    rating !== null && value <= rating ? 'text-amber-700' : 'text-slate-500 hover:text-amber-700'
+                    rating !== null && value <= rating ? 'text-[#ffb800]' : 'text-slate-300 hover:text-[#ffb800]'
                   }`}
                 >
                   ★
@@ -203,7 +203,7 @@ export default function FeedbackPage({
               rows={6}
               maxLength={FEEDBACK_MESSAGE_MAX}
               placeholder={currentKind.placeholder}
-              className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md mt-2 resize-y"
+              className="pop-field"
             />
             <span className="text-sm font-semibold text-slate-600 mt-1 block text-right">
               {message.length} / {FEEDBACK_MESSAGE_MAX}
@@ -216,7 +216,7 @@ export default function FeedbackPage({
                 type="checkbox"
                 checked={wantsReply}
                 onChange={(event) => setWantsReply(event.target.checked)}
-                className="mt-1 h-5 w-5 accent-sky-400"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"
               />
               <span className="text-base leading-7 text-slate-700">Je souhaite une réponse par e-mail</span>
             </label>
@@ -231,7 +231,7 @@ export default function FeedbackPage({
                 autoComplete="email"
                 aria-label="Adresse e-mail pour la réponse"
                 placeholder="prenom@exemple.fr"
-                className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md mt-3"
+                className="pop-field mt-3"
               />
             )}
           </div>
@@ -242,7 +242,7 @@ export default function FeedbackPage({
                 type="checkbox"
                 checked={publicConsent}
                 onChange={(event) => setPublicConsent(event.target.checked)}
-                className="mt-1 h-5 w-5 accent-sky-400"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"
               />
               <span className="text-base leading-7 text-slate-700">J’accepte que mon avis soit affiché sur le site des Carnets (sans mon e-mail)</span>
             </label>
@@ -255,7 +255,7 @@ export default function FeedbackPage({
                 autoComplete="given-name"
                 aria-label="Prénom ou pseudo affiché (facultatif)"
                 placeholder="Prénom ou pseudo affiché (facultatif)"
-                className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md mt-3"
+                className="pop-field mt-3"
               />
             )}
           </div>
@@ -266,7 +266,7 @@ export default function FeedbackPage({
             </p>
           )}
 
-          <button type="submit" disabled={status === 'sending'} className="inline-flex items-center justify-center rounded-full bg-azur-400 px-7 py-3.5 font-black text-white transition hover:bg-azur-400 disabled:opacity-60 w-full sm:w-auto">
+          <button type="submit" disabled={status === 'sending'} className="pop-btn pop-btn-primary w-full sm:w-auto">
             {status === 'sending' ? 'Envoi…' : 'Envoyer mon avis'}
           </button>
         </form>

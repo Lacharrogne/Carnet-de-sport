@@ -1,4 +1,14 @@
 @import "tailwindcss";
+@import "./pop.css";
+
+/* Couleurs du carnet lues par pop.css (fichier commun aux trois carnets). */
+:root {
+  --brand: #4361ff;
+  --brand-on: #ffffff;
+  --brand-soft: #dfe5ff;
+  --brand-tint: #eef1ff;
+  --brand-deep: #22349c;
+}
 
 @theme {
   /* Identité « Pop autocollant » des Carnets (2027) : fond Crème #FFF6E9,
@@ -45,22 +55,7 @@
   /* Soleil (séries, records) */
   --color-amber-300: #ffcc33;
 
-  /* Rayons partagés de la suite */
-  --radius-card: 1.5rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 1.75rem;
 
-  /* Ombres « autocollant » : contour encre + ombre pleine décalée */
-  --shadow-soft: 0 0 0 1.5px #22183a, 2px 2px 0 0 #22183a;
-  --shadow-card: 0 0 0 1.5px #22183a, 4px 4px 0 0 #22183a;
-  --shadow-lift: 0 0 0 1.5px #22183a, 6px 6px 0 0 #22183a;
-  --shadow-xs: 0 0 0 1.5px #22183a, 1px 1px 0 0 #22183a;
-  --shadow-sm: 0 0 0 1.5px #22183a, 2px 2px 0 0 #22183a;
-  --shadow: 0 0 0 1.5px #22183a, 3px 3px 0 0 #22183a;
-  --shadow-md: 0 0 0 1.5px #22183a, 3px 3px 0 0 #22183a;
-  --shadow-lg: 0 0 0 1.5px #22183a, 4px 4px 0 0 #22183a;
-  --shadow-xl: 0 0 0 1.5px #22183a, 5px 5px 0 0 #22183a;
-  --shadow-2xl: 0 0 0 1.5px #22183a, 5px 5px 0 0 #22183a;
 }
 
 * {
@@ -90,14 +85,6 @@ body {
      Sur <html> uniquement (sticky-safe, contrairement à body/#root). */
   html {
     overflow-x: hidden;
-  }
-
-  /* Titres en Fredoka sur toute l'app. */
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.01em;
   }
 
   ::selection {

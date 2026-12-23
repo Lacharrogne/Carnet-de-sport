@@ -17,7 +17,6 @@ import { getTotalCalories } from '../services/caloriesService'
 import { getMuscleBalance } from '../services/muscleBalanceService'
 import { getPeriodComparisons } from '../services/periodComparisonService'
 import WeeklyBarChart from '../components/charts/WeeklyBarChart'
-import Button from '../components/ui/Button'
 import TrendLineChart from '../components/charts/TrendLineChart'
 import ActivityHeatmap from '../components/charts/ActivityHeatmap'
 import SportMixBar from '../components/charts/SportMixBar'
@@ -72,7 +71,6 @@ type ProgressPageProps = {
   plannedWorkouts: PlannedWorkout[]
   weeklyGoal: WeeklyGoal
   healthProfile: HealthProfile
-  onBack: () => void
 }
 
 export default function ProgressPage({
@@ -80,7 +78,6 @@ export default function ProgressPage({
   plannedWorkouts,
   weeklyGoal,
   healthProfile,
-  onBack,
 }: ProgressPageProps) {
   const bodyWeight = healthProfile.weight
   const sortedWorkouts = useMemo(() => {
@@ -354,19 +351,16 @@ export default function ProgressPage({
 
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
-      <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <Button variant="secondary" size="lg" onClick={onBack} className="mb-6">
-          ← Retour au dashboard
-        </Button>
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
+        <header className="pop-hero">
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-center">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+              <p className="pop-eyebrow">
                 Progression globale
               </p>
 
-              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+              <h1 className="pop-title mt-4">
                 Niveau {sportProfileXp.level}
               </h1>
 
@@ -375,7 +369,7 @@ export default function ProgressPage({
                 distances, ton volume d’entraînement et les badges débloqués.
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-5">
                 <HeroStat label="XP total" value={sportProfileXp.totalXp} />
 
                 <HeroStat label="Séances" value={totalWorkouts} />
@@ -451,7 +445,7 @@ export default function ProgressPage({
               </Panel>
 
               <Panel title="Chiffres clés">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
                   <CompactStat
                     label="Durée moyenne"
                     value={formatDuration(averageDuration)}
@@ -507,7 +501,7 @@ export default function ProgressPage({
                 {visibleCategoryStats.length > 0 ? (
                   <div className="space-y-4">
                     {sportMix.length > 0 && (
-                      <div className="rounded-3xl border border-slate-900 bg-white p-4 sm:p-5">
+                      <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
                         <p className="mb-4 font-black text-slate-900">
                           Part du temps d’entraînement
                         </p>
@@ -594,7 +588,7 @@ export default function ProgressPage({
                   />
                 </div>
 
-                <div className="mt-5 rounded-3xl border border-slate-900 bg-white p-5">
+                <div className="mt-5 bg-white rounded-3xl shadow-sm p-5 md:p-6">
                   <p className="font-black text-slate-900">Conseil automatique</p>
 
                   <p className="mt-2 text-sm leading-6 text-slate-700">
@@ -686,7 +680,7 @@ export default function ProgressPage({
                     onChange={(event) =>
                       setSelectedExercise(event.target.value)
                     }
-                    className="rounded-full border-2 border-slate-900 bg-white px-4 py-2.5 text-sm font-black text-slate-900 outline-none transition focus:shadow-md"
+                    className="pop-field"
                   >
                     {trackedExercises.map((exercise) => (
                       <option key={exercise.name} value={exercise.name}>
@@ -722,7 +716,7 @@ export default function ProgressPage({
                     formatValue={(value) => `${formatNumber(value, 1)} kg`}
                   />
                 ) : (
-                  <div className="rounded-3xl border border-slate-900 bg-white p-5 text-sm text-slate-600">
+                  <div className="bg-white text-sm text-slate-600 rounded-3xl shadow-sm p-5 md:p-6">
                     Enregistre au moins deux séances avec cet exercice pour
                     afficher sa courbe de progression.
                   </div>
@@ -775,7 +769,7 @@ export default function ProgressPage({
             </Panel>
 
             <Panel title="Détail de l’XP" accent="azur">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
                 <XpDetailCard
                   label="Séances"
                   value={sportProfileXp.details.workoutXp}

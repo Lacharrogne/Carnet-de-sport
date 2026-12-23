@@ -24,7 +24,7 @@ export function LevelCard({
   sportProfileXp: ReturnType<typeof getSportProfileXp>
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
@@ -41,7 +41,7 @@ export function LevelCard({
         </div>
       </div>
 
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-white">
+      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-100">
         <div
           className="h-full rounded-full bg-azur-400"
           style={{
@@ -71,7 +71,7 @@ export function Panel({
     accent === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
+    <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <p
         className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}
       >
@@ -85,14 +85,9 @@ export function Panel({
 
 export function HeroStat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
-      <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
-        {label}
-      </p>
-
-      <p className="mt-2 break-words text-2xl font-black text-slate-900">
-        {value}
-      </p>
+    <div className="pop-mini">
+      <p className="pop-mini-label">{label}</p>
+      <p className="pop-mini-value">{value}</p>
     </div>
   )
 }
@@ -107,7 +102,7 @@ export function CategoryProgressCard({
   const metaItems = getCategoryMetaItems(category)
 
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="mb-3 flex items-center justify-between gap-4">
         <p className="font-black text-slate-900">
           {category.emoji} {category.label}
@@ -116,7 +111,7 @@ export function CategoryProgressCard({
         <p className="text-sm font-black text-azur-700">{percent}%</p>
       </div>
 
-      <div className="h-3 overflow-hidden rounded-full bg-white">
+      <div className="h-3 overflow-hidden rounded-full bg-slate-100">
         <div
           className="h-full rounded-full bg-azur-400"
           style={{
@@ -149,7 +144,7 @@ export function InfoCard({
   description: string
 }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-5">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
@@ -163,12 +158,9 @@ export function InfoCard({
 
 export function CompactStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-5">
-      <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
-        {label}
-      </p>
-
-      <p className="mt-2 text-2xl font-black text-slate-900">{value}</p>
+    <div className="pop-mini">
+      <p className="pop-mini-label">{label}</p>
+      <p className="pop-mini-value">{value}</p>
     </div>
   )
 }
@@ -183,7 +175,7 @@ export function XpDetailCard({
   icon: string
 }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex items-center justify-between gap-4">
         <p className="text-2xl">{icon}</p>
 
@@ -211,7 +203,7 @@ export function BadgeCard({ badge }: { badge: Badge }) {
         <p className="text-3xl">{badge.icon}</p>
 
         <div>
-          <h3 className="font-black text-slate-900">{badge.title}</h3>
+          <h3 className="text-slate-900">{badge.title}</h3>
 
           <p className="mt-2 text-sm leading-6 text-slate-700">
             {badge.description}
@@ -233,7 +225,7 @@ export function BadgeCard({ badge }: { badge: Badge }) {
 
 export function EmptyText({ text }: { text: string }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-5 text-sm text-slate-600">
+    <div className="bg-white text-sm text-slate-600 rounded-3xl shadow-sm p-5 md:p-6">
       {text}
     </div>
   )
@@ -307,7 +299,7 @@ export function RecordSectionCard({ section }: { section: RecordSection }) {
 
 export function RecordCard({ record }: { record: PersonalRecord }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-xs font-black uppercase tracking-[0.14em] text-slate-500">
@@ -384,7 +376,7 @@ export function ComparisonBlock({
   }
 
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-5">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
@@ -452,7 +444,7 @@ export function MuscleBalancePanel({ balance }: { balance: MuscleBalance }) {
                   {zone.sessions} séance{zone.sessions > 1 ? 's' : ''}
                 </span>
               </div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-white">
+              <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
                 <div
                   className="h-full rounded-full bg-azur-400"
                   style={{ width: `${percent}%` }}
@@ -467,7 +459,7 @@ export function MuscleBalancePanel({ balance }: { balance: MuscleBalance }) {
         <div className="mt-5 rounded-3xl border border-amber-400/15 bg-amber-400/5 p-4">
           <p className="text-sm font-black text-amber-700">Zones à ne pas oublier</p>
           <p className="mt-1.5 text-sm leading-6 text-slate-700">
-            Pas encore travaillées : {balance.neglected.join(', ')}. Pense à les
+            Pas encore travaillées&nbsp;: {balance.neglected.join(', ')}. Pense à les
             intégrer pour un développement équilibré.
           </p>
         </div>

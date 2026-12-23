@@ -159,7 +159,7 @@ function ProgramNotes({
           onChange(event.target.value, base)
         }}
         placeholder="Ex : parcours, matériel, déroulé de la séance"
-        className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+        className="pop-field resize-none"
       />
     </label>
   )

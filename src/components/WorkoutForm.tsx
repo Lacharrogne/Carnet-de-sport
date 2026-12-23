@@ -265,7 +265,7 @@ export default function WorkoutForm({
                 ? 'Ex : PUSH, Jambes, Footing du dimanche...'
                 : 'Ex : Séance PUSH, footing, sortie vélo...'
             }
-            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+            className="pop-field"
           />
         </label>
 
@@ -277,7 +277,7 @@ export default function WorkoutForm({
             onChange={(event) =>
               handleCategoryChange(event.target.value as SportCategoryId)
             }
-            className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+            className="pop-field"
           >
             {SPORT_CATEGORIES.map((sportCategory) => (
               <option key={sportCategory.id} value={sportCategory.id}>
@@ -296,7 +296,7 @@ export default function WorkoutForm({
             type="date"
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="w-full min-w-0 rounded-2xl border-2 border-slate-900 bg-white px-3 py-3 text-slate-900 outline-none transition focus:shadow-md"
+            className="pop-field min-w-0"
           />
         </label>
         </div>
@@ -331,7 +331,7 @@ export default function WorkoutForm({
         <select
           value={trend}
           onChange={(event) => setTrend(event.target.value as WorkoutTrend)}
-          className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+          className="pop-field"
         >
           {trendOptions.map((option) => (
             <option key={option.value} value={option.value}>
@@ -356,7 +356,7 @@ export default function WorkoutForm({
               ? 'Ex : échauffement 10 min, tempo lent sur la descente.'
               : 'Ex : Bonne séance, mais j’ai manqué d’énergie sur la fin.'
           }
-          className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+          className="pop-field resize-none"
         />
       </label>
 
@@ -371,7 +371,7 @@ export default function WorkoutForm({
           onChange={(event) => setImprovementIdea(event.target.value)}
           rows={3}
           placeholder="Ex : Mieux gérer les temps de repos ou ajouter 5 minutes de cardio."
-          className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+          className="pop-field resize-none"
         />
       </label>
       )}
@@ -380,14 +380,14 @@ export default function WorkoutForm({
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-full border border-slate-900 bg-white px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-azur-50"
+          className="pop-btn pop-btn-secondary"
         >
           Annuler
         </button>
 
         <button
           type="submit"
-          className="rounded-full bg-azur-400 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-400"
+          className="pop-btn pop-btn-primary"
         >
           {submitLabel}
         </button>

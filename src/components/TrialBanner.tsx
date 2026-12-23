@@ -19,12 +19,6 @@ export default function TrialBanner({ status, daysLeft }: TrialBannerProps) {
   const isExpired = status === 'expired'
   const isEnding = !isExpired && daysLeft <= TRIAL_ENDING_DAYS
 
-  const tone = isExpired
-    ? 'border-red-400/25 bg-red-400/10 text-red-800'
-    : isEnding
-      ? 'border-amber-400/25 bg-amber-400/10 text-amber-800'
-      : 'border-azur-400/25 bg-azur-400/10 text-azur-800'
-
   const message = isExpired
     ? 'Ton essai gratuit est terminé. Abonne-toi pour continuer à suivre tes séances.'
     : isEnding
@@ -32,21 +26,18 @@ export default function TrialBanner({ status, daysLeft }: TrialBannerProps) {
       : `Essai gratuit : il te reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
 
   return (
-    <div
-      className={`flex flex-col gap-3 rounded-[1.25rem] border px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between ${tone}`}
-    >
-      <div className="flex items-center gap-3">
-        <span className="text-lg">⚡</span>
-        <p className="text-sm font-bold leading-6">{message}</p>
-      </div>
-
+    <div className={`pop-trial mb-0 ${isEnding || isExpired ? 'is-ending' : ''}`}>
+      <span className="text-lg" aria-hidden="true">
+        {isEnding || isExpired ? '⏳' : '🎁'}
+      </span>
+      <p className="min-w-0 flex-1">{message}</p>
       <a
         href={SUBSCRIPTION_HUB_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-fit shrink-0 rounded-full bg-azur-400 px-5 py-2 text-sm font-black text-white transition hover:-translate-y-0.5 hover:bg-azur-400"
+        className="pop-btn pop-btn-primary pop-btn-sm shrink-0"
       >
-        S’abonner
+        {isEnding || isExpired ? 'S’abonner' : 'Voir l’offre'}
       </a>
     </div>
   )

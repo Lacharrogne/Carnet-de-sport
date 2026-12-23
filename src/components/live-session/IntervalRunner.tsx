@@ -109,10 +109,10 @@ export function IntervalRunner({
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <button type="button" aria-pressed={sound} onClick={onSound} className="rounded-full border border-slate-900 bg-white px-4 py-2.5 text-sm font-black text-slate-800 transition hover:bg-azur-50">
+        <button type="button" aria-pressed={sound} onClick={onSound} className="pop-btn pop-btn-secondary">
           {sound ? 'Son activé' : 'Son coupé'}
         </button>
-        <button type="button" onClick={onStop} className="rounded-full border border-slate-900 bg-white px-4 py-2.5 text-sm font-black text-slate-800 transition hover:bg-azur-50">
+        <button type="button" onClick={onStop} className="pop-btn pop-btn-secondary">
           Arrêter
         </button>
       </div>

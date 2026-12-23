@@ -180,10 +180,10 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
       <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
         <LiveModeTabs />
 
-        <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-8">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Séance en direct</p>
-          <h1 className="mt-2 text-2xl font-black leading-tight text-slate-900 sm:text-4xl">
-            Coche tes séries, le carnet compte le repos.
+        <section className="bg-white rounded-3xl shadow-md p-6 md:p-8">
+          <p className="pop-eyebrow">Séance en direct</p>
+          <h1 className="pop-title mt-2">
+            Coche tes séries, le carnet compte le repos
           </h1>
           <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
             Chaque série cochée lance le minuteur de repos, et la séance s’enregistre à la fin.
@@ -191,7 +191,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
 
           {restartChoices.length > 0 && (
             <div className="mt-5">
-              <h2 className="text-lg font-black text-slate-900 sm:text-xl">Repars d’une séance connue</h2>
+              <h2 className="text-lg text-slate-900 sm:text-xl">Repars d’une séance connue</h2>
               <p className="mt-1 text-sm text-slate-600">Tes dernières charges sont reprises.</p>
               <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
                 {restartChoices.map((choice) => (
@@ -234,7 +234,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               aria-label="Nom de la séance"
               className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
             />
-            <button type="submit" className="rounded-full bg-azur-400 px-6 py-3.5 font-black text-white transition hover:bg-azur-400">
+            <button type="submit" className="pop-btn pop-btn-primary">
               Démarrer
             </button>
           </form>
@@ -258,7 +258,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               {doneSets > 1 ? 's' : ''}
             </p>
           </div>
-          <button type="button" data-burst="🏆,🎉,💪,⚡" data-burst-count="16" onClick={() => void finish()} className="shrink-0 rounded-full bg-azur-400 px-5 py-2.5 text-sm font-black text-white transition hover:bg-azur-400">
+          <button type="button" data-burst="🏆,🎉,💪,⚡" data-burst-count="16" onClick={() => void finish()} className="pop-btn pop-btn-primary shrink-0">
             Terminer
           </button>
         </div>
@@ -274,7 +274,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
           const chosen = focusSet[exercise.id]
           const activeSet = chosen !== undefined ? chosen : exercise.sets.findIndex((set) => !set.done)
           return (
-            <section key={exercise.id} className="rounded-[1.75rem] border border-slate-900 bg-white p-4 sm:p-5">
+            <section key={exercise.id} className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
               <div className="flex items-start gap-3">
                 <input
                   value={exercise.name}
@@ -287,7 +287,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
 
               {last && (
                 <p className="mt-1 px-1 text-sm font-semibold text-azur-700">
-                  Dernière fois ({formatShortDate(last.date)}) : {last.exercise.sets || '?'} × {last.exercise.reps || '?'}
+                  Dernière fois ({formatShortDate(last.date)})&nbsp;: {last.exercise.sets || '?'} × {last.exercise.reps || '?'}
                   {last.exercise.weight ? ` · ${displayLoad(last.exercise)}` : ''}
                 </p>
               )}
@@ -383,7 +383,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
                     })
                   }
                   disabled={exercise.sets.length >= 12}
-                  className="rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 ring-1 ring-slate-900 transition hover:bg-azur-50 disabled:opacity-40"
+                  className="pop-btn pop-btn-secondary pop-btn-sm"
                 >
                   + Série
                 </button>
@@ -414,7 +414,7 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
         <button
           type="button"
           onClick={() => setSession((previous) => (previous ? { ...previous, exercises: [...previous.exercises, createExercise()] } : previous))}
-          className="w-full rounded-[1.75rem] border border-dashed border-slate-900 p-5 font-black text-slate-800 transition hover:border-azur-400/60 hover:text-slate-900"
+          className="w-full rounded-3xl border border-dashed border-slate-900 p-5 font-black text-slate-800 transition hover:border-azur-400/60 hover:text-slate-900"
         >
           + Ajouter un exercice
         </button>
@@ -432,16 +432,16 @@ export default function LiveSessionPage({ workouts, templates }: LiveSessionPage
               <p className="text-4xl font-black tabular-nums text-slate-900">{formatClock(restLeft)}</p>
             </div>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => shiftRest(-15)} className="rounded-full bg-white px-3 py-2.5 text-sm font-black text-slate-800 ring-1 ring-slate-900">
+              <button type="button" onClick={() => shiftRest(-15)} className="rounded-full bg-white px-3 py-2.5 text-sm font-black text-slate-800 shadow-sm">
                 −15 s
               </button>
-              <button type="button" onClick={() => shiftRest(15)} className="rounded-full bg-white px-3 py-2.5 text-sm font-black text-slate-800 ring-1 ring-slate-900">
+              <button type="button" onClick={() => shiftRest(15)} className="rounded-full bg-white px-3 py-2.5 text-sm font-black text-slate-800 shadow-sm">
                 +15 s
               </button>
               <button
                 type="button"
                 onClick={() => setSession((previous) => (previous ? { ...previous, restEndsAt: null } : previous))}
-                className="rounded-full bg-azur-400 px-4 py-2.5 text-sm font-black text-white"
+                className="pop-btn pop-btn-primary"
               >
                 Passer
               </button>

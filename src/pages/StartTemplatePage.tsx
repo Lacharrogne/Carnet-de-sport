@@ -86,9 +86,9 @@ function StartTemplate({ template, workouts, onUpdateTemplate }: StartTemplatePr
           ← Retour aux modèles
         </Button>
 
-        <section className="rounded-[2rem] border border-slate-900 bg-white p-4 shadow-2xl sm:p-8">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Avant de commencer</p>
-          <h1 className="mt-2 break-words text-2xl font-black text-slate-900 sm:text-3xl">{template.name}</h1>
+        <section className="bg-white rounded-3xl shadow-md p-6 md:p-8">
+          <p className="pop-eyebrow">Avant de commencer</p>
+          <h1 className="pop-title mt-2 break-words">{template.name}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             {isStrength
               ? 'Change tes charges si besoin. Sinon, démarre directement.'

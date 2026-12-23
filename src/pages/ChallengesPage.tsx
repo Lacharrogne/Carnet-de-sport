@@ -65,16 +65,16 @@ export default function ChallengesPage({
 
   return (
     <main className="min-h-screen text-slate-900">
-      <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
+        <header className="pop-hero">
           <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-center">
             <div>
-              <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
+              <p className="pop-eyebrow">
                 Défis
               </p>
 
-              <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-6xl">
-                Tes défis et ton niveau.
+              <h1 className="pop-title mt-6">
+                Tes défis et ton niveau
               </h1>
 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
@@ -82,7 +82,7 @@ export default function ChallengesPage({
                 seuls quand tu les atteins.
               </p>
 
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
                 <HeroStat
                   label="Défis débloqués"
                   value={`${unlockedChallenges.length}/${challenges.length}`}
@@ -104,14 +104,14 @@ export default function ChallengesPage({
           </div>
         </header>
 
-        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
+        <section className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+              <p className="pop-eyebrow">
                 Progression des défis
               </p>
 
-              <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+              <h2 className="mt-2 text-slate-900 text-2xl">
                 Collection complétée à {completionPercent}%
               </h2>
             </div>
@@ -122,7 +122,7 @@ export default function ChallengesPage({
             </div>
           </div>
 
-          <div className="mt-5 h-4 overflow-hidden rounded-full bg-white">
+          <div className="mt-5 h-4 overflow-hidden rounded-full bg-slate-100">
             <div
               className="h-full rounded-full bg-azur-400 transition-all"
               style={{
@@ -132,7 +132,7 @@ export default function ChallengesPage({
           </div>
 
           {nextChallenge ? (
-            <div className="mt-5 rounded-3xl border border-slate-900 bg-white p-5">
+            <div className="mt-5 p-5 rounded-2xl border border-slate-200 bg-slate-50">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
                 Prochain défi conseillé
               </p>
@@ -142,7 +142,7 @@ export default function ChallengesPage({
                   <p className="text-4xl">{nextChallenge.icon}</p>
 
                   <div>
-                    <h3 className="text-xl font-black text-slate-900">
+                    <h3 className="text-xl text-slate-900">
                       {nextChallenge.title}
                     </h3>
 
@@ -163,14 +163,14 @@ export default function ChallengesPage({
         </section>
 
         {highlightedChallenges.length > 0 ? (
-          <section className="mt-6 rounded-[2rem] border border-orange-300/20 bg-orange-400/10 p-5 shadow-2xl sm:p-6">
+          <section className="mt-6 bg-orange-100 rounded-3xl shadow-sm p-5 md:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.24em] text-orange-700">
+                <p className="pop-eyebrow">
                   Priorité
                 </p>
 
-                <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+                <h2 className="mt-2 text-slate-900 text-2xl">
                   Défis presque terminés
                 </h2>
               </div>
@@ -195,11 +195,11 @@ export default function ChallengesPage({
         <section className="mt-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+              <p className="pop-eyebrow">
                 Collection
               </p>
 
-              <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+              <h2 className="mt-2 text-slate-900 text-2xl">
                 Tous les défis
               </h2>
             </div>
@@ -228,7 +228,7 @@ function LevelCard({
   sportProfileXp: ReturnType<typeof getSportProfileXp>
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
@@ -245,7 +245,7 @@ function LevelCard({
         </div>
       </div>
 
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-white">
+      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-100">
         <div
           className="h-full rounded-full bg-azur-400 transition-all"
           style={{
@@ -264,14 +264,9 @@ function LevelCard({
 
 function HeroStat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
-      <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
-        {label}
-      </p>
-
-      <p className="mt-2 break-words text-2xl font-black text-slate-900">
-        {value}
-      </p>
+    <div className="pop-mini">
+      <p className="pop-mini-label">{label}</p>
+      <p className="pop-mini-value">{value}</p>
     </div>
   )
 }
@@ -286,10 +281,10 @@ function ChallengeCard({
   const percent = getProgressPercent(challenge.progress, challenge.target)
 
   const cardClassName = challenge.unlocked
-    ? 'border-azur-400/20 bg-azur-400/10 shadow-2xl'
+    ? 'bg-azur-100 shadow-sm'
     : variant === 'highlight'
-      ? 'border-orange-300/20 bg-white'
-      : 'border-slate-900 bg-white opacity-85'
+      ? 'bg-white shadow-sm'
+      : 'bg-white shadow-sm'
 
   const progressClassName = challenge.unlocked
     ? 'bg-azur-400'
@@ -298,7 +293,7 @@ function ChallengeCard({
       : 'bg-slate-500'
 
   return (
-    <article className={`rounded-[2rem] border p-5 transition ${cardClassName}`}>
+    <article className={`rounded-3xl p-5 transition ${cardClassName}`}>
       <div className="flex items-start justify-between gap-4">
         <p className="text-4xl">{challenge.icon}</p>
 
@@ -315,7 +310,7 @@ function ChallengeCard({
         </span>
       </div>
 
-      <h3 className="mt-5 text-xl font-black text-slate-900">
+      <h3 className="mt-5 text-xl text-slate-900">
         {challenge.title}
       </h3>
 
@@ -334,7 +329,7 @@ function ChallengeCard({
           </p>
         </div>
 
-        <div className="mt-3 h-3 overflow-hidden rounded-full bg-white">
+        <div className="mt-3 h-3 overflow-hidden rounded-full bg-slate-100">
           <div
             className={`h-full rounded-full transition-all ${progressClassName}`}
             style={{

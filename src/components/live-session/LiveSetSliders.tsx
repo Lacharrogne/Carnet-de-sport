@@ -69,7 +69,7 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, exerciseN
         onClick={onValidate}
         data-burst="💪,✅,⚡"
         data-burst-count="10"
-        className="mt-3 w-full rounded-full border-2 border-slate-900 bg-azur-500 px-5 py-3 text-base font-black text-white shadow-sm transition hover:bg-azur-600 active:translate-x-px active:translate-y-px active:shadow-none"
+        className="pop-btn pop-btn-primary mt-3 w-full"
       >
         ✓ Série {setNumber} faite
       </button>

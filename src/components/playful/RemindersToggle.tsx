@@ -12,7 +12,7 @@ export default function RemindersToggle() {
   return (
     <section
       aria-labelledby="reminders-toggle-title"
-      className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-sm"
+      className="pop-card"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">

@@ -8,7 +8,7 @@
 export default function PageLoader() {
   return (
     <div
-      className="mx-auto w-full max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8"
+      className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8"
       role="status"
       aria-live="polite"
     >

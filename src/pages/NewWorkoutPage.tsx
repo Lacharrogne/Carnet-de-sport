@@ -28,13 +28,13 @@ export default function NewWorkoutPage({
           ← Retour
         </Button>
 
-        <header className="mb-6 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:mb-8 sm:p-8">
-          <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
+        <header className="pop-hero mb-6">
+          <p className="pop-eyebrow">
             Nouvelle séance
           </p>
 
-          <h1 className="mt-4 text-3xl font-black tracking-tight sm:mt-6 sm:text-5xl">
-            Ajoute les détails de ta séance.
+          <h1 className="pop-title mt-4 sm:mt-6">
+            Ajoute les détails de ta séance
           </h1>
 
           <p className="mt-3 max-w-2xl text-base leading-7 text-slate-700 sm:mt-4 sm:text-lg sm:leading-8">
@@ -42,7 +42,7 @@ export default function NewWorkoutPage({
           </p>
         </header>
 
-        <section className="rounded-[2rem] border border-slate-900 bg-white p-4 sm:p-6">
+        <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
           {templatePicker ? <div className="mb-6">{templatePicker}</div> : null}
           <WorkoutForm
             initialValues={initialValues}

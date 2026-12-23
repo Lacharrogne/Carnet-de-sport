@@ -127,21 +127,21 @@ export default function AuthPage({
         <button
           type="button"
           onClick={handleBack}
-          className="mb-6 rounded-full border border-slate-900 bg-slate-50 px-5 py-3 text-sm font-black text-slate-800 transition hover:bg-azur-50"
+          className="pop-btn pop-btn-secondary mb-6"
         >
           ← Retour à l’accueil
         </button>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
-          <section className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-6 shadow-2xl sm:p-8">
+          <section className="pop-hero">
             <div className="relative flex h-full flex-col justify-between gap-10">
               <div>
-                <p className="inline-flex rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-azur-700">
+                <p className="pop-eyebrow">
                   Carnet de sport
                 </p>
 
-                <h1 className="mt-6 max-w-xl text-4xl font-black leading-tight text-slate-900 sm:text-5xl">
-                  Retrouve ton suivi sportif partout.
+                <h1 className="pop-title mt-6">
+                  Retrouve ton suivi sportif partout
                 </h1>
 
                 <p className="mt-5 max-w-xl text-sm leading-7 text-slate-700 sm:text-base">
@@ -161,7 +161,7 @@ export default function AuthPage({
             </div>
           </section>
 
-          <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+          <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
             <div className="mb-6 inline-flex rounded-full border border-slate-900 bg-white p-1.5">
               <button
                 type="button"
@@ -191,11 +191,11 @@ export default function AuthPage({
             </div>
 
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+              <p className="pop-eyebrow">
                 {isSignIn ? 'Bon retour' : 'Nouveau compte'}
               </p>
 
-              <h2 className="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
+              <h2 className="mt-3 text-slate-900 text-2xl">
                 {isSignIn ? 'Se connecter' : 'Créer ton compte'}
               </h2>
 
@@ -219,7 +219,7 @@ export default function AuthPage({
                     onChange={(event) => setDisplayName(event.target.value)}
                     placeholder="Ex : Maxime, Lacharrogne, Sportif du dimanche..."
                     autoComplete="nickname"
-                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                    className="pop-field"
                   />
                 </label>
               ) : null}
@@ -235,7 +235,7 @@ export default function AuthPage({
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="exemple@mail.com"
                   autoComplete="email"
-                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                  className="pop-field"
                 />
               </label>
 
@@ -244,7 +244,7 @@ export default function AuthPage({
                   Mot de passe
                 </span>
 
-                <div className="flex overflow-hidden rounded-2xl border border-slate-900 bg-white transition focus-within:border-azur-400/60">
+                <div className="pop-field flex overflow-hidden p-0 focus-within:bg-azur-50">
                   <input
                     type={isPasswordVisible ? 'text' : 'password'}
                     value={password}
@@ -253,7 +253,7 @@ export default function AuthPage({
                     autoComplete={
                       isSignIn ? 'current-password' : 'new-password'
                     }
-                    className="min-w-0 flex-1 bg-transparent px-4 py-4 text-slate-900 outline-none placeholder:text-slate-500"
+                    className="min-w-0 flex-1 bg-transparent px-4 py-3 text-slate-900 outline-none placeholder:text-slate-500"
                   />
 
                   <button
@@ -273,7 +273,7 @@ export default function AuthPage({
                   href={`${VITRINE_URL}/#mot-de-passe`}
                   className="w-fit py-1 text-sm font-black text-azur-600 underline"
                 >
-                  Mot de passe oublié ?
+                  Mot de passe oublié&nbsp;?
                 </a>
               )}
 
@@ -292,7 +292,7 @@ export default function AuthPage({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="mt-2 rounded-full bg-azur-400 px-6 py-4 text-sm font-black text-white transition hover:bg-azur-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="pop-btn pop-btn-primary pop-btn-lg mt-2"
               >
                 {isLoading
                   ? isSignIn
@@ -304,11 +304,11 @@ export default function AuthPage({
               </button>
             </form>
 
-            <div className="mt-6 rounded-[1.5rem] border border-slate-900 bg-white p-4">
+            <div className="mt-6 p-4 rounded-2xl border border-slate-200 bg-slate-50">
               <p className="text-sm font-bold leading-6 text-slate-600">
                 {isSignIn ? (
                   <>
-                    Pas encore de compte ?{' '}
+                    Pas encore de compte&nbsp;?{' '}
                     <button
                       type="button"
                       onClick={() => handleModeChange('sign-up')}
@@ -319,7 +319,7 @@ export default function AuthPage({
                   </>
                 ) : (
                   <>
-                    Tu as déjà un compte ?{' '}
+                    Tu as déjà un compte&nbsp;?{' '}
                     <button
                       type="button"
                       onClick={() => handleModeChange('sign-in')}
@@ -340,7 +340,7 @@ export default function AuthPage({
 
 function InfoLine({ icon, text }: { icon: string; text: string }) {
   return (
-    <div className="flex items-center gap-4 rounded-3xl border border-slate-900 bg-white p-4">
+    <div className="flex items-center gap-3 rounded-2xl bg-white p-3">
       <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-50 text-2xl">
         {icon}
       </span>

@@ -85,7 +85,7 @@ export function ActivityCards({ category, title, names, selected, onToggle }: Ac
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="mt-2 w-full rounded-full border border-slate-900 bg-white px-4 py-2 text-sm font-black text-slate-800 transition hover:bg-azur-50"
+          className="pop-btn pop-btn-secondary pop-btn-sm mt-2 w-full"
         >
           {expanded ? 'Voir moins' : `Voir ${hidden} de plus`}
         </button>

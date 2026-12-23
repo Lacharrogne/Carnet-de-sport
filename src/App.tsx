@@ -21,6 +21,7 @@ import {
 import type { User } from '@supabase/supabase-js'
 
 import AppNavigation from './components/AppNavigation'
+import BottomNav from './components/BottomNav'
 import InstallPrompt from './components/InstallPrompt'
 import DialogProvider from './components/ui/DialogProvider'
 import { useDialogs } from './context/dialogContext'
@@ -836,14 +837,14 @@ function AppShell() {
 
       {isAuthLoading ? (
         <main className="min-h-screen px-6 py-16 text-slate-900">
-          <section className="mx-auto max-w-5xl rounded-[2rem] border border-slate-900 bg-white p-10 text-center">
+          <section className="mx-auto max-w-5xl bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
             <img
               src="/logo-192.webp"
               alt="Carnet de sport"
               className="mx-auto h-16 w-16 object-contain"
             />
 
-            <h1 className="mt-5 text-4xl font-black">
+            <h1 className="pop-title mt-5">
               Préparation de ton carnet sportif...
             </h1>
 
@@ -852,14 +853,14 @@ function AppShell() {
         </main>
       ) : isLoadingRemoteData ? (
         <main className="min-h-screen px-6 py-16 text-slate-900">
-          <section className="mx-auto max-w-5xl rounded-[2rem] border border-slate-900 bg-white p-10 text-center">
+          <section className="mx-auto max-w-5xl bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
             <img
               src="/logo-192.webp"
               alt="Carnet de sport"
               className="mx-auto h-16 w-16 object-contain"
             />
 
-            <h1 className="mt-5 text-4xl font-black">
+            <h1 className="pop-title mt-5">
               Chargement de ton carnet sportif...
             </h1>
 
@@ -870,10 +871,10 @@ function AppShell() {
         </main>
       ) : syncError ? (
         <main className="min-h-screen px-6 py-16 text-slate-900">
-          <section className="mx-auto max-w-5xl rounded-[2rem] border border-red-400/20 bg-red-400/10 p-10 text-center">
+          <section className="mx-auto max-w-5xl rounded-3xl border border-red-400/20 bg-red-400/10 p-10 text-center">
             <p className="text-5xl">⚠️</p>
 
-            <h1 className="mt-5 text-4xl font-black">
+            <h1 className="pop-title mt-5">
               Erreur de synchronisation
             </h1>
 
@@ -882,7 +883,7 @@ function AppShell() {
             <button
               type="button"
               onClick={handleRetrySync}
-              className="mt-6 rounded-full bg-red-300 px-6 py-3 font-black text-slate-950 transition hover:bg-red-200"
+              className="pop-btn pop-btn-danger mt-6"
             >
               Réessayer
             </button>
@@ -899,7 +900,7 @@ function AppShell() {
             (entitlement.status === 'trialing' ||
               entitlement.status === 'expired') &&
             location.pathname !== '/auth' && (
-              <div className="mx-auto w-full max-w-[1380px] px-4 pt-4 sm:px-6 lg:px-8">
+              <div className="mx-auto w-full max-w-6xl px-4 pt-5 md:px-8">
                 <TrialBanner
                   status={entitlement.status}
                   daysLeft={entitlement.daysLeft}
@@ -932,7 +933,6 @@ function AppShell() {
               element={
                 <WorkoutsPage
                   workouts={workouts}
-                  onBack={() => navigate('/')}
                   onAddWorkoutClick={() => navigate('/workouts/new')}
                   onOpenWorkout={(workoutId) => {
                     navigate(`/workouts/${workoutId}`)
@@ -1008,7 +1008,6 @@ function AppShell() {
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
                   healthProfile={healthProfile}
-                  onBack={() => navigate('/')}
                 />
               }
             />
@@ -1019,7 +1018,6 @@ function AppShell() {
                 <TemplatesPage
                   templates={templates}
                   workouts={workouts}
-                  onBack={() => navigate('/')}
                   onCreateWorkoutClick={() => navigate('/workouts/new')}
                   onStartFromTemplate={(templateId) => navigate(`/templates/${templateId}/start`)}
                   onEditTemplate={(templateId) => navigate(`/templates/${templateId}/edit`)}
@@ -1063,7 +1061,6 @@ function AppShell() {
                   weightEntries={bodyWeightEntries}
                   onAddWeightEntry={handleAddWeightEntry}
                   onDeleteWeightEntry={handleDeleteWeightEntry}
-                  onBack={() => navigate('/')}
                 />
               }
             />
@@ -1093,7 +1090,6 @@ function AppShell() {
     <ProfilePage
       user={user}
       onUserUpdate={setUser}
-      onBack={() => navigate('/')}
       workouts={workouts}
       bodyWeightEntries={bodyWeightEntries}
     />
@@ -1113,7 +1109,7 @@ function AppShell() {
 
             <Route
               path="/tools"
-              element={<ToolsPage onBack={() => navigate('/')} />}
+              element={<ToolsPage />}
             />
 
             <Route
@@ -1143,6 +1139,7 @@ function AppShell() {
 
           {location.pathname !== '/auth' && <Footer />}
           {location.pathname !== '/auth' && <InstallPrompt />}
+          {location.pathname !== '/auth' && <BottomNav />}
         </>
       )}
     </BodyWeightHistoryContext.Provider>

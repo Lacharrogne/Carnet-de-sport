@@ -18,7 +18,6 @@ import CursorSelector from '../components/settings/CursorSelector'
 type ProfilePageProps = {
   user: User | null
   onUserUpdate: (user: User) => void
-  onBack: () => void
   workouts?: Workout[]
   bodyWeightEntries?: BodyWeightEntry[]
 }
@@ -35,18 +34,17 @@ type UserMetadata = {
 export default function ProfilePage({
   user,
   onUserUpdate,
-  onBack,
   workouts = [],
   bodyWeightEntries = [],
 }: ProfilePageProps) {
   if (!user) {
     return (
       <main className="min-h-screen px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
-        <section className="mx-auto max-w-3xl rounded-[2rem] border border-slate-900 bg-white p-8 text-center">
+        <section className="mx-auto max-w-3xl bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
           <p className="text-5xl">🔒</p>
 
-          <h1 className="mt-4 text-3xl font-black text-slate-900">
-            Connecte-toi pour modifier ton profil.
+          <h1 className="pop-title mt-4">
+            Connecte-toi pour modifier ton profil
           </h1>
 
           <p className="mt-3 text-slate-600">
@@ -55,7 +53,7 @@ export default function ProfilePage({
 
           <Link
             to="/auth"
-            className="mt-6 inline-flex rounded-full bg-azur-400 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-400"
+            className="pop-btn pop-btn-primary mt-6"
           >
             Se connecter
           </Link>
@@ -69,7 +67,6 @@ export default function ProfilePage({
       key={user.id}
       user={user}
       onUserUpdate={onUserUpdate}
-      onBack={onBack}
       workouts={workouts}
       bodyWeightEntries={bodyWeightEntries}
     />
@@ -79,13 +76,11 @@ export default function ProfilePage({
 function ProfileForm({
   user,
   onUserUpdate,
-  onBack,
   workouts,
   bodyWeightEntries,
 }: {
   user: User
   onUserUpdate: (user: User) => void
-  onBack: () => void
   workouts: Workout[]
   bodyWeightEntries: BodyWeightEntry[]
 }) {
@@ -185,23 +180,16 @@ function ProfileForm({
   return (
     <main className="min-h-screen text-slate-900">
       <section className="mx-auto w-full max-w-[1180px] px-4 py-8 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={onBack}
-          className="mb-6 rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-black text-slate-800 transition hover:bg-azur-50"
-        >
-          ← Retour au dashboard
-        </button>
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-6 shadow-2xl sm:p-8">
+        <header className="pop-hero">
           <div className="relative grid grid-cols-1 gap-6 md:grid-cols-[1fr_300px] md:items-center">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+              <p className="pop-eyebrow">
                 Profil sportif
               </p>
 
-              <h1 className="mt-4 text-4xl font-black leading-tight text-slate-900 sm:text-5xl">
-                Personnalise ton carnet.
+              <h1 className="pop-title mt-4">
+                Personnalise ton carnet
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
@@ -210,7 +198,7 @@ function ProfileForm({
               </p>
             </div>
 
-            <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5 text-center">
+            <div className="p-5 text-center rounded-2xl border border-slate-200 bg-white">
               {previewUrl && !avatarHasError ? (
                 <img
                   src={previewUrl}
@@ -237,7 +225,7 @@ function ProfileForm({
 
         <form
           onSubmit={handleSubmit}
-          className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8"
+          className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6"
         >
           <div className="grid grid-cols-1 gap-6">
             <label className="block space-y-2">
@@ -247,11 +235,11 @@ function ProfileForm({
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
                 placeholder="Ex : Maxime, Lacharrogne, Sportif du dimanche..."
-                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                className="pop-field"
               />
             </label>
 
-            <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5">
+            <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50">
               <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                 <div>
                   <p className="text-sm font-black text-slate-800">
@@ -259,7 +247,7 @@ function ProfileForm({
                   </p>
 
                   <p className="mt-1 text-xs leading-5 text-slate-500">
-                    Formats conseillés : JPG, PNG ou WebP. Maximum 3 Mo.
+                    Formats conseillés&nbsp;: JPG, PNG ou WebP. Maximum 3 Mo.
                   </p>
                 </div>
 
@@ -278,7 +266,7 @@ function ProfileForm({
                     <button
                       type="button"
                       onClick={handleRemoveAvatar}
-                      className="rounded-full border border-red-400/20 bg-red-400/10 px-6 py-3 text-sm font-black text-red-700 transition hover:bg-red-400/20"
+                      className="pop-btn pop-btn-danger"
                     >
                       Retirer
                     </button>
@@ -288,7 +276,7 @@ function ProfileForm({
 
               {avatarFile ? (
                 <div className="mt-4 rounded-2xl border border-azur-400/20 bg-azur-400/10 px-4 py-3 text-sm font-bold text-azur-700">
-                  Image sélectionnée : {avatarFile.name}
+                  Image sélectionnée&nbsp;: {avatarFile.name}
                 </div>
               ) : null}
             </div>
@@ -311,13 +299,13 @@ function ProfileForm({
           </div>
         </form>
 
-        <div className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-6 sm:p-8">
+        <div className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-azur-400/10 text-xl">
               📥
             </span>
             <div>
-              <h2 className="text-xl font-black text-slate-900">Mes données</h2>
+              <h2 className="text-xl text-slate-900">Mes données</h2>
               <p className="text-sm text-slate-600">
                 Exporte tes séances et ton poids au format CSV (Excel,
                 LibreOffice).

@@ -72,7 +72,7 @@ export function ZoneChips({ category, value, onChange }: ZoneChipsProps) {
             enterKeyHint="done"
             aria-label="Autre zone"
             placeholder="Ex : lombaires"
-            className="w-36 rounded-full border-2 border-slate-900 bg-white px-3 py-1 text-base font-bold text-slate-900 outline-none focus:shadow-sm"
+            className="pop-field w-36"
           />
         )}
       </div>

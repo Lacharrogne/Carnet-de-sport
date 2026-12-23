@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import Button from '../components/ui/Button'
+import StatCard from '../components/ui/StatCard'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { PlannedWorkout } from '../types/plannedWorkout'
@@ -230,17 +231,17 @@ export default function PlanningPage({
 
   return (
     <main className="min-h-screen text-slate-900">
-      <section className="mx-auto w-full max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
-        <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8 lg:p-10">
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
+        <header className="pop-hero">
 
           <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1fr_0.8fr] lg:items-center">
             <div>
-              <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
+              <p className="pop-eyebrow">
                 Planning
               </p>
 
-              <h1 className="mt-6 text-4xl font-black tracking-tight sm:text-6xl">
-                Prépare tes prochaines séances.
+              <h1 className="pop-title mt-6">
+                Prépare tes prochaines séances
               </h1>
 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
@@ -249,7 +250,7 @@ export default function PlanningPage({
               </p>
             </div>
 
-            <div className="rounded-[2rem] border border-azur-400/20 bg-azur-400/10 p-6">
+            <div className="rounded-3xl border border-azur-400/20 bg-azur-400/10 p-6">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Prochaine séance
               </p>
@@ -266,7 +267,7 @@ export default function PlanningPage({
                   </p>
 
                   {getPlannedWorkoutDetailItems(nextWorkout).length > 0 ? (
-                    <p className="mt-4 inline-flex rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-xs font-black text-sky-700">
+                    <p className="mt-4 inline-flex rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black text-azur-700">
                       Séance déjà détaillée
                     </p>
                   ) : (
@@ -292,19 +293,25 @@ export default function PlanningPage({
 
         <section className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-4">
           <StatCard
-            label="Séances prévues"
+            title="Séances prévues"
+            icon="📅"
+            variant="blue"
             value={plannedWorkouts.length.toString()}
           />
 
-          <StatCard label="À venir" value={upcomingWorkoutsCount.toString()} />
+          <StatCard title="À venir" icon="👟" variant="emerald" value={upcomingWorkoutsCount.toString()} />
 
           <StatCard
-            label="À rattraper"
+            title="À rattraper"
+            icon="⏳"
+            variant="rose"
             value={overdueWorkoutsCount.toString()}
           />
 
           <StatCard
-            label="Temps prévu"
+            title="Temps prévu"
+            icon="⏱️"
+            variant="violet"
             value={formatDuration(totalPlannedDuration)}
           />
         </section>
@@ -312,22 +319,22 @@ export default function PlanningPage({
         <section className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[0.95fr_1.05fr]">
           <form
             onSubmit={handleSubmit}
-            className={`rounded-[2rem] border p-4 transition sm:p-6 ${
+            className={`rounded-3xl border p-4 transition sm:p-6 ${
               isEditing
-                ? 'border-sky-400/30 bg-sky-400/10'
+                ? 'border-azur-400/30 bg-azur-400/10'
                 : 'border-slate-900 bg-white'
             }`}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
+                <p className="pop-eyebrow">
                   {isEditing ? 'Modifier la séance' : 'Nouvelle séance prévue'}
                 </p>
 
-                <h2 className="mt-2 text-3xl font-black text-slate-900">
+                <h2 className="mt-2 text-slate-900 text-2xl">
                   {isEditing
                     ? 'Ajuste ton programme.'
-                    : 'Crée ton prochain objectif.'}
+                    : 'Crée ton prochain objectif'}
                 </h2>
               </div>
 
@@ -335,7 +342,7 @@ export default function PlanningPage({
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="rounded-full border border-slate-900 bg-white px-4 py-2 text-sm font-black text-slate-800 transition hover:bg-azur-50"
+                  className="pop-btn pop-btn-secondary pop-btn-sm"
                 >
                   Annuler
                 </button>
@@ -361,7 +368,7 @@ export default function PlanningPage({
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="Ex : Séance jambes, footing, natation..."
-                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                  className="pop-field"
                 />
               </label>
 
@@ -373,7 +380,7 @@ export default function PlanningPage({
                   onChange={(event) =>
                     handleCategoryChange(event.target.value as SportCategoryId)
                   }
-                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                  className="pop-field"
                 >
                   {SPORT_CATEGORIES.map((sportCategory) => (
                     <option key={sportCategory.id} value={sportCategory.id}>
@@ -391,7 +398,7 @@ export default function PlanningPage({
                     type="date"
                     value={date}
                     onChange={(event) => setDate(event.target.value)}
-                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                    className="pop-field"
                   />
                 </label>
 
@@ -408,7 +415,7 @@ export default function PlanningPage({
                   onChange={(event) => setObjective(event.target.value)}
                   rows={4}
                   placeholder="Ex : Travailler les jambes, courir sans m’arrêter, améliorer mon cardio..."
-                  className="w-full resize-none rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                  className="pop-field resize-none"
                 />
               </label>
 
@@ -442,14 +449,14 @@ export default function PlanningPage({
             </div>
           </form>
 
-          <section className="rounded-[2rem] border border-slate-900 bg-white p-6">
+          <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
+              <p className="pop-eyebrow">
                 Séances à venir
               </p>
 
-              <h2 className="mt-2 text-3xl font-black text-slate-900">
-                Ton programme.
+              <h2 className="mt-2 text-slate-900 text-2xl">
+                Ton programme
               </h2>
             </div>
 
@@ -468,11 +475,11 @@ export default function PlanningPage({
                 ))}
               </div>
             ) : (
-              <div className="mt-6 rounded-3xl border border-slate-900 bg-white p-8 text-center">
+              <div className="mt-6 p-8 text-center rounded-2xl border border-slate-200 bg-slate-50">
                 <p className="text-5xl">📅</p>
 
-                <h3 className="mt-4 text-2xl font-black text-slate-900">
-                  Aucune séance prévue.
+                <h3 className="mt-4 text-slate-900 text-xl">
+                  Aucune séance prévue
                 </h3>
 
                 <p className="mt-2 text-sm text-slate-600">
@@ -484,14 +491,5 @@ export default function PlanningPage({
         </section>
       </section>
     </main>
-  )
-}
-
-function StatCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4 sm:p-6">
-      <p className="text-sm font-semibold text-slate-600">{label}</p>
-      <p className="mt-2 text-2xl font-black text-slate-900 sm:mt-3 sm:text-3xl">{value}</p>
-    </div>
   )
 }

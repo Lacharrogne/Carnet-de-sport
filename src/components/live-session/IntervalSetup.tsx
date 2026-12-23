@@ -41,10 +41,10 @@ export function IntervalSetup({ workouts, templates, onStart }: IntervalSetupPro
     <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
       <LiveModeTabs />
 
-      <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-8">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">Minuteur</p>
-        <h1 className="mt-2 text-2xl font-black leading-tight text-slate-900 sm:text-4xl">
-          Règle tes tours, le minuteur fait le reste.
+      <section className="bg-white rounded-3xl shadow-md p-6 md:p-8">
+        <p className="pop-eyebrow">Minuteur</p>
+        <h1 className="pop-title mt-2">
+          Règle tes tours, le minuteur fait le reste
         </h1>
         <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
           Un bip et une vibration annoncent chaque effort et chaque repos. À la fin, la séance est
@@ -53,7 +53,7 @@ export function IntervalSetup({ workouts, templates, onStart }: IntervalSetupPro
 
         {choices.length > 0 ? (
           <div className="mt-5">
-            <h2 className="text-lg font-black text-slate-900">Relance un format connu</h2>
+            <h2 className="text-lg text-slate-900">Relance un format connu</h2>
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {choices.map(({ key, config }) => (
                 <li key={key} className="min-w-0">
@@ -116,7 +116,7 @@ export function IntervalSetup({ workouts, templates, onStart }: IntervalSetupPro
               />
               {activities.length > 0 ? (
                 <p className="mt-2 text-sm font-bold text-slate-700">
-                  À chaque tour : {activities.join(', puis ')}.
+                  À chaque tour&nbsp;: {activities.join(', puis ')}.
                 </p>
               ) : null}
             </div>
@@ -127,7 +127,7 @@ export function IntervalSetup({ workouts, templates, onStart }: IntervalSetupPro
             onClick={() =>
               onStart({ category, title: defaultTitle(category), activities: isCircuit ? activities : [], interval })
             }
-            className="w-full rounded-full border-2 border-slate-900 bg-azur-500 px-6 py-4 text-lg font-black text-white shadow-md transition hover:bg-azur-600"
+            className="pop-btn pop-btn-primary pop-btn-lg w-full"
           >
             Démarrer
           </button>
