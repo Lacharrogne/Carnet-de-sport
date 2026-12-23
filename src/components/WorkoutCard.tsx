@@ -35,7 +35,7 @@ const trendConfig: Record<
   stable: {
     icon: '⚖️',
     label: 'Stable',
-    className: 'border-sky-400/20 bg-sky-400/10 text-sky-700',
+    className: 'border-azur-400/20 bg-azur-400/10 text-azur-700',
   },
   regress: {
     icon: '📉',
@@ -91,7 +91,7 @@ export default function WorkoutCard({
   return (
     <article
       className={[
-        'group relative h-full overflow-hidden rounded-[2rem] border border-slate-900 bg-white shadow-2xl transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-azur-50',
+        'group relative h-full overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:border-azur-400/25 hover:bg-azur-50',
         isCompact ? 'p-4 sm:p-5' : 'p-5',
         onOpen ? 'cursor-pointer' : '',
       ].join(' ')}
@@ -136,7 +136,7 @@ export default function WorkoutCard({
                   <button
                     type="button"
                     onClick={() => onEdit(workout.id)}
-                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl border border-azur-400/20 bg-azur-400/10 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
                     aria-label="Modifier la séance"
                     title="Modifier"
                   >
@@ -158,7 +158,7 @@ export default function WorkoutCard({
               </div>
             ) : null}
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-azur-50 text-2xl ring-1 ring-slate-900">
               {category?.emoji ?? '🏅'}
             </div>
           </div>
@@ -315,7 +315,7 @@ function WorkoutDetailsList({
       {visibleItems.map((item) => (
         <span
           key={item}
-          className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-xs font-bold text-sky-700"
+          className="rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1.5 text-xs font-bold text-azur-700"
         >
           {item}
         </span>
@@ -402,7 +402,7 @@ function StrengthExercisesPreview({
       </div>
 
       {hiddenExercisesCount > 0 ? (
-        <div className="mt-3 rounded-2xl border border-slate-900 bg-white px-4 py-3 text-center text-sm font-black text-slate-700">
+        <div className="mt-3 px-4 py-3 text-center text-sm font-black text-slate-700 rounded-2xl border border-slate-200 bg-slate-50">
           + {hiddenExercisesCount} exercice
           {hiddenExercisesCount > 1 ? 's' : ''}
         </div>
@@ -422,7 +422,7 @@ function StrengthExercisePreviewItem({
   const hint = bodyweightHint(exercise, loaded)
 
   return (
-    <article className="rounded-2xl border border-slate-900 bg-white p-3">
+    <article className="p-3 rounded-2xl border border-slate-200 bg-slate-50">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h4 className="truncate font-black text-slate-900">
@@ -470,7 +470,7 @@ function StrengthExercisePreviewItem({
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <span className="rounded-full border border-slate-900 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-700">
-      <span className="text-slate-500">{label} :</span> {value}
+      <span className="text-slate-500">{label}&nbsp;:</span> {value}
     </span>
   )
 }

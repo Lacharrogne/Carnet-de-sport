@@ -14,14 +14,14 @@ export default function NextPlannedWorkoutCard({
 
   if (!nextPlannedWorkout) {
     return (
-      <section className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
+      <section className="relative overflow-hidden bg-white rounded-3xl shadow-sm p-5 md:p-6">
         <div className="relative">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+          <p className="pop-eyebrow">
             Prochaine séance
           </p>
 
-          <h2 className="mt-3 text-2xl font-black leading-tight text-slate-900">
-            Rien de prévu.
+          <h2 className="mt-3 text-slate-900 text-2xl">
+            Rien de prévu
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -46,7 +46,7 @@ export default function NextPlannedWorkoutCard({
   return (
     <section
       className={[
-        'relative overflow-hidden rounded-[2rem] border p-5 shadow-2xl sm:p-6',
+        'relative overflow-hidden rounded-3xl p-5 shadow-sm md:p-6',
         isLate
           ? 'border-orange-400/25 bg-orange-400/10'
           : 'border-azur-400/20 bg-azur-100',
@@ -64,12 +64,12 @@ export default function NextPlannedWorkoutCard({
               {isLate ? 'Séance à rattraper' : 'Prochaine séance'}
             </p>
 
-            <h2 className="mt-3 line-clamp-2 text-2xl font-black leading-tight text-slate-900">
+            <h2 className="mt-3 line-clamp-2 text-slate-900 text-2xl">
               {nextPlannedWorkout.title}
             </h2>
           </div>
 
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-azur-50 text-2xl ring-1 ring-slate-900">
             {sportCategory?.emoji ?? '🏃'}
           </div>
         </div>

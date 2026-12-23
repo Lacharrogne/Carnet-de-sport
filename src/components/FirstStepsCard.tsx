@@ -48,7 +48,7 @@ export default function FirstStepsCard({ steps, showQuickStarts }: { steps: Firs
   return (
     <section
       aria-labelledby="first-steps-title"
-      className="relative mt-6 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-xl sm:p-7"
+      className="relative mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6"
     >
       <button
         type="button"
@@ -62,11 +62,11 @@ export default function FirstStepsCard({ steps, showQuickStarts }: { steps: Firs
       <div className="flex items-center gap-4 pr-10">
         <ChloeBust className="h-16 w-16 shrink-0" />
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-azur-700">
+          <p className="pop-eyebrow">
             Tes premiers pas · {doneCount}/{steps.length}
           </p>
-          <h2 id="first-steps-title" className="mt-1 font-display text-2xl font-bold text-slate-900">
-            On démarre ensemble ?
+          <h2 id="first-steps-title" className="mt-1 text-slate-900 text-2xl">
+            On démarre ensemble&nbsp;?
           </h2>
         </div>
       </div>
@@ -85,7 +85,7 @@ export default function FirstStepsCard({ steps, showQuickStarts }: { steps: Firs
               <span className="mt-1 block text-sm leading-6 text-slate-600">{step.description}</span>
             </>
           )
-          const className = `block h-full rounded-[1.5rem] border p-4 text-left transition ${
+          const className = `block h-full rounded-2xl border p-4 text-left transition ${
             step.done
               ? 'border-azur-200 bg-azur-50'
               : 'border-transparent bg-cream shadow-md hover:-translate-y-0.5'
@@ -113,14 +113,14 @@ export default function FirstStepsCard({ steps, showQuickStarts }: { steps: Firs
 
       {showQuickStarts ? (
         <div className="mt-5">
-          <p className="text-sm font-bold text-slate-700">Ou note une séance express, déjà remplie :</p>
+          <p className="text-sm font-bold text-slate-700">Ou note une séance express, déjà remplie&nbsp;:</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {buildQuickStarts(todayKey()).map((start) => (
               <button
                 key={start.id}
                 type="button"
                 onClick={() => navigate('/workouts/new', { state: { initialValues: start.values } })}
-                className="rounded-full border border-slate-900 bg-azur-500 px-4 py-2 text-sm font-black text-white transition hover:bg-azur-600"
+                className="pop-btn pop-btn-primary pop-btn-sm"
               >
                 <span aria-hidden="true">{start.emoji}</span> {start.label}
               </button>

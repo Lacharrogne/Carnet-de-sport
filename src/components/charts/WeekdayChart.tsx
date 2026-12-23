@@ -28,7 +28,7 @@ export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfi
   return (
     <div>
       <p className="text-base font-semibold text-slate-700">
-        Ton jour fort : <span className="font-black text-slate-900">le {best.name}</span>, avec{' '}
+        Ton jour fort&nbsp;: <span className="font-black text-slate-900">le {best.name}</span>, avec{' '}
         {formatDuration(best.minutes)} sur les {weeks} dernières semaines.
       </p>
 

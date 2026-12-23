@@ -56,7 +56,7 @@ export function SportSpecificFields({
   }
 
   return (
-    <section className="rounded-[2rem] border border-azur-400/10 bg-azur-400/5 p-4 sm:p-5">
+    <section className="rounded-3xl border border-azur-400/10 bg-azur-400/5 p-4 sm:p-5">
       <p className="text-sm font-bold uppercase tracking-[0.2em] text-azur-700">
         Détails préparés
       </p>

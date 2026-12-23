@@ -30,10 +30,10 @@ export function PlannedWorkoutCard({
 
   return (
     <article
-      className={`rounded-3xl border p-5 transition ${
+      className={`rounded-2xl border p-4 transition ${
         isEditing
-          ? 'border-sky-400/40 bg-sky-400/10'
-          : 'border-slate-900 bg-white'
+          ? 'border-azur-400/40 bg-azur-400/10'
+          : 'border-slate-200 bg-white'
       }`}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -44,7 +44,7 @@ export function PlannedWorkoutCard({
             </p>
 
             {isEditing ? (
-              <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-black text-sky-700">
+              <span className="rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1 text-xs font-black text-azur-700">
                 En modification
               </span>
             ) : isOverdue ? (
@@ -58,7 +58,7 @@ export function PlannedWorkoutCard({
             )}
 
             {hasDetails ? (
-              <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-black text-sky-700">
+              <span className="rounded-full border border-azur-400/20 bg-azur-400/10 px-3 py-1 text-xs font-black text-azur-700">
                 Détaillée
               </span>
             ) : (
@@ -68,7 +68,7 @@ export function PlannedWorkoutCard({
             )}
           </div>
 
-          <h3 className="mt-2 break-words text-2xl font-black text-slate-900">
+          <h3 className="mt-2 break-words text-slate-900 text-xl">
             {plannedWorkout.title}
           </h3>
 
@@ -95,8 +95,8 @@ export function PlannedWorkoutCard({
           ) : null}
 
           {hasDetails ? (
-            <div className="mt-4 rounded-2xl border border-sky-400/10 bg-sky-400/5 p-4">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-700">
+            <div className="mt-4 rounded-2xl border border-azur-400/10 bg-azur-400/5 p-4">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-azur-700">
                 Détails préparés
               </p>
 
@@ -117,7 +117,7 @@ export function PlannedWorkoutCard({
           <button
             type="button"
             onClick={onEdit}
-            className="rounded-full border border-sky-400/20 bg-sky-400/10 px-4 py-2 text-sm font-black text-sky-700 transition hover:bg-sky-400/20"
+            className="pop-btn pop-btn-secondary pop-btn-sm"
           >
             Modifier
           </button>
@@ -127,7 +127,7 @@ export function PlannedWorkoutCard({
             onClick={() => {
               void onComplete()
             }}
-            className="rounded-full bg-azur-400 px-4 py-2 text-sm font-black text-white transition hover:bg-azur-400"
+            className="pop-btn pop-btn-primary pop-btn-sm"
           >
             Marquer réalisée
           </button>
@@ -137,7 +137,7 @@ export function PlannedWorkoutCard({
             onClick={() => {
               void onDelete()
             }}
-            className="rounded-full border border-red-400/20 bg-red-400/10 px-4 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/20"
+            className="pop-btn pop-btn-danger pop-btn-sm"
           >
             Supprimer
           </button>
@@ -150,7 +150,7 @@ export function PlannedWorkoutCard({
 export function DetailPill({ label, value }: { label: string; value: string }) {
   return (
     <span className="rounded-full border border-slate-900 bg-white px-3 py-1.5 text-xs font-bold text-slate-800">
-      <span className="text-slate-500">{label} :</span> {value}
+      <span className="text-slate-500">{label}&nbsp;:</span> {value}
     </span>
   )
 }

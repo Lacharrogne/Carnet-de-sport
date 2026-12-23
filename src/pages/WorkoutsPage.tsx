@@ -3,12 +3,12 @@ import { useMemo, useState } from 'react'
 
 import WorkoutCard from '../components/WorkoutCard'
 import Button from '../components/ui/Button'
+import StatCard from '../components/ui/StatCard'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { SportCategoryId, Workout } from '../types/workout'
 
 type WorkoutsPageProps = {
   workouts: Workout[]
-  onBack: () => void
   onAddWorkoutClick: () => void
   onOpenWorkout: (workoutId: string) => void
   onEditWorkout: (workoutId: string) => void
@@ -28,7 +28,6 @@ type SortOption =
 
 export default function WorkoutsPage({
   workouts,
-  onBack,
   onAddWorkoutClick,
   onOpenWorkout,
   onEditWorkout,
@@ -88,20 +87,17 @@ export default function WorkoutsPage({
 
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
-      <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <Button variant="secondary" size="lg" onClick={onBack} className="mb-6">
-          ← Retour au dashboard
-        </Button>
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
+        <header className="pop-hero">
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+              <p className="pop-eyebrow">
                 Carnet de séances
               </p>
 
-              <h1 className="mt-4 max-w-3xl text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-                Tout ton historique sportif.
+              <h1 className="pop-title mt-4">
+                Tout ton historique sportif
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
@@ -116,34 +112,41 @@ export default function WorkoutsPage({
           </div>
         </header>
 
-        <section className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="mt-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           <StatCard
-            label="Séances affichées"
+            title="Séances affichées"
+            icon="📘"
+            variant="blue"
             value={String(filteredWorkouts.length)}
-            detail={`${workouts.length} au total`}
+            description={`${workouts.length} au total`}
           />
 
           <StatCard
-            label="Temps total"
+            title="Temps total"
+            icon="⏱️"
+            variant="emerald"
             value={formatDuration(totalDuration)}
-            detail="activité enregistrée"
+            description="activité enregistrée"
           />
 
           <StatCard
-            label="Durée moyenne"
+            title="Durée moyenne"
+            icon="📊"
+            variant="violet"
             value={formatDuration(averageDuration)}
-            detail="par séance"
+            description="par séance"
           />
 
           <StatCard
-            label="Records"
-            value={`${recordCount} 🔥`}
-            detail="séances marquantes"
-            highlighted
+            title="Records"
+            icon="🔥"
+            variant="amber"
+            value={`${recordCount}`}
+            description="séances marquantes"
           />
         </section>
 
-        <section className="mt-6 rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
+        <section className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6">
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
             <label className="block">
               <span className="mb-2 block text-sm font-black text-slate-700">
@@ -154,7 +157,7 @@ export default function WorkoutsPage({
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Rechercher une séance, une note, un exercice..."
-                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                className="pop-field"
               />
             </label>
 
@@ -168,7 +171,7 @@ export default function WorkoutsPage({
                 onChange={(event) =>
                   setCategoryFilter(event.target.value as CategoryFilter)
                 }
-                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:shadow-md"
+                className="pop-field"
               >
                 <option value="all">Tous les sports</option>
 
@@ -190,7 +193,7 @@ export default function WorkoutsPage({
                 onChange={(event) =>
                   setSortOption(event.target.value as SortOption)
                 }
-                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-sm text-slate-900 outline-none transition focus:shadow-md"
+                className="pop-field"
               >
                 <option value="date-desc">Plus récentes</option>
                 <option value="date-asc">Plus anciennes</option>
@@ -206,7 +209,7 @@ export default function WorkoutsPage({
                 type="button"
                 onClick={resetFilters}
                 disabled={!hasActiveFilters}
-                className="w-full rounded-2xl border border-slate-900 bg-white px-5 py-4 text-sm font-black text-slate-800 transition hover:bg-azur-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="pop-btn pop-btn-secondary pop-btn-lg w-full"
               >
                 Réinitialiser
               </button>
@@ -250,11 +253,11 @@ export default function WorkoutsPage({
             <>
               <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+                  <p className="pop-eyebrow">
                     Historique
                   </p>
 
-                  <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+                  <h2 className="mt-2 text-slate-900 text-2xl">
                     {filteredWorkouts.length} séance
                     {filteredWorkouts.length > 1 ? 's' : ''} trouvée
                     {filteredWorkouts.length > 1 ? 's' : ''}
@@ -278,7 +281,7 @@ export default function WorkoutsPage({
           ) : workouts.length === 0 ? (
             <EmptyState
               icon="🏁"
-              title="Aucune séance enregistrée."
+              title="Aucune séance enregistrée"
               description="Ajoute ta première séance pour commencer à suivre ta progression, tes records et ton temps d’entraînement."
               actionLabel="+ Ajouter ma première séance"
               onAction={onAddWorkoutClick}
@@ -286,7 +289,7 @@ export default function WorkoutsPage({
           ) : (
             <EmptyState
               icon="🔎"
-              title="Aucun entraînement trouvé."
+              title="Aucun entraînement trouvé"
               description="Essaie de modifier ta recherche, ton sport ou ton tri pour retrouver tes séances."
               actionLabel="Réinitialiser les filtres"
               onAction={resetFilters}
@@ -296,42 +299,6 @@ export default function WorkoutsPage({
         </section>
       </section>
     </main>
-  )
-}
-
-function StatCard({
-  label,
-  value,
-  detail,
-  highlighted = false,
-}: {
-  label: string
-  value: string
-  detail: string
-  highlighted?: boolean
-}) {
-  return (
-    <div
-      className={[
-        'rounded-[1.75rem] border p-5 shadow-2xl',
-        highlighted
-          ? 'border-orange-400/20 bg-orange-400/10'
-          : 'border-slate-900 bg-white',
-      ].join(' ')}
-    >
-      <p
-        className={[
-          'text-xs font-black uppercase tracking-[0.16em]',
-          highlighted ? 'text-orange-700' : 'text-slate-500',
-        ].join(' ')}
-      >
-        {label}
-      </p>
-
-      <p className="mt-3 text-3xl font-black text-slate-900">{value}</p>
-
-      <p className="mt-1 text-sm leading-6 text-slate-500">{detail}</p>
-    </div>
   )
 }
 
@@ -351,10 +318,10 @@ function EmptyState({
   secondary?: boolean
 }) {
   return (
-    <div className="rounded-[2rem] border border-slate-900 bg-white p-8 text-center shadow-2xl">
+    <div className="bg-white text-center rounded-3xl shadow-sm p-5 md:p-6">
       <p className="text-5xl">{icon}</p>
 
-      <h2 className="mt-4 text-2xl font-black text-slate-900">{title}</h2>
+      <h2 className="mt-4 text-slate-900 text-2xl">{title}</h2>
 
       <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">
         {description}

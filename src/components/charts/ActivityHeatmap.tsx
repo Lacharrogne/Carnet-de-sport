@@ -62,7 +62,7 @@ export default function ActivityHeatmap({ calendar }: { calendar: ActivityCalend
       </div>
 
       <p className="sr-only">
-        Sur les {weekCount} dernières semaines : {plural(calendar.activeDays, 'jour')} actif
+        Sur les {weekCount} dernières semaines&nbsp;: {plural(calendar.activeDays, 'jour')} actif
         {calendar.activeDays > 1 ? 's' : ''}, {formatDurationTick(calendar.totalMinutes)} d’activité, meilleure série de{' '}
         {plural(calendar.longestStreak, 'jour')}.
       </p>

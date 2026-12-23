@@ -138,8 +138,8 @@ export default function InstallPrompt() {
   if (!visible) return null
 
   return (
-    <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2">
-      <div className="rounded-2xl bg-white p-4 shadow-2xl">
+    <div className="fixed inset-x-3 bottom-[calc(6rem+env(safe-area-inset-bottom))] lg:bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md sm:inset-x-auto sm:left-1/2 sm:w-[26rem] sm:-translate-x-1/2">
+      <div className="rounded-2xl bg-white p-4 shadow-lg">
         <div className="flex items-start gap-3">
           <img
             src="/favicon.svg"
@@ -169,13 +169,13 @@ export default function InstallPrompt() {
           <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-azur-500/15 px-3 py-2.5 text-xs font-semibold text-azur-700">
             Appuie sur
             <ShareIcon className="mx-0.5 inline h-3.5 w-3.5" />
-            puis « Sur l'écran d'accueil ».
+            puis «&nbsp;Sur l'écran d'accueil&nbsp;».
           </p>
         ) : (
           <button
             type="button"
             onClick={install}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-azur-400 px-4 py-2.5 text-sm font-black text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-azur-400"
+            className="pop-btn pop-btn-primary mt-3 w-full"
           >
             <DownloadIcon className="h-4 w-4" />
             {isIos() ? 'Comment installer' : "Installer l'application"}

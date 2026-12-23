@@ -174,7 +174,7 @@ export function StrengthExercisesEditor({
       </datalist>
 
       <div className="flex items-end justify-between gap-3">
-        <h3 className="text-xl font-black text-slate-900 sm:text-2xl">
+        <h3 className="text-slate-900 text-xl">
           Exercices
           {exercises.length > 0 ? (
             <span className="ml-2 text-base font-bold text-slate-500">
@@ -200,7 +200,7 @@ export function StrengthExercisesEditor({
           <button
             type="button"
             onClick={() => setPickerOpen(true)}
-            className="mt-4 rounded-full bg-azur-500 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-600"
+            className="pop-btn pop-btn-primary mt-4"
           >
             + Choisir des exercices
           </button>
@@ -272,7 +272,7 @@ export function StrengthExercisesEditor({
                     <span className="font-black text-azur-700">
                       Dernière fois
                     </span>{' '}
-                    ({new Date(last.date).toLocaleDateString('fr-FR')}) :{' '}
+                    ({new Date(last.date).toLocaleDateString('fr-FR')})&nbsp;:{' '}
                     <span className="font-bold text-slate-900">
                       {formatLastPerformance(last)}
                     </span>
@@ -305,7 +305,7 @@ export function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => setOpenId(null)}
-                    className="rounded-full bg-azur-500 px-4 py-2 text-sm font-black text-white transition hover:bg-azur-600"
+                    className="pop-btn pop-btn-primary pop-btn-sm"
                   >
                     ✓ OK
                   </button>
@@ -313,7 +313,7 @@ export function StrengthExercisesEditor({
                   <button
                     type="button"
                     onClick={() => duplicateExercise(exercise)}
-                    className="rounded-full border border-slate-900 bg-white px-4 py-2 text-sm font-black text-slate-800 transition hover:bg-azur-50"
+                    className="pop-btn pop-btn-secondary pop-btn-sm"
                   >
                     Dupliquer
                   </button>
@@ -334,7 +334,7 @@ export function StrengthExercisesEditor({
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
-              className="w-full rounded-2xl border border-dashed border-azur-600 bg-azur-50 px-4 py-3 text-sm font-black text-azur-700 transition hover:bg-azur-100"
+              className="pop-btn pop-btn-secondary w-full"
             >
               + Ajouter des exercices
             </button>
@@ -356,7 +356,7 @@ export function StrengthExercisesEditor({
         </p>
       ) : exercises.length > 0 ? (
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          Touche un exercice pour le modifier. Glisse les curseurs, ou touche une valeur pour la taper (ex : 8-10 reps).
+          Touche un exercice pour le modifier. Glisse les curseurs, ou touche une valeur pour la taper (ex&nbsp;: 8-10 reps).
         </p>
       ) : null}
     </div>

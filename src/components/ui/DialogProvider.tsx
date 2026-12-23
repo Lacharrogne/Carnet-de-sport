@@ -137,9 +137,9 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
             className="absolute inset-0 bg-black/60"
           />
 
-          <div className="relative w-full max-w-md animate-[fadeIn_0.15s_ease] rounded-3xl border border-slate-900 bg-white p-6 text-left shadow-2xl">
+          <div className="relative w-full max-w-md animate-[fadeIn_0.15s_ease] rounded-3xl bg-white p-6 text-left shadow-lg">
             {active.options.title && (
-              <h2 className="font-display text-lg font-black text-slate-900">
+              <h2 className="text-lg text-slate-900">
                 {active.options.title}
               </h2>
             )}
@@ -161,7 +161,7 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
                     validate()
                   }
                 }}
-                className="mt-4 w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md focus:bg-white"
+                className="pop-field mt-4"
               />
             )}
 
@@ -170,7 +170,7 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={cancel}
-                  className="rounded-full border border-slate-900 bg-white px-5 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-azur-50"
+                  className="pop-btn pop-btn-secondary"
                 >
                   {active.kind === 'confirm'
                     ? active.options.cancelLabel ?? 'Annuler'

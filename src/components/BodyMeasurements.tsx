@@ -26,8 +26,7 @@ function formatDate(date: string): string {
   }
 }
 
-const INPUT_CLASS =
-  'w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-sm font-bold text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md'
+const INPUT_CLASS = 'pop-field'
 
 export default function BodyMeasurements() {
   const { entries, addEntry, deleteEntry } = useMeasurements()
@@ -79,10 +78,10 @@ export default function BodyMeasurements() {
   const recent = [...sorted].reverse().slice(0, 6)
 
   return (
-    <section className="mt-8 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+    <section className="mt-8 bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-black text-slate-900">Mensurations</h2>
+          <h2 className="text-slate-900 text-2xl">Mensurations</h2>
           <p className="mt-1 text-sm text-slate-600">
             Suis l'évolution de ton corps (en cm), au-delà du poids.
           </p>
@@ -164,7 +163,7 @@ export default function BodyMeasurements() {
           {recent.map((entry) => (
             <div
               key={entry.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-900 bg-white px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50"
             >
               <span className="text-sm font-black text-slate-900">
                 {new Date(`${entry.date}T12:00:00`).toLocaleDateString('fr-FR', {

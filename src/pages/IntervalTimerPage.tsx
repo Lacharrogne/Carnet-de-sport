@@ -171,18 +171,18 @@ export default function IntervalTimerPage({ workouts, templates }: IntervalTimer
     const figure = getActivityFigure('randonnee', 'Sommet')
     return (
       <main className="mx-auto w-full max-w-xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
-        <section className="rounded-[2rem] border-2 border-slate-900 bg-white p-6 text-center shadow-2xl sm:p-8">
+        <section className="bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
           {figure ? <ChloeFigure figure={figure} animate className="mx-auto h-40 w-auto" /> : null}
-          <h1 className="mt-3 text-3xl font-black">Séance terminée !</h1>
+          <h1 className="pop-title mt-3">Séance terminée&nbsp;!</h1>
           <p className="mt-2 font-bold text-slate-700">{formatInterval(session.config.interval)}</p>
           <button
             type="button"
             onClick={() => save(session, Date.now())}
-            className="mt-6 w-full rounded-full border-2 border-slate-900 bg-azur-500 px-6 py-4 text-lg font-black text-white shadow-md transition hover:bg-azur-600"
+            className="pop-btn pop-btn-primary pop-btn-lg mt-6 w-full"
           >
             Relire et enregistrer
           </button>
-          <button type="button" onClick={() => start(session.config)} className="mt-3 w-full rounded-full border border-slate-900 bg-white px-6 py-3 font-black text-slate-900 transition hover:bg-azur-50">
+          <button type="button" onClick={() => start(session.config)} className="pop-btn pop-btn-secondary mt-3 w-full">
             Refaire la même
           </button>
           <button type="button" onClick={() => setSession(null)} className="mt-3 text-sm font-bold text-slate-600 underline">

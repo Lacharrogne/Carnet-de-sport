@@ -99,16 +99,16 @@ export function EditWorkoutRoute({
           <button
             type="button"
             onClick={onCancel}
-            className="mb-6 rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-azur-50"
+            className="pop-btn pop-btn-secondary mb-6"
           >
             ← Retour aux entraînements
           </button>
 
-          <div className="rounded-[2rem] border border-slate-900 bg-white p-8 text-center">
+          <div className="bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
             <p className="text-5xl">🔎</p>
 
-            <h1 className="mt-4 text-3xl font-black">
-              Séance introuvable.
+            <h1 className="pop-title mt-4">
+              Séance introuvable
             </h1>
 
             <p className="mt-2 text-slate-600">
@@ -162,16 +162,16 @@ export function WorkoutDetailRoute({
           <button
             type="button"
             onClick={onBack}
-            className="mb-6 rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-bold text-slate-800 transition hover:bg-azur-50"
+            className="pop-btn pop-btn-secondary mb-6"
           >
             ← Retour au carnet
           </button>
 
-          <div className="rounded-[2rem] border border-slate-900 bg-white p-8 text-center">
+          <div className="bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
             <p className="text-5xl">🔎</p>
 
-            <h1 className="mt-4 text-3xl font-black">
-              Séance introuvable.
+            <h1 className="pop-title mt-4">
+              Séance introuvable
             </h1>
 
             <p className="mt-2 text-slate-600">

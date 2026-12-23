@@ -24,7 +24,7 @@ export function AdjustExerciseCard({ exercise, workouts, onField }: AdjustExerci
   const MainSlider = main === 'weight' ? WeightSlider : RepsSlider
 
   return (
-    <li className="min-w-0 rounded-2xl border-2 border-slate-900 bg-white p-3 sm:p-4">
+    <li className="min-w-0 p-3 sm:p-4 rounded-2xl border border-slate-200 bg-slate-50">
       <div className="flex items-center gap-3">
         {figure ? (
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-50 p-1">
@@ -32,7 +32,7 @@ export function AdjustExerciseCard({ exercise, workouts, onField }: AdjustExerci
           </span>
         ) : null}
         <div className="min-w-0 flex-1">
-          <h3 className="break-words font-black leading-tight text-slate-900">{exercise.name || 'Exercice'}</h3>
+          <h3 className="break-words leading-tight text-slate-900">{exercise.name || 'Exercice'}</h3>
           <p className="mt-0.5 text-sm text-slate-600">{summarizeExercise(exercise) || 'À régler'}</p>
         </div>
       </div>
@@ -40,7 +40,7 @@ export function AdjustExerciseCard({ exercise, workouts, onField }: AdjustExerci
       {last ? (
         <p className="mt-2 text-sm text-slate-700">
           <span className="font-black text-azur-700">Dernière fois</span> (
-          {new Date(last.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}) :{' '}
+          {new Date(last.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })})&nbsp;:{' '}
           <span className="font-bold">{formatLastPerformance(last)}</span>
         </p>
       ) : null}

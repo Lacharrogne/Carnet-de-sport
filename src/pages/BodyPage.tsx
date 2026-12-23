@@ -25,7 +25,6 @@ type BodyPageProps = {
   weightEntries: BodyWeightEntry[]
   onAddWeightEntry: (entry: BodyWeightEntry) => void
   onDeleteWeightEntry: (entryId: string) => void
-  onBack: () => void
 }
 
 const goalLabels: Record<FitnessGoal, string> = {
@@ -53,7 +52,6 @@ export default function BodyPage({
   weightEntries,
   onAddWeightEntry,
   onDeleteWeightEntry,
-  onBack,
 }: BodyPageProps) {
   const bmi = useMemo(() => {
     if (profile.height <= 0 || profile.weight <= 0) {
@@ -130,27 +128,24 @@ const mobilityWorkouts = workouts.filter((workout) => {
 
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
-      <section className="mx-auto w-full max-w-[1500px] px-4 py-8 sm:px-6 lg:px-8">
-        <Button variant="secondary" size="lg" onClick={onBack} className="mb-6">
-          ← Retour au dashboard
-        </Button>
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
 
-        <header className="relative overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8 lg:p-10">
+        <header className="pop-hero">
           <div className="relative grid grid-cols-1 gap-8 xl:grid-cols-[1.1fr_0.9fr] xl:items-center">
             <div>
-              <p className="inline-flex rounded-full border border-azur-400/30 bg-azur-400/10 px-4 py-2 text-sm font-bold text-azur-700">
+              <p className="pop-eyebrow">
                 Mon corps
               </p>
 
-              <h1 className="mt-6 max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                Visualise ton corps comme un personnage.
+              <h1 className="pop-title mt-6">
+                Visualise ton corps comme un personnage
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700 sm:text-lg">
                 Suis tes informations physiques, tes zones travaillées et ton objectif principal. Les données restent indicatives et ne remplacent pas un avis médical.
               </p>
 
-              <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <MiniStatCard
                   label="Objectif"
                   value={goalLabels[profile.goal]}
@@ -168,12 +163,12 @@ const mobilityWorkouts = workouts.filter((workout) => {
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-azur-400/20 bg-azur-400/10 p-6">
+            <div className="rounded-3xl border border-azur-400/20 bg-azur-400/10 p-6">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Profil actuel
               </p>
 
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 <HeroMetric label="Taille" value={`${profile.height} cm`} />
                 <HeroMetric label="Poids" value={`${profile.weight} kg`} />
                 <HeroMetric label="IMC" value={bmi.toLocaleString('fr-FR')} />
@@ -190,19 +185,19 @@ const mobilityWorkouts = workouts.filter((workout) => {
           </div>
         </header>
 
-        <section className="mt-8 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+        <section className="mt-8 bg-white rounded-3xl shadow-sm p-5 md:p-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
+              <p className="pop-eyebrow">
                 Énergie
               </p>
 
-              <h2 className="mt-2 text-3xl font-black text-slate-900">
-                Tes calories, au clair.
+              <h2 className="mt-2 text-slate-900 text-2xl">
+                Tes calories, au clair
               </h2>
             </div>
 
-            <div className="rounded-3xl border border-azur-400/20 bg-azur-400/10 px-5 py-4">
+            <div className="rounded-2xl border border-azur-200 bg-azur-50 px-4 py-3">
               <p className="text-sm text-azur-700">Stratégie</p>
               <p className="mt-1 text-2xl font-black text-slate-900">
                 {energy.label}
@@ -210,7 +205,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
             <EnergyCard
               label="Maintien (TDEE)"
               value={`${formatNumber(energy.maintenance)} kcal`}
@@ -275,19 +270,19 @@ const mobilityWorkouts = workouts.filter((workout) => {
         <BodyMeasurements />
 
         <section className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-          <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+          <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
+                <p className="pop-eyebrow">
                   Avatar corporel
                 </p>
 
-                <h2 className="mt-2 text-3xl font-black text-slate-900">
-                  Tes zones actives.
+                <h2 className="mt-2 text-slate-900 text-2xl">
+                  Tes zones actives
                 </h2>
               </div>
 
-              <div className="rounded-3xl border border-azur-400/20 bg-azur-400/10 px-5 py-4">
+              <div className="rounded-2xl border border-azur-200 bg-azur-50 px-4 py-3">
                 <p className="text-sm text-azur-700">
                   Score d’équilibre
                 </p>
@@ -299,7 +294,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
             </div>
 
             <div className="mt-8 flex justify-center">
-              <div className="relative flex h-[440px] w-[290px] items-center justify-center rounded-[3rem] border border-azur-400/20 bg-azur-100 shadow-2xl sm:w-[330px]">
+              <div className="relative flex h-[440px] w-[290px] items-center justify-center bg-azur-100 sm:w-[330px] rounded-2xl border border-slate-200">
                 <div className="absolute inset-8 rounded-full border border-slate-900/10" />
                 <div className="absolute inset-14 rounded-full border border-slate-900/10" />
 
@@ -309,7 +304,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                 />
 
                 <BodyPart
-                  className="absolute top-32 h-36 w-28 rounded-[3rem]"
+                  className="absolute top-32 h-36 w-28 rounded-3xl"
                   active={bodyStats.strengthWorkouts > 0}
                 />
 
@@ -357,18 +352,18 @@ const mobilityWorkouts = workouts.filter((workout) => {
             </div>
 
             <p className="mt-8 text-center text-sm leading-6 text-slate-700">
-              Les zones s’activent selon tes séances : musculation pour la force, cardio pour l’endurance, mobilité pour la récupération.
+              Les zones s’activent selon tes séances&nbsp;: musculation pour la force, cardio pour l’endurance, mobilité pour la récupération.
             </p>
           </section>
 
           <div className="space-y-6">
-            <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
-              <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
+            <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
+              <p className="pop-eyebrow">
                 Mes informations
               </p>
 
-              <h2 className="mt-2 text-3xl font-black text-slate-900">
-                Ton profil de base.
+              <h2 className="mt-2 text-slate-900 text-2xl">
+                Ton profil de base
               </h2>
 
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -411,7 +406,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                         event.target.value as ActivityLevel,
                       )
                     }
-                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                    className="pop-field"
                   >
                     {Object.entries(activityLabels).map(([value, label]) => (
                       <option key={value} value={value}>
@@ -435,7 +430,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                       event.target.value as FitnessGoal,
                     )
                   }
-                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                  className="pop-field"
                 >
                   {Object.entries(goalLabels).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -446,7 +441,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
               </label>
             </section>
 
-            <section className="rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+            <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
                 Analyse corporelle
               </p>
@@ -495,7 +490,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                 </p>
               </div>
 
-              <div className="mt-4 rounded-3xl border border-sky-400/10 bg-sky-400/5 p-5">
+              <div className="mt-4 rounded-3xl border border-azur-400/10 bg-azur-400/5 p-5">
                 <p className="font-black text-slate-900">
                   Objectif nutrition
                 </p>
@@ -568,20 +563,20 @@ function WeightTrackingSection({
   }
 
   return (
-    <section className="mt-8 rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+    <section className="mt-8 bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-azur-700">
+          <p className="pop-eyebrow">
             Suivi du poids
           </p>
 
-          <h2 className="mt-2 text-3xl font-black text-slate-900">
-            Ton évolution, semaine après semaine.
+          <h2 className="mt-2 text-slate-900 text-2xl">
+            Ton évolution, semaine après semaine
           </h2>
         </div>
 
         {last ? (
-          <div className="rounded-3xl border border-azur-400/20 bg-azur-400/10 px-5 py-4 text-right">
+          <div className="rounded-2xl border border-azur-200 bg-azur-50 px-4 py-3 text-right">
             <p className="text-sm text-azur-700">Poids actuel</p>
             <p className="mt-1 text-2xl font-black text-slate-900">
               {formatWeight(last.weight)} kg
@@ -637,7 +632,7 @@ function WeightTrackingSection({
         </div>
 
         <div className="space-y-5">
-          <div className="rounded-3xl border border-slate-900 bg-white p-5">
+          <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50">
             <p className="text-sm font-black text-slate-900">Ajouter une pesée</p>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -648,7 +643,7 @@ function WeightTrackingSection({
                   value={date}
                   max={getTodayKey()}
                   onChange={(event) => setDate(event.target.value)}
-                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                  className="pop-field"
                 />
               </label>
 
@@ -664,7 +659,7 @@ function WeightTrackingSection({
                   onChange={(event) =>
                     setWeightInput(sanitizeDecimalInput(event.target.value))
                   }
-                  className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                  className="pop-field"
                 />
               </label>
             </div>
@@ -678,7 +673,7 @@ function WeightTrackingSection({
             </Button>
           </div>
 
-          <label className="block rounded-3xl border border-slate-900 bg-white p-5">
+          <label className="block rounded-2xl border border-slate-200 bg-slate-50 p-4">
             <span className="text-sm font-black text-slate-900">Poids cible</span>
             <div className="mt-3 flex items-center gap-3">
               <input
@@ -692,14 +687,14 @@ function WeightTrackingSection({
                   setGoalText(typed)
                   onGoalWeightChange(parseDecimal(typed) ?? 0)
                 }}
-                className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+                className="pop-field"
               />
               <span className="text-sm font-bold text-slate-600">kg</span>
             </div>
           </label>
 
           {sorted.length > 0 ? (
-            <div className="rounded-3xl border border-slate-900 bg-white p-5">
+            <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50">
               <p className="text-sm font-black text-slate-900">Dernières pesées</p>
 
               <ul className="mt-3 space-y-2">
@@ -761,7 +756,7 @@ function WeightBadge({
     <span
       className={`rounded-full border px-4 py-2 text-sm font-black ${className}`}
     >
-      {label} : {value}
+      {label}&nbsp;: {value}
     </span>
   )
 }
@@ -920,18 +915,18 @@ function getGoalSuggestion(goal: FitnessGoal) {
 
 function MiniStatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
-      <p className="text-sm font-bold text-slate-600">{label}</p>
-      <p className="mt-1 truncate text-2xl font-black text-slate-900">{value}</p>
+    <div className="pop-mini">
+      <p className="pop-mini-label">{label}</p>
+      <p className="pop-mini-value">{value}</p>
     </div>
   )
 }
 
 function HeroMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
-      <p className="text-sm text-slate-600">{label}</p>
-      <p className="mt-1 text-2xl font-black text-slate-900">{value}</p>
+    <div className="pop-mini">
+      <p className="pop-mini-label">{label}</p>
+      <p className="pop-mini-value">{value}</p>
     </div>
   )
 }
@@ -958,10 +953,10 @@ function EnergyCard({
   return (
     <div
       className={[
-        'rounded-3xl border p-5',
+        'rounded-2xl border p-4',
         accent
-          ? 'border-azur-400/25 bg-azur-400/10'
-          : 'border-slate-900 bg-white',
+          ? 'border-azur-200 bg-azur-50'
+          : 'border-slate-200 bg-slate-50',
       ].join(' ')}
     >
       <div className="flex items-start justify-between gap-3">
@@ -993,7 +988,7 @@ type InfoCardProps = {
 
 function InfoCard({ title, value, description }: InfoCardProps) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-5">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <p className="text-sm text-slate-600">{title}</p>
       <p className="mt-2 text-2xl font-black text-slate-900">{value}</p>
       <p className="mt-2 text-sm leading-6 text-slate-700">
@@ -1085,7 +1080,7 @@ function NumberField({
         value={inputValue}
         onChange={handleChange}
         onBlur={handleBlur}
-        className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-3 text-slate-900 outline-none transition focus:shadow-md"
+        className="pop-field"
       />
     </label>
   )
@@ -1118,7 +1113,7 @@ type FloatingStatProps = {
 function FloatingStat({ position, label, value, color }: FloatingStatProps) {
   const colorClasses = {
     azur: 'border-azur-400/20 text-azur-700',
-    sky: 'border-sky-400/20 text-sky-700',
+    sky: 'border-azur-400/20 text-azur-700',
     violet: 'border-violet-400/20 text-violet-700',
   }
 

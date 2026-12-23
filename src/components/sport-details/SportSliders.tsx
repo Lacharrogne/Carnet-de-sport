@@ -36,7 +36,7 @@ function SportThumb({ category }: { category: SportCategoryId }) {
 }
 
 const lastTime = (text: string) => (
-  <p className="mt-1 text-center text-xs font-bold text-slate-600">Dernière fois : {text}</p>
+  <p className="mt-1 text-center text-xs font-bold text-slate-600">Dernière fois&nbsp;: {text}</p>
 )
 
 type NumberSliderProps = {
@@ -191,7 +191,7 @@ export function PaceSlider({ category, distance, minutes, value, onChange }: Pac
             onClick={() => onChange('')}
             className="rounded-full border border-slate-900 bg-white px-3 py-1 text-xs font-black text-azur-700 transition hover:bg-azur-50"
           >
-            Distance et durée donnent {computedText} : utiliser
+            Distance et durée donnent {computedText}&nbsp;: utiliser
           </button>
         </p>
       ) : null}
@@ -215,7 +215,7 @@ export function IntervalSliders({ value, onChange, exercises = 1 }: IntervalSlid
   const total = interval ? intervalSeconds(interval, exercises) : 0
 
   return (
-    <div className="min-w-0 rounded-3xl border border-slate-900 bg-white p-4">
+    <div className="min-w-0 bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <p className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm font-bold text-slate-800">
         Intervalles
         {interval ? (

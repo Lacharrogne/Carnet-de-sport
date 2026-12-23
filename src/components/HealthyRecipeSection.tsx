@@ -32,15 +32,15 @@ export default function HealthyRecipeSection({
   const recipeApp = ECOSYSTEM_LINKS.recipes
 
   return (
-    <section className="mt-8 overflow-hidden rounded-[2rem] border border-orange-300/20 bg-orange-100 p-6 shadow-2xl">
+    <section className="mt-8 overflow-hidden bg-orange-100 rounded-3xl shadow-sm p-5 md:p-6">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_0.75fr] lg:items-center">
         <div>
-          <p className="inline-flex rounded-full border border-orange-300/25 bg-orange-400/10 px-4 py-2 text-sm font-black text-orange-700">
+          <p className="pop-eyebrow">
             {recipeApp.emoji} Nutrition
           </p>
 
-          <h2 className="mt-5 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-            Relie ton sport à ton alimentation.
+          <h2 className="mt-5 text-slate-900 text-2xl">
+            Relie ton sport à ton alimentation
           </h2>
 
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
@@ -52,7 +52,7 @@ export default function HealthyRecipeSection({
             cohérentes avec ta progression.
           </p>
 
-          <div className="mt-5 rounded-3xl border border-slate-900 bg-white p-5">
+          <div className="mt-5 p-5 rounded-2xl border border-slate-200 bg-white">
             <p className="text-sm font-black uppercase tracking-[0.22em] text-azur-700">
               Conseil rapide
             </p>
@@ -67,7 +67,7 @@ export default function HealthyRecipeSection({
               href={recipeApp.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-300 px-6 py-3 text-sm font-black text-slate-950 transition hover:bg-orange-200"
+              className="pop-btn pop-btn-secondary"
             >
               <span>{recipeApp.emoji}</span>
               <span>Ouvrir {recipeApp.name}</span>
@@ -77,14 +77,14 @@ export default function HealthyRecipeSection({
               href={`${recipeApp.url}/recipes?tri=proteines`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-slate-900 bg-white px-6 py-3 text-sm font-black text-slate-900 transition hover:bg-azur-50"
+              className="pop-btn pop-btn-secondary"
             >
               Recettes riches en protéines
             </a>
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-slate-900 bg-white p-6">
+        <div className="p-6 rounded-2xl border border-slate-200 bg-white">
           <p className="text-sm font-black uppercase tracking-[0.22em] text-orange-700">
             Écosystème
           </p>
@@ -95,7 +95,7 @@ export default function HealthyRecipeSection({
             </div>
 
             <div>
-              <h3 className="text-2xl font-black text-slate-900">
+              <h3 className="text-slate-900 text-xl">
                 {recipeApp.name}
               </h3>
 
@@ -140,7 +140,7 @@ function EcosystemPoint({
   text: string
 }) {
   return (
-    <div className="rounded-3xl border border-slate-900 bg-white p-4">
+    <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="flex gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-azur-50 text-xl">
           {icon}

@@ -68,28 +68,28 @@ export default function WeeklyGoalCard({
   }
 
   return (
-    <section id="objectif" className="relative scroll-mt-24 overflow-hidden rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl sm:p-8">
+    <section id="objectif" className="relative scroll-mt-24 overflow-hidden bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[1.15fr_0.85fr] xl:items-stretch">
         <div className="flex flex-col justify-between gap-7">
           <div>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <p className="text-sm font-black uppercase tracking-[0.25em] text-azur-700">
+                <p className="pop-eyebrow">
                   Objectif hebdomadaire
                 </p>
 
-                <h2 className="mt-3 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
+                <h2 className="mt-3 text-slate-900 text-2xl">
                   {isCompleted
-                    ? 'Objectif validé cette semaine.'
-                    : 'Continue sur ta lancée.'}
+                    ? 'Objectif validé cette semaine'
+                    : 'Continue sur ta lancée'}
                 </h2>
               </div>
 
               <div
-                className={`w-fit rounded-3xl border px-5 py-4 ${
+                className={`w-fit rounded-2xl border px-4 py-3 ${
                   isCompleted
                     ? 'border-azur-400/25 bg-azur-400/10'
-                    : 'border-slate-900 bg-white'
+                    : 'border-slate-200 bg-slate-50'
                 }`}
               >
                 <p
@@ -111,7 +111,7 @@ export default function WeeklyGoalCard({
             </p>
           </div>
 
-          <div className="rounded-[1.75rem] border border-slate-900 bg-white p-5">
+          <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-bold text-slate-700">
@@ -134,7 +134,7 @@ export default function WeeklyGoalCard({
               </div>
             </div>
 
-            <div className="mt-5 h-4 overflow-hidden rounded-full bg-white">
+            <div className="mt-5 h-4 overflow-hidden rounded-full bg-slate-100">
               <div
                 className={`h-full rounded-full transition-all ${
                   isCompleted ? 'bg-azur-400' : 'bg-azur-400'
@@ -157,7 +157,7 @@ export default function WeeklyGoalCard({
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-azur-400/20 bg-azur-400/10 p-5 sm:p-6">
+        <div className="rounded-2xl border border-azur-200 bg-azur-50 p-5">
           {isEditing ? (
             <div className="flex h-full flex-col justify-between gap-6">
               <div>
@@ -178,7 +178,7 @@ export default function WeeklyGoalCard({
                       setTargetMinutes(event.target.value)
                       setErrorMessage('')
                     }}
-                    className="w-full rounded-2xl border-2 border-slate-900 bg-white px-4 py-4 text-lg font-black text-slate-900 outline-none transition placeholder:text-slate-500 focus:shadow-md"
+                    className="pop-field"
                     placeholder="Ex : 180"
                   />
                 </label>
@@ -199,7 +199,7 @@ export default function WeeklyGoalCard({
                 <button
                   type="button"
                   onClick={handleSave}
-                  className="flex-1 rounded-full bg-azur-400 px-5 py-3 text-sm font-black text-white transition hover:bg-azur-400"
+                  className="pop-btn pop-btn-primary flex-1"
                 >
                   Sauvegarder
                 </button>
@@ -207,7 +207,7 @@ export default function WeeklyGoalCard({
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="rounded-full border border-slate-900 bg-white px-5 py-3 text-sm font-black text-slate-900 transition hover:bg-azur-50"
+                  className="pop-btn pop-btn-secondary"
                 >
                   Annuler
                 </button>
@@ -239,7 +239,7 @@ export default function WeeklyGoalCard({
               <button
                 type="button"
                 onClick={handleStartEditing}
-                className="w-full rounded-full border border-azur-400/30 bg-azur-400/10 px-5 py-4 text-sm font-black text-azur-700 transition hover:bg-azur-400/20"
+                className="pop-btn pop-btn-secondary w-full"
               >
                 Modifier l’objectif
               </button>

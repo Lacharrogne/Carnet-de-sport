@@ -49,7 +49,7 @@ export default function Footer() {
   // La page « Avis » note d'où l'on vient, pour situer un « ça ne marche pas ».
   const { pathname } = useLocation()
   return (
-    <footer className="relative mt-24 border-t border-slate-900 bg-white text-slate-700 print:hidden">
+    <footer className="relative mt-24 border-t-2 border-slate-900 bg-cream text-slate-700 print:hidden">
       <ChloePeek
         className="-top-[5.5rem] right-4 sm:right-10"
         emojis={['⚡', '💪', '🔥']}
@@ -66,8 +66,8 @@ export default function Footer() {
             <BrandLogo className="h-11 w-11 shrink-0" alt="" />
 
             <div>
-              <p className="font-black text-slate-900">Carnet de sport</p>
-              <p className="text-sm font-semibold text-azur-700">
+              <p className="pop-brand-name">Carnet de sport</p>
+              <p className="pop-brand-tagline">
                 Séances, records et progrès
               </p>
             </div>
@@ -131,7 +131,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-slate-900">
+      <div className="border-t border-slate-200">
         <p className="mx-auto max-w-6xl px-6 py-4 text-sm text-slate-500">
           © 2026 Carnet de sport
         </p>

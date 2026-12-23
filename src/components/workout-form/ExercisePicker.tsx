@@ -139,7 +139,7 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
   const count = exercises.filter((exercise) => exercise.name.trim()).length
 
   return (
-    <section aria-label="Choisir des exercices" className="mt-4 rounded-3xl border border-slate-900 bg-white p-3 sm:p-4">
+    <section aria-label="Choisir des exercices" className="mt-4 bg-white rounded-3xl shadow-sm p-5 md:p-6">
       <label className="block">
         <span className="sr-only">Chercher un exercice</span>
         <input
@@ -149,7 +149,7 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
           onKeyDown={handleSearchKeyDown}
           placeholder="Chercher un exercice"
           enterKeyHint="search"
-          className="w-full rounded-full border border-slate-900 bg-slate-50 px-4 py-2.5 text-base font-bold text-slate-900 placeholder:font-semibold placeholder:text-slate-400 focus:border-azur-500 focus:outline-none"
+          className="pop-field"
         />
       </label>
 
@@ -217,7 +217,7 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
           >
             <span className="text-2xl font-black text-azur-700">+</span>
             <span className="text-sm font-black leading-tight text-azur-700">
-              Ajouter « {trimmedQuery} »
+              Ajouter «&nbsp;{trimmedQuery}&nbsp;»
             </span>
           </button>
         ) : null}
@@ -232,7 +232,7 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
       <button
         type="button"
         onClick={onDone}
-        className="mt-4 w-full rounded-full bg-azur-500 px-5 py-3 text-sm font-black text-white transition hover:bg-azur-600"
+        className="pop-btn pop-btn-primary mt-4 w-full"
       >
         {count === 0
           ? 'Fermer'

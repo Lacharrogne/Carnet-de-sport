@@ -19,18 +19,18 @@ export default function RecoveryMealCard({ workouts }: RecoveryMealCardProps) {
   const recipes = ECOSYSTEM_LINKS.recipes
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-orange-300/25 bg-orange-100 p-5 shadow-2xl sm:p-6">
+    <section className="relative overflow-hidden bg-orange-100 rounded-3xl shadow-sm p-5 md:p-6">
       <div className="relative">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-orange-700">
+        <p className="pop-eyebrow">
           Récupération
         </p>
 
-        <h2 className="mt-3 text-2xl font-black leading-tight text-slate-900">
-          {when === 'today' ? 'Belle séance aujourd’hui.' : 'Grosse séance hier.'}
+        <h2 className="mt-3 text-slate-900 text-2xl">
+          {when === 'today' ? 'Belle séance aujourd’hui' : 'Grosse séance hier'}
         </h2>
 
         <p className="mt-3 text-sm leading-7 text-slate-700">
-          « {workout.title} » : {formatExactDuration(workout.duration)}. Un repas riche en
+          «&nbsp;{workout.title}&nbsp;»&nbsp;: {formatExactDuration(workout.duration)}. Un repas riche en
           protéines aide tes muscles à récupérer. Le {recipes.name} t’en
           propose, triés pour toi.
         </p>
@@ -39,7 +39,7 @@ export default function RecoveryMealCard({ workouts }: RecoveryMealCardProps) {
           href={`${recipes.url}${RECOVERY_RECIPES_PATH}`}
           target="_blank"
           rel="noopener"
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-300 px-6 py-3 text-sm font-black text-slate-950 transition hover:bg-orange-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+          className="pop-btn pop-btn-secondary mt-5 w-full"
         >
           <span aria-hidden="true">{recipes.emoji}</span>
           <span>Trouver un dîner protéiné</span>

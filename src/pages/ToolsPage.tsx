@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 
-import Button from '../components/ui/Button'
 
 type ToolCard = {
   to: string
@@ -50,29 +49,22 @@ const TOOLS: ToolCard[] = [
   },
 ]
 
-type ToolsPageProps = {
-  onBack: () => void
-}
-
-export default function ToolsPage({ onBack }: ToolsPageProps) {
+export default function ToolsPage() {
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
-      <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <Button variant="secondary" size="lg" onClick={onBack} className="mb-6">
-          ← Retour au dashboard
-        </Button>
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
 
         {/* Hero */}
-        <header className="relative overflow-hidden rounded-[2rem] border border-azur-400/15 bg-azur-100 p-5 shadow-2xl sm:p-7 lg:p-8">
+        <header className="pop-hero">
           <div className="relative max-w-2xl">
-            <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+            <p className="pop-eyebrow">
               Outils du carnet
             </p>
-            <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Tous tes outils pour progresser.
+            <h1 className="pop-title mt-4">
+              Tous tes outils pour progresser
             </h1>
             <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-              Retrouve ici tout ce qui t’aide à t’entraîner : préparer tes
+              Retrouve ici tout ce qui t’aide à t’entraîner&nbsp;: préparer tes
               séances, suivre ta progression, ton corps et tes objectifs.
             </p>
           </div>
@@ -84,13 +76,13 @@ export default function ToolsPage({ onBack }: ToolsPageProps) {
             <Link
               key={tool.to}
               to={tool.to}
-              className="group flex flex-col rounded-[2rem] border border-slate-900 bg-white p-6 shadow-2xl transition hover:-translate-y-0.5 hover:bg-azur-50"
+              className="group flex flex-col rounded-3xl bg-white p-6 shadow-md transition hover:-translate-y-0.5 hover:bg-azur-50"
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-900 bg-azur-50 text-2xl">
                 {tool.icon}
               </span>
 
-              <h2 className="mt-4 text-2xl font-black text-slate-900">
+              <h2 className="mt-4 text-slate-900 text-2xl">
                 {tool.label}
               </h2>
 

@@ -120,7 +120,7 @@ export default function DashboardPage({
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
       <DailyReminder reminders={dailyReminders} />
-      <section className="mx-auto w-full max-w-[1380px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
         <DashboardHero
           totalWorkouts={totalWorkouts}
           totalDuration={totalDuration}
@@ -201,16 +201,16 @@ function DashboardHero({
   isNewUser: boolean
 }) {
   return (
-    <header className="relative overflow-hidden rounded-[2rem] bg-azur-400 p-5 text-white shadow-xl sm:p-7 lg:p-8">
+    <header className="relative overflow-hidden bg-azur-400 text-white rounded-3xl shadow-md p-6 md:p-8">
 
       <div className="relative grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-center">
         <div>
-          <p className="inline-flex -rotate-2 rounded-full bg-amber-300 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-slate-900 shadow-sm">
+          <p className="pop-eyebrow text-white">
             Carnet de sport
           </p>
 
-          <h1 className="mt-4 max-w-3xl font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Tes séances, ton objectif de la semaine.
+          <h1 className="pop-title mt-4 text-white">
+            Tes séances, ton objectif de la semaine
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm font-semibold leading-7 text-white sm:text-base">
@@ -229,7 +229,7 @@ function DashboardHero({
           </div>
 
           {isNewUser ? null : (
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
             <HeroStat
               label="Séances"
               value={totalWorkouts}
@@ -284,14 +284,12 @@ function WeekFocusCard({
   progress: number
 }) {
   return (
-    <div className="rounded-[1.75rem] bg-white p-5 text-slate-900 shadow-md">
+    <div className="pop-card text-slate-900">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-            Objectif semaine
-          </p>
+          <p className="pop-eyebrow">Objectif semaine</p>
 
-          <p className="mt-3 text-4xl font-black text-slate-900">{progress}%</p>
+          <p className="mt-2 text-4xl font-black text-slate-900">{progress}&nbsp;%</p>
         </div>
 
         <div className="rounded-full border border-azur-400/20 bg-azur-400/10 px-4 py-2 text-xs font-black text-azur-700">
@@ -299,7 +297,7 @@ function WeekFocusCard({
         </div>
       </div>
 
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-white">
+      <div className="mt-5 h-3 overflow-hidden rounded-full bg-slate-100">
         <div
           className="h-full rounded-full bg-azur-400"
           style={{
@@ -344,11 +342,11 @@ function WeeklyActivityCard({
     <Panel>
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+          <p className="pop-eyebrow">
             Ton activité
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+          <h2 className="mt-2 text-slate-900 text-2xl">
             12 dernières semaines
           </h2>
         </div>
@@ -400,11 +398,11 @@ function RecentWorkoutsSection({
     <Panel>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-azur-700">
+          <p className="pop-eyebrow">
             Dernières séances
           </p>
 
-          <h2 className="mt-2 text-2xl font-black text-slate-900 sm:text-3xl">
+          <h2 className="mt-2 text-slate-900 text-2xl">
             Ton historique récent
           </h2>
         </div>
@@ -549,7 +547,7 @@ function Panel({
     accent === 'azur' ? 'text-azur-700' : 'text-slate-500'
 
   return (
-    <section className="rounded-[2rem] border border-slate-900 bg-white p-5 shadow-2xl sm:p-6">
+    <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
       {title ? (
         <p
           className={`text-xs font-black uppercase tracking-[0.24em] ${titleColor}`}
@@ -573,14 +571,10 @@ function HeroStat({
   description: string
 }) {
   return (
-    <div className="rounded-3xl bg-white p-4 text-slate-900 shadow-md">
-      <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
-        {label}
-      </p>
-
-      <p className="mt-2 text-2xl font-black text-slate-900">{value}</p>
-
-      <p className="mt-1 text-xs leading-5 text-slate-600">{description}</p>
+    <div className="pop-mini">
+      <p className="pop-mini-label">{label}</p>
+      <p className="pop-mini-value">{value}</p>
+      <p className="mt-0.5 hidden text-xs leading-5 sm:block text-slate-600">{description}</p>
     </div>
   )
 }
@@ -599,7 +593,7 @@ function ActionLink({
   return (
     <Link
       to={to}
-      className="rounded-3xl border border-slate-900 bg-white p-5 transition hover:bg-azur-50"
+      className="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:bg-azur-50"
     >
       <div className="flex items-start gap-4">
         <p className="text-2xl">{icon}</p>
@@ -616,7 +610,7 @@ function ActionLink({
 
 function SummaryLine({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-3xl border border-slate-900 bg-white px-5 py-4">
+    <div className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
       <p className="text-sm font-bold text-slate-600">{label}</p>
 
       <p className="text-right text-sm font-black text-slate-900">{value}</p>
@@ -630,11 +624,11 @@ function EmptyState({
   onAddWorkoutClick: () => void
 }) {
   return (
-    <div className="rounded-[1.75rem] border border-slate-900 bg-white p-8 text-center">
+    <div className="bg-white text-center rounded-3xl shadow-sm p-5 md:p-6">
       <p className="text-5xl">🌱</p>
 
-      <h3 className="mt-4 text-2xl font-black text-slate-900">
-        Aucune séance pour le moment.
+      <h3 className="mt-4 text-slate-900 text-xl">
+        Aucune séance pour le moment
       </h3>
 
       <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">

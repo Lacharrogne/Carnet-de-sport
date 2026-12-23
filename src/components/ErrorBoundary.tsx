@@ -51,14 +51,14 @@ export default class ErrorBoundary extends Component<
 
     return (
       <main className="min-h-screen px-6 py-16 text-slate-900">
-        <section className="mx-auto max-w-lg rounded-[2rem] border border-slate-900 bg-white p-10 text-center">
+        <section className="mx-auto max-w-lg bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
           <img
             src="/logo-192.webp"
             alt="Carnet de sport"
             className="mx-auto h-16 w-16 object-contain"
           />
 
-          <h1 className="mt-5 font-display text-3xl font-black text-slate-900">
+          <h1 className="pop-title mt-5">
             Oups, un petit accroc
           </h1>
 
