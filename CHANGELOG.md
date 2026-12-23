@@ -12,6 +12,15 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### Pesées et mesures : une confirmation avant de supprimer (#90)
+
+- **Ce qui change** : supprimer une pesée ou des mensurations demande
+  confirmation, avec la date. Sans aucune séance, Séances et Progrès invitent à
+  ajouter la première, sans compteurs à zéro ni filtres.
+- **Pourquoi** : la croix est petite, et un toucher de travers effaçait la pesée
+  pour de bon. Un nouveau compte voyait des filtres qui ne filtraient rien avant
+  le bouton utile.
+
 ### Titres et menus lisibles par un lecteur d'écran (#89)
 
 - **Ce qui change** : les titres des modèles et des exercices suivent l'ordre de la page, les menus du pied de page et le bandeau de démo ont un nom.

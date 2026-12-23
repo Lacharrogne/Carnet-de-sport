@@ -10,6 +10,7 @@ import {
   type MeasurementField,
 } from '../services/measurementsStorage'
 import { toDateKey } from '../lib/chartData'
+import { useDialogs } from '../context/dialogContext'
 
 function getTodayKey(): string {
   return toDateKey(new Date())
@@ -30,6 +31,17 @@ const INPUT_CLASS = 'pop-field'
 
 export default function BodyMeasurements() {
   const { entries, addEntry, deleteEntry } = useMeasurements()
+  const { confirm } = useDialogs()
+
+  const handleDelete = async (entry: BodyMeasurementEntry) => {
+    const confirmed = await confirm({
+      title: 'Supprimer ces mesures',
+      message: `Supprimer les mesures du ${formatDate(entry.date)} ?`,
+      confirmLabel: 'Supprimer',
+      tone: 'danger',
+    })
+    if (confirmed) deleteEntry(entry.id)
+  }
 
   const [date, setDate] = useState(getTodayKey)
   const [values, setValues] = useState<Record<MeasurementField, string>>({
@@ -182,7 +194,7 @@ export default function BodyMeasurements() {
 
               <button
                 type="button"
-                onClick={() => deleteEntry(entry.id)}
+                onClick={() => void handleDelete(entry)}
                 className="rounded-full border border-red-400/20 bg-red-400/10 px-3 py-1.5 text-xs font-black text-red-700 transition hover:bg-red-400/20"
               >
                 Supprimer

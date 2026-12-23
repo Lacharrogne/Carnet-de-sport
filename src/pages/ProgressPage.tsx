@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { getSportProfileXp } from '../services/xpService'
@@ -398,416 +399,432 @@ export default function ProgressPage({
           </div>
         </header>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          <MetricTab
-            label="Vue d’ensemble"
-            active={tab === 'overview'}
-            onClick={() => setTab('overview')}
-          />
-          <MetricTab
-            label="Progression"
-            active={tab === 'progression'}
-            onClick={() => setTab('progression')}
-          />
-          <MetricTab
-            label="Récompenses"
-            active={tab === 'rewards'}
-            onClick={() => setTab('rewards')}
-          />
-        </div>
+        {totalWorkouts === 0 ? (
+          <section className="mt-6 rounded-3xl bg-white p-6 text-center shadow-sm md:p-8">
+            <p className="text-4xl">📈</p>
+            <h2 className="mt-4 text-2xl text-slate-900">Tes courbes arrivent avec ta première séance</h2>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-600">
+              Régularité, records, volume et comparaison des semaines se remplissent
+              dès que tu enregistres une séance.
+            </p>
+            <Link to="/workouts/new" className="pop-btn pop-btn-primary pop-btn-lg mt-5">
+              + Ajouter ma première séance
+            </Link>
+          </section>
+        ) : (
+          <>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <MetricTab
+                label="Vue d’ensemble"
+                active={tab === 'overview'}
+                onClick={() => setTab('overview')}
+              />
+              <MetricTab
+                label="Progression"
+                active={tab === 'progression'}
+                onClick={() => setTab('progression')}
+              />
+              <MetricTab
+                label="Récompenses"
+                active={tab === 'rewards'}
+                onClick={() => setTab('rewards')}
+              />
+            </div>
 
-        {tab === 'overview' && (
-          <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-            <div className="min-w-0 space-y-6">
-              <Panel title="Ta régularité · 16 semaines" accent="azur">
-                <ActivityHeatmap calendar={activityCalendar} />
-              </Panel>
+            {tab === 'overview' && (
+              <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
+                <div className="min-w-0 space-y-6">
+                  <Panel title="Ta régularité · 16 semaines" accent="azur">
+                    <ActivityHeatmap calendar={activityCalendar} />
+                  </Panel>
 
-              <Panel title="Comparaison de périodes">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <ComparisonBlock
-                    title="Cette semaine"
-                    data={periodComparisons.week}
-                    showCalories={totalCalories > 0}
-                    showVolume={totalStrengthVolume > 0}
-                  />
-                  <ComparisonBlock
-                    title="Ce mois-ci"
-                    data={periodComparisons.month}
-                    showCalories={totalCalories > 0}
-                    showVolume={totalStrengthVolume > 0}
-                  />
-                </div>
-              </Panel>
+                  <Panel title="Comparaison de périodes">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <ComparisonBlock
+                        title="Cette semaine"
+                        data={periodComparisons.week}
+                        showCalories={totalCalories > 0}
+                        showVolume={totalStrengthVolume > 0}
+                      />
+                      <ComparisonBlock
+                        title="Ce mois-ci"
+                        data={periodComparisons.month}
+                        showCalories={totalCalories > 0}
+                        showVolume={totalStrengthVolume > 0}
+                      />
+                    </div>
+                  </Panel>
 
-              <Panel title="Tes jours préférés">
-                <WeekdayChart profile={weekdayProfile} weeks={12} />
-              </Panel>
+                  <Panel title="Tes jours préférés">
+                    <WeekdayChart profile={weekdayProfile} weeks={12} />
+                  </Panel>
 
-              <Panel title="Chiffres clés">
-                <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-                  <CompactStat
-                    label="Durée moyenne"
-                    value={formatDuration(averageDuration)}
-                  />
-                  <CompactStat
-                    label="Distance totale"
-                    value={formatGlobalDistance(
-                      totalDistanceKm,
-                      totalSwimmingDistance,
+                  <Panel title="Chiffres clés">
+                    <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
+                      <CompactStat
+                        label="Durée moyenne"
+                        value={formatDuration(averageDuration)}
+                      />
+                      <CompactStat
+                        label="Distance totale"
+                        value={formatGlobalDistance(
+                          totalDistanceKm,
+                          totalSwimmingDistance,
+                        )}
+                      />
+                      <CompactStat
+                        label="Dénivelé"
+                        value={
+                          totalElevation > 0
+                            ? `${formatNumber(totalElevation)} m`
+                            : '—'
+                        }
+                      />
+                      <CompactStat
+                        label="Volume muscu"
+                        value={
+                          totalStrengthVolume > 0
+                            ? `${formatNumber(totalStrengthVolume)} kg`
+                            : '—'
+                        }
+                      />
+                      <CompactStat
+                        label="Calories brûlées"
+                        value={
+                          totalCalories > 0
+                            ? `${formatNumber(totalCalories)} kcal`
+                            : '—'
+                        }
+                      />
+                      <CompactStat
+                        label="Sports testés"
+                        value={`${sportsTriedCount}`}
+                      />
+                      <CompactStat label="Records" value={`${recordCount} 🔥`} />
+                      <CompactStat
+                        label="Progressions"
+                        value={`${progressCount} 📈`}
+                      />
+                      <CompactStat
+                        label="Régressions"
+                        value={`${regressCount} 📉`}
+                      />
+                    </div>
+                  </Panel>
+
+                  <Panel title="Répartition par sport">
+                    {visibleCategoryStats.length > 0 ? (
+                      <div className="space-y-4">
+                        {sportMix.length > 0 && (
+                          <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
+                            <p className="mb-4 font-black text-slate-900">
+                              Part du temps d’entraînement
+                            </p>
+                            <SportMixBar mix={sportMix} />
+                          </div>
+                        )}
+
+                        {visibleCategoryStats.map((category) => {
+                          const percent =
+                            totalWorkouts > 0
+                              ? Math.round((category.count / totalWorkouts) * 100)
+                              : 0
+
+                          return (
+                            <CategoryProgressCard
+                              key={category.id}
+                              category={category}
+                              percent={percent}
+                            />
+                          )
+                        })}
+                      </div>
+                    ) : (
+                      <EmptyText text="Aucune séance enregistrée pour le moment." />
                     )}
-                  />
-                  <CompactStat
-                    label="Dénivelé"
-                    value={
-                      totalElevation > 0
-                        ? `${formatNumber(totalElevation)} m`
-                        : '—'
-                    }
-                  />
-                  <CompactStat
-                    label="Volume muscu"
-                    value={
-                      totalStrengthVolume > 0
-                        ? `${formatNumber(totalStrengthVolume)} kg`
-                        : '—'
-                    }
-                  />
-                  <CompactStat
-                    label="Calories brûlées"
-                    value={
-                      totalCalories > 0
-                        ? `${formatNumber(totalCalories)} kcal`
-                        : '—'
-                    }
-                  />
-                  <CompactStat
-                    label="Sports testés"
-                    value={`${sportsTriedCount}`}
-                  />
-                  <CompactStat label="Records" value={`${recordCount} 🔥`} />
-                  <CompactStat
-                    label="Progressions"
-                    value={`${progressCount} 📈`}
-                  />
-                  <CompactStat
-                    label="Régressions"
-                    value={`${regressCount} 📉`}
-                  />
+                  </Panel>
                 </div>
-              </Panel>
 
-              <Panel title="Répartition par sport">
-                {visibleCategoryStats.length > 0 ? (
-                  <div className="space-y-4">
-                    {sportMix.length > 0 && (
-                      <div className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
-                        <p className="mb-4 font-black text-slate-900">
-                          Part du temps d’entraînement
-                        </p>
-                        <SportMixBar mix={sportMix} />
+                <aside className="space-y-5 xl:sticky xl:top-24 xl:self-start">
+                  <Panel title="Cette semaine" accent="azur">
+                    <div className="space-y-3">
+                      <InfoCard
+                        title="Cette semaine"
+                        value={formatDuration(weeklyDuration)}
+                        description={`${weeklyWorkouts.length} séance${
+                          weeklyWorkouts.length > 1 ? 's' : ''
+                        } enregistrée${weeklyWorkouts.length > 1 ? 's' : ''}.`}
+                      />
+
+                      <InfoCard
+                        title="Objectif semaine"
+                        value={
+                          weeklyGoal.targetMinutes > 0
+                            ? `${weeklyGoalProgress}%`
+                            : 'Non défini'
+                        }
+                        description={
+                          weeklyGoal.targetMinutes > 0
+                            ? `${formatDuration(
+                                weeklyDuration,
+                              )} sur ${formatDuration(weeklyGoal.targetMinutes)}.`
+                            : 'Définis un objectif pour suivre ta régularité.'
+                        }
+                      />
+
+                      <InfoCard
+                        title="Dernière séance"
+                        value={lastWorkout ? lastWorkout.title : 'Aucune'}
+                        description={
+                          lastWorkout
+                            ? `${formatDate(lastWorkout.date)} · ${formatDuration(
+                                lastWorkout.duration,
+                              )}`
+                            : 'Ajoute une séance pour commencer ton suivi.'
+                        }
+                      />
+
+                      <InfoCard
+                        title="Sport dominant"
+                        value={
+                          favoriteCategory
+                            ? `${favoriteCategory.emoji} ${favoriteCategory.label}`
+                            : 'Aucun'
+                        }
+                        description={
+                          favoriteCategory
+                            ? `${favoriteCategory.count} séance${
+                                favoriteCategory.count > 1 ? 's' : ''
+                              } enregistrée${
+                                favoriteCategory.count > 1 ? 's' : ''
+                              }.`
+                            : 'Aucune donnée pour le moment.'
+                        }
+                      />
+                    </div>
+
+                    <div className="mt-5 bg-white rounded-3xl shadow-sm p-5 md:p-6">
+                      <p className="font-black text-slate-900">Conseil automatique</p>
+
+                      <p className="mt-2 text-sm leading-6 text-slate-700">
+                        {getAutomaticAdvice({
+                          totalWorkouts,
+                          progressCount,
+                          regressCount,
+                          plannedWorkoutsCount: plannedWorkouts.length,
+                          weeklyGoalProgress,
+                        })}
+                      </p>
+                    </div>
+                  </Panel>
+                </aside>
+              </div>
+            )}
+
+            {tab === 'progression' && (
+              <div className="mt-6 space-y-6">
+                <Panel title="Progression dans le temps" accent="azur">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-2">
+                      <MetricTab
+                        label="Minutes"
+                        active={trendMetric === 'minutes'}
+                        onClick={() => setTrendMetric('minutes')}
+                      />
+                      <MetricTab
+                        label="Séances"
+                        active={trendMetric === 'sessions'}
+                        onClick={() => setTrendMetric('sessions')}
+                      />
+                      {hasDistanceData && (
+                        <MetricTab
+                          label="Distance"
+                          active={trendMetric === 'distance'}
+                          onClick={() => setTrendMetric('distance')}
+                        />
+                      )}
+                      {hasStrengthData && (
+                        <MetricTab
+                          label="Volume muscu"
+                          active={trendMetric === 'strength'}
+                          onClick={() => setTrendMetric('strength')}
+                        />
+                      )}
+                      {hasCaloriesData && (
+                        <MetricTab
+                          label="Calories"
+                          active={trendMetric === 'calories'}
+                          onClick={() => setTrendMetric('calories')}
+                        />
+                      )}
+                    </div>
+
+                    <WeekDeltaBadge deltaPercent={weekOverWeek.deltaPercent} />
+                  </div>
+
+                  {trendMetric === 'minutes' ? (
+                    <WeeklyBarChart
+                      data={buildTrendPoints(weeklyTrends, 'minutes')}
+                      formatValue={(value) => formatCompactDuration(value)}
+                      goal={
+                        weeklyGoal.targetMinutes > 0
+                          ? weeklyGoal.targetMinutes
+                          : undefined
+                      }
+                      goalLabel="Objectif hebdo"
+                      unit="duration"
+                    />
+                  ) : (
+                    <TrendLineChart
+                      data={buildTrendPoints(weeklyTrends, trendMetric)}
+                      formatValue={(value) => formatMetricValue(trendMetric, value)}
+                    />
+                  )}
+
+                  <p className="mt-4 text-sm leading-6 text-slate-600">
+                    {getTrendCaption(trendMetric)} sur les 12 dernières semaines.
+                    Survole une barre ou un point pour le détail.
+                  </p>
+                </Panel>
+
+                {trackedExercises.length > 0 && (
+                  <Panel title="Progression par exercice" accent="azur">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                      <select
+                        value={activeExercise}
+                        onChange={(event) =>
+                          setSelectedExercise(event.target.value)
+                        }
+                        className="pop-field"
+                      >
+                        {trackedExercises.map((exercise) => (
+                          <option key={exercise.name} value={exercise.name}>
+                            {exercise.name} ({exercise.sessions})
+                          </option>
+                        ))}
+                      </select>
+
+                      <div className="flex flex-wrap gap-2">
+                        <MetricTab
+                          label="1RM estimé"
+                          active={exerciseMetric === 'oneRepMax'}
+                          onClick={() => setExerciseMetric('oneRepMax')}
+                        />
+                        <MetricTab
+                          label="Charge max"
+                          active={exerciseMetric === 'maxWeight'}
+                          onClick={() => setExerciseMetric('maxWeight')}
+                        />
+                      </div>
+                    </div>
+
+                    {exerciseProgression.length >= 2 ? (
+                      <TrendLineChart
+                        data={exerciseProgression.map((point) => ({
+                          label: point.shortLabel,
+                          fullLabel: point.longLabel,
+                          value:
+                            exerciseMetric === 'oneRepMax'
+                              ? point.estimatedOneRepMax
+                              : point.maxWeight,
+                        }))}
+                        formatValue={(value) => `${formatNumber(value, 1)} kg`}
+                      />
+                    ) : (
+                      <div className="bg-white text-sm text-slate-600 rounded-3xl shadow-sm p-5 md:p-6">
+                        Enregistre au moins deux séances avec cet exercice pour
+                        afficher sa courbe de progression.
                       </div>
                     )}
 
-                    {visibleCategoryStats.map((category) => {
-                      const percent =
-                        totalWorkouts > 0
-                          ? Math.round((category.count / totalWorkouts) * 100)
-                          : 0
-
-                      return (
-                        <CategoryProgressCard
-                          key={category.id}
-                          category={category}
-                          percent={percent}
-                        />
-                      )
-                    })}
-                  </div>
-                ) : (
-                  <EmptyText text="Aucune séance enregistrée pour le moment." />
+                    <p className="mt-4 text-sm leading-6 text-slate-600">
+                      {exerciseMetric === 'oneRepMax'
+                        ? 'Force maximale estimée (formule d’Epley)'
+                        : 'Charge la plus lourde soulevée'}{' '}
+                      au fil de tes séances.
+                    </p>
+                  </Panel>
                 )}
-              </Panel>
-            </div>
 
-            <aside className="space-y-5 xl:sticky xl:top-24 xl:self-start">
-              <Panel title="Cette semaine" accent="azur">
-                <div className="space-y-3">
-                  <InfoCard
-                    title="Cette semaine"
-                    value={formatDuration(weeklyDuration)}
-                    description={`${weeklyWorkouts.length} séance${
-                      weeklyWorkouts.length > 1 ? 's' : ''
-                    } enregistrée${weeklyWorkouts.length > 1 ? 's' : ''}.`}
-                  />
-
-                  <InfoCard
-                    title="Objectif semaine"
-                    value={
-                      weeklyGoal.targetMinutes > 0
-                        ? `${weeklyGoalProgress}%`
-                        : 'Non défini'
-                    }
-                    description={
-                      weeklyGoal.targetMinutes > 0
-                        ? `${formatDuration(
-                            weeklyDuration,
-                          )} sur ${formatDuration(weeklyGoal.targetMinutes)}.`
-                        : 'Définis un objectif pour suivre ta régularité.'
-                    }
-                  />
-
-                  <InfoCard
-                    title="Dernière séance"
-                    value={lastWorkout ? lastWorkout.title : 'Aucune'}
-                    description={
-                      lastWorkout
-                        ? `${formatDate(lastWorkout.date)} · ${formatDuration(
-                            lastWorkout.duration,
-                          )}`
-                        : 'Ajoute une séance pour commencer ton suivi.'
-                    }
-                  />
-
-                  <InfoCard
-                    title="Sport dominant"
-                    value={
-                      favoriteCategory
-                        ? `${favoriteCategory.emoji} ${favoriteCategory.label}`
-                        : 'Aucun'
-                    }
-                    description={
-                      favoriteCategory
-                        ? `${favoriteCategory.count} séance${
-                            favoriteCategory.count > 1 ? 's' : ''
-                          } enregistrée${
-                            favoriteCategory.count > 1 ? 's' : ''
-                          }.`
-                        : 'Aucune donnée pour le moment.'
-                    }
-                  />
-                </div>
-
-                <div className="mt-5 bg-white rounded-3xl shadow-sm p-5 md:p-6">
-                  <p className="font-black text-slate-900">Conseil automatique</p>
-
-                  <p className="mt-2 text-sm leading-6 text-slate-700">
-                    {getAutomaticAdvice({
-                      totalWorkouts,
-                      progressCount,
-                      regressCount,
-                      plannedWorkoutsCount: plannedWorkouts.length,
-                      weeklyGoalProgress,
-                    })}
-                  </p>
-                </div>
-              </Panel>
-            </aside>
-          </div>
-        )}
-
-        {tab === 'progression' && (
-          <div className="mt-6 space-y-6">
-            <Panel title="Progression dans le temps" accent="azur">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-2">
-                  <MetricTab
-                    label="Minutes"
-                    active={trendMetric === 'minutes'}
-                    onClick={() => setTrendMetric('minutes')}
-                  />
-                  <MetricTab
-                    label="Séances"
-                    active={trendMetric === 'sessions'}
-                    onClick={() => setTrendMetric('sessions')}
-                  />
-                  {hasDistanceData && (
-                    <MetricTab
-                      label="Distance"
-                      active={trendMetric === 'distance'}
-                      onClick={() => setTrendMetric('distance')}
-                    />
-                  )}
-                  {hasStrengthData && (
-                    <MetricTab
-                      label="Volume muscu"
-                      active={trendMetric === 'strength'}
-                      onClick={() => setTrendMetric('strength')}
-                    />
-                  )}
-                  {hasCaloriesData && (
-                    <MetricTab
-                      label="Calories"
-                      active={trendMetric === 'calories'}
-                      onClick={() => setTrendMetric('calories')}
-                    />
-                  )}
-                </div>
-
-                <WeekDeltaBadge deltaPercent={weekOverWeek.deltaPercent} />
+                {muscleBalance.zones.length > 0 && (
+                  <Panel title="Équilibre musculaire" accent="azur">
+                    <MuscleBalancePanel balance={muscleBalance} />
+                  </Panel>
+                )}
               </div>
+            )}
 
-              {trendMetric === 'minutes' ? (
-                <WeeklyBarChart
-                  data={buildTrendPoints(weeklyTrends, 'minutes')}
-                  formatValue={(value) => formatCompactDuration(value)}
-                  goal={
-                    weeklyGoal.targetMinutes > 0
-                      ? weeklyGoal.targetMinutes
-                      : undefined
-                  }
-                  goalLabel="Objectif hebdo"
-                  unit="duration"
-                />
-              ) : (
-                <TrendLineChart
-                  data={buildTrendPoints(weeklyTrends, trendMetric)}
-                  formatValue={(value) => formatMetricValue(trendMetric, value)}
-                />
-              )}
+            {tab === 'rewards' && (
+              <div className="mt-6 space-y-6">
+                {recordsCount > 0 && (
+                  <Panel title="Records personnels" accent="azur">
+                    <div className="mb-4 flex items-center gap-3 rounded-3xl border border-azur-400/20 bg-azur-400/10 px-4 py-3">
+                      <span className="text-2xl">🏆</span>
+                      <p className="text-sm font-bold text-azur-800">
+                        {recordsCount} record{recordsCount > 1 ? 's' : ''} détecté
+                        {recordsCount > 1 ? 's' : ''} automatiquement à partir de tes
+                        séances.
+                      </p>
+                    </div>
 
-              <p className="mt-4 text-sm leading-6 text-slate-600">
-                {getTrendCaption(trendMetric)} sur les 12 dernières semaines.
-                Survole une barre ou un point pour le détail.
-              </p>
-            </Panel>
+                    <div className="space-y-5">
+                      {recordSections.map((section) => (
+                        <RecordSectionCard key={section.id} section={section} />
+                      ))}
+                    </div>
+                  </Panel>
+                )}
 
-            {trackedExercises.length > 0 && (
-              <Panel title="Progression par exercice" accent="azur">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <select
-                    value={activeExercise}
-                    onChange={(event) =>
-                      setSelectedExercise(event.target.value)
-                    }
-                    className="pop-field"
-                  >
-                    {trackedExercises.map((exercise) => (
-                      <option key={exercise.name} value={exercise.name}>
-                        {exercise.name} ({exercise.sessions})
-                      </option>
+                <Panel title="Badges" accent="azur">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {badges.map((badge) => (
+                      <BadgeCard key={badge.title} badge={badge} />
                     ))}
-                  </select>
+                  </div>
+                </Panel>
 
-                  <div className="flex flex-wrap gap-2">
-                    <MetricTab
-                      label="1RM estimé"
-                      active={exerciseMetric === 'oneRepMax'}
-                      onClick={() => setExerciseMetric('oneRepMax')}
+                <Panel title="Détail de l’XP" accent="azur">
+                  <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
+                    <XpDetailCard
+                      label="Séances"
+                      value={sportProfileXp.details.workoutXp}
+                      icon="🏃"
                     />
-                    <MetricTab
-                      label="Charge max"
-                      active={exerciseMetric === 'maxWeight'}
-                      onClick={() => setExerciseMetric('maxWeight')}
+
+                    <XpDetailCard
+                      label="Durée"
+                      value={sportProfileXp.details.durationXp}
+                      icon="⏱️"
+                    />
+
+                    <XpDetailCard
+                      label="Records"
+                      value={sportProfileXp.details.recordXp}
+                      icon="🔥"
+                    />
+
+                    <XpDetailCard
+                      label="Progression"
+                      value={sportProfileXp.details.progressXp}
+                      icon="📈"
+                    />
+
+                    <XpDetailCard
+                      label="Défis"
+                      value={sportProfileXp.details.challengeXp}
+                      icon="🎯"
+                    />
+
+                    <XpDetailCard
+                      label="Missions"
+                      value={sportProfileXp.details.missionXp}
+                      icon="✅"
                     />
                   </div>
-                </div>
-
-                {exerciseProgression.length >= 2 ? (
-                  <TrendLineChart
-                    data={exerciseProgression.map((point) => ({
-                      label: point.shortLabel,
-                      fullLabel: point.longLabel,
-                      value:
-                        exerciseMetric === 'oneRepMax'
-                          ? point.estimatedOneRepMax
-                          : point.maxWeight,
-                    }))}
-                    formatValue={(value) => `${formatNumber(value, 1)} kg`}
-                  />
-                ) : (
-                  <div className="bg-white text-sm text-slate-600 rounded-3xl shadow-sm p-5 md:p-6">
-                    Enregistre au moins deux séances avec cet exercice pour
-                    afficher sa courbe de progression.
-                  </div>
-                )}
-
-                <p className="mt-4 text-sm leading-6 text-slate-600">
-                  {exerciseMetric === 'oneRepMax'
-                    ? 'Force maximale estimée (formule d’Epley)'
-                    : 'Charge la plus lourde soulevée'}{' '}
-                  au fil de tes séances.
-                </p>
-              </Panel>
-            )}
-
-            {muscleBalance.zones.length > 0 && (
-              <Panel title="Équilibre musculaire" accent="azur">
-                <MuscleBalancePanel balance={muscleBalance} />
-              </Panel>
-            )}
-          </div>
-        )}
-
-        {tab === 'rewards' && (
-          <div className="mt-6 space-y-6">
-            {recordsCount > 0 && (
-              <Panel title="Records personnels" accent="azur">
-                <div className="mb-4 flex items-center gap-3 rounded-3xl border border-azur-400/20 bg-azur-400/10 px-4 py-3">
-                  <span className="text-2xl">🏆</span>
-                  <p className="text-sm font-bold text-azur-800">
-                    {recordsCount} record{recordsCount > 1 ? 's' : ''} détecté
-                    {recordsCount > 1 ? 's' : ''} automatiquement à partir de tes
-                    séances.
-                  </p>
-                </div>
-
-                <div className="space-y-5">
-                  {recordSections.map((section) => (
-                    <RecordSectionCard key={section.id} section={section} />
-                  ))}
-                </div>
-              </Panel>
-            )}
-
-            <Panel title="Badges" accent="azur">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {badges.map((badge) => (
-                  <BadgeCard key={badge.title} badge={badge} />
-                ))}
+                </Panel>
               </div>
-            </Panel>
-
-            <Panel title="Détail de l’XP" accent="azur">
-              <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-                <XpDetailCard
-                  label="Séances"
-                  value={sportProfileXp.details.workoutXp}
-                  icon="🏃"
-                />
-
-                <XpDetailCard
-                  label="Durée"
-                  value={sportProfileXp.details.durationXp}
-                  icon="⏱️"
-                />
-
-                <XpDetailCard
-                  label="Records"
-                  value={sportProfileXp.details.recordXp}
-                  icon="🔥"
-                />
-
-                <XpDetailCard
-                  label="Progression"
-                  value={sportProfileXp.details.progressXp}
-                  icon="📈"
-                />
-
-                <XpDetailCard
-                  label="Défis"
-                  value={sportProfileXp.details.challengeXp}
-                  icon="🎯"
-                />
-
-                <XpDetailCard
-                  label="Missions"
-                  value={sportProfileXp.details.missionXp}
-                  icon="✅"
-                />
-              </div>
-            </Panel>
-          </div>
+            )}
+          </>
         )}
       </section>
     </main>
