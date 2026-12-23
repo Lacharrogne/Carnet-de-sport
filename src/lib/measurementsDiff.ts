@@ -61,3 +61,15 @@ export function diffMeasurements(
 
   return ops
 }
+
+/** Applique un changement ; la liste reste triée, la date la plus récente d'abord. */
+export function applyMeasurementOp(
+  entries: BodyMeasurementEntry[],
+  op: MeasurementOp,
+): BodyMeasurementEntry[] {
+  const date = op.type === 'set' ? op.entry.date : op.date
+  const others = entries.filter((entry) => entry.date !== date)
+  return (op.type === 'set' ? [op.entry, ...others] : others).sort((a, b) =>
+    b.date.localeCompare(a.date),
+  )
+}

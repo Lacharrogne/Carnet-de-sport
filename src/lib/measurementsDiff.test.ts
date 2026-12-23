@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { diffMeasurements, hasAnyMeasure } from './measurementsDiff'
+import { applyMeasurementOp, diffMeasurements, hasAnyMeasure } from './measurementsDiff'
 import type { BodyMeasurementEntry } from '../services/measurementsStorage'
 
 const entry = (
@@ -80,5 +80,13 @@ describe('diffMeasurements', () => {
     expect(ops).toEqual([
       { type: 'set', entry: entry('2026-09-04', { arm: 35 }) },
     ])
+  })
+})
+
+describe('applyMeasurementOp', () => {
+  it('rejoue les différences jusqu’à la nouvelle liste', () => {
+    const before = [entry('2026-09-04', { waist: 82 }), entry('2026-09-01', { waist: 84 })]
+    const after = [entry('2026-09-10', { arm: 35 }), entry('2026-09-04', { waist: 81 })]
+    expect(diffMeasurements(before, after).reduce(applyMeasurementOp, before)).toEqual(after)
   })
 })

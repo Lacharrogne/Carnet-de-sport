@@ -86,9 +86,6 @@ export default function BodyMeasurements() {
             Suis l'évolution de ton corps (en cm), au-delà du poids.
           </p>
         </div>
-        <span className="rounded-full border border-slate-900 bg-white px-3 py-1 text-xs font-bold text-slate-600">
-          Enregistré sur cet appareil
-        </span>
       </div>
 
       {/* Saisie */}

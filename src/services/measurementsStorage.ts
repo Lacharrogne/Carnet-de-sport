@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Mensurations corporelles (par appareil, via localStorage).
+ * Mensurations corporelles : copie de l'appareil, reliée au compte par
+ * `lib/measurementsSync.ts`.
  *
  * Complète le suivi du poids : tour de taille, poitrine, bras, cuisse, hanches
- * (en cm). Stockage local (pas de synchronisation multi-appareils pour cette
- * première version).
+ * (en cm).
  */
 
 export type MeasurementField = 'waist' | 'chest' | 'arm' | 'thigh' | 'hips'
