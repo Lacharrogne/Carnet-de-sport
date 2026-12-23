@@ -174,14 +174,14 @@ export function StrengthExercisesEditor({
       </datalist>
 
       <div className="flex items-end justify-between gap-3">
-        <h3 className="text-slate-900 text-xl">
+        <h2 className="text-slate-900 text-xl">
           Exercices
           {exercises.length > 0 ? (
             <span className="ml-2 text-base font-bold text-slate-500">
               ({exercises.length})
             </span>
           ) : null}
-        </h3>
+        </h2>
       </div>
 
       {pickerOpen ? (
