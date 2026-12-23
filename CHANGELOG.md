@@ -12,6 +12,19 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-23
 
+### L'objectif et le profil ne se perdent plus sans réseau (#86)
+
+- **Ce qui change** : si l'objectif de la semaine ou le profil ne peut pas être
+  envoyé au compte, un message le dit, la valeur reste sur l'appareil et repart
+  toute seule au retour du réseau ou à la réouverture.
+- **Pourquoi** : l'envoi se faisait en arrière-plan. En cas d'échec, l'écran
+  montrait la nouvelle valeur et l'ancienne revenait à la visite suivante.
+- **À savoir** : seuls les champs modifiés sont envoyés. Avant, une pesée sur un
+  téléphone renvoyait toute la fiche et pouvait annuler un objectif réglé sur un
+  autre appareil. Ouvrir l'appli n'écrit plus rien dans ces deux tables : un
+  compte qui n'a rien réglé n'y a donc pas de ligne, et la lecture fournit les
+  valeurs par défaut.
+
 ### Les mensurations notées sans réseau ne se perdent plus (#85)
 
 - **Ce qui change** : une mensuration ajoutée ou supprimée hors ligne part vers

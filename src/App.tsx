@@ -68,22 +68,15 @@ import {
 } from './services/authService'
 import { supabase } from './services/supabaseClient'
 
-import {
-  DEFAULT_HEALTH_PROFILE,
-  getRemoteHealthProfile,
-  saveRemoteHealthProfile,
-} from './services/healthProfileStorage'
+import { healthProfileSetting, weeklyGoalSetting } from './services/accountSettings'
+import { DEFAULT_HEALTH_PROFILE } from './services/healthProfileStorage'
 
 import {
   getRemotePlannedWorkouts,
   saveRemotePlannedWorkouts,
 } from './services/plannedWorkoutStorage'
 
-import {
-  DEFAULT_WEEKLY_GOAL,
-  getRemoteWeeklyGoal,
-  saveRemoteWeeklyGoal,
-} from './services/weeklyGoalStorage'
+import { DEFAULT_WEEKLY_GOAL } from './services/weeklyGoalStorage'
 
 import {
   getRemoteWorkouts,
@@ -154,6 +147,9 @@ function AppShell() {
     useState<WeeklyGoal>(DEFAULT_WEEKLY_GOAL)
   const [healthProfile, setHealthProfile] =
     useState<HealthProfile>(DEFAULT_HEALTH_PROFILE)
+  // Réglage changé ici, pas encore arrivé sur le compte.
+  const [isGoalWaiting, setIsGoalWaiting] = useState(false)
+  const [isProfileWaiting, setIsProfileWaiting] = useState(false)
   const [bodyWeightEntries, setBodyWeightEntries] = useState<BodyWeightEntry[]>(
     DEMO_BODY_WEIGHT_ENTRIES,
   )
@@ -168,8 +164,12 @@ function AppShell() {
     setHealthProfile(DEFAULT_HEALTH_PROFILE)
     setBodyWeightEntries(DEMO_BODY_WEIGHT_ENTRIES)
     setTemplates(DEMO_WORKOUT_TEMPLATES)
+    setIsGoalWaiting(false)
+    setIsProfileWaiting(false)
     setHasLoadedRemoteData(false)
     setSyncError('')
+    void weeklyGoalSetting.disconnect()
+    void healthProfileSetting.disconnect()
   }, [])
 
   const handleSignOut = async () => {
@@ -289,8 +289,8 @@ function AppShell() {
           ] = await Promise.all([
             getRemoteWorkouts(currentUserId),
             getRemotePlannedWorkouts(currentUserId),
-            getRemoteWeeklyGoal(currentUserId),
-            getRemoteHealthProfile(currentUserId),
+            weeklyGoalSetting.connect(currentUserId),
+            healthProfileSetting.connect(currentUserId),
             // Tolérant : si la table n'existe pas encore (migration non lancée),
             // on démarre avec un historique vide plutôt que de bloquer l'app.
             getRemoteBodyWeightEntries(currentUserId).catch(() => []),
@@ -303,8 +303,8 @@ function AppShell() {
 
           setWorkouts(remoteWorkouts)
           setPlannedWorkouts(remotePlannedWorkouts)
-          setWeeklyGoal(remoteWeeklyGoal ?? DEFAULT_WEEKLY_GOAL)
-          setHealthProfile(remoteHealthProfile ?? DEFAULT_HEALTH_PROFILE)
+          setWeeklyGoal(remoteWeeklyGoal)
+          setHealthProfile(remoteHealthProfile)
           setBodyWeightEntries(remoteBodyWeightEntries)
           setTemplates(remoteTemplates)
           setHasLoadedRemoteData(true)
@@ -365,25 +365,46 @@ function AppShell() {
     })
   }, [userId, hasLoadedRemoteData])
 
+  // Objectif et profil : affichés tels que l'appareil les garde, envoyés au
+  // compte en arrière-plan. Un envoi raté repart au retour ou avec le réseau.
   useEffect(() => {
-    if (!user || !hasLoadedRemoteData) {
+    if (!userId || !hasLoadedRemoteData) {
       return
     }
 
-    void saveRemoteWeeklyGoal(weeklyGoal, user.id).catch((error) => {
-      console.error('Erreur synchronisation objectif hebdomadaire :', error)
+    const stopGoal = weeklyGoalSetting.subscribe(({ value, isWaiting }) => {
+      setWeeklyGoal(value)
+      setIsGoalWaiting(isWaiting)
     })
-  }, [weeklyGoal, user, hasLoadedRemoteData])
-
-  useEffect(() => {
-    if (!user || !hasLoadedRemoteData) {
-      return
+    const stopProfile = healthProfileSetting.subscribe(({ value, isWaiting }) => {
+      setHealthProfile(value)
+      setIsProfileWaiting(isWaiting)
+    })
+    const refresh = (isIdle: () => boolean) => {
+      void weeklyGoalSetting.refresh(isIdle)
+      void healthProfileSetting.refresh(isIdle)
     }
+    const handleOnline = () => refresh(() => false)
+    const stopReturn = onReturn(refresh)
+    window.addEventListener('online', handleOnline)
 
-    void saveRemoteHealthProfile(healthProfile, user.id).catch((error) => {
-      console.error('Erreur synchronisation profil santé :', error)
-    })
-  }, [healthProfile, user, hasLoadedRemoteData])
+    return () => {
+      stopGoal()
+      stopProfile()
+      stopReturn()
+      window.removeEventListener('online', handleOnline)
+    }
+  }, [userId, hasLoadedRemoteData])
+
+  const changeWeeklyGoal = (goal: WeeklyGoal) => {
+    if (user) void weeklyGoalSetting.set(goal)
+    else setWeeklyGoal(goal)
+  }
+
+  const changeHealthProfile = (update: (current: HealthProfile) => HealthProfile) => {
+    if (user) void healthProfileSetting.set(update(healthProfileSetting.get()))
+    else setHealthProfile(update)
+  }
 
   const saveWorkoutsSafely = async (
     nextWorkouts: Workout[],
@@ -667,7 +688,7 @@ function AppShell() {
 
     const latest = entries[entries.length - 1]
 
-    setHealthProfile((current) =>
+    changeHealthProfile((current) =>
       current.weight === latest.weight
         ? current
         : { ...current, weight: latest.weight },
@@ -914,6 +935,17 @@ function AppShell() {
               </div>
             )}
 
+          {((isGoalWaiting && location.pathname === '/') ||
+            (isProfileWaiting && location.pathname === '/body')) && (
+            <p
+              role="status"
+              className="fixed inset-x-4 bottom-24 z-30 mx-auto max-w-md rounded-2xl border border-slate-900 bg-amber-100 px-4 py-3 text-sm font-semibold leading-6 text-slate-900 shadow-md lg:bottom-6"
+            >
+              {isGoalWaiting && location.pathname === '/' ? 'Ton nouvel objectif' : 'Ton profil modifié'} est gardé sur
+              cet appareil, mais n’a pas encore pu être envoyé à ton compte. Il repartira tout seul.
+            </p>
+          )}
+
           <ErrorBoundary resetKey={location.pathname}>
           <Suspense fallback={<PageLoader />}>
           <Routes>
@@ -924,7 +956,7 @@ function AppShell() {
                   workouts={statsWorkouts}
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
-                  onWeeklyGoalChange={setWeeklyGoal}
+                  onWeeklyGoalChange={changeWeeklyGoal}
                   onAddWorkoutClick={() => navigate('/workouts/new')}
                   trialStatus={user && !entitlement.loading ? entitlement.status : 'premium'}
                   trialDaysLeft={entitlement.daysLeft}
@@ -1061,7 +1093,7 @@ function AppShell() {
                 <BodyPage
                   workouts={statsWorkouts}
                   profile={healthProfile}
-                  onProfileChange={setHealthProfile}
+                  onProfileChange={(profile) => changeHealthProfile(() => profile)}
                   weightEntries={bodyWeightEntries}
                   onAddWeightEntry={handleAddWeightEntry}
                   onDeleteWeightEntry={handleDeleteWeightEntry}
