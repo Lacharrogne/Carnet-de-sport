@@ -833,6 +833,21 @@ function AppShell() {
   }
 
   const handleDeleteWeightEntry = async (entryId: string) => {
+    const entry = bodyWeightEntries.find((item) => item.id === entryId)
+    if (!entry) return
+
+    const day = new Date(`${entry.date}T12:00:00`).toLocaleDateString('fr-FR', {
+      day: 'numeric',
+      month: 'long',
+    })
+    const confirmed = await confirm({
+      title: 'Supprimer la pesée',
+      message: `Supprimer la pesée du ${day} (${String(entry.weight).replace('.', ',')} kg) ?`,
+      confirmLabel: 'Supprimer',
+      tone: 'danger',
+    })
+    if (!confirmed) return
+
     const nextEntries = bodyWeightEntries.filter((item) => item.id !== entryId)
 
     if (!user) {

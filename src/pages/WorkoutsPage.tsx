@@ -114,141 +114,145 @@ export default function WorkoutsPage({
           </div>
         </header>
 
-        <section className="mt-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
-          <StatCard
-            title="Séances affichées"
-            icon="📘"
-            variant="blue"
-            value={String(filteredWorkouts.length)}
-            description={`${workouts.length} au total`}
-          />
-
-          <StatCard
-            title="Temps total"
-            icon="⏱️"
-            variant="emerald"
-            value={formatDuration(totalDuration)}
-            description="activité enregistrée"
-          />
-
-          <StatCard
-            title="Durée moyenne"
-            icon="📊"
-            variant="violet"
-            value={formatDuration(averageDuration)}
-            description="par séance"
-          />
-
-          <StatCard
-            title="Records"
-            icon="🔥"
-            variant="amber"
-            value={`${recordCount}`}
-            description="séances marquantes"
-          />
-        </section>
-
-        <section className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6">
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
-            <label className="block">
-              <span className="mb-2 block text-sm font-black text-slate-700">
-                Recherche
-              </span>
-
-              <input
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Rechercher une séance, une note, un exercice..."
-                className="pop-field"
+        {workouts.length > 0 && (
+          <>
+            <section className="mt-6 grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
+              <StatCard
+                title="Séances affichées"
+                icon="📘"
+                variant="blue"
+                value={String(filteredWorkouts.length)}
+                description={`${workouts.length} au total`}
               />
-            </label>
 
-            <label className="block">
-              <span className="mb-2 block text-sm font-black text-slate-700">
-                Sport
-              </span>
+              <StatCard
+                title="Temps total"
+                icon="⏱️"
+                variant="emerald"
+                value={formatDuration(totalDuration)}
+                description="activité enregistrée"
+              />
 
-              <select
-                value={categoryFilter}
-                onChange={(event) =>
-                  setCategoryFilter(event.target.value as CategoryFilter)
-                }
-                className="pop-field"
-              >
-                <option value="all">Tous les sports</option>
+              <StatCard
+                title="Durée moyenne"
+                icon="📊"
+                variant="violet"
+                value={formatDuration(averageDuration)}
+                description="par séance"
+              />
+
+              <StatCard
+                title="Records"
+                icon="🔥"
+                variant="amber"
+                value={`${recordCount}`}
+                description="séances marquantes"
+              />
+            </section>
+
+            <section className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_220px_220px_auto]">
+                <label className="block">
+                  <span className="mb-2 block text-sm font-black text-slate-700">
+                    Recherche
+                  </span>
+
+                  <input
+                    value={searchTerm}
+                    onChange={(event) => setSearchTerm(event.target.value)}
+                    placeholder="Rechercher une séance, une note, un exercice..."
+                    className="pop-field"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-sm font-black text-slate-700">
+                    Sport
+                  </span>
+
+                  <select
+                    value={categoryFilter}
+                    onChange={(event) =>
+                      setCategoryFilter(event.target.value as CategoryFilter)
+                    }
+                    className="pop-field"
+                  >
+                    <option value="all">Tous les sports</option>
+
+                    {SPORT_CATEGORIES.map((category) => (
+                      <option key={category.id} value={category.id}>
+                        {category.emoji} {category.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="mb-2 block text-sm font-black text-slate-700">
+                    Tri
+                  </span>
+
+                  <select
+                    value={sortOption}
+                    onChange={(event) =>
+                      setSortOption(event.target.value as SortOption)
+                    }
+                    className="pop-field"
+                  >
+                    <option value="date-desc">Plus récentes</option>
+                    <option value="date-asc">Plus anciennes</option>
+                    <option value="duration-desc">Durée décroissante</option>
+                    <option value="duration-asc">Durée croissante</option>
+                    <option value="intensity-desc">Intensité forte d’abord</option>
+                    <option value="records-first">Records d’abord</option>
+                  </select>
+                </label>
+
+                <div className="flex items-end">
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    disabled={!hasActiveFilters}
+                    className="pop-btn pop-btn-secondary pop-btn-lg w-full"
+                  >
+                    Réinitialiser
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setCategoryFilter('all')}
+                  className={[
+                    'rounded-full border px-4 py-2 text-xs font-black transition',
+                    categoryFilter === 'all'
+                      ? 'border-azur-400 bg-azur-400 text-white'
+                      : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
+                  ].join(' ')}
+                >
+                  Tous
+                </button>
 
                 {SPORT_CATEGORIES.map((category) => (
-                  <option key={category.id} value={category.id}>
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => setCategoryFilter(category.id)}
+                    className={[
+                      'rounded-full border px-4 py-2 text-xs font-black transition',
+                      categoryFilter === category.id
+                        ? 'border-azur-400 bg-azur-400 text-white'
+                        : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
+                    ].join(' ')}
+                  >
                     {category.emoji} {category.label}
-                  </option>
+                  </button>
                 ))}
-              </select>
-            </label>
-
-            <label className="block">
-              <span className="mb-2 block text-sm font-black text-slate-700">
-                Tri
-              </span>
-
-              <select
-                value={sortOption}
-                onChange={(event) =>
-                  setSortOption(event.target.value as SortOption)
-                }
-                className="pop-field"
-              >
-                <option value="date-desc">Plus récentes</option>
-                <option value="date-asc">Plus anciennes</option>
-                <option value="duration-desc">Durée décroissante</option>
-                <option value="duration-asc">Durée croissante</option>
-                <option value="intensity-desc">Intensité forte d’abord</option>
-                <option value="records-first">Records d’abord</option>
-              </select>
-            </label>
-
-            <div className="flex items-end">
-              <button
-                type="button"
-                onClick={resetFilters}
-                disabled={!hasActiveFilters}
-                className="pop-btn pop-btn-secondary pop-btn-lg w-full"
-              >
-                Réinitialiser
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setCategoryFilter('all')}
-              className={[
-                'rounded-full border px-4 py-2 text-xs font-black transition',
-                categoryFilter === 'all'
-                  ? 'border-azur-400 bg-azur-400 text-white'
-                  : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
-              ].join(' ')}
-            >
-              Tous
-            </button>
-
-            {SPORT_CATEGORIES.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => setCategoryFilter(category.id)}
-                className={[
-                  'rounded-full border px-4 py-2 text-xs font-black transition',
-                  categoryFilter === category.id
-                    ? 'border-azur-400 bg-azur-400 text-white'
-                    : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
-                ].join(' ')}
-              >
-                {category.emoji} {category.label}
-              </button>
-            ))}
-          </div>
-        </section>
+              </div>
+            </section>
+          </>
+        )}
 
         <section className="mt-6">
           {filteredWorkouts.length > 0 ? (
