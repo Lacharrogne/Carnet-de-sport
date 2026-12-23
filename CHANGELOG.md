@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-23
+
+### Les séances se mettent à jour au retour dans l'appli (#80)
+
+- **Ce qui change** : quand on revient dans l'appli, les séances et le planning ajoutés sur un autre appareil apparaissent sans recharger la page.
+- **Pourquoi** : le carnet n'était lu qu'à l'ouverture, un onglet laissé ouvert restait en retard.
+- **À savoir** : `src/lib/onReturn.ts` (identique dans les trois carnets) : après 30 secondes d'absence, relecture discrète, abandonnée si une fenêtre ou un champ est actif, ou si la personne touche l'écran pendant la lecture. Rien n'est relu tant qu'un formulaire est ouvert.
+
 ## 2026-12-22
 
 ### Deux appareils ouverts n'effacent plus de séances (#79)
