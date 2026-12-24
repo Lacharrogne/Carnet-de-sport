@@ -10,6 +10,19 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-24
+
+### Notifications sur téléphone (#93)
+
+- **Ce qui change** : le jour d'une séance prévue, une notification te la rappelle, même
+  carnet fermé. Rien si la séance est déjà faite. L'heure se choisit, et l'interrupteur est coupé
+  par défaut (page Profil).
+- **Pourquoi** : les rappels du jour ne se voyaient qu'en ouvrant le carnet.
+- **À savoir** : demande la fonction `send-push` et la migration `0033` (dépôt
+  vitrine-carnet) ; sans elles, rien n'est proposé. Le réglage vaut pour un
+  appareil. Sur iPhone, le carnet doit être sur l'écran d'accueil. Se
+  déconnecter arrête les envois sur l'appareil.
+
 ## 2026-12-23
 
 ### Grand ménage : pages découpées, fonctions en double regroupées (#92)

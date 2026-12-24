@@ -4,6 +4,8 @@
  * cache des assets statiques et des images, sans jamais mettre en cache les
  * réponses de données/authentification (Supabase).
  */
+importScripts('/push-sw.js')
+
 const VERSION = 'v3'
 const SHELL_CACHE = `sport-shell-${VERSION}`
 const ASSET_CACHE = `sport-assets-${VERSION}`

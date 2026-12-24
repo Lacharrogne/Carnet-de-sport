@@ -1,3 +1,4 @@
+import { pausePush } from '../lib/push'
 import { supabase } from './supabaseClient'
 
 const AVATAR_BUCKET = 'avatars'
@@ -39,6 +40,7 @@ export async function signIn(email: string, password: string) {
 }
 
 export async function signOut() {
+  await pausePush(supabase)
   const { error } = await supabase.auth.signOut()
 
   if (error) {
