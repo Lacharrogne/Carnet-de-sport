@@ -17,6 +17,8 @@ import {
 import type { Workout } from '../types/workout'
 import type { BodyWeightEntry } from '../types/bodyWeight'
 import PlayfulToggle from '../components/playful/PlayfulToggle'
+import PushCard from '../components/playful/PushCard'
+import { supabase } from '../services/supabaseClient'
 import RemindersToggle from '../components/playful/RemindersToggle'
 import CursorSelector from '../components/settings/CursorSelector'
 
@@ -339,6 +341,16 @@ function ProfileForm({
           <div className="mt-6 space-y-6">
             <PlayfulToggle />
             <RemindersToggle />
+            {user && (
+              <PushCard
+                db={supabase}
+                carnet="sport"
+                userId={user.id}
+                description="Le jour d’une séance prévue, une notification te la rappelle, même carnet fermé. Rien les autres jours, ni si la séance est déjà faite."
+                defaultHour={8}
+                tutoiement
+              />
+            )}
           </div>
         </div>
       </section>

@@ -8,6 +8,8 @@ import CelebrationHost from './components/playful/CelebrationHost'
 import { initCursor } from './lib/cursorPreference'
 import './lib/measurementsSync'
 import { StrictMode } from 'react'
+import { keepPush } from './lib/push'
+import { readStoredUser, supabase } from './services/supabaseClient'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
@@ -27,6 +29,10 @@ createRoot(document.getElementById('root')!).render(
 // PWA : enregistrement du service worker (uniquement en production).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
+    window.setTimeout(
+      () => void keepPush(supabase, 'sport', readStoredUser()?.id ?? null),
+      4000,
+    )
     navigator.serviceWorker.register('/sw.js').catch((error) => {
       console.error('Échec de l’enregistrement du service worker :', error)
     })
