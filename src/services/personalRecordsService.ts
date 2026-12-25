@@ -1,3 +1,4 @@
+import { normalizeExerciseName } from '../lib/exercisePicker'
 import { estimateOneRepMax, parseSportNumber } from '../lib/sportNumbers'
 import { formatDuration, formatExactDuration } from '../lib/sliderValues'
 import type { Workout } from '../types/workout'
@@ -122,7 +123,7 @@ function getStrengthRecords(workouts: Workout[]): PersonalRecord[] {
         continue
       }
 
-      const key = name.toLowerCase()
+      const key = normalizeExerciseName(name)
       const oneRepMax = estimateOneRepMax(weight, reps)
       const existing = bestByExercise.get(key)
 
@@ -439,7 +440,8 @@ function getBestWeek(workouts: Workout[]) {
   return best
 }
 
-function getLongestStreak(workouts: Workout[]) {
+/** Plus longue suite de jours avec au moins une séance, sur tout l'historique. */
+export function getLongestStreak(workouts: Workout[]) {
   const days = Array.from(new Set(workouts.map((workout) => workout.date))).sort()
 
   if (days.length === 0) {

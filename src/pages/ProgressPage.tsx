@@ -4,7 +4,6 @@ import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { getSportProfileXp } from '../services/xpService'
 import {
   getWeeklyTrends,
-  getWeekOverWeek,
 } from '../services/workoutTrendsService'
 import {
   countPersonalRecords,
@@ -16,7 +15,7 @@ import {
 } from '../services/exerciseProgressionService'
 import { getTotalCalories } from '../services/caloriesService'
 import { getMuscleBalance } from '../services/muscleBalanceService'
-import { getPeriodComparisons } from '../services/periodComparisonService'
+import { deltaPercent, getPeriodComparisons } from '../services/periodComparisonService'
 import WeeklyBarChart from '../components/charts/WeeklyBarChart'
 import TrendLineChart from '../components/charts/TrendLineChart'
 import ActivityHeatmap from '../components/charts/ActivityHeatmap'
@@ -126,10 +125,6 @@ export default function ProgressPage({
   const muscleBalance = useMemo(() => {
     return getMuscleBalance(workouts)
   }, [workouts])
-
-  const weekOverWeek = useMemo(() => {
-    return getWeekOverWeek(weeklyTrends)
-  }, [weeklyTrends])
 
   const recordSections = useMemo(() => {
     return getPersonalRecords(workouts)
@@ -370,7 +365,7 @@ export default function ProgressPage({
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-5">
-                <HeroStat label="XP total" value={sportProfileXp.totalXp} />
+                <HeroStat label="XP total" value={sportProfileXp.totalXp.toLocaleString('fr-FR')} />
 
                 <HeroStat label="Séances" value={totalWorkouts} />
 
@@ -559,7 +554,7 @@ export default function ProgressPage({
                         title="Objectif semaine"
                         value={
                           weeklyGoal.targetMinutes > 0
-                            ? `${weeklyGoalProgress}%`
+                            ? `${weeklyGoalProgress}\u00a0%`
                             : 'Non défini'
                         }
                         description={
@@ -658,7 +653,11 @@ export default function ProgressPage({
                       )}
                     </div>
 
-                    <WeekDeltaBadge deltaPercent={weekOverWeek.deltaPercent} />
+                    {periodComparisons.week.previous.minutes > 0 && (
+                      <WeekDeltaBadge
+                        deltaPercent={deltaPercent(periodComparisons.week.current.minutes, periodComparisons.week.previous.minutes)}
+                      />
+                    )}
                   </div>
 
                   {trendMetric === 'minutes' ? (
@@ -815,7 +814,7 @@ export default function ProgressPage({
                     />
 
                     <XpDetailCard
-                      label="Missions"
+                      label="Bonus du jour"
                       value={sportProfileXp.details.missionXp}
                       icon="✅"
                     />

@@ -75,9 +75,10 @@ export function useMeasurements() {
   }, [])
 
   function addEntry(entry: BodyMeasurementEntry) {
-    // Une seule entrée par date : on remplace celle du même jour.
-    const others = read().filter((item) => item.id !== entry.id)
-    write([entry, ...others])
+    // Une seule entrée par date : une zone ajoutée plus tard complète celles du matin.
+    const saved = read()
+    const sameDay = saved.find((item) => item.id === entry.id)
+    write([{ ...sameDay, ...entry }, ...saved.filter((item) => item.id !== entry.id)])
   }
 
   function deleteEntry(id: string) {

@@ -112,7 +112,7 @@ export default function ChallengesPage({
               </p>
 
               <h2 className="mt-2 text-slate-900 text-2xl">
-                Collection complétée à {completionPercent}%
+                Collection complétée à {completionPercent}&nbsp;%
               </h2>
             </div>
 
@@ -306,7 +306,7 @@ function ChallengeCard({
                 : 'bg-azur-50 text-slate-700'
           }`}
         >
-          {challenge.unlocked ? 'Débloqué' : `${percent}%`}
+          {challenge.unlocked ? 'Débloqué' : `${percent}\u00a0%`}
         </span>
       </div>
 

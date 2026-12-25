@@ -8,7 +8,7 @@ import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { displayLoad } from '../lib/assistance'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
-import { frenchDecimals } from '../lib/numberInput'
+import { formatDistance } from '../utils/sportDetails'
 
 type TemplatesPageProps = {
   templates: WorkoutTemplate[]
@@ -167,7 +167,7 @@ function TemplateCard({
   }
 
   if (payload.details?.distance) {
-    meta.push(`${frenchDecimals(payload.details.distance)} km`)
+    meta.push(formatDistance(payload.details.distance, payload.category))
   }
 
   const handleDelete = async () => {

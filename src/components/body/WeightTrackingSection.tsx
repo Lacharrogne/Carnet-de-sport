@@ -103,7 +103,7 @@ export function WeightTrackingSection({
                   value={`${totalDelta > 0 ? '+' : ''}${formatWeight(
                     totalDelta,
                   )} kg`}
-                  positive={totalDelta <= 0}
+                  positive={isGoingToGoal(totalDelta, last?.weight ?? 0, goalWeight)}
                 />
 
                 {goalWeight > 0 && last ? (
@@ -220,7 +220,7 @@ export function WeightTrackingSection({
                           type="button"
                           onClick={() => onDeleteEntry(entry.id)}
                           className="text-xs font-black text-red-700/80 transition hover:text-red-700"
-                          aria-label="Supprimer la pesée"
+                          aria-label={`Supprimer la pesée du ${formatLongDate(entry.date)}`}
                           title="Supprimer"
                         >
                           ✕
@@ -235,6 +235,12 @@ export function WeightTrackingSection({
       </div>
     </section>
   )
+}
+
+/** Vert quand le poids va vers la cible ; sans cible, rien n'est mauvais. */
+function isGoingToGoal(delta: number, weight: number, goal: number) {
+  if (goal <= 0) return true
+  return Math.abs(weight - goal) <= Math.abs(weight - delta - goal)
 }
 
 export function WeightBadge({

@@ -2,12 +2,11 @@ import type { ReactNode } from 'react'
 import { displayRest, displayWeight } from '../../lib/sliderValues'
 import type { StrengthExercise,Workout } from '../../types/workout'
 import {
-  getDistanceUnit,
+  formatDistance,
   getElevationLabel,
   getPaceLabel,
   getSportDetailMode,
 } from '../../utils/sportDetails'
-import { frenchDecimals } from '../../lib/numberInput'
 
 export type TrendConfig = {
   icon: string
@@ -64,7 +63,7 @@ export function getOtherDetailsItems(workout: Workout): OtherDetailItem[] {
         ? 'Programme'
         : detailMode === 'simple'
           ? 'Détails'
-          : 'Programme prévu'
+          : 'Programme'
 
   const items: Array<OtherDetailItem | null> = [
     details.exercises
@@ -77,7 +76,7 @@ export function getOtherDetailsItems(workout: Workout): OtherDetailItem[] {
     details.distance
       ? {
           label: 'Distance',
-          value: `${frenchDecimals(details.distance)} ${getDistanceUnit(workout.category)}`,
+          value: formatDistance(details.distance, workout.category),
         }
       : null,
 
@@ -289,9 +288,7 @@ export function getWorkoutAnalysisItems({
       icon:
         detailMode === 'bike' ? '🚴' : detailMode === 'swim' ? '🏊' : '🏃',
       title: 'Distance travaillée',
-      text: `Tu as enregistré ${frenchDecimals(details.distance)} ${getDistanceUnit(
-        workout.category,
-      )}, ce qui permet de suivre ton volume d’endurance.`,
+      text: `Tu as enregistré ${formatDistance(details.distance, workout.category)}, ce qui permet de suivre ton volume d’endurance.`,
     })
   }
 

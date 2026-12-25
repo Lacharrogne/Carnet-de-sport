@@ -50,9 +50,14 @@ export function getDistanceUnit(category: SportCategoryId) {
   return 'km'
 }
 
+/** « 5,6 km », « 1 200 m » : la natation est notée en mètres. */
+export function formatDistance(distance: number, category: SportCategoryId) {
+  return `${distance.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} ${getDistanceUnit(category)}`
+}
+
 export function getElevationLabel(category: SportCategoryId) {
   if (category === 'escalade') {
-    return 'Volume'
+    return 'Mètres grimpés'
   }
 
   return 'Dénivelé'

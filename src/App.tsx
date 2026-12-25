@@ -103,6 +103,7 @@ import type { Workout, WorkoutFormValues } from './types/workout'
 import type { WorkoutTemplate } from './types/workoutTemplate'
 import { burstAtCenter, celebrate } from './lib/playful'
 import { pickWorkoutCelebration } from './lib/achievements'
+import { workoutsPath } from './lib/workoutFilter'
 
 function App() {
   return (
@@ -125,7 +126,8 @@ function AppShell() {
       left: 0,
       behavior: 'auto',
     })
-  }, [location.pathname, location.search])
+    // Pas à chaque filtre : ils sont dans l'adresse, et la liste remonterait en tapant.
+  }, [location.pathname])
 
   // Session gardée sur l'appareil : l'appli s'ouvre sans attendre le réseau.
   const [user, setUser] = useState<User | null>(() => readStoredUser())
@@ -637,7 +639,7 @@ function AppShell() {
     )
 
     if (hasSaved) {
-      navigate('/workouts')
+      navigate(workoutsPath())
     }
   }
 
@@ -652,7 +654,7 @@ function AppShell() {
 
     const confirmed = await confirm({
       title: 'Supprimer la séance',
-      message: `Voulez-vous vraiment supprimer « ${workoutToDelete.title} » ? Cette action est définitive.`,
+      message: `Tu veux vraiment supprimer « ${workoutToDelete.title} » ? Cette action est définitive.`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })
@@ -683,13 +685,13 @@ function AppShell() {
   const handleUpdatePlannedWorkout = async (
     updatedPlannedWorkout: PlannedWorkout,
   ) => {
-    const nextPlannedWorkouts = plannedWorkouts.map((plannedWorkout) => {
-      if (plannedWorkout.id !== updatedPlannedWorkout.id) {
-        return plannedWorkout
-      }
-
-      return updatedPlannedWorkout
-    })
+    // Retirée entre-temps (ici ou sur un autre appareil) : la saisie n'est pas perdue.
+    const isKnown = plannedWorkouts.some((item) => item.id === updatedPlannedWorkout.id)
+    const nextPlannedWorkouts = isKnown
+      ? plannedWorkouts.map((item) =>
+          item.id === updatedPlannedWorkout.id ? updatedPlannedWorkout : item,
+        )
+      : [updatedPlannedWorkout, ...plannedWorkouts]
 
     return savePlannedWorkoutsSafely(
       nextPlannedWorkouts,
@@ -708,7 +710,7 @@ function AppShell() {
 
     const confirmed = await confirm({
       title: 'Supprimer la séance prévue',
-      message: `Voulez-vous vraiment retirer « ${plannedWorkoutToDelete.title} » de ton planning ?`,
+      message: `Tu veux vraiment retirer « ${plannedWorkoutToDelete.title} » de ton planning ?`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })
@@ -730,9 +732,15 @@ function AppShell() {
   const handleCompletePlannedWorkout = async (
     plannedWorkout: PlannedWorkout,
   ) => {
+    // Validée après coup : elle a eu lieu le jour prévu, pas aujourd'hui.
+    const today = getTodayDateKey()
+    const isLate = plannedWorkout.date < today
+    const doneOn = isLate ? plannedWorkout.date : today
+    const day = new Date(`${doneOn}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+
     const confirmed = await confirm({
       title: 'Marquer comme réalisée',
-      message: `Ajouter « ${plannedWorkout.title} » à tes séances réalisées ?`,
+      message: `Ajouter « ${plannedWorkout.title} » à tes séances, à la date ${isLate ? `du ${day}` : 'd’aujourd’hui'} ?`,
       confirmLabel: 'Marquer réalisée',
     })
 
@@ -744,7 +752,7 @@ function AppShell() {
       id: crypto.randomUUID(),
       title: plannedWorkout.title,
       category: plannedWorkout.category,
-      date: getTodayDateKey(),
+      date: doneOn,
       duration: plannedWorkout.duration,
       intensity: 'Moyenne',
       feeling: 'Bon',
@@ -853,12 +861,14 @@ function AppShell() {
 
     if (!user) {
       setBodyWeightEntries(nextEntries)
+      syncProfileWeightToLatest(nextEntries)
       return
     }
 
     try {
       await deleteRemoteBodyWeightEntry(entryId, user.id)
       setBodyWeightEntries(nextEntries)
+      syncProfileWeightToLatest(nextEntries)
     } catch (error) {
       console.error('Erreur lors de la suppression de la pesée :', error)
 
@@ -868,7 +878,7 @@ function AppShell() {
 
   const handleDuplicateWorkout = (workout: Workout) => {
     const initialValues: WorkoutFormValues = {
-      title: workout.title ? `${workout.title} (copie)` : '',
+      title: workout.title.replace(/( \(copie\))+$/, ''),
       category: workout.category,
       date: getTodayDateKey(),
       duration: workout.duration,
@@ -1089,7 +1099,7 @@ function AppShell() {
               path="/"
               element={
                 <DashboardPage
-                  workouts={statsWorkouts}
+                  workouts={workouts}
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
                   onWeeklyGoalChange={changeWeeklyGoal}

@@ -86,6 +86,10 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Calculs** : `src/services/*Service.ts` (séries, records, progression,
   équilibre musculaire, calories, XP…) et `src/lib/*` (séance en direct,
   récupération, mensurations), tests à côté.
+- **Filtres des séances** : `src/lib/workoutFilter.ts` (testé). Ils vivent dans l'adresse ; après une modification, revenir par `workoutsPath()`. Ne jamais chercher un texte avec `includes`.
+- **Noms d'exercices** : toute comparaison passe par `normalizeExerciseName` (accents, espaces), zone musculaire par `zoneForName` (testé). Distances : `formatDistance` de `src/utils/sportDetails.ts` (la natation est en mètres).
+- **Charges au poids du corps, une seule fois** : `WorkoutCard` et la fiche ajoutent elles-mêmes le poids du corps ; leur passer `workouts`, jamais `statsWorkouts`.
+- **XP et défis** : `xpService`, `missionService`, `challengeService` comptent tout l'historique, jamais le seul jour ou la seule semaine en cours, sinon le niveau redescend.
 - **Petites fonctions communes** : dates du jour et de la semaine dans `src/lib/dateKeys.ts`, nombres saisis, volume et 1RM estimé dans `src/lib/sportNumbers.ts`, nom et photo dans `src/lib/userDisplay.ts`. Ne pas les réécrire dans une page.
 - **Graphiques** : SVG maison dans `src/components/charts/` (couleurs dans `chartColors.ts`, largeur réelle via `useElementWidth`, bulle `ChartTooltip`), données calculées dans `src/lib/chartData.ts` (testé).
 - **Morceaux de pages** : champs, cartes et fonctions propres à une page dans `src/components/planning/`, `progress/`, `workout-form/`, `body/`, `workout-detail/` ; routes de séance dans `src/components/WorkoutRoutes.tsx`.

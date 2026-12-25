@@ -1,12 +1,23 @@
 import UnfinishedWorkoutCard from '../components/UnfinishedWorkoutCard'
 import { formatDuration } from '../lib/sliderValues'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import WorkoutCard from '../components/WorkoutCard'
 import Button from '../components/ui/Button'
 import StatCard from '../components/ui/StatCard'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
-import type { SportCategoryId, Workout } from '../types/workout'
+import {
+  filterWorkouts,
+  NO_FILTERS,
+  readWorkoutFilters,
+  rememberFilters,
+  SORT_OPTIONS,
+  writeWorkoutFilters,
+  type SortOption,
+  type WorkoutFilters,
+} from '../lib/workoutFilter'
+import type { Workout } from '../types/workout'
 
 type WorkoutsPageProps = {
   workouts: Workout[]
@@ -17,16 +28,6 @@ type WorkoutsPageProps = {
   onDuplicateWorkout: (workout: Workout) => void
 }
 
-type CategoryFilter = 'all' | SportCategoryId
-
-type SortOption =
-  | 'date-desc'
-  | 'date-asc'
-  | 'duration-desc'
-  | 'duration-asc'
-  | 'intensity-desc'
-  | 'records-first'
-
 export default function WorkoutsPage({
   workouts,
   onAddWorkoutClick,
@@ -35,56 +36,31 @@ export default function WorkoutsPage({
   onDeleteWorkout,
   onDuplicateWorkout,
 }: WorkoutsPageProps) {
-  const [searchTerm, setSearchTerm] = useState('')
-  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all')
-  const [sortOption, setSortOption] = useState<SortOption>('date-desc')
+  const [params, setParams] = useSearchParams()
+  const filters = readWorkoutFilters(params)
+  // Le champ garde sa propre valeur : l'adresse suit, sans gêner la frappe.
+  const [searchTerm, setSearchTerm] = useState(filters.search)
 
-  const categoryById = useMemo(() => {
-    return new Map(SPORT_CATEGORIES.map((category) => [category.id, category]))
-  }, [])
-
-  const filteredWorkouts = useMemo(() => {
-    const cleanedSearch = normalizeText(searchTerm)
-
-    return [...workouts]
-      .filter((workout) => {
-        const matchesCategory =
-          categoryFilter === 'all' || workout.category === categoryFilter
-
-        const searchableText = getWorkoutSearchText(workout, categoryById)
-        const matchesSearch =
-          cleanedSearch.length === 0 || searchableText.includes(cleanedSearch)
-
-        return matchesCategory && matchesSearch
-      })
-      .sort((a, b) => sortWorkouts(a, b, sortOption))
-  }, [workouts, searchTerm, categoryFilter, sortOption, categoryById])
-
-  const totalDuration = useMemo(() => {
-    return workouts.reduce((total, workout) => {
-      return total + workout.duration
-    }, 0)
-  }, [workouts])
-
-  const recordCount = useMemo(() => {
-    return workouts.filter((workout) => {
-      return workout.trend === 'record'
-    }).length
-  }, [workouts])
-
-  const averageDuration =
-    workouts.length > 0 ? Math.round(totalDuration / workouts.length) : 0
-
-  const hasActiveFilters =
-    searchTerm.trim() !== '' ||
-    categoryFilter !== 'all' ||
-    sortOption !== 'date-desc'
-
-  const resetFilters = () => {
-    setSearchTerm('')
-    setCategoryFilter('all')
-    setSortOption('date-desc')
+  const changeFilters = (change: Partial<WorkoutFilters>) => {
+    if (change.search !== undefined) setSearchTerm(change.search)
+    const next = writeWorkoutFilters({ ...filters, search: searchTerm, ...change })
+    rememberFilters(next)
+    setParams(next, { replace: true })
   }
+
+  const filteredWorkouts = useMemo(
+    () => filterWorkouts(workouts, readWorkoutFilters(params)),
+    [workouts, params],
+  )
+
+  // Les chiffres du haut suivent ce qui est affiché.
+  const totalDuration = filteredWorkouts.reduce((total, workout) => total + workout.duration, 0)
+  const recordCount = filteredWorkouts.filter((workout) => workout.trend === 'record').length
+  const averageDuration =
+    filteredWorkouts.length > 0 ? Math.round(totalDuration / filteredWorkouts.length) : 0
+
+  const hasActiveFilters = writeWorkoutFilters({ ...filters, search: searchTerm }).size > 0
+  const resetFilters = () => changeFilters(NO_FILTERS)
 
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
@@ -130,7 +106,7 @@ export default function WorkoutsPage({
                 icon="⏱️"
                 variant="emerald"
                 value={formatDuration(totalDuration)}
-                description="activité enregistrée"
+                description="des séances affichées"
               />
 
               <StatCard
@@ -159,8 +135,9 @@ export default function WorkoutsPage({
 
                   <input
                     value={searchTerm}
-                    onChange={(event) => setSearchTerm(event.target.value)}
-                    placeholder="Rechercher une séance, une note, un exercice..."
+                    onChange={(event) => changeFilters({ search: event.target.value })}
+                    type="search"
+                    placeholder="Séance, exercice, note, mois…"
                     className="pop-field"
                   />
                 </label>
@@ -171,9 +148,9 @@ export default function WorkoutsPage({
                   </span>
 
                   <select
-                    value={categoryFilter}
+                    value={filters.category}
                     onChange={(event) =>
-                      setCategoryFilter(event.target.value as CategoryFilter)
+                      changeFilters({ category: event.target.value as WorkoutFilters['category'] })
                     }
                     className="pop-field"
                   >
@@ -193,18 +170,15 @@ export default function WorkoutsPage({
                   </span>
 
                   <select
-                    value={sortOption}
-                    onChange={(event) =>
-                      setSortOption(event.target.value as SortOption)
-                    }
+                    value={filters.sort}
+                    onChange={(event) => changeFilters({ sort: event.target.value as SortOption })}
                     className="pop-field"
                   >
-                    <option value="date-desc">Plus récentes</option>
-                    <option value="date-asc">Plus anciennes</option>
-                    <option value="duration-desc">Durée décroissante</option>
-                    <option value="duration-asc">Durée croissante</option>
-                    <option value="intensity-desc">Intensité forte d’abord</option>
-                    <option value="records-first">Records d’abord</option>
+                    {Object.entries(SORT_OPTIONS).map(([value, label]) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
                   </select>
                 </label>
 
@@ -223,10 +197,10 @@ export default function WorkoutsPage({
               <div className="mt-5 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => setCategoryFilter('all')}
+                  onClick={() => changeFilters({ category: 'all' })}
                   className={[
                     'rounded-full border px-4 py-2 text-xs font-black transition',
-                    categoryFilter === 'all'
+                    filters.category === 'all'
                       ? 'border-azur-400 bg-azur-400 text-white'
                       : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
                   ].join(' ')}
@@ -238,10 +212,10 @@ export default function WorkoutsPage({
                   <button
                     key={category.id}
                     type="button"
-                    onClick={() => setCategoryFilter(category.id)}
+                    onClick={() => changeFilters({ category: category.id })}
                     className={[
                       'rounded-full border px-4 py-2 text-xs font-black transition',
-                      categoryFilter === category.id
+                      filters.category === category.id
                         ? 'border-azur-400 bg-azur-400 text-white'
                         : 'border-slate-900 bg-white text-slate-700 hover:bg-azur-50',
                     ].join(' ')}
@@ -343,125 +317,4 @@ function EmptyState({
       </Button>
     </div>
   )
-}
-
-function getWorkoutSearchText(
-  workout: Workout,
-  categoryById: Map<SportCategoryId, (typeof SPORT_CATEGORIES)[number]>,
-) {
-  const category = categoryById.get(workout.category)
-  const details = workout.details
-
-  const strengthExerciseText =
-    details?.strengthExercises
-      ?.map((exercise) => {
-        return [
-          exercise.name,
-          exercise.notes,
-          exercise.sets,
-          exercise.reps,
-          exercise.weight,
-          exercise.rest,
-        ]
-          .filter(Boolean)
-          .join(' ')
-      })
-      .join(' ') ?? ''
-
-  return normalizeText(
-    [
-      workout.title,
-      workout.notes,
-      workout.improvementIdea,
-      category?.label,
-      workout.intensity,
-      workout.feeling,
-      workout.trend,
-      details?.exercises,
-      details?.sets,
-      details?.reps,
-      details?.weight,
-      details?.distance,
-      details?.pace,
-      details?.swimmingStyle,
-      details?.position,
-      details?.goals,
-      details?.assists,
-      details?.elevation,
-      details?.bodyZones,
-      strengthExerciseText,
-    ]
-      .filter(Boolean)
-      .join(' '),
-  )
-}
-
-function sortWorkouts(a: Workout, b: Workout, sortOption: SortOption) {
-  const dateA = new Date(`${a.date}T00:00:00`).getTime()
-  const dateB = new Date(`${b.date}T00:00:00`).getTime()
-
-  if (sortOption === 'date-desc') {
-    return dateB - dateA
-  }
-
-  if (sortOption === 'date-asc') {
-    return dateA - dateB
-  }
-
-  if (sortOption === 'duration-desc') {
-    return b.duration - a.duration
-  }
-
-  if (sortOption === 'duration-asc') {
-    return a.duration - b.duration
-  }
-
-  if (sortOption === 'intensity-desc') {
-    return getIntensityScore(b.intensity) - getIntensityScore(a.intensity)
-  }
-
-  if (sortOption === 'records-first') {
-    const recordA = a.trend === 'record' ? 1 : 0
-    const recordB = b.trend === 'record' ? 1 : 0
-
-    if (recordA !== recordB) {
-      return recordB - recordA
-    }
-
-    return dateB - dateA
-  }
-
-  return dateB - dateA
-}
-
-function getIntensityScore(intensity: Workout['intensity']) {
-  const normalizedIntensity = normalizeText(String(intensity))
-
-  const scores: Record<string, number> = {
-    faible: 1,
-    basse: 1,
-    leger: 1,
-    legere: 1,
-    facile: 1,
-
-    moyenne: 2,
-    moyen: 2,
-    moderee: 2,
-    normal: 2,
-
-    forte: 3,
-    elevee: 3,
-    intense: 3,
-    difficile: 3,
-  }
-
-  return scores[normalizedIntensity] ?? 0
-}
-
-function normalizeText(value: string) {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim()
 }

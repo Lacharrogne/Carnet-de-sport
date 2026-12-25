@@ -1,3 +1,4 @@
+import { normalizeExerciseName } from '../lib/exercisePicker'
 import { estimateOneRepMax, parseSportNumber } from '../lib/sportNumbers'
 import type { Workout } from '../types/workout'
 
@@ -37,7 +38,7 @@ export function getTrackedExercises(workouts: Workout[]): TrackedExercise[] {
         continue
       }
 
-      const key = name.toLowerCase()
+      const key = normalizeExerciseName(name)
 
       if (seenInSession.has(key)) {
         continue
@@ -71,7 +72,7 @@ export function getExerciseProgression(
   workouts: Workout[],
   exerciseName: string,
 ): ExercisePoint[] {
-  const target = exerciseName.trim().toLowerCase()
+  const target = normalizeExerciseName(exerciseName)
 
   if (!target) {
     return []
@@ -90,7 +91,7 @@ export function getExerciseProgression(
     let matched = false
 
     for (const exercise of workout.details?.strengthExercises ?? []) {
-      if (exercise.name?.trim().toLowerCase() !== target) {
+      if (normalizeExerciseName(exercise.name ?? '') !== target) {
         continue
       }
 

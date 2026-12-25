@@ -2,20 +2,21 @@ import { wholeTotal } from '../lib/dbValues'
 import { useMemo } from 'react'
 import HealthyRecipeSection from '../components/HealthyRecipeSection'
 import BodyMeasurements from '../components/BodyMeasurements'
-import { getCalorieTarget, getTotalCalories } from '../services/caloriesService'
+import { activityFactor, getCalorieTarget, getMaintenanceCalories, getTotalCalories } from '../services/caloriesService'
 import type { BodyWeightEntry } from '../types/bodyWeight'
 import type { ActivityLevel,FitnessGoal,HealthProfile } from '../types/health'
 import type { Workout } from '../types/workout'
 import {
   cardioCategories,
   getBmiLabel,
-  getEstimatedMetabolism,
   goalLabels,
   activityLabels,
   formatNumber,
   getBodySuggestion,
   getGoalSuggestion,
+  formatWeight,
 } from '../components/body/bodyHelpers'
+import { isDefaultProfile } from '../services/healthProfileStorage'
 import {
   MiniStatCard,
   HeroMetric,
@@ -65,11 +66,9 @@ export default function BodyPage({
       return cardioCategories.includes(workout.category)
     }).length
 
-const mobilityCategories: Workout['category'][] = ['yoga', 'hiit']
-
-const mobilityWorkouts = workouts.filter((workout) => {
-  return mobilityCategories.includes(workout.category)
-}).length
+    const mobilityWorkouts = workouts.filter((workout) => {
+      return workout.category === 'yoga'
+    }).length
 
     const totalDuration = workouts.reduce((total, workout) => {
       return total + workout.duration
@@ -96,7 +95,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
   }, [workouts])
 
   const bmiLabel = getBmiLabel(bmi)
-  const estimatedMetabolism = getEstimatedMetabolism(profile)
+  const estimatedMetabolism = getMaintenanceCalories(profile)
 
   const energy = useMemo(() => {
     const target = getCalorieTarget(profile)
@@ -106,6 +105,9 @@ const mobilityWorkouts = workouts.filter((workout) => {
 
     return { ...target, totalBurned, averageBurned }
   }, [profile, workouts])
+
+  // Écart de la formule de Mifflin-St Jeor entre homme (+5) et femme (-161).
+  const womenGap = Math.round((166 * activityFactor(profile.activityLevel)) / 10) * 10
 
   const updateProfileField = <Key extends keyof HealthProfile>(
     key: Key,
@@ -149,7 +151,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
 
                 <MiniStatCard
                   label="Équilibre"
-                  value={`${bodyStats.balanceScore}%`}
+                  value={`${bodyStats.balanceScore}\u00a0%`}
                 />
               </div>
             </div>
@@ -159,9 +161,15 @@ const mobilityWorkouts = workouts.filter((workout) => {
                 Profil actuel
               </p>
 
+              {isDefaultProfile(profile) ? (
+                <p className="mt-3 text-sm font-bold leading-6 text-slate-900">
+                  Ce sont des valeurs de départ. Remplis « Ton profil de base » plus bas pour avoir tes chiffres.
+                </p>
+              ) : null}
+
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <HeroMetric label="Taille" value={`${profile.height} cm`} />
-                <HeroMetric label="Poids" value={`${profile.weight} kg`} />
+                <HeroMetric label="Poids" value={`${formatWeight(profile.weight)} kg`} />
                 <HeroMetric label="IMC" value={bmi.toLocaleString('fr-FR')} />
                 <HeroMetric
                   label="Dépense estimée"
@@ -212,7 +220,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                   ? 'Autour du maintien pour ton objectif.'
                   : `${energy.delta > 0 ? '+' : ''}${formatNumber(
                       energy.delta,
-                    )} kcal/jour vs maintien.`
+                    )} kcal par jour par rapport au maintien.`
               }
               icon="🎯"
               accent
@@ -242,8 +250,10 @@ const mobilityWorkouts = workouts.filter((workout) => {
           </div>
 
           <p className="mt-5 text-sm leading-6 text-slate-600">
-            Estimations calculées à partir de ton poids, de la durée et de
-            l’intensité de tes séances (méthode MET). Elles restent indicatives
+            La dépense quotidienne suit la formule pour un homme&nbsp;: pour une femme, compte environ{' '}
+            {formatNumber(womenGap)} kcal de moins, maintien et cible compris. Les calories des séances
+            sont calculées à partir de ton poids, de leur durée et de
+            leur intensité (méthode MET). Ces chiffres restent indicatifs
             et ne remplacent pas un suivi nutritionnel personnalisé.
           </p>
         </section>
@@ -279,7 +289,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                 </p>
 
                 <p className="mt-1 text-2xl font-black text-slate-900">
-                  {bodyStats.balanceScore}%
+                  {bodyStats.balanceScore}&nbsp;%
                 </p>
               </div>
             </div>
@@ -463,7 +473,7 @@ const mobilityWorkouts = workouts.filter((workout) => {
                   value={`${bodyStats.cardioWorkouts} séance${
                     bodyStats.cardioWorkouts > 1 ? 's' : ''
                   }`}
-                  description="Course, foot, vélo, natation ou marche."
+                  description="Course, marche, vélo, natation, HIIT…"
                 />
               </div>
 

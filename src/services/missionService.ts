@@ -1,5 +1,6 @@
 import { getTodayDateKey } from '../lib/dateKeys'
 import { wholeTotal } from '../lib/dbValues'
+import { groupByWeek } from './challengeService'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
@@ -148,4 +149,29 @@ export function getDailyMissions({
       completed: upcomingPlannedWorkoutsCount >= 1,
     },
   ]
+}
+
+/**
+ * XP des missions gagnées depuis le début. Compter seulement celles du jour
+ * ferait redescendre le niveau chaque nuit.
+ */
+export function getMissionXp(workouts: Workout[], plannedWorkouts: PlannedWorkout[]): number {
+  const rewards = Object.fromEntries(
+    getDailyMissions({ workouts, plannedWorkouts }).map((mission) => [mission.id, mission]),
+  )
+  const reward = (id: string) => rewards[id].xpReward
+
+  const days = new Map<string, Workout[]>()
+  for (const workout of workouts) days.set(workout.date, [...(days.get(workout.date) ?? []), workout])
+
+  let total = rewards['plan-session'].completed ? reward('plan-session') : 0
+  for (const day of days.values()) {
+    total += reward('log-workout')
+    if (wholeTotal(day.reduce((sum, workout) => sum + workout.duration, 0)) >= 20) total += reward('move-20-minutes')
+    if (day.some((workout) => workout.improvementIdea.trim())) total += reward('prepare-next-time')
+  }
+  for (const week of groupByWeek(workouts)) {
+    if (new Set(week.map((workout) => workout.category)).size >= 2) total += reward('vary-sports')
+  }
+  return total
 }
