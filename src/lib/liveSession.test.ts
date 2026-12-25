@@ -80,6 +80,15 @@ describe('buildWorkoutValues', () => {
     expect(values).toMatchObject({ title: 'Séance de musculation', category: 'musculation', date: '2026-12-15', duration: 47 })
     expect(values.details?.strengthExercises).toHaveLength(1)
   })
+
+  it('garde les séries cochées d’un exercice resté sans nom', () => {
+    const named = createExercise('Squat', 1, '5', '100')
+    const nameless = createExercise('', 2, '8', '20')
+    named.sets[0].done = true
+    nameless.sets[0].done = true
+    const { details } = buildWorkoutValues({ title: '', startedAt: 0, exercises: [named, nameless] }, 60_000, '2026-12-15')
+    expect(details?.strengthExercises?.map(({ name, sets }) => [name, sets])).toEqual([['Squat', '1'], ['Exercice 2', '1']])
+  })
 })
 
 describe('findLastPerformance', () => {

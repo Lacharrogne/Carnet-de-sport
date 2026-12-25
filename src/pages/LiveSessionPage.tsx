@@ -18,6 +18,7 @@ import {
   type LiveSession,
 } from '../lib/liveSession'
 import { formatClock, todayKey } from '../lib/clock'
+import { playSignal, unlockSound } from '../lib/timerSound'
 import { useScreenAwake } from '../lib/useScreenAwake'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 import { PopSlider } from '../components/ui/PopSlider'
@@ -37,33 +38,6 @@ const countLabel = (count: number) => `${count} exo${count > 1 ? 's' : ''}`
 
 function formatShortDate(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
-}
-
-/** Petit signal de fin de repos : vibration + bip, sans jamais planter. */
-function signalRestEnd() {
-  try {
-    navigator.vibrate?.([200, 100, 200])
-  } catch {
-    /* vibration indisponible */
-  }
-  try {
-    const AudioContextClass =
-      window.AudioContext ??
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-    if (!AudioContextClass) return
-    const context = new AudioContextClass()
-    const oscillator = context.createOscillator()
-    const gain = context.createGain()
-    oscillator.frequency.value = 880
-    gain.gain.setValueAtTime(0.2, context.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + 0.6)
-    oscillator.connect(gain).connect(context.destination)
-    oscillator.start()
-    oscillator.stop(context.currentTime + 0.6)
-    oscillator.onended = () => void context.close()
-  } catch {
-    /* son indisponible */
-  }
 }
 
 export default function LiveSessionPage({ workouts, templates, onSave }: LiveSessionPageProps) {
@@ -100,7 +74,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
       const endsAt = restEndsAtRef.current
       if (endsAt && current >= endsAt) {
         restEndsAtRef.current = null
-        signalRestEnd()
+        playSignal('work', true)
         setSession((previous) => (previous ? { ...previous, restEndsAt: null } : previous))
       }
     }, 500)
@@ -121,6 +95,8 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
   }
 
   const toggleSet = (exercise: LiveExercise, index: number) => {
+    // Le bip de fin de repos n'est permis que si le son a été réveillé par un toucher.
+    unlockSound()
     const willBeDone = !exercise.sets[index].done
     if (willBeDone) {
       setFocusSet((previous) => {
@@ -145,7 +121,25 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
     })
   }
 
+  const removeExercise = async (exercise: LiveExercise) => {
+    const done = exercise.sets.filter((set) => set.done).length
+    if (done > 0) {
+      const ok = await confirm({
+        title: `Retirer « ${exercise.name.trim() || 'cet exercice'} » ?`,
+        message: `${done} série${done > 1 ? 's cochées seront perdues' : ' cochée sera perdue'}.`,
+        confirmLabel: 'Retirer',
+        cancelLabel: 'Garder',
+        tone: 'danger',
+      })
+      if (!ok) return
+    }
+    setSession((previous) =>
+      previous ? { ...previous, exercises: previous.exercises.filter((item) => item.id !== exercise.id) } : previous,
+    )
+  }
+
   const shiftRest = (seconds: number) => {
+    unlockSound()
     setSession((previous) =>
       previous?.restEndsAt ? { ...previous, restEndsAt: Math.max(Date.now(), previous.restEndsAt + seconds * 1000) } : previous,
     )
@@ -424,11 +418,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    setSession((previous) =>
-                      previous ? { ...previous, exercises: previous.exercises.filter((item) => item.id !== exercise.id) } : previous,
-                    )
-                  }
+                  onClick={() => void removeExercise(exercise)}
                   className="ml-auto rounded-full px-4 py-2 text-sm font-bold text-slate-500 transition hover:text-red-700"
                 >
                   Retirer l’exercice
