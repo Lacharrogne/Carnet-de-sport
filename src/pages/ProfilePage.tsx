@@ -7,7 +7,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
 
-import { updateUserProfile, uploadUserAvatar } from '../services/authService'
+import { eraseUserAvatar, updateUserProfile, uploadUserAvatar } from '../services/authService'
 import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import {
@@ -152,6 +152,9 @@ function ProfileForm({
         avatarUrl: nextAvatarUrl,
         avatarPath: nextAvatarPath,
       })
+
+      const previousPath = user.user_metadata.avatar_path
+      if (previousPath && previousPath !== nextAvatarPath) void eraseUserAvatar(previousPath)
 
       setAvatarUrl(nextAvatarUrl)
       setAvatarPath(nextAvatarPath)

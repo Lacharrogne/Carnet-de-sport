@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Photo de profil effacée pour de bon (#101)
+
+- **Ce qui change** : une photo de profil retirée ou remplacée est effacée du stockage.
+- **Pourquoi** : le fichier restait stocké et visible par toute personne ayant gardé son adresse.
+- **À savoir** : les photos remplacées avant cette version restent stockées. Le sport et les recettes rangent leurs photos dans le même dossier `avatars`, avec un fichier chacun.
+
 ### Boutons nommés pour les lecteurs d'écran (#100)
 
 - **Ce qui change** : « Modifier » et « Supprimer » disent de quelle séance prévue ou de quel exercice il s'agit.
