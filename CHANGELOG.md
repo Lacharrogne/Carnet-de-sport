@@ -10,6 +10,21 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-25
+
+### Gestes importants rejoués avant chaque fusion (#94)
+
+- **Ce qui change** : à chaque proposition de modification, un navigateur ouvre le carnet comme sur un
+  téléphone et refait les gestes qui comptent : terminer une séance lancée depuis un modèle et la retrouver, finir une séance
+  sans réseau puis rouvrir le carnet, reprendre une séance en cours, supprimer une séance sans toucher
+  aux autres.
+  Il ouvre aussi les pages principales, qui doivent s'afficher sans erreur ni débordement.
+- **Pourquoi** : les tests existants vérifient les calculs, pas ce qui se passe à l'écran. Une séance
+  introuvable ou un solde faux se découvrait à l'usage.
+- **À savoir** : contrôle « Gestes importants » sur GitHub, `npm run e2e` sur un ordinateur. Une base en
+  mémoire remplace la vraie : aucun compte n'est touché, mais les droits et les fonctions SQL ne sont
+  pas vérifiés par ces tests.
+
 ## 2026-12-24
 
 ### Notifications sur téléphone (#93)
