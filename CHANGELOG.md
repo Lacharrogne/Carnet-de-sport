@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Se déconnecter n'agit que sur l'appareil utilisé (#102)
+
+- **Ce qui change** : « Se déconnecter » ferme la session de cet appareil seulement. Les quatre sites restent liés dans le même navigateur.
+- **Pourquoi** : la déconnexion fermait toutes les sessions du compte. Se déconnecter sur l'ordinateur obligeait à se reconnecter sur le téléphone.
+- **À savoir** : `signOut` de Supabase agit partout par défaut, toujours préciser `scope: 'local'`. Pour fermer les autres appareils (téléphone perdu), il faut changer de mot de passe depuis le Hub.
+
 ### Photo de profil effacée pour de bon (#101)
 
 - **Ce qui change** : une photo de profil retirée ou remplacée est effacée du stockage.
