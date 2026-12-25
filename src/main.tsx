@@ -2,7 +2,6 @@
 // l'événement est raté et l'installation n'est jamais proposée (surtout sur PC).
 import './lib/installPrompt'
 import './lib/errorReporting'
-import './lib/chunkReload'
 import { installPlayful } from './lib/playful'
 import CelebrationHost from './components/playful/CelebrationHost'
 import { initCursor } from './lib/cursorPreference'
@@ -34,7 +33,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       4000,
     )
     navigator.serviceWorker.register('/sw.js').catch((error) => {
-      console.error('Échec de l’enregistrement du service worker :', error)
+      // Refusé par le navigateur (navigation privée, robot, extension) : le site marche sans.
+      console.warn('Échec de l’enregistrement du service worker :', error)
     })
   })
 }
