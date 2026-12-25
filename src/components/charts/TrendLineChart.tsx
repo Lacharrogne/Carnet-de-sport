@@ -54,8 +54,10 @@ export default function TrendLineChart({
     plotHeight -
     ((value - minValue) / (maxValue - minValue)) * plotHeight
 
-  const gridValues = [0, 0.5, 1].map((ratio) =>
-    Math.round(minValue + (maxValue - minValue) * ratio),
+  // Petit écart (84 à 84,5 cm) : une décimale, sinon l'axe répète le même nombre.
+  const precision = maxValue - minValue < 4 ? 10 : 1
+  const gridValues = [0, 0.5, 1].map(
+    (ratio) => Math.round((minValue + (maxValue - minValue) * ratio) * precision) / precision,
   )
   const labelEvery = Math.ceil(data.length / (WIDTH < 480 ? 4 : 8))
 

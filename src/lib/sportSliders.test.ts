@@ -49,6 +49,10 @@ describe('allure', () => {
   it('garde l’allure saisie, sinon enregistre la calculée', () => {
     expect(paceToSave('course', { distance: 5, pace: ' 5:00/km ' }, 30)).toBe('5:00/km')
     expect(paceToSave('course', { distance: 5 }, 30)).toBe('6:00/km')
+    expect(paceToSave('course', { pace: '6' }, 30)).toBe('6:00/km')
+    expect(paceToSave('trail', { pace: '7:30' }, 30)).toBe('7:30/km')
+    expect(paceToSave('velo', { pace: '25,5' }, 30)).toBe('25,5 km/h')
+    expect(paceToSave('course', { pace: 'facile' }, 30)).toBe('facile')
     expect(paceToSave('course', { distance: 5 }, undefined)).toBeUndefined()
   })
 
