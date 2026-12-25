@@ -108,7 +108,7 @@ export function CategoryProgressCard({
           {category.emoji} {category.label}
         </p>
 
-        <p className="text-sm font-black text-azur-700">{percent}%</p>
+        <p className="text-sm font-black text-azur-700">{percent}&nbsp;%</p>
       </div>
 
       <div className="h-3 overflow-hidden rounded-full bg-slate-100">
@@ -260,7 +260,7 @@ export function WeekDeltaBadge({ deltaPercent }: { deltaPercent: number }) {
   if (deltaPercent === 0) {
     return (
       <span className="rounded-full border border-slate-900 bg-white px-3 py-1.5 text-xs font-black text-slate-600">
-        → stable vs S-1
+        Autant que la semaine passée à ce jour
       </span>
     )
   }
@@ -276,7 +276,7 @@ export function WeekDeltaBadge({ deltaPercent }: { deltaPercent: number }) {
           : 'border border-amber-400/25 bg-amber-400/10 text-amber-700',
       ].join(' ')}
     >
-      {isUp ? '▲' : '▼'} {Math.abs(deltaPercent)}% vs S-1
+      {isUp ? '▲' : '▼'} {Math.abs(deltaPercent)}&nbsp;% par rapport à la semaine passée, au même jour
     </span>
   )
 }
@@ -380,7 +380,7 @@ export function ComparisonBlock({
       <p className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
         {title}
       </p>
-      <p className="mt-1 text-xs text-slate-500">par rapport {data.label === 'semaine' ? 'à la semaine précédente' : 'au mois précédent'}</p>
+      <p className="mt-1 text-xs text-slate-500">par rapport {data.label === 'semaine' ? 'à la semaine passée' : 'au mois passé'}, au même jour</p>
 
       <div className="mt-4 space-y-2.5">
         {metrics.map((metric) => (
@@ -419,7 +419,7 @@ export function DeltaBadge({ percent }: { percent: number }) {
         isUp ? 'bg-emerald-400/10 text-emerald-700' : 'bg-amber-400/10 text-amber-700',
       ].join(' ')}
     >
-      {isUp ? '▲' : '▼'} {Math.abs(percent)}%
+      {isUp ? '▲' : '▼'} {Math.abs(percent)}&nbsp;%
     </span>
   )
 }

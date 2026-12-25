@@ -101,7 +101,7 @@ export default function WeeklyGoalCard({
                 </p>
 
                 <p className="mt-1 text-3xl font-black text-slate-900">
-                  {progress}%
+                  {progress}&nbsp;%
                 </p>
               </div>
             </div>

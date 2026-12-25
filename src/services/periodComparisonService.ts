@@ -67,14 +67,15 @@ function startOfWeek(date: Date): Date {
 }
 
 /**
- * Compare la période courante à la précédente (semaine et mois), sur les
+ * Compare la période en cours à la précédente arrêtée au même jour : un mardi
+ * face à une semaine entière serait toujours en baisse. Porte sur les
  * séances, le temps, les calories, le volume muscu et la distance.
  */
 export function getPeriodComparisons(
   workouts: Workout[],
   weightKg: number,
+  now = new Date(),
 ): { week: PeriodComparison; month: PeriodComparison } {
-  const now = new Date()
 
   // Semaines (lundi → lundi).
   const thisMonday = startOfWeek(now)
@@ -88,16 +89,23 @@ export function getPeriodComparisons(
   const nextMonthStart = new Date(now.getFullYear(), now.getMonth() + 1, 1)
   const lastMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1)
 
+  // Fin (exclue) du même jour, une semaine ou un mois plus tôt.
+  const sameDayLastWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6)
+  const nextDayLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate() + 1)
+  const isLastDay = now.getDate() === new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
+  const sameDayLastMonth =
+    isLastDay || nextDayLastMonth > thisMonthStart ? thisMonthStart : nextDayLastMonth
+
   return {
     week: {
       label: 'semaine',
       current: statsForRange(workouts, thisMonday, nextMonday, weightKg),
-      previous: statsForRange(workouts, lastMonday, thisMonday, weightKg),
+      previous: statsForRange(workouts, lastMonday, sameDayLastWeek, weightKg),
     },
     month: {
       label: 'mois',
       current: statsForRange(workouts, thisMonthStart, nextMonthStart, weightKg),
-      previous: statsForRange(workouts, lastMonthStart, thisMonthStart, weightKg),
+      previous: statsForRange(workouts, lastMonthStart, sameDayLastMonth, weightKg),
     },
   }
 }

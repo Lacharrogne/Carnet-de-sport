@@ -1,3 +1,4 @@
+import { normalizeExerciseName } from '../lib/exercisePicker'
 import { parseSportNumber } from '../lib/sportNumbers'
 import { formatAssistance, isAssisted, lessAssistance } from '../lib/assistance'
 import { frenchNumber } from '../lib/sliderValues'
@@ -22,15 +23,6 @@ export type LastPerformance = {
   assisted?: boolean
 }
 
-function normalize(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
-
 /** 1RM estimé (Epley) : charge × (1 + reps/30). `null` si non calculable. */
 export function estimateOneRepMax(weight: number, reps: number): number | null {
   if (!weight || weight <= 0 || !reps || reps <= 0) return null
@@ -43,7 +35,7 @@ export function getLastPerformance(
   workouts: Workout[],
   exerciseName: string,
 ): LastPerformance | null {
-  const target = normalize(exerciseName)
+  const target = normalizeExerciseName(exerciseName)
   if (target.length < 2) return null
 
   const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date))
@@ -53,7 +45,7 @@ export function getLastPerformance(
     if (!list || list.length === 0) continue
 
     const match = list.find(
-      (exercise) => exercise.name && normalize(exercise.name) === target,
+      (exercise) => exercise.name && normalizeExerciseName(exercise.name) === target,
     )
     if (!match) continue
 

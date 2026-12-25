@@ -51,6 +51,7 @@ export default function BodyMeasurements() {
     thigh: '',
     hips: '',
   })
+  const [error, setError] = useState('')
   const [chartField, setChartField] = useState<MeasurementField>('waist')
 
   const sorted = useMemo(
@@ -64,7 +65,7 @@ export default function BodyMeasurements() {
         .filter((entry) => typeof entry[chartField] === 'number')
         .map((entry) => ({
           label: formatDate(entry.date),
-          fullLabel: entry.date,
+          fullLabel: new Date(`${entry.date}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
           value: entry[chartField] as number,
         })),
     [sorted, chartField],
@@ -73,6 +74,7 @@ export default function BodyMeasurements() {
   function handleSubmit() {
     const entry: BodyMeasurementEntry = { id: date, date }
     let hasValue = false
+    const refused: string[] = []
     for (const field of MEASUREMENT_FIELDS) {
       const raw = values[field.key].trim().replace(',', '.')
       const parsed = Number(raw)
@@ -80,9 +82,24 @@ export default function BodyMeasurements() {
       if (raw && parsed >= 0.1 && parsed <= 300) {
         entry[field.key] = Math.round(parsed * 10) / 10
         hasValue = true
+      } else if (raw) {
+        refused.push(field.label.toLowerCase())
       }
     }
-    if (!hasValue || !date) return
+    // Rien n'est enregistré à moitié : la personne corrige, sa saisie reste là.
+    if (refused.length > 0) {
+      setError(`Vérifie ces mesures (en cm, 300 au plus) : ${refused.join(', ')}.`)
+      return
+    }
+    if (!date) {
+      setError('Choisis une date.')
+      return
+    }
+    if (!hasValue) {
+      setError('Remplis au moins une mesure.')
+      return
+    }
+    setError('')
     addEntry(entry)
     setValues({ waist: '', chest: '', arm: '', thigh: '', hips: '' })
   }
@@ -109,6 +126,7 @@ export default function BodyMeasurements() {
           <input
             type="date"
             value={date}
+            max={getTodayKey()}
             onChange={(event) => setDate(event.target.value)}
             className={INPUT_CLASS}
           />
@@ -135,6 +153,10 @@ export default function BodyMeasurements() {
         ))}
       </div>
 
+      {error ? (
+        <p role="alert" className="mt-3 text-sm font-bold text-red-700">{error}</p>
+      ) : null}
+
       <Button size="lg" onClick={handleSubmit} className="mt-4">
         Enregistrer la mensuration
       </Button>
@@ -160,7 +182,7 @@ export default function BodyMeasurements() {
 
         <TrendLineChart
           data={chartData}
-          formatValue={(value) => `${value} cm`}
+          formatValue={(value) => `${value.toLocaleString('fr-FR')} cm`}
           emptyLabel="Pas encore de mesure pour cette zone."
           yBaseline="auto"
         />

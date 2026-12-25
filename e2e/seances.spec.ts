@@ -116,6 +116,41 @@ test('supprimer une séance ne touche pas aux autres', async ({ page, account })
   await expect.poll(() => account.rows('workouts').map((row) => row.title)).toEqual(['Fractionné'])
 })
 
+test('les filtres des séances survivent à une fiche ouverte et à un rechargement', async ({ page, account }) => {
+  const workout = (id: string, title: string, sport: string, details: Row = {}): Row => ({
+    id: `${id.repeat(8)}-1111-4111-8111-111111111111`,
+    user_id: USER_ID,
+    title,
+    sport,
+    date: new Date().toISOString().slice(0, 10),
+    duration_minutes: 30,
+    intensity: 'Moyenne',
+    feeling: 'Bon',
+    progress: 'stable',
+    details,
+  })
+  account.tables.workouts = [
+    workout('3', 'Haut du corps', 'musculation', { strengthExercises: [exercise('a', 'Développé couché', '60')] }),
+    workout('4', 'Jambes', 'musculation', { strengthExercises: [exercise('b', 'Squat', '80')] }),
+    workout('5', 'Développement', 'course'),
+  ]
+  const titles = page.locator('main article h3')
+  await page.goto('/workouts')
+  await expect(titles).toHaveCount(3)
+  await page.getByRole('combobox', { name: 'Sport' }).selectOption('musculation')
+  // Sans accents et dans le désordre, comme on tape sur un téléphone.
+  await page.getByRole('searchbox').fill('couche devel')
+  await expect(titles).toHaveText(['Haut du corps'])
+  await titles.first().click()
+  await expect(page).toHaveURL(/\/workouts\/3/)
+  await page.goBack()
+  await expect(titles).toHaveText(['Haut du corps'])
+  await page.reload()
+  await expect(titles).toHaveText(['Haut du corps'])
+  await page.getByRole('button', { name: 'Réinitialiser' }).click()
+  await expect(titles).toHaveCount(3)
+})
+
 test('un onglet resté ouvert après une mise en ligne récupère la page', async ({ page, account }) => {
   let missing = 0
   // Sur le contexte : le service worker charge aussi des fichiers.

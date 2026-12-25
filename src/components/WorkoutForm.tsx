@@ -1,3 +1,4 @@
+import { getTodayDateKey } from '../lib/dateKeys'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import { useDialogs } from '../context/dialogContext'
@@ -105,9 +106,12 @@ export default function WorkoutForm({
   const [feeling, setFeeling] = useState<WorkoutFeeling>(
     draft?.feeling ?? initialValues?.feeling ?? 'Bon',
   )
-  const [trend, setTrend] = useState<WorkoutTrend>(
-    draft?.trend ?? initialValues?.trend ?? 'first',
+  const [chosenTrend, setTrend] = useState<WorkoutTrend | null>(
+    draft?.trend ?? initialValues?.trend ?? null,
   )
+  // Tant que rien n'est choisi : « Première séance » seulement si c'est la première dans ce sport.
+  const trend =
+    chosenTrend ?? (workouts.some((workout) => workout.category === category) ? 'stable' : 'first')
   const [notes, setNotes] = useState(
     draft?.notes ?? initialValues?.notes ?? '',
   )
@@ -175,7 +179,7 @@ export default function WorkoutForm({
     )
     setIntensity(initialValues?.intensity ?? 'Moyenne')
     setFeeling(initialValues?.feeling ?? 'Bon')
-    setTrend(initialValues?.trend ?? 'first')
+    setTrend(initialValues?.trend ?? null)
     setNotes(initialValues?.notes ?? '')
     setImprovementIdea(initialValues?.improvementIdea ?? '')
     setDetails(getInitialDetails(initialValues))
@@ -224,6 +228,18 @@ export default function WorkoutForm({
       return
     }
 
+    if (!isTemplate && !date) {
+      void showAlert({ message: 'Choisis la date de ta séance.' })
+      return
+    }
+
+    if (!isTemplate && date > getTodayDateKey()) {
+      void showAlert({
+        message: 'Cette date n’est pas encore arrivée. Pour une séance à venir, passe par le planning.',
+      })
+      return
+    }
+
     setSaving(true)
     const result = await onSubmit({
       title: cleanedTitle,
@@ -251,7 +267,7 @@ export default function WorkoutForm({
   }
 
   return (
-    <form onSubmit={(event) => void handleSubmit(event)} className="space-y-6">
+    <form noValidate onSubmit={(event) => void handleSubmit(event)} className="space-y-6">
       {showDraftNotice && (
         <div className="flex flex-col gap-2 rounded-2xl border border-azur-500/30 bg-azur-500/10 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-azur-800">
@@ -312,6 +328,7 @@ export default function WorkoutForm({
           <input
             type="date"
             value={date}
+            max={getTodayDateKey()}
             onChange={(event) => setDate(event.target.value)}
             className="pop-field min-w-0"
           />

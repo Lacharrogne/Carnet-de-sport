@@ -95,25 +95,6 @@ export function getWeeklyTrends(
   return buckets
 }
 
-/** Compare la semaine en cours à la précédente (variation en %). */
-export function getWeekOverWeek(buckets: WeeklyBucket[]) {
-  if (buckets.length < 2) {
-    return { current: 0, previous: 0, deltaPercent: 0 }
-  }
-
-  const current = buckets[buckets.length - 1].minutes
-  const previous = buckets[buckets.length - 2].minutes
-
-  const deltaPercent =
-    previous > 0
-      ? Math.round(((current - previous) / previous) * 100)
-      : current > 0
-        ? 100
-        : 0
-
-  return { current, previous, deltaPercent }
-}
-
 export function getSessionStrengthVolume(workout: Workout) {
   const exercises = workout.details?.strengthExercises ?? []
 

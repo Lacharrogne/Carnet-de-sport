@@ -59,6 +59,15 @@ export function getTotalCalories(
   }, 0)
 }
 
+const ACTIVITY_FACTORS: Record<HealthProfile['activityLevel'], number> = {
+  sedentaire: 1.2,
+  leger: 1.375,
+  modere: 1.55,
+  actif: 1.725,
+  'tres-actif': 1.9,
+}
+export const activityFactor = (level: HealthProfile['activityLevel']) => ACTIVITY_FACTORS[level]
+
 /**
  * Dépense énergétique journalière totale (TDEE) : métabolisme de base (Mifflin-
  * St Jeor) × facteur d'activité. C'est le nombre de calories de « maintien ».
@@ -70,15 +79,7 @@ export function getMaintenanceCalories(profile: HealthProfile): number {
 
   const basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age + 5
 
-  const multiplierByActivity: Record<HealthProfile['activityLevel'], number> = {
-    sedentaire: 1.2,
-    leger: 1.375,
-    modere: 1.55,
-    actif: 1.725,
-    'tres-actif': 1.9,
-  }
-
-  return Math.round(basalMetabolicRate * multiplierByActivity[profile.activityLevel])
+  return Math.round(basalMetabolicRate * activityFactor(profile.activityLevel))
 }
 
 export type CalorieTarget = {

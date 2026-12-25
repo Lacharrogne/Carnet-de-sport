@@ -1,3 +1,4 @@
+import { normalizeExerciseName } from '../lib/exercisePicker'
 import { EXERCISE_GROUPS, FULL_BODY_ZONE } from '../data/exerciseLibrary'
 import { parseSportNumber } from '../lib/sportNumbers'
 import type { Workout } from '../types/workout'
@@ -17,11 +18,11 @@ export type MuscleBalance = {
   neglected: string[]
 }
 
-// Index nom d'exercice (minuscule) → zone musculaire.
+// Index nom d'exercice (sans accents ni majuscules) → zone musculaire.
 const ZONE_BY_EXERCISE = new Map<string, string>()
 for (const group of EXERCISE_GROUPS) {
   for (const exercise of group.exercises) {
-    ZONE_BY_EXERCISE.set(exercise.toLowerCase(), group.zone)
+    ZONE_BY_EXERCISE.set(normalizeExerciseName(exercise), group.zone)
   }
 }
 
@@ -31,27 +32,39 @@ const ALL_ZONES = EXERCISE_GROUPS.map((group) => group.zone).filter(
   (zone) => zone !== FULL_BODY_ZONE,
 )
 
-/** Zone musculaire d'un exercice (correspondance exacte puis approchée). */
-function zoneForName(name: string): string | null {
-  const cleaned = name.trim().toLowerCase()
+const LINK_WORDS = new Set(['a', 'au', 'aux', 'la', 'le', 'les', 'de', 'du', 'des', 'd', 'l', 'en', 'sur', 'avec', 'et'])
+const nameWords = (name: string) =>
+  normalizeExerciseName(name)
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word && !LINK_WORDS.has(word))
+    .map((word) => (word.length > 3 ? word.replace(/[sx]$/, '') : word))
+const LIBRARY_WORDS = [...ZONE_BY_EXERCISE].map(([name, zone]) => ({ words: nameWords(name), zone }))
 
-  if (!cleaned) {
-    return null
+/**
+ * Zone d'un exercice : son nom exact, une zone écrite dans le nom (« curl
+ * biceps », « machine dos »), sinon le nom de la bibliothèque qui partage le
+ * plus de mots avec lui, à commencer par le premier (« Curl » n'est pas un
+ * « Leg curl »). Rien en commun : aucune zone, plutôt qu'une fausse.
+ */
+export function zoneForName(name: string): string | null {
+  const exact = ZONE_BY_EXERCISE.get(normalizeExerciseName(name))
+  if (exact) return exact
+
+  const words = nameWords(name)
+  if (words.length === 0) return null
+  const named = ALL_ZONES.find((zone) => nameWords(zone).every((word) => words.includes(word)))
+  if (named) return named
+
+  let best: { score: number; zone: string } | null = null
+  for (const candidate of LIBRARY_WORDS) {
+    const shared = candidate.words.filter((word) => words.includes(word)).length
+    // Sans le mot principal de l'un dans l'autre, « barre » suffirait à tout confondre.
+    if (shared === 0 || !(words.includes(candidate.words[0]) || candidate.words.includes(words[0]))) continue
+    const score =
+      shared * 10 + (candidate.words[0] === words[0] ? 5 : 0) - (candidate.words.length - shared) - (words.length - shared)
+    if (!best || score > best.score) best = { score, zone: candidate.zone }
   }
-
-  const exact = ZONE_BY_EXERCISE.get(cleaned)
-  if (exact) {
-    return exact
-  }
-
-  // Approché : un nom de la bibliothèque contenu dans le nom saisi (ou l'inverse).
-  for (const [exercise, zone] of ZONE_BY_EXERCISE) {
-    if (cleaned.includes(exercise) || exercise.includes(cleaned)) {
-      return zone
-    }
-  }
-
-  return null
+  return best?.zone ?? null
 }
 
 /**

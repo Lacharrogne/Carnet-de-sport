@@ -1,6 +1,6 @@
 import { wholeTotal } from '../lib/dbValues'
 import { getChallenges } from './challengeService'
-import { getDailyMissions } from './missionService'
+import { getMissionXp } from './missionService'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
@@ -44,18 +44,7 @@ export function getSportProfileXp({
     return total + challenge.xp
   }, 0)
 
-  const missions = getDailyMissions({
-    workouts,
-    plannedWorkouts,
-  })
-
-  const completedMissions = missions.filter((mission) => {
-    return mission.completed
-  })
-
-  const missionXp = completedMissions.reduce((total, mission) => {
-    return total + mission.xpReward
-  }, 0)
+  const missionXp = getMissionXp(workouts, plannedWorkouts)
 
   const workoutXp = workouts.length * 50
   const durationXp = totalDuration * 2

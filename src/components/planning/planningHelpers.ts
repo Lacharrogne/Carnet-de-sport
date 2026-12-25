@@ -9,7 +9,7 @@ import type {
   StrengthExercise,
   WorkoutDetails,
 } from '../../types/workout'
-import { getSportDetailMode } from '../../utils/sportDetails'
+import { formatDistance, getElevationLabel, getSportDetailMode } from '../../utils/sportDetails'
 
 export function buildWorkoutDetails({
   category,
@@ -120,7 +120,7 @@ export function getPlannedWorkoutDetailItems(plannedWorkout: PlannedWorkout) {
     return []
   }
 
-  const category = String(plannedWorkout.category)
+  const category = plannedWorkout.category
   const items: Array<{ label: string; value: string }> = []
 
   if (category === 'musculation') {
@@ -171,7 +171,7 @@ export function getPlannedWorkoutDetailItems(plannedWorkout: PlannedWorkout) {
   if (details.distance) {
     items.push({
       label: 'Distance',
-      value: `${details.distance} ${category === 'natation' ? 'm' : 'km'}`,
+      value: formatDistance(details.distance, category),
     })
   }
 
@@ -184,7 +184,7 @@ export function getPlannedWorkoutDetailItems(plannedWorkout: PlannedWorkout) {
 
   if (details.elevation) {
     items.push({
-      label: category === 'escalade' ? 'Volume' : 'Dénivelé',
+      label: getElevationLabel(category),
       value: `${details.elevation} m`,
     })
   }

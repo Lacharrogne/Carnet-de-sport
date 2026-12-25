@@ -33,6 +33,8 @@ type LiveSessionPageProps = {
   onSave: (values: WorkoutFormValues, workoutId: string) => Promise<boolean>
 }
 
+const countLabel = (count: number) => `${count} exo${count > 1 ? 's' : ''}`
+
 function formatShortDate(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 }
@@ -232,7 +234,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
                     >
                       <p className="truncate font-black text-slate-900">{choice.title}</p>
                       <p className="truncate text-xs text-slate-600">
-                        {choice.exercises.filter((exercise) => exercise.name.trim()).length} exos ·{' '}
+                        {countLabel(choice.exercises.filter((exercise) => exercise.name.trim()).length)} ·{' '}
                         {choice.lastDate ? formatShortDate(choice.lastDate) : 'modèle'}
                       </p>
                     </button>

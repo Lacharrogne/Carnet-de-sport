@@ -1,4 +1,6 @@
 import { frenchNumber } from '../lib/sliderValues'
+import { frenchDecimals } from '../lib/numberInput'
+import { getDistanceUnit } from '../utils/sportDetails'
 import { isAssisted } from '../lib/assistance'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type { BodyWeightEntry } from '../types/bodyWeight'
@@ -42,6 +44,14 @@ function categoryLabel(id: string): string {
   return SPORT_CATEGORIES.find((category) => category.id === id)?.label ?? id
 }
 
+const TREND_LABELS: Record<Workout['trend'], string> = {
+  progress: 'Progression',
+  stable: 'Stable',
+  regress: 'Régression',
+  record: 'Record',
+  first: 'Première séance',
+}
+
 /** Résumé compact des exercices de muscu d'une séance. */
 function summarizeExercises(workout: Workout): string {
   const list = workout.details?.strengthExercises
@@ -52,7 +62,7 @@ function summarizeExercises(workout: Workout): string {
         const parts = [exercise.name.trim()]
         const setsReps = [exercise.sets, exercise.reps].filter(Boolean).join('×')
         if (setsReps) parts.push(setsReps)
-        if (exercise.weight) parts.push(isAssisted(exercise.name) ? `(aide ${exercise.weight})` : `@${exercise.weight}`)
+        if (exercise.weight) parts.push(isAssisted(exercise.name) ? `(aide ${frenchDecimals(exercise.weight)})` : `@${frenchDecimals(exercise.weight)}`)
         return parts.join(' ')
       })
       .join(' | ')
@@ -61,8 +71,9 @@ function summarizeExercises(workout: Workout): string {
   const details = workout.details
   if (!details) return ''
   const bits: string[] = []
-  if (details.distance) bits.push(`${details.distance} km`)
+  if (details.distance) bits.push(`${frenchNumber(details.distance)} ${getDistanceUnit(workout.category)}`)
   if (details.pace) bits.push(details.pace)
+  if (details.elevation) bits.push(`${frenchNumber(details.elevation)} m D+`)
   return bits.join(' · ')
 }
 
@@ -77,6 +88,7 @@ export function exportWorkoutsToCsv(workouts: Workout[]) {
     'Tendance',
     'Détails',
     'Notes',
+    'À améliorer',
   ]
 
   const rows = [...workouts]
@@ -88,9 +100,10 @@ export function exportWorkoutsToCsv(workouts: Workout[]) {
       frenchNumber(workout.duration ?? 0),
       workout.intensity,
       workout.feeling,
-      workout.trend,
+      TREND_LABELS[workout.trend] ?? '',
       summarizeExercises(workout),
       workout.notes ?? '',
+      workout.improvementIdea ?? '',
     ])
 
   download(`seances-${todayStamp()}.csv`, toCsv(header, rows))

@@ -3,12 +3,11 @@ import { useBodyWeight } from '../../context/bodyWeightContext'
 import { formatExactDuration } from '../../lib/sliderValues'
 import type { StrengthExercise,Workout } from '../../types/workout'
 import {
-  getDistanceUnit,
+  formatDistance,
   getElevationLabel,
   getPaceLabel,
   getSportDetailMode,
 } from '../../utils/sportDetails'
-import { frenchDecimals } from '../../lib/numberInput'
 import {
   type TrendConfig,
   getTotalVolume,
@@ -61,7 +60,7 @@ export function PerformanceSummaryPanel({
         {details?.distance ? (
           <StatCard
             label="Distance"
-            value={`${frenchDecimals(details.distance)} ${getDistanceUnit(workout.category)}`}
+            value={formatDistance(details.distance, workout.category)}
           />
         ) : null}
 

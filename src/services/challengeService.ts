@@ -1,7 +1,9 @@
+import { getDateKey } from '../lib/dateKeys'
 import { wholeTotal } from '../lib/dbValues'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
 import type { Workout } from '../types/workout'
+import { getLongestStreak } from './personalRecordsService'
 import { getStreakStats } from './streakService'
 
 export type Challenge = {
@@ -40,7 +42,10 @@ export function getChallenges({
 }: GetChallengesParams): Challenge[] {
   const weeklyWorkouts = getCurrentWeekWorkouts(workouts)
   const upcomingPlannedWorkouts = getUpcomingPlannedWorkouts(plannedWorkouts)
-  const streakStats = getStreakStats(workouts)
+  const { currentStreak } = getStreakStats(workouts)
+  // Un défi gagné le reste : la semaine finie ou la série cassée ne le reprennent pas.
+  const weeks = groupByWeek(workouts)
+  const longestStreak = getLongestStreak(workouts)
 
   const weeklyMinutes = wholeTotal(
     weeklyWorkouts.reduce((total, workout) => total + workout.duration, 0),
@@ -81,12 +86,18 @@ export function getChallenges({
   const hasCardio = cardioWorkouts.length > 0
 
   const hasWeeklyGoal = weeklyGoal.targetMinutes > 0
-  const weeklyGoalProgress = hasWeeklyGoal
-    ? clampProgress(weeklyMinutes, weeklyGoal.targetMinutes)
-    : 0
-
   const weeklyGoalUnlocked =
-    hasWeeklyGoal && weeklyMinutes >= weeklyGoal.targetMinutes
+    hasWeeklyGoal &&
+    weeks.some(
+      (week) =>
+        wholeTotal(week.reduce((total, workout) => total + workout.duration, 0)) >=
+        weeklyGoal.targetMinutes,
+    )
+  const weeklyGoalProgress = weeklyGoalUnlocked
+    ? weeklyGoal.targetMinutes
+    : clampProgress(weeklyMinutes, weeklyGoal.targetMinutes)
+  const hasActiveWeek = weeks.some((week) => week.length >= 3)
+  const hasVariedWeek = weeks.some((week) => new Set(week.map((item) => item.category)).size >= 2)
 
   return [
     {
@@ -104,19 +115,19 @@ export function getChallenges({
       id: 'weekly-three',
       icon: '🏋️',
       title: 'Semaine active',
-      description: 'Fais 3 séances cette semaine.',
-      progress: clampProgress(weeklyWorkouts.length, 3),
+      description: 'Fais 3 séances dans la même semaine.',
+      progress: hasActiveWeek ? 3 : clampProgress(weeklyWorkouts.length, 3),
       target: 3,
       unit: 'séances',
       xp: 150,
-      unlocked: weeklyWorkouts.length >= 3,
+      unlocked: hasActiveWeek,
     },
     {
       id: 'weekly-goal',
       icon: '⚡',
       title: 'Objectif hebdo',
       description: hasWeeklyGoal
-        ? 'Atteins ton objectif hebdomadaire.'
+        ? 'Atteins ton objectif de la semaine une première fois.'
         : 'Définis un objectif hebdomadaire puis atteins-le.',
       progress: weeklyGoalProgress,
       target: hasWeeklyGoal ? weeklyGoal.targetMinutes : 1,
@@ -128,12 +139,12 @@ export function getChallenges({
       id: 'two-sports-week',
       icon: '🔁',
       title: 'Semaine variée',
-      description: 'Pratique au moins 2 sports différents cette semaine.',
-      progress: clampProgress(weeklySports.size, 2),
+      description: 'Pratique au moins 2 sports différents dans la même semaine.',
+      progress: hasVariedWeek ? 2 : clampProgress(weeklySports.size, 2),
       target: 2,
       unit: 'sports',
       xp: 100,
-      unlocked: weeklySports.size >= 2,
+      unlocked: hasVariedWeek,
     },
     {
       id: 'three-sports-total',
@@ -261,35 +272,47 @@ export function getChallenges({
       icon: '🔥',
       title: 'Série lancée',
       description: 'Atteins une série de 2 jours.',
-      progress: clampProgress(streakStats.currentStreak, 2),
+      progress: longestStreak >= 2 ? 2 : clampProgress(currentStreak, 2),
       target: 2,
       unit: 'jours',
       xp: 120,
-      unlocked: streakStats.currentStreak >= 2,
+      unlocked: longestStreak >= 2,
     },
     {
       id: 'three-days-streak',
       icon: '⚡',
       title: 'Rythme trouvé',
       description: 'Atteins une série de 3 jours.',
-      progress: clampProgress(streakStats.currentStreak, 3),
+      progress: longestStreak >= 3 ? 3 : clampProgress(currentStreak, 3),
       target: 3,
       unit: 'jours',
       xp: 220,
-      unlocked: streakStats.currentStreak >= 3,
+      unlocked: longestStreak >= 3,
     },
     {
       id: 'seven-days-streak',
       icon: '👑',
       title: 'Semaine parfaite',
       description: 'Atteins une série de 7 jours.',
-      progress: clampProgress(streakStats.currentStreak, 7),
+      progress: longestStreak >= 7 ? 7 : clampProgress(currentStreak, 7),
       target: 7,
       unit: 'jours',
       xp: 500,
-      unlocked: streakStats.currentStreak >= 7,
+      unlocked: longestStreak >= 7,
     },
   ]
+}
+
+/** Séances regroupées par semaine, du lundi au dimanche. */
+export function groupByWeek(workouts: Workout[]): Workout[][] {
+  const weeks = new Map<string, Workout[]>()
+  for (const workout of workouts) {
+    const [year, month, day] = workout.date.split('-').map(Number)
+    const date = new Date(year, month - 1, day)
+    const monday = getDateKey(new Date(year, month - 1, day - ((date.getDay() + 6) % 7)))
+    weeks.set(monday, [...(weeks.get(monday) ?? []), workout])
+  }
+  return [...weeks.values()]
 }
 
 function clampProgress(progress: number, target: number) {

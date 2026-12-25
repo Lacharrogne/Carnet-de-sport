@@ -1,6 +1,7 @@
 import { getDateKey } from '../../lib/dateKeys'
 import type { BodyWeightEntry } from '../../types/bodyWeight'
-import type { ActivityLevel,FitnessGoal,HealthProfile } from '../../types/health'
+import type { SportCategoryId } from '../../types/workout'
+import type { ActivityLevel,FitnessGoal } from '../../types/health'
 
 export const goalLabels: Record<FitnessGoal, string> = {
   'perte-de-poids': 'Perte de poids',
@@ -18,7 +19,10 @@ export const activityLabels: Record<ActivityLevel, string> = {
   'tres-actif': 'Très actif',
 }
 
-export const cardioCategories = ['course', 'natation', 'football', 'velo', 'marche']
+/** Les mêmes sports que les défis cardio (HIIT compris). */
+export const cardioCategories: SportCategoryId[] = [
+  'course', 'trail', 'marche', 'randonnee', 'velo', 'vtt', 'natation', 'hiit',
+]
 
 /** Texte de projection vers l'objectif à partir du rythme observé. */
 export function getWeightProjection(
@@ -100,24 +104,6 @@ export function getBmiLabel(bmi: number) {
   if (bmi < 30) return 'Élevé'
 
   return 'Très élevé'
-}
-
-export function getEstimatedMetabolism(profile: HealthProfile) {
-  const height = Math.max(profile.height, 1)
-  const weight = Math.max(profile.weight, 1)
-  const age = Math.max(profile.age, 1)
-
-  const base = 10 * weight + 6.25 * height - 5 * age + 5
-
-  const multiplierByActivity: Record<ActivityLevel, number> = {
-    sedentaire: 1.2,
-    leger: 1.375,
-    modere: 1.55,
-    actif: 1.725,
-    'tres-actif': 1.9,
-  }
-
-  return Math.round(base * multiplierByActivity[profile.activityLevel])
 }
 
 export function getBodySuggestion(

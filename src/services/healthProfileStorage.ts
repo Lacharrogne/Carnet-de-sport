@@ -11,6 +11,10 @@ export const DEFAULT_HEALTH_PROFILE: HealthProfile = {
   goalWeight: 0,
 }
 
+/** Rien n'a encore été rempli : taille, poids et âge sont ceux de départ, pas ceux de la personne. */
+export const isDefaultProfile = (profile: HealthProfile) =>
+  (['height', 'weight', 'age'] as const).every((key) => profile[key] === DEFAULT_HEALTH_PROFILE[key])
+
 type HealthProfileRow = {
   user_id: string
   height_cm: number | null

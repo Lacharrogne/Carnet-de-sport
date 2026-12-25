@@ -12,6 +12,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Toutes les fonctions du carnet testées une par une (#96)
+
+- **Ce qui change, côté séances** : la recherche comprend les accents, les pluriels et les mots dans le désordre (« couche devel » trouve « Développé couché »), le sport, l'intensité et le mois. Recherche, sport et tri restent en place quand on ouvre une séance, qu'on revient ou qu'on recharge. Temps total, moyenne et records suivent les séances affichées.
+- **Ce qui change, côté chiffres** : la semaine et le mois en cours sont comparés au même jour de la période d'avant, plus à une période entière. Le niveau ne redescend plus la nuit et un défi gagné le reste. « Developpe couche » et « Développé couché » forment un seul exercice. « Curl » compte pour les biceps, plus pour les jambes. Trail, randonnée, VTT et HIIT comptent dans le cardio de « Mon corps ». Sur l'accueil, le volume des tractions et des pompes n'ajoute plus deux fois le poids du corps.
+- **Ce qui change, côté saisie** : une séance ne peut plus être datée du futur, une séance prévue validée en retard garde son jour, « Première séance » n'est proposé que pour un nouveau sport, les mesures prises le même jour se complètent au lieu de s'effacer, une mesure impossible est signalée. Les modèles de natation affichent des mètres. L'export est tout en français et contient l'idée d'amélioration.
+- **Pourquoi** : revue complète demandée, chaque page et chacun des 12 sports essayés comme un utilisateur.
+- **À savoir** : la dépense quotidienne suit la formule pour un homme (le profil ne demande pas le sexe) ; la page l'écrit et donne l'écart pour une femme. L'XP affichée peut changer une fois, parce qu'elle compte maintenant tout l'historique.
+
 ### Un onglet resté ouvert récupère la nouvelle version (#95)
 
 - **Ce qui change** : après une mise en ligne, ouvrir une page depuis un onglet resté ouvert recharge le carnet une fois, puis affiche la page. Les fichiers disparus répondent maintenant « introuvable » au lieu de la page d'accueil. Les situations normales (mot de passe faux, session expirée, réseau coupé) ne sont plus signalées comme des erreurs.

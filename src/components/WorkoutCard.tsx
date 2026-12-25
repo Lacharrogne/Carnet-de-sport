@@ -1,3 +1,4 @@
+import { formatDistance, getElevationLabel, getPaceLabel } from '../utils/sportDetails'
 import type { ReactNode } from 'react'
 
 import { SPORT_CATEGORIES } from '../data/sportOptions'
@@ -8,7 +9,6 @@ import { bodyweightHint } from '../lib/bodyweightLoad'
 import { programOneLine } from '../lib/programText'
 import { displayRest, displayWeight, formatExactDuration } from '../lib/sliderValues'
 import type { StrengthExercise, Workout } from '../types/workout'
-import { frenchDecimals } from '../lib/numberInput'
 
 type WorkoutCardProps = {
   workout: Workout
@@ -290,16 +290,14 @@ function WorkoutDetailsList({
     details.reps ? `${details.reps} reps` : null,
     details.weight ? `Charge : ${formatWeight(details.weight)}` : null,
     details.distance
-      ? `Distance : ${frenchDecimals(details.distance)} ${
-          workout.category === 'natation' ? 'm' : 'km'
-        }`
+      ? `Distance : ${formatDistance(details.distance, workout.category)}`
       : null,
-    details.pace ? `Allure : ${details.pace}` : null,
+    details.pace ? `${getPaceLabel(workout.category)} : ${details.pace}` : null,
     details.swimmingStyle ? `Nage : ${details.swimmingStyle}` : null,
     details.position ? `Poste : ${details.position}` : null,
     details.goals !== undefined ? `Buts : ${details.goals}` : null,
     details.assists !== undefined ? `Passes : ${details.assists}` : null,
-    details.elevation ? `Dénivelé : ${details.elevation} m` : null,
+    details.elevation ? `${getElevationLabel(workout.category)} : ${details.elevation} m` : null,
     details.bodyZones ? `Zones : ${details.bodyZones}` : null,
   ].filter((item): item is string => Boolean(item))
 
