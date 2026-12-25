@@ -110,6 +110,8 @@ export function parsePace(text: string | undefined, kind: PaceKind): number | nu
     return speed > 0 ? speed : null
   }
   if (/km\s*\/\s*h/i.test(value)) return null
+  // « 6 » tapé seul : 6 minutes.
+  if (/^\d{1,2}$/.test(value)) return Number(value) * 60 || null
   const match = value.match(/^(\d{1,2})\s*(?:[:'’h]|min|mn)\s*(\d{1,2})?/i)
   if (!match) return null
   const seconds = Number(match[1]) * 60 + Number(match[2] ?? 0)
@@ -157,9 +159,13 @@ export function paceToSave(
   minutes: number | undefined,
 ): string | undefined {
   const typed = details.pace?.trim()
-  if (typed) return typed
-  const computed = computePace(category, details.distance, minutes)
   const setting = paceSetting(category)
+  if (typed) {
+    // « 6 », « 5:43 » ou « 25,5 » : on ajoute l'unité, sinon la fiche affiche un nombre nu.
+    const value = /^[\d.,:'’]+$/.test(typed) && setting ? parsePace(typed, setting.kind) : null
+    return value !== null && setting ? formatPace(value, setting.kind) : typed
+  }
+  const computed = computePace(category, details.distance, minutes)
   return computed !== null && setting ? formatPace(computed, setting.kind) : undefined
 }
 

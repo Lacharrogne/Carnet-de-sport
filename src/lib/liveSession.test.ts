@@ -88,6 +88,7 @@ describe('findLastPerformance', () => {
       { date: '2026-12-01', details: { strengthExercises: [{ name: 'Développé couché', weight: '65' }] } },
       { date: '2026-12-10', details: { strengthExercises: [{ name: 'developpe couche', weight: '70' }] } },
       { date: '2026-12-12', details: {} },
+      { date: '2026-12-14', details: { strengthExercises: [{ name: 'Développé couché', sets: '', reps: '', weight: '' }] } },
     ] as unknown as Workout[]
     expect(findLastPerformance(workouts, 'Développé Couché')?.exercise.weight).toBe('70')
     expect(findLastPerformance(workouts, 'Squat')).toBeNull()

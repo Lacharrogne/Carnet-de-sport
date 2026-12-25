@@ -112,7 +112,8 @@ export function findLastPerformance(
   const sorted = [...workouts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
   for (const workout of sorted) {
     const exercise = workout.details?.strengthExercises?.find(
-      (item) => normalizeName(item.name) === target,
+      // Un exercice ajouté sans rien noter n'apprend rien : on remonte plus loin.
+      (item) => normalizeName(item.name) === target && Boolean(item.sets || item.reps || item.weight),
     )
     if (exercise) return { date: workout.date, exercise }
   }

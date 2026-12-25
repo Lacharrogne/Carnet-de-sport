@@ -209,7 +209,7 @@ export default function BodyMeasurements() {
                   (field) => typeof entry[field.key] === 'number',
                 ).map((field) => (
                   <span key={field.key}>
-                    {field.emoji} {entry[field.key]} cm
+                    {field.emoji} {entry[field.key]?.toLocaleString('fr-FR')}&nbsp;cm
                   </span>
                 ))}
               </span>

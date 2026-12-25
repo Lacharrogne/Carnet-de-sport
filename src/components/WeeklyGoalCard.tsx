@@ -178,6 +178,10 @@ export default function WeeklyGoalCard({
                       setTargetMinutes(event.target.value)
                       setErrorMessage('')
                     }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter') handleSave()
+                    }}
+                    inputMode="numeric"
                     className="pop-field"
                     placeholder="Ex : 180"
                   />

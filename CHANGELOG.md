@@ -12,6 +12,15 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Petites corrections après un essai complet sur le site en ligne (#97)
+
+- **Ce qui change** :
+  - **Séance en direct** : « Dernière fois » remonte à la dernière séance où l'exercice a des séries notées, au lieu d'afficher « ? × ? ».
+  - **Allure** : « 6 », « 5:43 » ou « 25,5 » tapés seuls s'enregistrent avec leur unité (« 6:00/km », « 25,5 km/h »).
+  - **Mensurations** : les valeurs s'écrivent avec une virgule, et l'axe de la courbe ne répète plus le même nombre.
+  - **Objectif de la semaine** : la touche Entrée l'enregistre.
+- **Pourquoi** : le site en ligne a été essayé fonction par fonction avec un compte de test, dans les douze sports.
+
 ### Toutes les fonctions du carnet testées une par une (#96)
 
 - **Ce qui change, côté séances** : la recherche comprend les accents, les pluriels et les mots dans le désordre (« couche devel » trouve « Développé couché »), le sport, l'intensité et le mois. Recherche, sport et tri restent en place quand on ouvre une séance, qu'on revient ou qu'on recharge. Temps total, moyenne et records suivent les séances affichées.
