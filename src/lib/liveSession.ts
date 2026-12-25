@@ -204,7 +204,10 @@ export function buildWorkoutValues(
   todayKey: string,
 ): WorkoutFormValues {
   const strengthExercises = session.exercises
-    .map(summarizeExercise)
+    // Des séries cochées comptent même si le nom a été oublié.
+    .map((exercise, index) =>
+      summarizeExercise(exercise.name.trim() ? exercise : { ...exercise, name: `Exercice ${index + 1}` }),
+    )
     .filter((exercise): exercise is StrengthExercise => exercise !== null)
   const minutes = Math.max(1, Math.round((sessionEnd(session, now) - session.startedAt) / 60_000))
 

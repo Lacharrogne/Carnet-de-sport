@@ -85,6 +85,8 @@ describe('valeurs des curseurs', () => {
     expect(displayRest('90')).toBe('1 min 30')
     expect(displayRest('2')).toBe('2 min')
     expect(displayRest('2 min')).toBe('2 min')
+    expect(displayRest('85 s')).toBe('1 min 25')
+    expect(displayRest('45 s')).toBe('45 s')
     expect(displayRest('')).toBe('—')
     expect(displayWeight('0')).toBe('Poids du corps')
     expect(displayWeight('62.5')).toBe('62,5 kg')

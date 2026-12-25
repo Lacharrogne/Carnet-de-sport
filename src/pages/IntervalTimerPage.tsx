@@ -154,6 +154,14 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
     setNow(at)
     setSession(paused)
 
+    // « Continuer » relance le temps là où il s'est arrêté.
+    const resume = (current: TimerSession) => {
+      if (session.runningSince === null) return
+      const restartedAt = Date.now()
+      setNow(restartedAt)
+      setSession(toggleTimer(current, restartedAt))
+    }
+
     const rounds = completedRounds(steps, elapsedMs(paused, at))
     if (rounds === 0) {
       const discard = await confirm({
@@ -164,6 +172,7 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
         tone: 'danger',
       })
       if (discard) setSession(null)
+      else resume(paused)
       return
     }
     const finish = await confirm({
@@ -173,6 +182,19 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
       cancelLabel: 'Continuer',
     })
     if (finish) await save(paused, at)
+    else resume(paused)
+  }
+
+  const restart = async (current: TimerSession) => {
+    unlockSound()
+    const ok = await confirm({
+      title: 'Refaire sans enregistrer ?',
+      message: 'La séance que tu viens de finir n’est pas encore dans ton carnet.',
+      confirmLabel: 'Refaire',
+      cancelLabel: 'Annuler',
+      tone: 'danger',
+    })
+    if (ok) start(current.config)
   }
 
   if (!session) return <IntervalSetup workouts={workouts} templates={templates} onStart={start} />
@@ -193,7 +215,7 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
           >
             {saving ? 'Enregistrement…' : 'Enregistrer la séance'}
           </button>
-          <button type="button" onClick={() => start(session.config)} className="pop-btn pop-btn-secondary mt-3 w-full">
+          <button type="button" onClick={() => void restart(session)} className="pop-btn pop-btn-secondary mt-3 w-full">
             Refaire la même
           </button>
           <button type="button" onClick={() => setSession(null)} className="mt-3 text-sm font-bold text-slate-600 underline">

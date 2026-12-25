@@ -12,6 +12,19 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Séance en direct et minuteur : rien ne se perd sans demander (#98)
+
+- **Ce qui change** :
+  - Les séries cochées d'un exercice sans nom sont enregistrées sous « Exercice 2 » (son rang), au lieu de disparaître.
+  - « Retirer l'exercice » demande confirmation si des séries sont cochées.
+  - « Refaire la même », à la fin du minuteur, prévient que la séance finie n'est pas encore enregistrée.
+  - « Continuer », après avoir touché « Arrêter », relance le minuteur ; il restait en pause.
+  - Le bip de fin de repos sonne aussi sur iPhone.
+  - Un repos s'affiche « 1 min 25 » dans la fiche, plus « 85 s ».
+  - Avis et cartes de chiffres : plus de débordement sur petit écran avec texte agrandi.
+- **Pourquoi** : troisième essai complet du site en ligne. Une touche de trop effaçait le travail d'une séance.
+- **À savoir** : le son du repos passe maintenant par `src/lib/timerSound.ts`, réveillé à chaque série cochée. Le fichier créait avant un son hors de tout toucher, ce que les iPhone refusent.
+
 ### Petites corrections après un essai complet sur le site en ligne (#97)
 
 - **Ce qui change** :

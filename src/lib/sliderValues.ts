@@ -111,6 +111,9 @@ export function displayRest(text: string | number | null | undefined): string {
     const value = Number(trimmed.replace(',', '.'))
     return value <= 10 ? `${frenchNumber(value)} min` : formatRest(value)
   }
+  // Séance en direct : le repos est gardé en secondes (« 85 s »).
+  const seconds = trimmed.match(/^(\d+)\s*s$/)
+  if (seconds) return formatRest(Number(seconds[1]))
   return trimmed
 }
 
