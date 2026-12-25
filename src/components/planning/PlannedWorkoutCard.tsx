@@ -116,6 +116,7 @@ export function PlannedWorkoutCard({
         <div className="flex flex-wrap gap-2 sm:flex-col">
           <button
             type="button"
+            aria-label={`Modifier ${plannedWorkout.title}`}
             onClick={onEdit}
             className="pop-btn pop-btn-secondary pop-btn-sm"
           >
@@ -134,6 +135,7 @@ export function PlannedWorkoutCard({
 
           <button
             type="button"
+            aria-label={`Supprimer ${plannedWorkout.title}`}
             onClick={() => {
               void onDelete()
             }}
