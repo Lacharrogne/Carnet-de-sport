@@ -1,0 +1,123 @@
+import { expect, expectPageOk, setOffline, test, waitForOfflineCopy, USER_ID, type Row } from './fakeAccount'
+import type { Page } from '@playwright/test'
+
+const TEMPLATE_ID = '22222222-2222-4222-8222-222222222222'
+const exercise = (id: string, name: string, weight: string): Row => ({
+  id,
+  name,
+  sets: '2',
+  reps: '8',
+  weight,
+  rest: '',
+  notes: '',
+})
+
+test.beforeEach(({ account }) => {
+  account.tables.workout_templates = [
+    {
+      id: TEMPLATE_ID,
+      user_id: USER_ID,
+      name: 'Épaules et bras',
+      category: 'musculation',
+      payload: {
+        title: 'Épaules et bras',
+        category: 'musculation',
+        date: '2026-01-05',
+        duration: 45,
+        intensity: 'Moyenne',
+        feeling: 'Bon',
+        trend: 'stable',
+        notes: '',
+        improvementIdea: '',
+        details: {
+          strengthExercises: [exercise('a', 'Développé couché', '60'), exercise('b', 'Dips', '')],
+        },
+      },
+      created_at: new Date().toISOString(),
+    },
+  ]
+})
+
+async function doTemplateSession(page: Page) {
+  await page.goto(`/templates/${TEMPLATE_ID}/start`)
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  const next = page.getByRole('button', { name: /^Valider la série/ })
+  await expect(next).toHaveCount(4)
+  for (let left = 4; left > 0; left -= 1) {
+    await next.first().click()
+    await expect(next).toHaveCount(left - 1)
+  }
+  await page.getByRole('button', { name: 'Terminer' }).click()
+  await expect(page).toHaveURL(/\/workouts\/[0-9a-f-]{36}$/)
+}
+
+test('une séance faite depuis un modèle est enregistrée et se retrouve', async ({ page, account }) => {
+  await doTemplateSession(page)
+  await expect(page.getByRole('heading', { name: /Épaules et bras/ }).first()).toBeVisible()
+  await expect.poll(() => account.rows('workouts').length).toBe(1)
+  expect(account.rows('workouts')[0]).toMatchObject({
+    title: 'Épaules et bras',
+    sport: 'musculation',
+    user_id: USER_ID,
+  })
+
+  await page.goto('/workouts')
+  await expect(page.getByText('Épaules et bras').first()).toBeVisible()
+})
+
+test('une séance finie sans réseau reste visible puis part au retour', async ({
+  page,
+  account,
+}) => {
+  await page.goto(`/templates/${TEMPLATE_ID}/start`)
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  await page.getByRole('button', { name: 'Valider la série 1' }).first().click()
+  await waitForOfflineCopy(page, 'WorkoutDetailPage')
+  await setOffline(page, account, true)
+  await page.getByRole('button', { name: 'Terminer' }).click()
+  // Il reste des séries non cochées : le carnet demande confirmation.
+  await page.getByRole('dialog').getByRole('button', { name: 'Terminer' }).click()
+  await expect(page).toHaveURL(/\/workouts\/[0-9a-f-]{36}$/)
+  // Carnet rouvert, toujours sans réseau.
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /Épaules et bras/ }).first()).toBeVisible()
+  expect(account.rows('workouts')).toHaveLength(0)
+
+  await setOffline(page, account, false)
+  await expect.poll(() => account.rows('workouts').length, { timeout: 20_000 }).toBe(1)
+})
+
+test('une séance en cours survit à un rechargement', async ({ page }) => {
+  await page.goto(`/templates/${TEMPLATE_ID}/start`)
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  await page.getByRole('button', { name: 'Valider la série 1' }).first().click()
+  await expect(page.getByRole('button', { name: 'Série 1 faite, annuler' })).toHaveCount(1)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Série 1 faite, annuler' })).toHaveCount(1)
+})
+
+test('supprimer une séance ne touche pas aux autres', async ({ page, account }) => {
+  const workout = (id: string, title: string): Row => ({
+    id: `${id.repeat(8)}-1111-4111-8111-111111111111`,
+    user_id: USER_ID,
+    title,
+    sport: 'course',
+    date: new Date().toISOString().slice(0, 10),
+    duration_minutes: 30,
+    intensity: 'Moyenne',
+    feeling: 'Bon',
+    progress: 'stable',
+    details: {},
+  })
+  account.tables.workouts = [workout('3', 'Footing du matin'), workout('4', 'Fractionné')]
+  await page.goto(`/workouts/${account.rows('workouts')[0].id}`)
+  await page.getByRole('button', { name: /Supprimer/ }).first().click()
+  await page.getByRole('dialog').getByRole('button', { name: /Supprimer/ }).click()
+  await expect.poll(() => account.rows('workouts').map((row) => row.title)).toEqual(['Fractionné'])
+})
+
+test('les pages s’ouvrent sans erreur sur un téléphone', async ({ page }) => {
+  for (const path of ['/', '/workouts', '/workouts/new', '/templates', '/planning', '/progress', '/body', '/challenges', '/minuteur', '/seance-live', '/profile', '/tools']) {
+    await expectPageOk(page, path)
+  }
+})
