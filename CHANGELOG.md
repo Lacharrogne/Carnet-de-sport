@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Durées écrites partout pareil (#99)
+
+- **Ce qui change** : l'accueil et la progression écrivent « 2 h 30 », comme les autres pages, au lieu de « 2h30 ».
+- **Pourquoi** : les deux écritures se côtoyaient sur la même page.
+
 ### Séance en direct et minuteur : rien ne se perd sans demander (#98)
 
 - **Ce qui change** :

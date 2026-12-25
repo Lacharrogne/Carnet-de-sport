@@ -84,7 +84,7 @@ export function formatCompactDuration(exact: number) {
 
   return remainingMinutes === 0
     ? `${hours} h`
-    : `${hours}h${String(remainingMinutes).padStart(2, '0')}`
+    : `${hours} h ${String(remainingMinutes).padStart(2, '0')}`
 }
 
 export function getTrendCaption(metric: TrendMetric) {
