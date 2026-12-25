@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 
+import { isReloading, reloadIfOutdated } from '../lib/chunkReload'
 import { reportError } from '../lib/errorReporting'
 
 import Button from './ui/Button'
@@ -33,6 +34,8 @@ export default class ErrorBoundary extends Component<
   state: ErrorBoundaryState = { hasError: false }
 
   static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
+    // Ici, avant que React n'écrive l'erreur en console (donc avant son signalement).
+    reloadIfOutdated(error)
     return { hasError: true, isMissingPage: isMissingPage(error) }
   }
 
@@ -55,6 +58,8 @@ export default class ErrorBoundary extends Component<
     if (!this.state.hasError) {
       return this.props.children
     }
+    // Nouvelle version en cours de chargement : pas d'écran d'erreur entre les deux.
+    if (isReloading()) return null
 
     return (
       <main className="min-h-screen px-6 py-16 text-slate-900">
