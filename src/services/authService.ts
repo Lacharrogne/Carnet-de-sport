@@ -130,6 +130,15 @@ export async function uploadUserAvatar(userId: string, file: File) {
   }
 }
 
+/**
+ * Efface une photo remplacée ou retirée : sinon elle resterait visible par son
+ * adresse. Un échec ne doit pas gêner la personne, son profil est déjà à jour.
+ */
+export async function eraseUserAvatar(avatarPath: string) {
+  const { error } = await supabase.storage.from(AVATAR_BUCKET).remove([avatarPath])
+  if (error) console.warn("L'ancienne photo de profil n'a pas pu être effacée.", error)
+}
+
 function getAvatarExtension(file: File) {
   if (file.type === 'image/png') {
     return 'png'
