@@ -320,6 +320,7 @@ export function StrengthExercisesEditor({
 
                   <button
                     type="button"
+                    aria-label={`Supprimer ${exercise.name || 'cet exercice'}`}
                     onClick={() => removeExercise(exercise.id)}
                     className="ml-auto rounded-full px-3 py-2 text-sm font-black text-red-700 transition hover:bg-red-400/10"
                   >

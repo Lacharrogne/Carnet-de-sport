@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-25
 
+### Boutons nommés pour les lecteurs d'écran (#100)
+
+- **Ce qui change** : « Modifier » et « Supprimer » disent de quelle séance prévue ou de quel exercice il s'agit.
+- **Pourquoi** : une liste de boutons tous annoncés « Supprimer » ne permet pas de savoir lequel on touche.
+
 ### Durées écrites partout pareil (#99)
 
 - **Ce qui change** : l'accueil et la progression écrivent « 2 h 30 », comme les autres pages, au lieu de « 2h30 ».
