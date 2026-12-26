@@ -29,6 +29,8 @@ export type LiveSession = {
   lastDoneAt?: number
   /** Identifiant choisi au premier « Terminer » : un nouvel essai ne crée pas de doublon. */
   workoutId?: string
+  /** Séance du planning commencée ici : elle en sort une fois enregistrée. */
+  plannedId?: string
 }
 
 export const DEFAULT_REST_SECONDS = 90

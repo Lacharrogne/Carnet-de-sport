@@ -8,7 +8,7 @@ import { SportSpecificFields } from '../components/workout-form/SportSpecificFie
 import type { StrengthExerciseField } from '../components/workout-form/workoutFormHelpers'
 import { useDialogs } from '../context/dialogContext'
 import { todayKey } from '../lib/clock'
-import { countDoneSets, loadLiveSession, saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
+import { countDoneSets, createExercise, loadLiveSession, saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
 import { parseDuration } from '../lib/numberInput'
 import { settingsChanged, settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
 import type { Workout } from '../types/workout'
@@ -24,19 +24,26 @@ export default function StartTemplatePage({ templates, ...props }: StartTemplate
   const { templateId } = useParams()
   const template = templates.find((item) => item.id === templateId)
   if (!template) return <Navigate to="/templates" replace />
-  return <StartTemplate key={template.id} template={template} {...props} />
+  return <StartSession key={template.id} template={template} {...props} />
 }
 
-type StartTemplateProps = Omit<StartTemplatePageProps, 'templates'> & { template: WorkoutTemplate }
+type StartSessionProps = {
+  template: WorkoutTemplate
+  workouts: Workout[]
+  /** Absent pour une séance prévue : il n'y a pas de modèle à mettre à jour. */
+  onUpdateTemplate?: (template: WorkoutTemplate) => Promise<boolean>
+  /** Séance du planning à retirer une fois faite. */
+  plannedId?: string
+}
 
-function StartTemplate({ template, workouts, onUpdateTemplate }: StartTemplateProps) {
+export function StartSession({ template, workouts, onUpdateTemplate, plannedId }: StartSessionProps) {
   const navigate = useNavigate()
   const { confirm } = useDialogs()
   const [settings, setSettings] = useState(() => settingsFromTemplate(template, workouts))
   const [keep, setKeep] = useState(false)
 
-  const exercises = settings.details.strengthExercises ?? []
-  const isStrength = template.category === 'musculation' && exercises.length > 0
+  const exercises = (settings.details.strengthExercises ?? []).filter((exercise) => exercise.name.trim())
+  const isStrength = template.category === 'musculation' && (exercises.length > 0 || Boolean(plannedId))
   const changed = settingsChanged(template, settings)
 
   const updateExercise = (id: string, field: StrengthExerciseField, value: string) =>
@@ -52,13 +59,15 @@ function StartTemplate({ template, workouts, onUpdateTemplate }: StartTemplatePr
 
   /** Met le modèle à jour si demandé, sans retarder la séance. */
   const keepIfAsked = () => {
-    if (!keep || !changed) return
+    if (!keep || !changed || !onUpdateTemplate) return
     void onUpdateTemplate({ ...template, payload: valuesFromSettings(template, settings, '') })
   }
 
   const openForm = () => {
     keepIfAsked()
-    navigate('/workouts/new', { state: { initialValues: valuesFromSettings(template, settings, todayKey()) } })
+    navigate('/workouts/new', {
+      state: { initialValues: valuesFromSettings(template, settings, todayKey()), plannedId },
+    })
   }
 
   const openLive = async () => {
@@ -75,22 +84,29 @@ function StartTemplate({ template, workouts, onUpdateTemplate }: StartTemplatePr
     }
     keepIfAsked()
     const values = valuesFromSettings(template, settings, todayKey())
-    saveLiveSession(sessionFromStrengthExercises(values.title, exercises))
+    const session = sessionFromStrengthExercises(values.title, exercises)
+    saveLiveSession({
+      ...session,
+      exercises: session.exercises.length > 0 ? session.exercises : [createExercise()],
+      plannedId,
+    })
     navigate('/seance-live')
   }
 
   return (
     <main className="min-h-screen text-slate-900">
       <section className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
-        <Button variant="secondary" size="lg" onClick={() => navigate('/templates')} className="mb-6">
-          ← Retour aux modèles
+        <Button variant="secondary" size="lg" onClick={() => navigate(plannedId ? '/planning' : '/templates')} className="mb-6">
+          {plannedId ? '← Retour au planning' : '← Retour aux modèles'}
         </Button>
 
         <section className="bg-white rounded-3xl shadow-md p-6 md:p-8">
           <p className="pop-eyebrow">Avant de commencer</p>
           <h1 className="pop-title mt-2 break-words">{template.name}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
-            {isStrength
+            {isStrength && exercises.length === 0
+              ? 'Aucun exercice préparé : tu les ajouteras pendant la séance.'
+              : isStrength
               ? 'Change tes charges si besoin. Sinon, démarre directement.'
               : 'Change la durée ou le programme si besoin. Sinon, continue directement.'}
           </p>
@@ -100,7 +116,7 @@ function StartTemplate({ template, workouts, onUpdateTemplate }: StartTemplatePr
             </p>
           ) : null}
 
-          {isStrength ? (
+          {isStrength && exercises.length === 0 ? null : isStrength ? (
             <ol className="mt-5 grid grid-cols-1 gap-3">
               {exercises.map((exercise) => (
                 <AdjustExerciseCard
@@ -130,7 +146,7 @@ function StartTemplate({ template, workouts, onUpdateTemplate }: StartTemplatePr
             </div>
           )}
 
-          {changed ? (
+          {changed && onUpdateTemplate ? (
             <label className="mt-5 flex cursor-pointer items-center gap-3 rounded-2xl border border-slate-900 bg-amber-100 px-4 py-3">
               <input
                 type="checkbox"

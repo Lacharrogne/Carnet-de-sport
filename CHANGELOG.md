@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-26
 
+### Commencer une séance prévue (#105)
+
+- **Ce qui change** : l'accueil, le planning et le rappel du jour ont un bouton « Commencer ». Il reprend les exercices préparés, sinon ceux du modèle du même nom, sinon ceux de la dernière séance de ce nom, puis lance le direct ou le formulaire. Une fois enregistrée, la séance quitte le planning toute seule.
+- **Pourquoi** : le planning n'était relié à rien. Une séance prévue puis faite en direct restait « À rattraper », et la marquer réalisée la comptait deux fois.
+- **À savoir** : une séance lancée sans passer par le planning retire aussi celle du même nom et du même sport prévue ce jour-là, jamais un autre jour. Règles dans `src/lib/plannedStart.ts`. « Marquer réalisée » reste, pour une séance faite sans rien détailler. Aucun changement en base.
+
 ### Répéter une séance chaque semaine dans le planning (#104)
 
 - **Ce qui change** : une séance prévue peut revenir chaque semaine pendant 4, 8 ou 12 semaines. Modifier ou supprimer demande si on touche seulement cette séance ou aussi les suivantes ; changer le jour décale toute la suite. Une série se prolonge depuis « Modifier ».

@@ -204,3 +204,34 @@ test('une séance se répète chaque semaine, puis se modifie ou se retire en s�
   await page.getByRole('button', { name: 'Celle-ci et les 2 suivantes' }).click()
   await expect.poll(() => rows().length).toBe(0)
 })
+
+test('une séance prévue se commence et quitte le planning une fois faite', async ({ page, account }) => {
+  await page.goto('/planning')
+  // Deux semaines : seule la première doit partir.
+  await page.getByRole('button', { name: /Épaules et bras/ }).first().click()
+  await page.getByText('4 semaines', { exact: true }).click()
+  await page.getByRole('button', { name: '+ Ajouter au planning' }).click()
+  await expect.poll(() => account.rows('planned_workouts').length).toBe(4)
+  const first = account.rows('planned_workouts').map((row) => String(row.date)).sort()[0]
+
+  await page.goto('/')
+  await page.getByRole('link', { name: 'Commencer', exact: true }).click()
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  await page.getByRole('button', { name: 'Valider la série 1' }).first().click()
+  // Une séance pas finie reste prévue.
+  expect(account.rows('planned_workouts')).toHaveLength(4)
+  await page.getByRole('button', { name: 'Terminer' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Terminer' }).click()
+  await expect(page).toHaveURL(/\/workouts\/[0-9a-f-]{36}$/)
+  await expect.poll(() => account.rows('planned_workouts').length).toBe(3)
+  expect(account.rows('planned_workouts').some((row) => row.date === first)).toBe(false)
+  expect(account.rows('workouts')).toHaveLength(1)
+
+  // Notée après coup, dans le formulaire.
+  await page.goto('/planning')
+  await page.getByRole('link', { name: 'Commencer Épaules et bras' }).first().click()
+  await page.getByRole('button', { name: 'Noter la séance faite' }).click()
+  await page.getByRole('button', { name: 'Enregistrer la séance' }).click()
+  await expect.poll(() => account.rows('planned_workouts').length).toBe(2)
+  expect(account.rows('workouts')).toHaveLength(2)
+})

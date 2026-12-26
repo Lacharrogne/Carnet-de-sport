@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { formatExactDuration } from '../../lib/sliderValues'
 import { SPORT_CATEGORIES } from '../../data/sportOptions'
 import type { PlannedWorkout } from '../../types/plannedWorkout'
@@ -119,6 +120,14 @@ export function PlannedWorkoutCard({
         </div>
 
         <div className="flex flex-wrap gap-2 sm:flex-col">
+          <Link
+            to={`/planning/${plannedWorkout.id}/start`}
+            aria-label={`Commencer ${plannedWorkout.title}`}
+            className="pop-btn pop-btn-primary pop-btn-sm"
+          >
+            Commencer
+          </Link>
+
           <button
             type="button"
             aria-label={`Modifier ${plannedWorkout.title}`}
@@ -133,7 +142,7 @@ export function PlannedWorkoutCard({
             onClick={() => {
               void onComplete()
             }}
-            className="pop-btn pop-btn-primary pop-btn-sm"
+            className="pop-btn pop-btn-secondary pop-btn-sm"
           >
             Marquer réalisée
           </button>

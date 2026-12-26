@@ -28,7 +28,7 @@ export function buildSportReminders(
       id: `today-${planned.id}`,
       emoji: '💪',
       text: `C’est le jour : ${planned.title} (${formatDuration(planned.duration)})`,
-      to: '/planning',
+      to: `/planning/${planned.id}/start`,
     })
   }
 

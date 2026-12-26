@@ -124,12 +124,12 @@ export default function NextPlannedWorkoutCard({
         </div>
 
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Button to="/planning" fullWidth>
-            Voir le planning
+          <Button to={`/planning/${nextPlannedWorkout.id}/start`} fullWidth>
+            Commencer
           </Button>
 
-          <Button variant="secondary" to="/workouts/new" fullWidth>
-            Ajouter une séance
+          <Button variant="secondary" to="/planning" fullWidth>
+            Voir le planning
           </Button>
         </div>
       </div>
