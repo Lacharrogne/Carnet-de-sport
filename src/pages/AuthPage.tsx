@@ -14,6 +14,11 @@ type AuthPageProps = {
 
 type AuthMode = 'sign-in' | 'sign-up'
 
+/** `/auth?inscription` : lien « Créer mon compte » des pages de lescarnets.app. */
+function wantsSignUp() {
+  return new URLSearchParams(window.location.search).has('inscription')
+}
+
 export default function AuthPage({
   onBack,
   onAuthSuccess,
@@ -21,7 +26,7 @@ export default function AuthPage({
 }: AuthPageProps) {
   const navigate = useNavigate()
 
-  const [mode, setMode] = useState<AuthMode>('sign-in')
+  const [mode, setMode] = useState<AuthMode>(() => (wantsSignUp() ? 'sign-up' : 'sign-in'))
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
