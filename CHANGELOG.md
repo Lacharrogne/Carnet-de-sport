@@ -12,6 +12,17 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-26
 
+### Séance en direct : ajouter ou remplacer un exercice en touchant une carte (#106)
+
+- **Ce qui change** : pendant une séance en direct, « + Ajouter un exercice » ouvre les cartes illustrées de Chloé (recherche, groupes musculaires, tes habituels). L'exercice arrive avec les reps et la charge de ta dernière fois. Un bouton « Remplacer » met un autre exercice à la place, pour les séries qui restent.
+- **Pourquoi** : à la salle, il fallait taper le nom au clavier, puis tout régler. Un nom écrit autrement ne retrouvait ni la dernière charge ni le bon groupe musculaire. Et quand une machine était prise, il fallait retirer l'exercice et en recréer un en bas de la liste.
+- **À savoir** : les séries déjà cochées avant un remplacement restent enregistrées sous leur exercice. Un exercice absent de la bibliothèque s'ajoute par la recherche, et le nom se modifie toujours dans la séance. Une séance libre s'ouvre directement sur les cartes.
+
+### Séance en direct : « Terminer » reste visible en descendant (#106)
+
+- **Ce qui change** : le chrono et le bouton « Terminer » restent affichés sous la barre du haut quand on fait défiler la séance.
+- **Pourquoi** : ils se glissaient derrière cette barre, il fallait remonter tout en haut pour terminer.
+
 ### Commencer une séance prévue (#105)
 
 - **Ce qui change** : l'accueil, le planning et le rappel du jour ont un bouton « Commencer ». Il reprend les exercices préparés, sinon ceux du modèle du même nom, sinon ceux de la dernière séance de ce nom, puis lance le direct ou le formulaire. Une fois enregistrée, la séance quitte le planning toute seule.

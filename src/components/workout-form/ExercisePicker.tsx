@@ -8,16 +8,20 @@ import {
   searchExercises,
   type ExerciseChoice,
 } from '../../lib/exercisePicker'
-import type { StrengthExercise, Workout } from '../../types/workout'
+import type { Workout } from '../../types/workout'
 import { ChloeFigure, getExerciseFigure } from '../exercise-figures'
 
 const USUAL = 'Tes habituels'
 
 type ExercisePickerProps = {
-  exercises: StrengthExercise[]
+  exercises: { name: string }[]
   workouts: Workout[]
   onToggle: (name: string) => void
   onDone: () => void
+  /** Bouton du bas ; sinon « Valider N exercices ». */
+  doneLabel?: string
+  /** Pour remplacer un exercice : son groupe d'abord, sans ceux de la séance. */
+  replacing?: { zone?: string }
 }
 
 /** Pictogramme pour un exercice qui n'a pas encore son illustration. */
@@ -88,13 +92,15 @@ function ExerciseCard({
  * musculaires, une recherche qui fouille tous les groupes, et un toucher
  * pour ajouter (ou retirer) un exercice de la séance.
  */
-export function ExercisePicker({ exercises, workouts, onToggle, onDone }: ExercisePickerProps) {
+export function ExercisePicker({ exercises, workouts, onToggle, onDone, doneLabel, replacing }: ExercisePickerProps) {
   const usual = useMemo(() => getUsualExercises(workouts, EXERCISE_GROUPS), [workouts])
   const zones = useMemo(
     () => [...(usual.length > 0 ? [USUAL] : []), ...EXERCISE_GROUPS.map((group) => group.zone)],
     [usual],
   )
-  const [zone, setZone] = useState(() => (usual.length >= 3 ? USUAL : EXERCISE_GROUPS[0].zone))
+  const [zone, setZone] = useState(() =>
+    zones.find((name) => name === replacing?.zone) ?? (usual.length >= 3 ? USUAL : EXERCISE_GROUPS[0].zone),
+  )
   const [machinesOnly, setMachinesOnly] = useState(false)
   const [query, setQuery] = useState('')
   const [justAdded, setJustAdded] = useState<string | null>(null)
@@ -115,7 +121,11 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
           name,
           zone,
         }))
-  const choices = machinesOnly ? found.filter((choice) => isMachineExercise(choice.name)) : found
+  const choices = found.filter(
+    (choice) =>
+      (!machinesOnly || isMachineExercise(choice.name)) &&
+      !(replacing && isExerciseSelected(exercises, choice.name)),
+  )
   const canAddCustom = trimmedQuery.length >= 2 && !hasExactMatch(trimmedQuery, found)
 
   const toggle = (name: string) => {
@@ -234,9 +244,10 @@ export function ExercisePicker({ exercises, workouts, onToggle, onDone }: Exerci
         onClick={onDone}
         className="pop-btn pop-btn-primary mt-4 w-full"
       >
-        {count === 0
-          ? 'Fermer'
-          : `Valider ${count} exercice${count > 1 ? 's' : ''}`}
+        {doneLabel ??
+          (count === 0
+            ? 'Fermer'
+            : `Valider ${count} exercice${count > 1 ? 's' : ''}`)}
       </button>
     </section>
   )
