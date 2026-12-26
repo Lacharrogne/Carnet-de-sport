@@ -1,4 +1,5 @@
 import { isAssisted } from './assistance'
+import { createExerciseFromHistory, normalizeExerciseName } from './exercisePicker'
 import type { StrengthExercise, Workout, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 
@@ -87,20 +88,47 @@ export function sessionFromStrengthExercises(
     startedAt: now,
     exercises: exercises
       .filter((exercise) => exercise.name.trim())
-      .map((exercise) =>
-        createExercise(
-          exercise.name.trim(),
-          firstNumber(exercise.sets) ?? 3,
-          firstNumber(exercise.reps)?.toString() ?? '',
-          firstNumber(exercise.weight)?.toString().replace('.', ',') ?? '',
-          parseRestSeconds(exercise.rest),
-        ),
-      ),
+      .map(liveFromStrength),
   }
 }
 
-function normalizeName(name: string) {
-  return name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim()
+function liveFromStrength(exercise: StrengthExercise): LiveExercise {
+  return createExercise(
+    exercise.name.trim(),
+    firstNumber(exercise.sets) ?? 3,
+    firstNumber(exercise.reps)?.toString() ?? '',
+    firstNumber(exercise.weight)?.toString().replace('.', ',') ?? '',
+    parseRestSeconds(exercise.rest),
+  )
+}
+
+/** Exercice ajouté en pleine séance, réglé comme la dernière fois. */
+export const liveExerciseFromHistory = (name: string, workouts: Workout[]) =>
+  liveFromStrength(createExerciseFromHistory(name, workouts, ''))
+
+/**
+ * Machine prise : un autre exercice prend la place, pour les séries qui
+ * restent. Les séries déjà cochées gardent leur exercice, juste avant.
+ */
+export function replaceExercise(
+  exercises: LiveExercise[],
+  id: string,
+  name: string,
+  workouts: Workout[],
+): LiveExercise[] {
+  return exercises.flatMap((exercise) => {
+    if (exercise.id !== id) return [exercise]
+    const done = exercise.sets.filter((set) => set.done)
+    const known = createExerciseFromHistory(name, workouts, '')
+    const next = createExercise(
+      known.name,
+      exercise.sets.length - done.length,
+      firstNumber(known.reps)?.toString() ?? '',
+      firstNumber(known.weight)?.toString().replace('.', ',') ?? '',
+      known.rest.trim() ? parseRestSeconds(known.rest) : exercise.restSeconds,
+    )
+    return done.length > 0 ? [{ ...exercise, sets: done }, next] : [next]
+  })
 }
 
 /** Ce qui a été fait la dernière fois sur cet exercice (séances passées, plus récente d'abord). */
@@ -108,14 +136,14 @@ export function findLastPerformance(
   workouts: Workout[],
   exerciseName: string,
 ): { date: string; exercise: StrengthExercise } | null {
-  const target = normalizeName(exerciseName)
+  const target = normalizeExerciseName(exerciseName)
   if (!target) return null
 
   const sorted = [...workouts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
   for (const workout of sorted) {
     const exercise = workout.details?.strengthExercises?.find(
       // Un exercice ajouté sans rien noter n'apprend rien : on remonte plus loin.
-      (item) => normalizeName(item.name) === target && Boolean(item.sets || item.reps || item.weight),
+      (item) => normalizeExerciseName(item.name) === target && Boolean(item.sets || item.reps || item.weight),
     )
     if (exercise) return { date: workout.date, exercise }
   }
@@ -289,7 +317,7 @@ export function buildRestartChoices(
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
 
   for (const workout of past) {
-    const key = normalizeName(workout.title)
+    const key = normalizeExerciseName(workout.title)
     if (!key || seen.has(key)) continue
     seen.add(key)
     choices.push({
@@ -302,7 +330,7 @@ export function buildRestartChoices(
 
   for (const template of templates) {
     const exercises = template.payload.details?.strengthExercises
-    const key = normalizeName(template.name)
+    const key = normalizeExerciseName(template.name)
     if (!key || seen.has(key) || !hasNamedExercise(exercises)) continue
     seen.add(key)
     choices.push({

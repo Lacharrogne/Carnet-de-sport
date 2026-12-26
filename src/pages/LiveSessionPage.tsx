@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useDialogs } from '../context/dialogContext'
@@ -8,9 +8,10 @@ import {
   buildWorkoutValues,
   cascadeSetChange,
   countDoneSets,
-  createExercise,
   findLastPerformance,
+  liveExerciseFromHistory,
   loadLiveSession,
+  replaceExercise,
   saveLiveSession,
   sessionEnd,
   sessionFromStrengthExercises,
@@ -23,6 +24,9 @@ import { useScreenAwake } from '../lib/useScreenAwake'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 import { PopSlider } from '../components/ui/PopSlider'
 import { LiveModeTabs } from '../components/live-session/LiveModeTabs'
+import { ExercisePicker } from '../components/workout-form/ExercisePicker'
+import { isExerciseSelected, normalizeExerciseName } from '../lib/exercisePicker'
+import { zoneForName } from '../services/muscleBalanceService'
 import { LiveSetSliders } from '../components/live-session/LiveSetSliders'
 import { firstNumberIn, formatRest, REST_MAX, REST_MIN, REST_STEP, restZone } from '../lib/sliderValues'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
@@ -47,11 +51,26 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
   const [now, setNow] = useState(() => Date.now())
   const [saving, setSaving] = useState(false)
   const [freeTitle, setFreeTitle] = useState('')
+  // Cartes d'exercices ouvertes : pour ajouter, ou à la place d'un exercice.
+  const [picking, setPicking] = useState<'add' | { replace: string } | null>(() =>
+    session?.exercises.length === 0 ? 'add' : null,
+  )
+  const [scrollTo, setScrollTo] = useState<string | null>(null)
   // Série dépliée par exercice (-1 : toutes repliées) ; absente = la prochaine à faire.
   const [focusSet, setFocusSet] = useState<Record<string, number>>({})
 
   useEffect(() => {
     document.title = 'Séance en direct · Carnet de sport'
+  }, [])
+
+  // Le bandeau de la séance se colle sous la barre du haut, dont la hauteur
+  // change avec l'écran et l'encoche du téléphone.
+  const [barHeight, setBarHeight] = useState(0)
+  useLayoutEffect(() => {
+    const measure = () => setBarHeight(document.querySelector<HTMLElement>('.pop-header')?.offsetHeight ?? 0)
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
   }, [])
 
   // Sauvegarde continue : la séance survit à un rechargement ou à un appel.
@@ -119,6 +138,38 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
         restEndsAt: willBeDone ? Date.now() + exercise.restSeconds * 1000 : previous.restEndsAt,
       }
     })
+  }
+
+  // Une fois les cartes refermées, on montre l'exercice choisi.
+  useEffect(() => {
+    if (picking) document.getElementById('exercise-picker')?.scrollIntoView({ block: 'start' })
+    else if (scrollTo) document.getElementById(`live-${scrollTo}`)?.scrollIntoView({ block: 'start' })
+  }, [picking, scrollTo])
+
+  const togglePicked = (name: string) => {
+    if (!session) return
+    if (picking && picking !== 'add') {
+      if (isExerciseSelected(session.exercises, name)) return
+      const exercises = replaceExercise(session.exercises, picking.replace, name, workouts)
+      setSession({ ...session, exercises })
+      setScrollTo(exercises.find((exercise) => !session.exercises.some(({ id }) => id === exercise.id))?.id ?? null)
+      setPicking(null)
+      return
+    }
+    const target = normalizeExerciseName(name)
+    const present = session.exercises.find((exercise) => normalizeExerciseName(exercise.name) === target)
+    if (present) {
+      void removeExercise(present)
+      return
+    }
+    const added = liveExerciseFromHistory(name, workouts)
+    setSession({ ...session, exercises: [...session.exercises, added] })
+    setScrollTo((current) => current ?? added.id)
+  }
+
+  const openPicker = (next: 'add' | { replace: string }) => {
+    setScrollTo(null)
+    setPicking(next)
   }
 
   const removeExercise = async (exercise: LiveExercise) => {
@@ -219,11 +270,11 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
                   <li key={choice.key} className="min-w-0">
                     <button
                       type="button"
-                      onClick={() =>
-                        choice.templateId
-                          ? navigate(`/templates/${choice.templateId}/start`)
-                          : setSession(sessionFromStrengthExercises(choice.title, choice.exercises))
-                      }
+                      onClick={() => {
+                        setPicking(null)
+                        if (choice.templateId) navigate(`/templates/${choice.templateId}/start`)
+                        else setSession(sessionFromStrengthExercises(choice.title, choice.exercises))
+                      }}
                       className="w-full rounded-2xl bg-white px-3 py-2.5 text-left ring-1 ring-slate-900 transition hover:bg-azur-50"
                     >
                       <p className="truncate font-black text-slate-900">{choice.title}</p>
@@ -245,7 +296,8 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
             className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"
             onSubmit={(event) => {
               event.preventDefault()
-              setSession({ title: freeTitle.trim() || 'Séance de musculation', startedAt: Date.now(), exercises: [createExercise()] })
+              setSession({ title: freeTitle.trim() || 'Séance de musculation', startedAt: Date.now(), exercises: [] })
+              openPicker('add')
             }}
           >
             <input
@@ -266,11 +318,12 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
 
   // ------------------------------------------------------------------ En cours
   const doneSets = countDoneSets(session)
+  const replaced = picking && picking !== 'add' ? session.exercises.find(({ id }) => id === picking.replace) : undefined
   const restLeft = restEndsAt ? Math.max(0, (restEndsAt - now) / 1000) : 0
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pb-40 pt-4 text-slate-900 sm:px-6">
-      <header className="sticky top-0 z-20 -mx-4 border-b border-slate-900 bg-white px-4 py-3 sm:-mx-6 sm:px-6">
+      <header style={{ top: barHeight }} className="sticky z-20 -mx-4 border-b border-slate-900 bg-white px-4 py-3 sm:-mx-6 sm:px-6">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate font-black text-slate-900">{session.title}</p>
@@ -285,6 +338,27 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
         </div>
       </header>
 
+      {picking ? (
+        <div id="exercise-picker" style={{ scrollMarginTop: barHeight + 72 }} className="pt-4">
+          <h1 className="text-xl font-black text-slate-900">
+            {replaced ? <>Remplacer «&nbsp;{replaced.name.trim() || 'cet exercice'}&nbsp;»</> : 'Choisis tes exercices'}
+          </h1>
+          <p className="mt-1 text-sm leading-6 text-slate-600">
+            {replaced
+              ? 'Le nouvel exercice prend les séries qui restent. Celles déjà cochées sont gardées.'
+              : 'Touche une carte pour l’ajouter. Reps et charge reprennent ta dernière fois.'}
+          </p>
+          <ExercisePicker
+            key={replaced?.id ?? 'add'}
+            exercises={session.exercises}
+            workouts={workouts}
+            onToggle={togglePicked}
+            onDone={() => setPicking(null)}
+            doneLabel={replaced ? 'Garder cet exercice' : session.exercises.length > 0 ? 'Revenir à la séance' : 'Fermer'}
+            replacing={replaced ? { zone: zoneForName(replaced.name) ?? undefined } : undefined}
+          />
+        </div>
+      ) : (
       <div className="mt-4 space-y-4">
         {session.exercises.map((exercise, exerciseIndex) => {
           const last = findLastPerformance(workouts, exercise.name)
@@ -295,7 +369,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
           const chosen = focusSet[exercise.id]
           const activeSet = chosen !== undefined ? chosen : exercise.sets.findIndex((set) => !set.done)
           return (
-            <section key={exercise.id} className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
+            <section key={exercise.id} id={`live-${exercise.id}`} style={{ scrollMarginTop: barHeight + 88 }} className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
               <div className="flex items-start gap-3">
                 <input
                   value={exercise.name}
@@ -394,7 +468,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
                 })}
               </ul>
 
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap items-center gap-1 sm:gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -412,16 +486,25 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
                   type="button"
                   onClick={() => updateExercise(exercise.id, (item) => ({ ...item, sets: item.sets.slice(0, -1) }))}
                   disabled={exercise.sets.length <= 1}
-                  className="rounded-full px-4 py-2 text-sm font-bold text-slate-600 transition hover:text-slate-800 disabled:opacity-40"
+                  className="rounded-full px-2 py-2 text-sm font-bold text-slate-600 transition hover:text-slate-800 disabled:opacity-40"
                 >
                   − Série
                 </button>
+                {exercise.sets.some((set) => !set.done) && exercise.name.trim() ? (
+                  <button
+                    type="button"
+                    onClick={() => openPicker({ replace: exercise.id })}
+                    className="rounded-full px-2 py-2 text-sm font-bold text-azur-700 transition hover:bg-azur-50"
+                  >
+                    Remplacer
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => void removeExercise(exercise)}
-                  className="ml-auto rounded-full px-4 py-2 text-sm font-bold text-slate-500 transition hover:text-red-700"
+                  className="ml-auto rounded-full px-2 py-2 text-sm font-bold text-slate-500 transition hover:text-red-700"
                 >
-                  Retirer l’exercice
+                  Retirer
                 </button>
               </div>
             </section>
@@ -430,7 +513,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
 
         <button
           type="button"
-          onClick={() => setSession((previous) => (previous ? { ...previous, exercises: [...previous.exercises, createExercise()] } : previous))}
+          onClick={() => openPicker('add')}
           className="w-full rounded-3xl border border-dashed border-slate-900 p-5 font-black text-slate-800 transition hover:border-azur-400/60 hover:text-slate-900"
         >
           + Ajouter un exercice
@@ -440,6 +523,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
           Abandonner la séance
         </button>
       </div>
+      )}
 
       {restEndsAt && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-azur-400/30 bg-white px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4" role="timer" aria-live="off">

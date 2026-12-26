@@ -7,7 +7,9 @@ import {
   cascadeSetChange,
   createExercise,
   findLastPerformance,
+  liveExerciseFromHistory,
   parseRestSeconds,
+  replaceExercise,
   sessionFromStrengthExercises,
   summarizeExercise,
 } from './liveSession'
@@ -157,5 +159,30 @@ describe('cascadeSetChange', () => {
   it('ne touche ni aux séries faites ni aux précédentes', () => {
     const next = cascadeSetChange(sets, 2, { reps: '10' })
     expect(next.map((set) => set.reps)).toEqual(['8', '8', '10', '6'])
+  })
+})
+
+describe('exercices choisis en pleine séance', () => {
+  const past = {
+    id: 'w', date: '2026-12-20', title: 'Pecs',
+    details: { strengthExercises: [{ id: 'e', name: 'Développé incliné', sets: '4', reps: '10', weight: '42,5', rest: '2 min', notes: '' }] },
+  } as unknown as Workout
+
+  it('reprend la dernière fois, sans se soucier des accents', () => {
+    const added = liveExerciseFromHistory('developpe incline', [past])
+    expect(added).toMatchObject({ restSeconds: 120, sets: Array(4).fill({ reps: '10', weight: '42,5', done: false }) })
+    expect(liveExerciseFromHistory('Dips', [past])).toMatchObject({ name: 'Dips', restSeconds: 90, sets: Array(3).fill({ reps: '', weight: '', done: false }) })
+  })
+
+  it('remplace à la même place, pour les séries qui restent', () => {
+    const bench = createExercise('Développé couché', 3, '8', '60', 75)
+    const dips = createExercise('Dips', 2)
+    const swapped = replaceExercise([bench, dips], bench.id, 'Développé incliné', [past])
+    expect(swapped.map(({ name, sets, restSeconds }) => [name, sets.length, restSeconds])).toEqual([['Développé incliné', 3, 120], ['Dips', 2, 90]])
+
+    const started = { ...bench, sets: bench.sets.map((set, index) => ({ ...set, done: index === 0 })) }
+    const split = replaceExercise([started, dips], bench.id, 'Pompes', [past])
+    expect(split.map(({ name, sets, restSeconds }) => [name, sets.length, restSeconds])).toEqual([['Développé couché', 1, 75], ['Pompes', 2, 75], ['Dips', 2, 90]])
+    expect(split[0].sets[0]).toEqual({ reps: '8', weight: '60', done: true })
   })
 })

@@ -139,7 +139,7 @@ export function createExerciseFromHistory(
 }
 
 export function isExerciseSelected(
-  exercises: StrengthExercise[],
+  exercises: { name: string }[],
   name: string,
 ): boolean {
   const target = normalizeExerciseName(name)

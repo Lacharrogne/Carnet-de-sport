@@ -235,3 +235,38 @@ test('une séance prévue se commence et quitte le planning une fois faite', asy
   await expect.poll(() => account.rows('planned_workouts').length).toBe(2)
   expect(account.rows('workouts')).toHaveLength(2)
 })
+
+test('en pleine séance, un exercice se remplace et un autre s’ajoute par les cartes', async ({ page, account }) => {
+  await page.goto(`/templates/${TEMPLATE_ID}/start`)
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  await page.getByRole('button', { name: 'Valider la série 1' }).first().click()
+
+  // Machine prise : la série faite reste, la suite passe sur un autre exercice.
+  await page.getByRole('button', { name: 'Remplacer' }).first().click()
+  await expect(page.getByRole('button', { name: 'Développé couché', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Développé incliné', exact: true }).click()
+  const names = page.getByLabel(/^Nom de l’exercice/)
+  await expect(names).toHaveCount(3)
+  await expect(names.nth(1)).toHaveValue('Développé incliné')
+
+  await page.getByRole('button', { name: '+ Ajouter un exercice' }).click()
+  await page.getByRole('searchbox', { name: 'Chercher un exercice' }).fill('squat bulgare')
+  await page.getByRole('button', { name: /bulgare/i }).first().click()
+  await page.getByRole('button', { name: 'Revenir à la séance' }).click()
+  await expect(names).toHaveCount(4)
+
+  // « Terminer » reste touchable même en bas de la séance.
+  await names.last().evaluate((input) => input.scrollIntoView({ block: 'center' }))
+  await expect(names.last()).toBeInViewport()
+  const box = await page.getByRole('button', { name: 'Terminer' }).boundingBox()
+  const bar = await page.locator('.pop-header').boundingBox()
+  expect(box!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height)
+
+  const next = page.getByRole('button', { name: /^Valider la série/ })
+  for (let left = await next.count(); left > 0; left -= 1) await next.first().click()
+  await page.getByRole('button', { name: 'Terminer' }).click()
+  await expect(page).toHaveURL(/\/workouts\/[0-9a-f-]{36}$/)
+  await expect.poll(() => account.rows('workouts').length).toBe(1)
+  const text = JSON.stringify(account.rows('workouts')[0])
+  for (const name of ['Développé couché', 'Développé incliné', 'Dips']) expect(text).toContain(name)
+})
