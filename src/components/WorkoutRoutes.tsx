@@ -17,7 +17,7 @@ const WorkoutDetailPage = lazy(() => import('../pages/WorkoutDetailPage'))
 export type NewWorkoutRouteProps = {
   templates: WorkoutTemplate[]
   workouts: Workout[]
-  onSubmit: (values: WorkoutFormValues) => Promise<boolean>
+  onSubmit: (values: WorkoutFormValues, plannedId?: string) => Promise<boolean>
   onCancel: () => void
 }
 
@@ -25,8 +25,13 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
   const location = useLocation()
   const navigate = useNavigate()
   const { confirm } = useDialogs()
-  const { initialValues, templateId, resumeDraft } =
-    (location.state as { initialValues?: WorkoutFormValues; templateId?: string; resumeDraft?: boolean } | null) ?? {}
+  const { initialValues, templateId, resumeDraft, plannedId } =
+    (location.state as {
+      initialValues?: WorkoutFormValues
+      templateId?: string
+      resumeDraft?: boolean
+      plannedId?: string
+    } | null) ?? {}
 
   /** Remplit le formulaire avec le modèle, dans l'historique de navigation pour survivre à un rechargement. */
   const applyTemplate = async (template: WorkoutTemplate) => {
@@ -58,7 +63,7 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
       key={location.key}
       initialValues={initialValues}
       submitLabel={initialValues ? 'Enregistrer la séance' : undefined}
-      onSubmit={onSubmit}
+      onSubmit={(values) => onSubmit(values, plannedId)}
       onCancel={onCancel}
       workouts={workouts}
       resumeDraft={resumeDraft}

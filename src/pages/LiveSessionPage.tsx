@@ -31,7 +31,7 @@ type LiveSessionPageProps = {
   workouts: Workout[]
   templates: WorkoutTemplate[]
   /** Enregistre la séance terminée ; `false` si l'enregistrement a échoué. */
-  onSave: (values: WorkoutFormValues, workoutId: string) => Promise<boolean>
+  onSave: (values: WorkoutFormValues, workoutId: string, plannedId?: string) => Promise<boolean>
 }
 
 const countLabel = (count: number) => `${count} exo${count > 1 ? 's' : ''}`
@@ -176,7 +176,7 @@ export default function LiveSessionPage({ workouts, templates, onSave }: LiveSes
     const values = buildWorkoutValues(session, Date.now(), todayKey(session.startedAt))
     setSession({ ...session, workoutId, restEndsAt: null })
     setSaving(true)
-    const saved = await onSave(values, workoutId)
+    const saved = await onSave(values, workoutId, session.plannedId)
     setSaving(false)
     if (!saved) return
     setSession(null)

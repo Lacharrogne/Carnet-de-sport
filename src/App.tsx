@@ -52,6 +52,7 @@ const IntervalTimerPage = lazy(() => import('./pages/IntervalTimerPage'))
 const LiveSessionPage = lazy(() => import('./pages/LiveSessionPage'))
 const BodyPage = lazy(() => import('./pages/BodyPage'))
 const EditTemplatePage = lazy(() => import('./pages/EditTemplatePage'))
+const StartPlannedPage = lazy(() => import('./pages/StartPlannedPage'))
 const StartTemplatePage = lazy(() => import('./pages/StartTemplatePage'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage'))
 const ChallengesPage = lazy(() => import('./pages/ChallengesPage'))
@@ -62,6 +63,7 @@ const WorkoutsPage = lazy(() => import('./pages/WorkoutsPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const ToolsPage = lazy(() => import('./pages/ToolsPage'))
 
+import { plannedDoneBy } from './lib/plannedStart'
 import {
   getCurrentSession,
   listenToAuthChanges,
@@ -584,7 +586,7 @@ function AppShell() {
   }
 
   /** Enregistre une séance faite et la fête ; `false` si l'enregistrement a échoué. */
-  const addWorkout = async (values: WorkoutFormValues, workoutId: string) => {
+  const addWorkout = async (values: WorkoutFormValues, workoutId: string, plannedId?: string) => {
     const nextWorkouts = [
       { id: workoutId, ...values },
       // Même identifiant : un premier essai avait abouti sans qu'on le sache.
@@ -608,12 +610,16 @@ function AppShell() {
       } else {
         burstAtCenter(['💪', '⚡', '🔥', '🏆'], 18)
       }
+
+      // Prévue et faite : elle sort du planning, sinon elle resterait « à rattraper ».
+      const planned = plannedDoneBy(plannedWorkouts, values, plannedId)
+      if (planned) await handleDeletePlannedWorkouts([planned.id])
     }
     return hasSaved
   }
 
-  const handleAddWorkout = async (values: WorkoutFormValues) => {
-    const hasSaved = await addWorkout(values, crypto.randomUUID())
+  const handleAddWorkout = async (values: WorkoutFormValues, plannedId?: string) => {
+    const hasSaved = await addWorkout(values, crypto.randomUUID(), plannedId)
     if (hasSaved) navigate('/workouts')
     return hasSaved
   }
@@ -1210,6 +1216,13 @@ function AppShell() {
                   onAddWeightEntry={handleAddWeightEntry}
                   onDeleteWeightEntry={handleDeleteWeightEntry}
                 />
+              }
+            />
+
+            <Route
+              path="/planning/:plannedId/start"
+              element={
+                <StartPlannedPage plannedWorkouts={plannedWorkouts} templates={templates} workouts={workouts} />
               }
             />
 
