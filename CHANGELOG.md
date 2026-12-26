@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-26
 
+### Une séance prévue sans exercice s'ouvre sur les cartes (#107)
+
+- **Ce qui change** : démarrer en direct une séance du planning qui n'a pas d'exercice ouvre le choix en cartes illustrées.
+- **Pourquoi** : elle démarrait sur un exercice sans nom, à taper au clavier, alors qu'une séance libre ouvre déjà les cartes (#106).
+
 ### Séance en direct : ajouter ou remplacer un exercice en touchant une carte (#106)
 
 - **Ce qui change** : pendant une séance en direct, « + Ajouter un exercice » ouvre les cartes illustrées de Chloé (recherche, groupes musculaires, tes habituels). L'exercice arrive avec les reps et la charge de ta dernière fois. Un bouton « Remplacer » met un autre exercice à la place, pour les séries qui restent.
