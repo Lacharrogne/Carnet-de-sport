@@ -8,7 +8,7 @@ import { SportSpecificFields } from '../components/workout-form/SportSpecificFie
 import type { StrengthExerciseField } from '../components/workout-form/workoutFormHelpers'
 import { useDialogs } from '../context/dialogContext'
 import { todayKey } from '../lib/clock'
-import { countDoneSets, createExercise, loadLiveSession, saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
+import { countDoneSets, loadLiveSession, saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
 import { parseDuration } from '../lib/numberInput'
 import { settingsChanged, settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
 import type { Workout } from '../types/workout'
@@ -87,7 +87,6 @@ export function StartSession({ template, workouts, onUpdateTemplate, plannedId }
     const session = sessionFromStrengthExercises(values.title, exercises)
     saveLiveSession({
       ...session,
-      exercises: session.exercises.length > 0 ? session.exercises : [createExercise()],
       plannedId,
     })
     navigate('/seance-live')
@@ -105,7 +104,7 @@ export function StartSession({ template, workouts, onUpdateTemplate, plannedId }
           <h1 className="pop-title mt-2 break-words">{template.name}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             {isStrength && exercises.length === 0
-              ? 'Aucun exercice préparé : tu les ajouteras pendant la séance.'
+              ? 'Aucun exercice préparé : tu les choisiras au démarrage.'
               : isStrength
               ? 'Change tes charges si besoin. Sinon, démarre directement.'
               : 'Change la durée ou le programme si besoin. Sinon, continue directement.'}

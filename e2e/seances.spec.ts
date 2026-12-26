@@ -270,3 +270,16 @@ test('en pleine séance, un exercice se remplace et un autre s’ajoute par les 
   const text = JSON.stringify(account.rows('workouts')[0])
   for (const name of ['Développé couché', 'Développé incliné', 'Dips']) expect(text).toContain(name)
 })
+
+test('une séance prévue sans exercice démarre sur le choix des exercices', async ({ page, account }) => {
+  account.tables.planned_workouts = [
+    { id: crypto.randomUUID(), user_id: USER_ID, title: 'Jambes', category: 'musculation', date: new Date().toLocaleDateString('sv'), duration_minutes: 45, intensity: 'Moyenne', notes: '', status: 'planned' },
+  ]
+  await page.goto('/planning')
+  await page.getByRole('link', { name: 'Commencer Jambes' }).first().click()
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  await page.getByRole('searchbox', { name: 'Chercher un exercice' }).fill('squat bulgare')
+  await page.getByRole('button', { name: 'Squat bulgare', exact: true }).click()
+  await page.getByRole('button', { name: 'Revenir à la séance' }).click()
+  await expect(page.getByLabel(/^Nom de l’exercice/)).toHaveCount(1)
+})
