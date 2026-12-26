@@ -170,3 +170,11 @@ test('les pages s’ouvrent sans erreur sur un téléphone', async ({ page }) =>
     await expectPageOk(page, path)
   }
 })
+
+test('le lien « Créer mon compte » de la vitrine ouvre l’inscription', async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.clear())
+  await page.goto('/auth?inscription')
+  await expect(page.locator('input[autocomplete="new-password"]')).toBeVisible()
+  await page.goto('/auth')
+  await expect(page.locator('input[autocomplete="current-password"]')).toBeVisible()
+})
