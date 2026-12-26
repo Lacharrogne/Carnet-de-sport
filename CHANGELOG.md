@@ -12,6 +12,13 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-26
 
+### Répéter une séance chaque semaine dans le planning (#104)
+
+- **Ce qui change** : une séance prévue peut revenir chaque semaine pendant 4, 8 ou 12 semaines. Modifier ou supprimer demande si on touche seulement cette séance ou aussi les suivantes ; changer le jour décale toute la suite. Une série se prolonge depuis « Modifier ».
+- **Aussi** : le planning est rangé par semaine (les plus lointaines sont repliées), les dates affichent le jour, « Tout retirer » vide les séances à rattraper, et « Modifier » amène au formulaire, qui restait hors de l'écran sur téléphone. Les chiffres du haut comptent la semaine en cours.
+- **Pourquoi** : avec un programme fixe, il fallait ressaisir les mêmes séances toutes les semaines.
+- **À savoir** : chaque semaine est une vraie ligne de `planned_workouts`, donc rappels, notifications et hors ligne marchent sans changement en base. Le lien entre elles est dans l'identifiant (`abc`, puis `abc~xxxx`) : `src/lib/plannedSeries.ts`.
+
 ### Un lien direct vers l'inscription (#103)
 
 - **Ce qui change** : l'adresse `/auth?inscription` ouvre le formulaire d'inscription. Sans ce mot, la page s'ouvre toujours sur la connexion.

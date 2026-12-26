@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+import { useMemo, useRef, useState, type FormEvent } from 'react'
 import Button from '../components/ui/Button'
 import StatCard from '../components/ui/StatCard'
 import { useDialogs } from '../context/dialogContext'
@@ -20,6 +20,15 @@ import {
 } from '../components/planning/planningHelpers'
 import { createId } from '../components/workout-form/workoutFormHelpers'
 import { getTodayDateKey } from '../lib/dateKeys'
+import {
+  addDays,
+  applyToFollowing,
+  followingInSeries,
+  groupPlannedByWeek,
+  lastDateOf,
+  repeatWeekly,
+} from '../lib/plannedSeries'
+import { PillChoice } from '../components/planning/PillChoice'
 import { DurationSlider } from '../components/workout-form/SessionSliders'
 import { SportSpecificFields } from '../components/planning/SportSpecificFields'
 import { PlannedWorkoutCard } from '../components/planning/PlannedWorkoutCard'
@@ -31,9 +40,8 @@ type PlanningPageProps = {
   /** Modèles de séance, pour pré-remplir une séance prévue en un clic. */
   templates?: WorkoutTemplate[]
   /** Résout `false` si l'enregistrement a échoué : la saisie reste à l'écran. */
-  onAddPlannedWorkout: (plannedWorkout: PlannedWorkout) => Promise<boolean>
-  onUpdatePlannedWorkout: (plannedWorkout: PlannedWorkout) => Promise<boolean>
-  onDeletePlannedWorkout: (plannedWorkoutId: string) => void | Promise<void>
+  onSavePlannedWorkouts: (plannedWorkouts: PlannedWorkout[]) => Promise<boolean>
+  onDeletePlannedWorkouts: (ids: string[]) => Promise<boolean>
   onCompletePlannedWorkout: (plannedWorkout: PlannedWorkout) => void | Promise<void>
 }
 
@@ -41,14 +49,14 @@ export default function PlanningPage({
   plannedWorkouts,
   workouts = [],
   templates = [],
-  onAddPlannedWorkout,
-  onUpdatePlannedWorkout,
-  onDeletePlannedWorkout,
+  onSavePlannedWorkouts,
+  onDeletePlannedWorkouts,
   onCompletePlannedWorkout,
 }: PlanningPageProps) {
   const today = getTodayDateKey()
 
-  const { alert: showAlert } = useDialogs()
+  const { alert: showAlert, confirm, choose } = useDialogs()
+  const formRef = useRef<HTMLFormElement>(null)
   const [title, setTitle] = useState('')
   const [category, setCategory] = useState<SportCategoryId>('musculation')
   const [date, setDate] = useState(today)
@@ -73,7 +81,14 @@ export default function PlanningPage({
     null,
   )
 
+  // Nombre de semaines ajoutées après la séance (0 : une seule fois).
+  const [extraWeeks, setExtraWeeks] = useState(0)
+  const [scope, setScope] = useState<'one' | 'all'>('one')
+  const [showsLater, setShowsLater] = useState(false)
+
   const isEditing = editingPlannedWorkoutId !== null
+  const editedWorkout = plannedWorkouts.find((item) => item.id === editingPlannedWorkoutId)
+  const following = editedWorkout ? followingInSeries(plannedWorkouts, editedWorkout) : []
 
   const sortedPlannedWorkouts = useMemo(() => {
     return [...plannedWorkouts].sort((a, b) => {
@@ -87,6 +102,10 @@ export default function PlanningPage({
     })
   }, [sortedPlannedWorkouts, today])
 
+  const groups = useMemo(() => groupPlannedByWeek(plannedWorkouts, today), [plannedWorkouts, today])
+  const thisWeek = groups.soon.find((week) => week.label === 'Cette semaine')?.workouts ?? []
+  const laterCount = groups.later.reduce((total, week) => total + week.workouts.length, 0)
+
   const upcomingWorkoutsCount = useMemo(() => {
     return plannedWorkouts.filter((plannedWorkout) => {
       return plannedWorkout.date >= today
@@ -99,11 +118,7 @@ export default function PlanningPage({
     }).length
   }, [plannedWorkouts, today])
 
-  const totalPlannedDuration = useMemo(() => {
-    return plannedWorkouts.reduce((total, plannedWorkout) => {
-      return total + plannedWorkout.duration
-    }, 0)
-  }, [plannedWorkouts])
+  const weekDuration = thisWeek.reduce((total, workout) => total + workout.duration, 0)
 
   const resetDetailsFields = () => {
     setExercises('')
@@ -124,6 +139,8 @@ export default function PlanningPage({
     resetDetailsFields()
     setEditingPlannedWorkoutId(null)
     setAppliedTemplateId(null)
+    setExtraWeeks(0)
+    setScope('one')
   }
 
   // Pré-remplit le formulaire depuis un modèle ; la date choisie est gardée.
@@ -155,6 +172,10 @@ export default function PlanningPage({
       dropComputedPace(plannedWorkout.category, plannedWorkout.details, plannedWorkout.duration)
 
     setEditingPlannedWorkoutId(plannedWorkout.id)
+    setExtraWeeks(0)
+    setScope('one')
+    // Sur téléphone, le formulaire est au-dessus de la liste, hors de l'écran.
+    formRef.current?.scrollIntoView({ block: 'start' })
     setTitle(plannedWorkout.title)
     setCategory(plannedWorkout.category)
     setDate(plannedWorkout.date)
@@ -169,6 +190,58 @@ export default function PlanningPage({
     setBodyZones(details?.bodyZones ?? '')
     setStrengthExercises(normalizeStrengthExercises(details?.strengthExercises))
   }
+
+  const handleDelete = async (workout: PlannedWorkout) => {
+    const next = followingInSeries(plannedWorkouts, workout)
+
+    if (next.length === 0) {
+      const isConfirmed = await confirm({
+        title: 'Supprimer la séance prévue',
+        message: `Tu veux vraiment retirer « ${workout.title} » de ton planning ?`,
+        confirmLabel: 'Supprimer',
+        tone: 'danger',
+      })
+      if (!isConfirmed) return
+      if (await onDeletePlannedWorkouts([workout.id]) && workout.id === editingPlannedWorkoutId) resetForm()
+      return
+    }
+
+    const answer = await choose({
+      title: 'Supprimer la séance prévue',
+      message: `« ${workout.title} » revient encore ${next.length} fois après le ${formatDate(workout.date)}.`,
+      choices: [
+        { value: 'one', label: 'Seulement celle-ci' },
+        { value: 'all', label: `Celle-ci et ${next.length > 1 ? `les ${next.length} suivantes` : 'la suivante'}` },
+      ],
+    })
+    if (!answer) return
+
+    const ids = [workout, ...(answer === 'all' ? next : [])].map((item) => item.id)
+    if (await onDeletePlannedWorkouts(ids) && editingPlannedWorkoutId && ids.includes(editingPlannedWorkoutId)) resetForm()
+  }
+
+  const handleClearOverdue = async () => {
+    const isConfirmed = await confirm({
+      title: 'Retirer les séances passées',
+      message: `Tes ${groups.overdue.length} séances à rattraper seront retirées du planning. Tes séances faites ne changent pas.`,
+      confirmLabel: 'Tout retirer',
+      tone: 'danger',
+    })
+    if (isConfirmed) await onDeletePlannedWorkouts(groups.overdue.map((item) => item.id))
+  }
+
+  const renderCard = (workout: PlannedWorkout) => (
+    <PlannedWorkoutCard
+      key={workout.id}
+      plannedWorkout={workout}
+      isOverdue={workout.date < today}
+      isEditing={workout.id === editingPlannedWorkoutId}
+      isRepeated={followingInSeries(plannedWorkouts, workout).length > 0}
+      onEdit={() => handleEditClick(workout)}
+      onDelete={() => handleDelete(workout)}
+      onComplete={() => onCompletePlannedWorkout(workout)}
+    />
+  )
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -219,15 +292,39 @@ export default function PlanningPage({
     setIsSubmitting(true)
 
     try {
-      const hasSaved = isEditing
-        ? await onUpdatePlannedWorkout(plannedWorkoutToSave)
-        : await onAddPlannedWorkout(plannedWorkoutToSave)
+      const changed = [
+        plannedWorkoutToSave,
+        ...(scope === 'all' && editedWorkout
+          ? applyToFollowing(plannedWorkouts, editedWorkout, plannedWorkoutToSave)
+          : []),
+      ]
+      // On prolonge après la dernière séance de la série, pas après celle-ci.
+      const changedIds = new Set(changed.map((item) => item.id))
+      const lastDate = lastDateOf([...changed, ...following.filter((item) => !changedIds.has(item.id))])
+
+      const hasSaved = await onSavePlannedWorkouts([
+        ...changed,
+        ...repeatWeekly(plannedWorkoutToSave, extraWeeks, createId, lastDate),
+      ])
 
       if (hasSaved) resetForm()
     } finally {
       setIsSubmitting(false)
     }
   }
+
+  const repeatChoices =
+    following.length > 0
+      ? [
+          { value: 0, label: 'Non' },
+          ...[4, 8, 12].map((weeks) => ({ value: weeks, label: `+ ${weeks} semaines` })),
+        ]
+      : [
+          { value: 0, label: 'Une seule fois' },
+          ...[4, 8, 12].map((weeks) => ({ value: weeks - 1, label: `${weeks} semaines` })),
+        ]
+  const lastRepeat = addDays(following.length > 0 ? lastDateOf(following) : date || today, 7 * extraWeeks)
+  const repeatHelp = extraWeeks > 0 ? `Dernière séance le ${formatDate(lastRepeat)}.` : undefined
 
   return (
     <main className="min-h-screen text-slate-900">
@@ -293,10 +390,10 @@ export default function PlanningPage({
 
         <section className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-4">
           <StatCard
-            title="Séances prévues"
+            title="Cette semaine"
             icon="📅"
             variant="blue"
-            value={plannedWorkouts.length.toString()}
+            value={thisWeek.length.toString()}
           />
 
           <StatCard title="À venir" icon="👟" variant="emerald" value={upcomingWorkoutsCount.toString()} />
@@ -309,19 +406,20 @@ export default function PlanningPage({
           />
 
           <StatCard
-            title="Temps prévu"
+            title="Temps cette semaine"
             icon="⏱️"
             variant="violet"
-            value={formatDuration(totalPlannedDuration)}
+            value={formatDuration(weekDuration)}
           />
         </section>
 
         <section className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-[0.95fr_1.05fr]">
           <form
+            ref={formRef}
             onSubmit={handleSubmit}
-            className={`rounded-3xl border p-4 transition sm:p-6 ${
+            className={`scroll-mt-28 self-start rounded-3xl border p-4 transition sm:p-6 ${
               isEditing
-                ? 'border-azur-400/30 bg-azur-400/10'
+                ? 'border-slate-900 bg-azur-50'
                 : 'border-slate-900 bg-white'
             }`}
           >
@@ -402,6 +500,15 @@ export default function PlanningPage({
                   />
                 </label>
 
+                <PillChoice
+                  legend={following.length > 0 ? 'Prolonger la série' : 'Répéter chaque semaine'}
+                  name="repeat"
+                  value={extraWeeks}
+                  onChange={setExtraWeeks}
+                  choices={repeatChoices}
+                  help={repeatHelp}
+                />
+
                 <DurationSlider value={duration} onChange={setDuration} />
               </div>
 
@@ -439,6 +546,20 @@ export default function PlanningPage({
                 onStrengthExercisesChange={setStrengthExercises}
               />
 
+              {following.length > 0 ? (
+                <PillChoice
+                  legend="Appliquer les changements à"
+                  name="scope"
+                  value={scope}
+                  onChange={setScope}
+                  columns="grid-cols-1 sm:grid-cols-2"
+                  choices={[
+                    { value: 'one', label: 'Cette séance' },
+                    { value: 'all', label: `Celle-ci et ${following.length > 1 ? `les ${following.length} suivantes` : 'la suivante'}` },
+                  ]}
+                />
+              ) : null}
+
               <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
                 {isSubmitting
                   ? 'Sauvegarde en cours...'
@@ -461,18 +582,38 @@ export default function PlanningPage({
             </div>
 
             {sortedPlannedWorkouts.length > 0 ? (
-              <div className="mt-6 space-y-4">
-                {sortedPlannedWorkouts.map((plannedWorkout) => (
-                  <PlannedWorkoutCard
-                    key={plannedWorkout.id}
-                    plannedWorkout={plannedWorkout}
-                    isOverdue={plannedWorkout.date < today}
-                    isEditing={plannedWorkout.id === editingPlannedWorkoutId}
-                    onEdit={() => handleEditClick(plannedWorkout)}
-                    onDelete={() => onDeletePlannedWorkout(plannedWorkout.id)}
-                    onComplete={() => onCompletePlannedWorkout(plannedWorkout)}
-                  />
+              <div className="mt-6 space-y-8">
+                {groups.overdue.length > 0 ? (
+                  <section className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h3 className="text-lg text-slate-900">À rattraper</h3>
+                      {groups.overdue.length > 1 ? (
+                        <button type="button" onClick={handleClearOverdue} className="pop-btn pop-btn-secondary pop-btn-sm">
+                          Tout retirer
+                        </button>
+                      ) : null}
+                    </div>
+                    {groups.overdue.map(renderCard)}
+                  </section>
+                ) : null}
+
+                {[...groups.soon, ...(showsLater || laterCount <= 3 ? groups.later : [])].map((week) => (
+                  <section key={week.id} className="space-y-4">
+                    <h3 className="text-lg text-slate-900">{week.label}</h3>
+                    {week.workouts.map(renderCard)}
+                  </section>
                 ))}
+
+                {laterCount > 3 ? (
+                  <button
+                    type="button"
+                    aria-expanded={showsLater}
+                    onClick={() => setShowsLater((isShown) => !isShown)}
+                    className="pop-btn pop-btn-secondary w-full"
+                  >
+                    {showsLater ? 'Masquer les semaines suivantes' : `Voir les semaines suivantes (${laterCount} séances)`}
+                  </button>
+                ) : null}
               </div>
             ) : (
               <div className="mt-6 p-8 text-center rounded-2xl border border-slate-200 bg-slate-50">
