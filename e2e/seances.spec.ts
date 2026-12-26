@@ -178,3 +178,29 @@ test('le lien « Créer mon compte » de la vitrine ouvre l’inscription', asyn
   await page.goto('/auth')
   await expect(page.locator('input[autocomplete="current-password"]')).toBeVisible()
 })
+
+test('une séance se répète chaque semaine, puis se modifie ou se retire en série', async ({ page, account }) => {
+  const rows = () => [...account.rows('planned_workouts')].sort((a, b) => String(a.date).localeCompare(String(b.date)))
+  await page.goto('/planning')
+  await page.getByRole('button', { name: /Épaules et bras/ }).first().click()
+  await page.getByText('4 semaines', { exact: true }).click()
+  await page.getByRole('button', { name: '+ Ajouter au planning' }).click()
+  await expect.poll(() => rows().length).toBe(4)
+  const days = rows().map((row) => new Date(`${row.date}T12:00:00`).getTime())
+  expect(days.slice(1).map((day, index) => Math.round((day - days[index]!) / 86_400_000))).toEqual([7, 7, 7])
+
+  // Modifier la première et les suivantes.
+  await page.getByRole('button', { name: 'Modifier Épaules et bras' }).first().click()
+  await page.getByLabel('Nom de la séance').fill('Épaules lourdes')
+  await page.getByText('Celle-ci et les 3 suivantes').click()
+  await page.getByRole('button', { name: 'Enregistrer les modifications' }).click()
+  await expect.poll(() => rows().map((row) => row.title)).toEqual(Array(4).fill('Épaules lourdes'))
+
+  // Une seule retirée, puis toutes les autres.
+  await page.getByRole('button', { name: 'Supprimer Épaules lourdes' }).first().click()
+  await page.getByRole('button', { name: 'Seulement celle-ci' }).click()
+  await expect.poll(() => rows().length).toBe(3)
+  await page.getByRole('button', { name: 'Supprimer Épaules lourdes' }).first().click()
+  await page.getByRole('button', { name: 'Celle-ci et les 2 suivantes' }).click()
+  await expect.poll(() => rows().length).toBe(0)
+})

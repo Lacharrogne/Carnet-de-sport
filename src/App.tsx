@@ -673,59 +673,25 @@ function AppShell() {
     )
   }
 
-  const handleAddPlannedWorkout = async (plannedWorkout: PlannedWorkout) => {
-    const nextPlannedWorkouts = [plannedWorkout, ...plannedWorkouts]
-
-    return savePlannedWorkoutsSafely(
-      nextPlannedWorkouts,
-      'Erreur lors de la sauvegarde de la séance prévue :',
-    )
-  }
-
-  const handleUpdatePlannedWorkout = async (
-    updatedPlannedWorkout: PlannedWorkout,
-  ) => {
+  /** Ajoute ou modifie une ou plusieurs séances prévues, en un seul envoi. */
+  const handleSavePlannedWorkouts = async (changed: PlannedWorkout[]) => {
+    const byId = new Map(changed.map((item) => [item.id, item]))
     // Retirée entre-temps (ici ou sur un autre appareil) : la saisie n'est pas perdue.
-    const isKnown = plannedWorkouts.some((item) => item.id === updatedPlannedWorkout.id)
-    const nextPlannedWorkouts = isKnown
-      ? plannedWorkouts.map((item) =>
-          item.id === updatedPlannedWorkout.id ? updatedPlannedWorkout : item,
-        )
-      : [updatedPlannedWorkout, ...plannedWorkouts]
+    const known = new Set(plannedWorkouts.map((item) => item.id))
 
     return savePlannedWorkoutsSafely(
-      nextPlannedWorkouts,
-      'Erreur lors de la modification de la séance prévue :',
+      [
+        ...changed.filter((item) => !known.has(item.id)),
+        ...plannedWorkouts.map((item) => byId.get(item.id) ?? item),
+      ],
+      'Erreur lors de la sauvegarde du planning :',
     )
   }
 
-  const handleDeletePlannedWorkout = async (plannedWorkoutId: string) => {
-    const plannedWorkoutToDelete = plannedWorkouts.find((plannedWorkout) => {
-      return plannedWorkout.id === plannedWorkoutId
-    })
-
-    if (!plannedWorkoutToDelete) {
-      return
-    }
-
-    const confirmed = await confirm({
-      title: 'Supprimer la séance prévue',
-      message: `Tu veux vraiment retirer « ${plannedWorkoutToDelete.title} » de ton planning ?`,
-      confirmLabel: 'Supprimer',
-      tone: 'danger',
-    })
-
-    if (!confirmed) {
-      return
-    }
-
-    const nextPlannedWorkouts = plannedWorkouts.filter((plannedWorkout) => {
-      return plannedWorkout.id !== plannedWorkoutId
-    })
-
-    await savePlannedWorkoutsSafely(
-      nextPlannedWorkouts,
-      'Erreur lors de la suppression de la séance prévue :',
+  const handleDeletePlannedWorkouts = async (ids: string[]) => {
+    return savePlannedWorkoutsSafely(
+      plannedWorkouts.filter((plannedWorkout) => !ids.includes(plannedWorkout.id)),
+      'Erreur lors de la suppression du planning :',
     )
   }
 
@@ -1254,11 +1220,8 @@ function AppShell() {
                   plannedWorkouts={plannedWorkouts}
                   workouts={workouts}
                   templates={templates}
-                  onAddPlannedWorkout={(plannedWorkout) => handleAddPlannedWorkout(plannedWorkout)}
-                  onUpdatePlannedWorkout={(plannedWorkout) => handleUpdatePlannedWorkout(plannedWorkout)}
-                  onDeletePlannedWorkout={(plannedWorkoutId) => {
-                    void handleDeletePlannedWorkout(plannedWorkoutId)
-                  }}
+                  onSavePlannedWorkouts={handleSavePlannedWorkouts}
+                  onDeletePlannedWorkouts={handleDeletePlannedWorkouts}
                   onCompletePlannedWorkout={(plannedWorkout) => {
                     void handleCompletePlannedWorkout(plannedWorkout)
                   }}

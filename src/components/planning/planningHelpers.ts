@@ -288,9 +288,9 @@ export function truncateText(value: string, maxLength = 80) {
 
 export function formatDate(date: string) {
   return new Intl.DateTimeFormat('fr-FR', {
+    weekday: 'long',
     day: 'numeric',
     month: 'long',
-    year: 'numeric',
   }).format(new Date(`${date}T00:00:00`))
 }
 
