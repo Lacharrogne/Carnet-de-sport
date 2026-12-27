@@ -156,7 +156,7 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
               </h2>
             )}
 
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+            <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-slate-700">
               {active.options.message}
             </p>
 
@@ -179,12 +179,14 @@ export default function DialogProvider({ children }: { children: ReactNode }) {
 
             {active.kind === 'choose' ? (
               <div className="mt-6 flex flex-col gap-2">
-                {active.options.choices.map((choice) => (
+                {active.options.choices.map((choice, index) => (
                   <button
                     key={choice.value}
                     type="button"
                     onClick={() => close(choice.value)}
-                    className="pop-btn pop-btn-danger"
+                    className={`pop-btn ${
+                      active.options.tone !== 'default' ? 'pop-btn-danger' : index === 0 ? 'pop-btn-primary' : 'pop-btn-secondary'
+                    }`}
                   >
                     {choice.label}
                   </button>

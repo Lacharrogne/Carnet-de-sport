@@ -1072,6 +1072,8 @@ function AppShell() {
               element={
                 <DashboardPage
                   workouts={workouts}
+                  templates={templates}
+                  onUpdateTemplate={handleUpdateTemplate}
                   plannedWorkouts={plannedWorkouts}
                   weeklyGoal={weeklyGoal}
                   onWeeklyGoalChange={changeWeeklyGoal}
@@ -1121,6 +1123,8 @@ function AppShell() {
               element={
                 <WorkoutDetailRoute
                   workouts={workouts}
+                  templates={templates}
+                  onUpdateTemplate={handleUpdateTemplate}
                   onBack={() => navigate('/workouts')}
                   onEditWorkout={(workoutId) => {
                     navigate(`/workouts/${workoutId}/edit`)
@@ -1272,7 +1276,7 @@ function AppShell() {
 
             <Route
               path="/seance-live"
-              element={<LiveSessionPage workouts={workouts} templates={templates} onSave={addWorkout} />}
+              element={<LiveSessionPage workouts={workouts} templates={templates} onUpdateTemplate={handleUpdateTemplate} onSave={addWorkout} />}
             />
 
             <Route

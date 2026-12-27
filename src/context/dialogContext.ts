@@ -28,6 +28,8 @@ export type ChooseOptions = {
   message: string
   /** Réponses possibles, la plus prudente en premier. */
   choices: { value: string; label: string }[]
+  /** `default` : la première réponse est mise en avant. Sinon, toutes en rouge (suppression). */
+  tone?: 'default' | 'danger'
 }
 
 export type DialogApi = {

@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-27
 
+### Lancer sa séance depuis l'accueil, garder ses progrès dans le modèle (#109)
+
+- **Ce qui change** : l'accueil s'ouvre sur « Démarrer une séance » : la séance prévue aujourd'hui, puis les modèles, la séance faite il y a le plus longtemps en tête. Un toucher ouvre la séance en direct. Après « Terminer », la fiche propose de garder les progrès dans le modèle (charge, reps, séries), exercice par exercice. « Repars d'une séance connue » part maintenant du modèle.
+- **Pourquoi** : retour d'une vraie séance à la salle. Il fallait chercher le modèle avant de lancer, et les charges montées pendant la séance n'arrivaient jamais dans le modèle. Un exercice sauté ou des reps en moins par fatigue ne doivent pas y entrer : l'ancien « Repars d'une séance connue » reprenait pourtant la dernière séance telle quelle, baisses comprises.
+- **À savoir** : seules les hausses sont proposées. Une charge montée garde les reps du modèle comme objectif. Une charge tenue sur moins de la moitié des séries est montrée sans être cochée, comme les exercices ajoutés. Sans réponse, la question est posée au prochain départ. Séance et modèle sont reliés par le nom et le sport. Une séance prévue garde une copie des charges du jour où elle a été notée : elle suit les progrès entrés depuis dans le modèle.
+
 ### Moins de déploiements Vercel (#108)
 
 - **Ce qui change** : les branches de travail `claude/…` ne créent plus d'aperçu Vercel. Seul `main` est mis en ligne.

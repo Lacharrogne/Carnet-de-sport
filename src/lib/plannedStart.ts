@@ -2,6 +2,7 @@ import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { Workout, WorkoutDetails, WorkoutFormValues } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { normalizeExerciseName } from './exercisePicker'
+import { findExerciseProgress, withProgress } from './templateProgress'
 
 /**
  * Commencer une séance prévue, et la retirer du planning une fois faite. Pur
@@ -21,6 +22,16 @@ function hasContent(details: WorkoutDetails | undefined) {
 }
 
 /**
+ * Une séance prévue garde une copie des charges du jour où elle a été notée :
+ * les progrès entrés depuis dans le modèle la rattrapent, jamais l'inverse.
+ */
+function withModelProgress(planned: WorkoutDetails | undefined, model: WorkoutDetails | undefined) {
+  if (!planned?.strengthExercises || !model?.strengthExercises) return planned
+  const { progress } = findExerciseProgress(planned.strengthExercises, model.strengthExercises)
+  return { ...planned, strengthExercises: withProgress(planned.strengthExercises, progress) }
+}
+
+/**
  * Point de départ de la séance : ce qui a été préparé dans le planning, sinon
  * le modèle du même nom, sinon la dernière séance de ce nom.
  */
@@ -29,9 +40,10 @@ export function templateFromPlanned(
   templates: WorkoutTemplate[],
   workouts: Workout[],
 ): WorkoutTemplate {
+  const model = templates.find((item) => sameSession({ title: item.name, category: item.category }, planned))
   const details = [
-    planned.details,
-    templates.find((item) => sameSession({ title: item.name, category: item.category }, planned))?.payload.details,
+    withModelProgress(planned.details, model?.payload.details),
+    model?.payload.details,
     [...workouts]
       .sort((a, b) => b.date.localeCompare(a.date))
       .find((item) => sameSession(item, planned) && hasContent(item.details))?.details,

@@ -12,6 +12,8 @@ import WeeklyBarChart from '../components/charts/WeeklyBarChart'
 import { getWeeklyTrends } from '../services/workoutTrendsService'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { WeeklyGoal } from '../types/weeklyGoal'
+import StartWorkoutCard from '../components/StartWorkoutCard'
+import type { WorkoutTemplate } from '../types/workoutTemplate'
 import UnfinishedWorkoutCard from '../components/UnfinishedWorkoutCard'
 import type { Workout } from '../types/workout'
 import ChloeBust from '../components/playful/ChloeBust'
@@ -25,6 +27,8 @@ import { DEFAULT_WEEKLY_GOAL } from '../services/weeklyGoalStorage'
 
 type DashboardPageProps = {
   workouts: Workout[]
+  templates: WorkoutTemplate[]
+  onUpdateTemplate: (template: WorkoutTemplate) => Promise<boolean>
   plannedWorkouts: PlannedWorkout[]
   weeklyGoal: WeeklyGoal
   onWeeklyGoalChange: (weeklyGoal: WeeklyGoal) => void
@@ -36,6 +40,8 @@ type DashboardPageProps = {
 
 export default function DashboardPage({
   workouts,
+  templates,
+  onUpdateTemplate,
   plannedWorkouts,
   weeklyGoal,
   onWeeklyGoalChange,
@@ -124,6 +130,12 @@ export default function DashboardPage({
       <DailyReminder reminders={dailyReminders} />
       <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
         <UnfinishedWorkoutCard />
+        <StartWorkoutCard
+          workouts={workouts}
+          templates={templates}
+          plannedWorkouts={plannedWorkouts}
+          onUpdateTemplate={onUpdateTemplate}
+        />
         <DashboardHero
           totalWorkouts={totalWorkouts}
           totalDuration={totalDuration}
