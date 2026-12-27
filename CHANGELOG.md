@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-27
 
+### Mensurations : rien ne se perd pendant le chargement (#112)
+
+- **Ce qui change** : une mensuration notée pendant la toute première lecture du compte est gardée avec les autres, et l'écran affiche toujours la dernière version.
+- **Pourquoi** : même défaut que dans le planning des recettes, trouvé pendant un tour de vérification : un changement arrivé entre l'affichage et la mise à l'écoute passait inaperçu.
+- **À savoir** : `useStoredValue` et `accountSync` sont identiques dans les recettes.
+
 ### Planning : la prochaine séance reste visible (#111)
 
 - **Ce qui change** : quand rien n'est prévu cette semaine ni la suivante, « Ton programme » montre la première semaine où il y a une séance. Les autres restent derrière « Voir les semaines suivantes ».
