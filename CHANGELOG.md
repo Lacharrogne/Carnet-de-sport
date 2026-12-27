@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-27
 
+### « Démarrer une séance » passe dans Outils (#110)
+
+- **Ce qui change** : la carte de départ quitte l'accueil. « Démarrer une séance » est la première ligne d'Outils, dans le menu et sur la page, et dans les actions rapides. L'écran de départ de la séance en direct devient cette liste : séance prévue aujourd'hui, modèles de tous les sports, puis séance libre.
+- **Pourquoi** : retour de l'utilisateur, la carte prenait trop de place et alourdissait l'accueil.
+- **À savoir** : il n'y a plus qu'un seul écran de départ (`/seance-live`). Ne pas remettre cette liste sur l'accueil.
+
 ### Lancer sa séance depuis l'accueil, garder ses progrès dans le modèle (#109)
 
 - **Ce qui change** : l'accueil s'ouvre sur « Démarrer une séance » : la séance prévue aujourd'hui, puis les modèles, la séance faite il y a le plus longtemps en tête. Un toucher ouvre la séance en direct. Après « Terminer », la fiche propose de garder les progrès dans le modèle (charge, reps, séries), exercice par exercice. « Repars d'une séance connue » part maintenant du modèle.

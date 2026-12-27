@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 import { SPORT_CATEGORIES } from '../data/sportOptions'
@@ -6,7 +6,8 @@ import { getTodayDateKey } from '../lib/dateKeys'
 import { normalizeExerciseName } from '../lib/exercisePicker'
 import { templateFromPlanned } from '../lib/plannedStart'
 import { buildStartChoices, lastTimeLabel, type StartChoice } from '../lib/startChoices'
-import { useOpenLiveSession, useQuickStart } from '../lib/useQuickStart'
+import type { LiveSession } from '../lib/liveSession'
+import { useQuickStart } from '../lib/useQuickStart'
 import type { PlannedWorkout } from '../types/plannedWorkout'
 import type { Workout } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
@@ -21,26 +22,30 @@ function PlayIcon() {
   )
 }
 
-/** En haut de l'accueil : la séance se lance d'un toucher, sans passer par les modèles. */
+/** Écran de départ : la séance se lance d'un toucher, sans chercher son modèle. */
 export default function StartWorkoutCard({
   workouts,
   templates,
   plannedWorkouts,
   onUpdateTemplate,
+  onStart,
+  children,
 }: {
   workouts: Workout[]
   templates: WorkoutTemplate[]
   plannedWorkouts: PlannedWorkout[]
   onUpdateTemplate: (template: WorkoutTemplate) => Promise<boolean>
+  onStart: (session: LiveSession) => void
+  /** Séance libre, sous les propositions. */
+  children: ReactNode
 }) {
   const [today] = useState(getTodayDateKey)
-  const start = useQuickStart({ workouts, templates, onUpdateTemplate, onStart: useOpenLiveSession() })
+  const start = useQuickStart({ workouts, templates, onUpdateTemplate, onStart })
 
   const planned = plannedWorkouts.find((item) => item.date === today)
-  const choices = buildStartChoices(workouts, templates, today, 7)
+  const choices = buildStartChoices(workouts, templates, today, Infinity)
     .filter((item) => !planned || normalizeExerciseName(item.title) !== normalizeExerciseName(planned.title))
-    .slice(0, 6)
-  if (!planned && choices.length === 0) return null
+    .slice(0, 12)
 
   const startPlanned = () => {
     if (!planned) return
@@ -56,11 +61,11 @@ export default function StartWorkoutCard({
   }
 
   return (
-    <section className="pop-card mb-6" aria-labelledby="start-workout-title">
+    <section className="rounded-3xl bg-white p-5 shadow-md md:p-8">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="start-workout-title" className="text-xl text-slate-900 sm:text-2xl">
+        <h1 className="text-xl text-slate-900 sm:text-3xl">
           Démarrer une séance
-        </h2>
+        </h1>
         <Link to="/templates" className="shrink-0 text-sm font-black text-azur-700 underline">
           Mes modèles
         </Link>
@@ -85,7 +90,7 @@ export default function StartWorkoutCard({
       ) : null}
 
       {choices.length > 0 ? (
-        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {choices.map((choice) => (
             <li key={choice.key} className="min-w-0">
               <button
@@ -113,9 +118,7 @@ export default function StartWorkoutCard({
         </ul>
       ) : null}
 
-      <Link to="/seance-live" className="pop-btn pop-btn-secondary mt-4 w-full sm:w-auto">
-        Séance libre
-      </Link>
+      {children}
     </section>
   )
 }

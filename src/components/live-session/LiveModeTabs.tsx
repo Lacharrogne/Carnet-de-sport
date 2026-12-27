@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
 
 const MODES = [
-  { to: '/seance-live', label: 'Musculation' },
+  { to: '/seance-live', label: 'Mes séances' },
   { to: '/minuteur', label: 'HIIT et fractionné' },
 ]
 

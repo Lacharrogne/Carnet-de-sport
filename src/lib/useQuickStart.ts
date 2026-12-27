@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useDialogs } from '../context/dialogContext'
 import type { Workout } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
-import { countDoneSets, loadLiveSession, saveLiveSession, sessionFromStrengthExercises, type LiveSession } from './liveSession'
+import { countDoneSets, loadLiveSession, sessionFromStrengthExercises, type LiveSession } from './liveSession'
 import type { StartChoice } from './startChoices'
 import { settingsFromTemplate } from './templateAdjust'
 import {
@@ -90,14 +90,5 @@ export function useQuickStart({
       ...sessionFromStrengthExercises(template.payload.title?.trim() || template.name, details.strengthExercises ?? []),
       plannedId,
     })
-  }
-}
-
-/** Depuis une autre page : la séance est gardée sur l'appareil, puis ouverte. */
-export function useOpenLiveSession() {
-  const navigate = useNavigate()
-  return (session: LiveSession) => {
-    saveLiveSession(session)
-    navigate('/seance-live')
   }
 }

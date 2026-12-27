@@ -295,12 +295,13 @@ async function setSlider(root: Locator, name: RegExp, value: string) {
 const templateExercises = (row: Row) =>
   ((row.payload as Row).details as { strengthExercises: Row[] }).strengthExercises.map(({ name, sets, reps, weight }) => [name, sets, reps, weight])
 
-test('la séance se lance depuis l’accueil, et seuls les progrès entrent dans le modèle', async ({ page, account }) => {
+test('la séance se lance depuis les outils, et seuls les progrès entrent dans le modèle', async ({ page, account }) => {
   const details = (account.rows('workout_templates')[0].payload as Row).details as Row
   details.strengthExercises = [exercise('a', 'Développé couché', '60'), exercise('b', 'Squat', '80'), exercise('c', 'Dips', '')]
-  await page.goto('/')
-  await page.getByRole('button', { name: 'Démarrer Épaules et bras' }).click()
+  await page.goto('/tools')
+  await page.getByRole('main').getByRole('link', { name: /Démarrer une séance/ }).click()
   await expect(page).toHaveURL(/\/seance-live$/)
+  await page.getByRole('button', { name: 'Démarrer Épaules et bras' }).click()
   const card = (name: string) => page.locator('section[id^="live-"]').filter({ has: page.locator(`input[value="${name}"]`) })
 
   // Plus lourd au premier exercice, moins de reps au deuxième, le troisième retiré.
@@ -340,7 +341,7 @@ test('un progrès laissé sans réponse est proposé au prochain départ', async
     date: new Date(Date.now() - 3 * 86_400_000).toLocaleDateString('sv'), duration_minutes: 40, intensity: 'Moyenne', feeling: 'Bon', progress: 'stable',
     details: { strengthExercises: [exercise('x', 'Développé couché', '70')] },
   }]
-  await page.goto('/')
+  await page.goto('/seance-live')
   await expect(page.getByText('2 exos · Il y a 3 jours')).toBeVisible()
   await page.getByRole('button', { name: 'Démarrer Épaules et bras' }).click()
   await page.getByRole('button', { name: 'Oui, et garder dans le modèle' }).click()
