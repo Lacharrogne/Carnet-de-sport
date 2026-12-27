@@ -20,6 +20,14 @@ describe('commencer une séance prévue', () => {
     expect(templateFromPlanned(legs, [], []).payload.details).toBeUndefined()
   })
 
+  it('suit les progrès entrés dans le modèle depuis, jamais une baisse', () => {
+    const at = (reps: string, weight: string) => ({ strengthExercises: [{ id: 's', name: 'Squat', sets: '3', reps, weight, rest: '', notes: '' }] })
+    const start = (planned: [string, string], now: [string, string]) =>
+      templateFromPlanned({ ...legs, details: at(...planned) }, [{ ...model, payload: { ...model.payload, details: at(...now) } }], []).payload.details?.strengthExercises?.[0]
+    expect(start(['10', '40'], ['10', '45'])).toMatchObject({ reps: '10', weight: '45' })
+    expect(start(['10', '50'], ['8', '45'])).toMatchObject({ reps: '10', weight: '50' })
+  })
+
   it('retire du planning la séance commencée, même faite un autre jour ou renommée', () => {
     const done = { title: 'Jambes et mollets', category: 'musculation' as const, date: '2026-12-28' }
     expect(plannedDoneBy([legs], done, 'p1')?.id).toBe('p1')

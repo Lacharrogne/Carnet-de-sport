@@ -1,3 +1,4 @@
+import { TemplateProgressCard } from './templates/TemplateProgressCard'
 import { lazy } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useDialogs } from '../context/dialogContext'
@@ -140,6 +141,8 @@ export function EditWorkoutRoute({
 
 export type WorkoutDetailRouteProps = {
   workouts: Workout[]
+  templates: WorkoutTemplate[]
+  onUpdateTemplate: (template: WorkoutTemplate) => Promise<boolean>
   onBack: () => void
   onEditWorkout: (workoutId: string) => void
   onDeleteWorkout: (workoutId: string) => void
@@ -149,6 +152,8 @@ export type WorkoutDetailRouteProps = {
 
 export function WorkoutDetailRoute({
   workouts,
+  templates,
+  onUpdateTemplate,
   onBack,
   onEditWorkout,
   onDeleteWorkout,
@@ -194,6 +199,15 @@ export function WorkoutDetailRoute({
     <WorkoutDetailPage
       workout={workout}
       justSaved={justSaved}
+      templateProgress={
+        <TemplateProgressCard
+          key={workout.id}
+          workout={workout}
+          workouts={workouts}
+          templates={templates}
+          onUpdateTemplate={onUpdateTemplate}
+        />
+      }
       onBack={onBack}
       onEdit={onEditWorkout}
       onDelete={onDeleteWorkout}

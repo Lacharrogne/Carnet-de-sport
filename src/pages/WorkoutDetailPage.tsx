@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import Button from '../components/ui/Button'
 import { useDialogs } from '../context/dialogContext'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
@@ -15,6 +17,8 @@ type WorkoutDetailPageProps = {
   workout: Workout
   /** On arrive d'une séance en direct ou d'un minuteur qui vient d'être enregistré. */
   justSaved?: boolean
+  /** Proposition de garder les progrès dans le modèle. */
+  templateProgress?: ReactNode
   onBack: () => void
   onEdit: (workoutId: string) => void
   onDelete?: (workoutId: string) => void
@@ -25,6 +29,7 @@ type WorkoutDetailPageProps = {
 export default function WorkoutDetailPage({
   workout,
   justSaved = false,
+  templateProgress,
   onBack,
   onEdit,
   onDelete,
@@ -89,6 +94,8 @@ export default function WorkoutDetailPage({
             </button>
           </div>
         ) : null}
+
+        {templateProgress}
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Button variant="secondary" size="lg" onClick={onBack}>

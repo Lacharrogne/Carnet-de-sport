@@ -6,11 +6,11 @@ import Button from '../components/ui/Button'
 import { DurationSlider } from '../components/workout-form/SessionSliders'
 import { SportSpecificFields } from '../components/workout-form/SportSpecificFields'
 import type { StrengthExerciseField } from '../components/workout-form/workoutFormHelpers'
-import { useDialogs } from '../context/dialogContext'
 import { todayKey } from '../lib/clock'
-import { countDoneSets, loadLiveSession, saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
+import { saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
 import { parseDuration } from '../lib/numberInput'
 import { settingsChanged, settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
+import { useConfirmReplace } from '../lib/useQuickStart'
 import type { Workout } from '../types/workout'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 
@@ -38,7 +38,7 @@ type StartSessionProps = {
 
 export function StartSession({ template, workouts, onUpdateTemplate, plannedId }: StartSessionProps) {
   const navigate = useNavigate()
-  const { confirm } = useDialogs()
+  const confirmReplace = useConfirmReplace()
   const [settings, setSettings] = useState(() => settingsFromTemplate(template, workouts))
   const [keep, setKeep] = useState(false)
 
@@ -71,17 +71,7 @@ export function StartSession({ template, workouts, onUpdateTemplate, plannedId }
   }
 
   const openLive = async () => {
-    const current = loadLiveSession()
-    if (current && countDoneSets(current) > 0) {
-      const replace = await confirm({
-        title: 'Remplacer la séance en cours ?',
-        message: `« ${current.title} » est déjà commencée en direct. Ses séries cochées seront perdues.`,
-        confirmLabel: 'Remplacer',
-        cancelLabel: 'Annuler',
-        tone: 'danger',
-      })
-      if (!replace) return
-    }
+    if (!(await confirmReplace())) return
     keepIfAsked()
     const values = valuesFromSettings(template, settings, todayKey())
     const session = sessionFromStrengthExercises(values.title, exercises)

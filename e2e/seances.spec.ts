@@ -1,5 +1,5 @@
 import { expect, expectPageOk, setOffline, test, waitForOfflineCopy, USER_ID, type Row } from './fakeAccount'
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 
 const TEMPLATE_ID = '22222222-2222-4222-8222-222222222222'
 const exercise = (id: string, name: string, weight: string): Row => ({
@@ -282,4 +282,69 @@ test('une séance prévue sans exercice démarre sur le choix des exercices', as
   await page.getByRole('button', { name: 'Squat bulgare', exact: true }).click()
   await page.getByRole('button', { name: 'Revenir à la séance' }).click()
   await expect(page.getByLabel(/^Nom de l’exercice/)).toHaveCount(1)
+})
+
+/** Change une valeur au clavier : on touche le nombre du curseur, puis on tape. */
+async function setSlider(root: Locator, name: RegExp, value: string) {
+  const slider = root.locator('.pop-slider', { has: root.page().getByRole('slider', { name }) }).first()
+  await slider.locator('.pop-slider-value').click()
+  const field = slider.locator('input:not([type=range])')
+  await field.fill(value)
+  await field.press('Enter')
+}
+const templateExercises = (row: Row) =>
+  ((row.payload as Row).details as { strengthExercises: Row[] }).strengthExercises.map(({ name, sets, reps, weight }) => [name, sets, reps, weight])
+
+test('la séance se lance depuis l’accueil, et seuls les progrès entrent dans le modèle', async ({ page, account }) => {
+  const details = (account.rows('workout_templates')[0].payload as Row).details as Row
+  details.strengthExercises = [exercise('a', 'Développé couché', '60'), exercise('b', 'Squat', '80'), exercise('c', 'Dips', '')]
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Démarrer Épaules et bras' }).click()
+  await expect(page).toHaveURL(/\/seance-live$/)
+  const card = (name: string) => page.locator('section[id^="live-"]').filter({ has: page.locator(`input[value="${name}"]`) })
+
+  // Plus lourd au premier exercice, moins de reps au deuxième, le troisième retiré.
+  await setSlider(card('Développé couché'), /Charge/, '65')
+  for (let left = 2; left > 0; left -= 1) await card('Développé couché').getByRole('button', { name: /^Valider la série/ }).first().click()
+  await card('Squat').scrollIntoViewIfNeeded()
+  await setSlider(card('Squat'), /Répétitions/, '5')
+  for (let left = 2; left > 0; left -= 1) await card('Squat').getByRole('button', { name: /^Valider la série/ }).first().click()
+  await card('Dips').getByRole('button', { name: 'Retirer' }).click()
+  await page.getByRole('button', { name: 'Terminer' }).click()
+  await expect(page).toHaveURL(/\/workouts\/[0-9a-f-]{36}$/)
+
+  await expect(page.getByRole('heading', { name: 'Garder tes progrès dans le modèle ?' })).toBeVisible()
+  await expect(page.getByText('60 → 65 kg')).toBeVisible()
+  await expect(page.getByRole('checkbox')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Mettre à jour le modèle' }).click()
+  await expect(page.getByText(/mis à jour/)).toBeVisible()
+  expect(templateExercises(account.rows('workout_templates')[0])).toEqual([
+    ['Développé couché', '2', '8', '65'],
+    ['Squat', '2', '8', '80'],
+    ['Dips', '2', '8', ''],
+  ])
+
+  // La question ne revient pas, et la prochaine séance repart du modèle entier.
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /Épaules et bras/ }).first()).toBeVisible()
+  await expect(page.getByText('Garder tes progrès dans le modèle ?')).toHaveCount(0)
+  await page.goto('/seance-live')
+  await page.getByRole('button', { name: /Épaules et bras/ }).click()
+  await expect(page.getByLabel(/^Nom de l’exercice/)).toHaveCount(3)
+  await expect(page.getByRole('button', { name: /^Série 1 : 8 reps · 65 kg/ })).toHaveCount(1)
+})
+
+test('un progrès laissé sans réponse est proposé au prochain départ', async ({ page, account }) => {
+  account.tables.workouts = [{
+    id: '33333333-1111-4111-8111-111111111111', user_id: USER_ID, title: 'Épaules et bras', sport: 'musculation',
+    date: new Date(Date.now() - 3 * 86_400_000).toLocaleDateString('sv'), duration_minutes: 40, intensity: 'Moyenne', feeling: 'Bon', progress: 'stable',
+    details: { strengthExercises: [exercise('x', 'Développé couché', '70')] },
+  }]
+  await page.goto('/')
+  await expect(page.getByText('2 exos · Il y a 3 jours')).toBeVisible()
+  await page.getByRole('button', { name: 'Démarrer Épaules et bras' }).click()
+  await page.getByRole('button', { name: 'Oui, et garder dans le modèle' }).click()
+  await expect(page.getByLabel(/^Nom de l’exercice/)).toHaveCount(2)
+  await expect(page.getByRole('button', { name: /^Série 1 : 8 reps · 70 kg/ })).toHaveCount(1)
+  await expect.poll(() => templateExercises(account.rows('workout_templates')[0])[0]).toEqual(['Développé couché', '2', '8', '70'])
 })
