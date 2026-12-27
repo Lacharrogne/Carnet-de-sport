@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-27
 
+### Planning : la prochaine séance reste visible (#111)
+
+- **Ce qui change** : quand rien n'est prévu cette semaine ni la suivante, « Ton programme » montre la première semaine où il y a une séance. Les autres restent derrière « Voir les semaines suivantes ».
+- **Pourquoi** : tour du site avec le compte test. Une série dont on retirait la première séance laissait une liste vide avec un seul bouton, comme si tout avait disparu.
+
 ### « Démarrer une séance » passe dans Outils (#110)
 
 - **Ce qui change** : la carte de départ quitte l'accueil. « Démarrer une séance » est la première ligne d'Outils, dans le menu et sur la page, et dans les actions rapides. L'écran de départ de la séance en direct devient cette liste : séance prévue aujourd'hui, modèles de tous les sports, puis séance libre.
