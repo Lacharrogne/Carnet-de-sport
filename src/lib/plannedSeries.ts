@@ -97,10 +97,12 @@ export function groupPlannedByWeek(list: PlannedWorkout[], today: string) {
     workouts,
   })
   const all = [...weeks].map(toWeek)
+  // Rien ces deux semaines : la première semaine prévue reste visible, sinon la liste paraîtrait vide.
+  const lastSoon = all[0] && all[0].id > nextMonday ? all[0].id : nextMonday
 
   return {
     overdue: sorted.filter((workout) => workout.date < today),
-    soon: all.filter((week) => week.id <= nextMonday),
-    later: all.filter((week) => week.id > nextMonday),
+    soon: all.filter((week) => week.id <= lastSoon),
+    later: all.filter((week) => week.id > lastSoon),
   }
 }

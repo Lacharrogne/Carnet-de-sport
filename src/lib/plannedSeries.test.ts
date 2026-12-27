@@ -47,4 +47,11 @@ describe('séances répétées', () => {
     expect(groups.soon.map((w) => [w.label, w.workouts[0].id])).toEqual([['Cette semaine', 'b'], ['La semaine prochaine', 'c']])
     expect(groups.later.map((w) => w.label)).toEqual(['Semaine du 19 janvier'])
   })
+
+  it('montre la première semaine prévue quand les deux prochaines sont libres', () => {
+    const groups = groupPlannedByWeek([session('a', '2026-01-26'), session('b', '2026-02-02')], '2026-01-07')
+    expect(groups.soon.map((w) => w.label)).toEqual(['Semaine du 26 janvier'])
+    expect(groups.later.map((w) => w.label)).toEqual(['Semaine du 2 février'])
+    expect(groupPlannedByWeek([], '2026-01-07')).toEqual({ overdue: [], soon: [], later: [] })
+  })
 })
