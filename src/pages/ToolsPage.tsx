@@ -10,6 +10,13 @@ type ToolCard = {
 
 const TOOLS: ToolCard[] = [
   {
+    to: '/seance-live',
+    label: 'Démarrer une séance',
+    description:
+      'La séance prévue aujourd’hui et tes modèles, à lancer tout de suite.',
+    icon: '🏋️',
+  },
+  {
     to: '/planning',
     label: 'Planning',
     description:

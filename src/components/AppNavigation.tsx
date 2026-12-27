@@ -18,6 +18,12 @@ type MenuLink = { to: string; label: string; description: string; icon: string }
 
 const toolsLinks: MenuLink[] = [
   {
+    to: '/seance-live',
+    label: 'Démarrer une séance',
+    description: 'Tes modèles, à lancer tout de suite',
+    icon: '🏋️',
+  },
+  {
     to: '/planning',
     label: 'Planning',
     description: 'Préparer tes prochaines séances',
@@ -70,6 +76,7 @@ export default function AppNavigation({
 
   const isToolsActive =
     location.pathname === '/tools' ||
+    location.pathname === '/seance-live' ||
     location.pathname === '/planning' ||
     location.pathname === '/templates' ||
     location.pathname === '/progress'
@@ -140,7 +147,7 @@ export default function AppNavigation({
               </Link>
             )}
           >
-            <p className="pop-menu-label">Planning, progression et suivi</p>
+            <p className="pop-menu-label">Séances, planning et progression</p>
             <Link to="/tools" className="pop-menu-overview mb-1">
               Vue d’ensemble
               <span aria-hidden="true">→</span>

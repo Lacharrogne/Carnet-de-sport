@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { useDialogs } from '../context/dialogContext'
@@ -17,9 +17,8 @@ import {
   type LiveSession,
 } from '../lib/liveSession'
 import { formatClock, todayKey } from '../lib/clock'
-import { getTodayDateKey } from '../lib/dateKeys'
-import { buildStartChoices, lastTimeLabel } from '../lib/startChoices'
-import { useQuickStart } from '../lib/useQuickStart'
+import StartWorkoutCard from '../components/StartWorkoutCard'
+import type { PlannedWorkout } from '../types/plannedWorkout'
 import { playSignal, unlockSound } from '../lib/timerSound'
 import { useScreenAwake } from '../lib/useScreenAwake'
 import type { Workout, WorkoutFormValues } from '../types/workout'
@@ -35,18 +34,17 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 type LiveSessionPageProps = {
   workouts: Workout[]
   templates: WorkoutTemplate[]
+  plannedWorkouts: PlannedWorkout[]
   onUpdateTemplate: (template: WorkoutTemplate) => Promise<boolean>
   /** Enregistre la séance terminée ; `false` si l'enregistrement a échoué. */
   onSave: (values: WorkoutFormValues, workoutId: string, plannedId?: string) => Promise<boolean>
 }
 
-const countLabel = (count: number) => `${count} exo${count > 1 ? 's' : ''}`
-
 function formatShortDate(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 }
 
-export default function LiveSessionPage({ workouts, templates, onUpdateTemplate, onSave }: LiveSessionPageProps) {
+export default function LiveSessionPage({ workouts, templates, plannedWorkouts, onUpdateTemplate, onSave }: LiveSessionPageProps) {
   const navigate = useNavigate()
   const { confirm } = useDialogs()
   const [session, setSession] = useState<LiveSession | null>(() => loadLiveSession())
@@ -103,21 +101,6 @@ export default function LiveSessionPage({ workouts, templates, onUpdateTemplate,
   }, [isActive])
 
   useScreenAwake(isActive)
-
-  const [today] = useState(getTodayDateKey)
-  const startChoices = useMemo(
-    () => buildStartChoices(workouts, templates, today, Infinity).filter((choice) => choice.category === 'musculation').slice(0, 8),
-    [workouts, templates, today],
-  )
-  const quickStart = useQuickStart({
-    workouts,
-    templates,
-    onUpdateTemplate,
-    onStart: (next) => {
-      setPicking(null)
-      setSession(next)
-    },
-  })
 
   const updateExercise = (id: string, update: (exercise: LiveExercise) => LiveExercise) => {
     setSession((previous) =>
@@ -266,41 +249,18 @@ export default function LiveSessionPage({ workouts, templates, onUpdateTemplate,
       <main className="mx-auto w-full max-w-3xl px-4 py-6 text-slate-900 sm:px-6 sm:py-10">
         <LiveModeTabs />
 
-        <section className="bg-white rounded-3xl shadow-md p-6 md:p-8">
-          <p className="pop-eyebrow">Séance en direct</p>
-          <h1 className="pop-title mt-2">
-            Coche tes séries, le carnet compte le repos
-          </h1>
-          <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
-            Chaque série cochée lance le minuteur de repos, et « Terminer » enregistre la séance dans ton carnet.
-          </p>
-
-          {startChoices.length > 0 && (
-            <div className="mt-5">
-              <h2 className="text-lg text-slate-900 sm:text-xl">Repars d’une séance connue</h2>
-              <p className="mt-1 text-sm text-slate-600">Touche une séance pour la lancer.</p>
-              <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
-                {startChoices.map((choice) => (
-                  <li key={choice.key} className="min-w-0">
-                    <button
-                      type="button"
-                      onClick={() => void quickStart(choice)}
-                      className="w-full rounded-2xl bg-white px-3 py-2.5 text-left ring-1 ring-slate-900 transition hover:bg-azur-50"
-                    >
-                      <p className="truncate font-black text-slate-900">{choice.title}</p>
-                      <p className="truncate text-xs text-slate-600">
-                        {countLabel(choice.exercises.length)} · {lastTimeLabel(choice.lastDate, today)}
-                      </p>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <h2 className={`${startChoices.length > 0 ? 'mt-6' : 'mt-5'} text-lg font-black text-slate-900 sm:text-xl`}>
-            {startChoices.length > 0 ? 'Ou démarre une séance libre' : 'Démarre une séance'}
-          </h2>
+        <StartWorkoutCard
+          workouts={workouts}
+          templates={templates}
+          plannedWorkouts={plannedWorkouts}
+          onUpdateTemplate={onUpdateTemplate}
+          onStart={(next) => {
+            setPicking(null)
+            setSession(next)
+          }}
+        >
+          <h2 className="mt-6 text-lg text-slate-900 sm:text-xl">Séance libre</h2>
+          <p className="mt-1 text-sm text-slate-600">Tu choisis tes exercices au fur et à mesure.</p>
           <form
             className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"
             onSubmit={(event) => {
@@ -320,7 +280,7 @@ export default function LiveSessionPage({ workouts, templates, onUpdateTemplate,
               Démarrer
             </button>
           </form>
-        </section>
+        </StartWorkoutCard>
       </main>
     )
   }
