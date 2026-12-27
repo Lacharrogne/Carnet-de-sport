@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useStoredValue } from '../lib/useStoredValue'
 
 /**
  * Mensurations corporelles : copie de l'appareil, reliée au compte par
@@ -66,13 +66,7 @@ function write(entries: BodyMeasurementEntry[]) {
 
 /** Hook réactif : liste des mensurations + ajout/suppression. */
 export function useMeasurements() {
-  const [entries, setEntries] = useState<BodyMeasurementEntry[]>(() => read())
-
-  useEffect(() => {
-    const handler = () => setEntries(read())
-    window.addEventListener(CHANGE_EVENT, handler)
-    return () => window.removeEventListener(CHANGE_EVENT, handler)
-  }, [])
+  const entries = useStoredValue(CHANGE_EVENT, read)
 
   function addEntry(entry: BodyMeasurementEntry) {
     // Une seule entrée par date : une zone ajoutée plus tard complète celles du matin.
