@@ -235,7 +235,7 @@ function ProfileForm({
               <input
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
-                placeholder="Ex : Maxime, Lacharrogne, Sportif du dimanche..."
+                placeholder="Ex : Julie, Sportif du dimanche..."
                 className="pop-field"
               />
             </label>

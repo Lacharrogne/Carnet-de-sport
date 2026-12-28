@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-28
 
+### Exemples de pseudo fictifs (#115)
+
+- **Ce qui change** : le champ Pseudo, à l'inscription et dans le profil, montre « Ex : Julie, Sportif du dimanche... ».
+- **Pourquoi** : l'ancien exemple reprenait un vrai prénom et un vrai nom.
+- **À savoir** : aucun exemple de formulaire ne doit contenir d'information personnelle.
+
 ### « Tarifs » mène aux prix (#114)
 
 - **Ce qui change** : le lien « Tarifs » du pied de page ouvre les prix de lescarnets.app. « Mon abonnement » ouvre toujours l'espace personnel.
