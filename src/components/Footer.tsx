@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 
 import BrandLogo from './BrandLogo'
-import { SUBSCRIPTION_HUB_URL, VITRINE_URL } from '../config/ecosystemLinks'
+import { SUBSCRIPTION_HUB_URL, VITRINE_PRICING_URL, VITRINE_URL } from '../config/ecosystemLinks'
 import ChloePeek from './playful/ChloePeek'
 
 type FooterLink = { label: string; to: string }
@@ -32,7 +32,7 @@ const FOOTER_SECTIONS: { title: string; links: FooterLink[] }[] = [
     title: 'Les Carnets',
     links: [
       { label: 'La suite', to: VITRINE_URL },
-      { label: 'Tarifs', to: SUBSCRIPTION_HUB_URL },
+      { label: 'Tarifs', to: VITRINE_PRICING_URL },
       { label: 'Donner mon avis', to: '/avis' },
       { label: 'Mon abonnement', to: SUBSCRIPTION_HUB_URL },
     ],
