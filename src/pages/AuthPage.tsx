@@ -14,7 +14,7 @@ type AuthPageProps = {
 
 type AuthMode = 'sign-in' | 'sign-up'
 
-/** `/auth?inscription` : lien « Créer mon compte » des pages de lescarnets.app. */
+/** `/auth?inscription` : tout bouton qui invite à créer un compte, ici ou sur lescarnets.app. */
 function wantsSignUp() {
   return new URLSearchParams(window.location.search).has('inscription')
 }
@@ -27,6 +27,9 @@ export default function AuthPage({
   const navigate = useNavigate()
 
   const [mode, setMode] = useState<AuthMode>(() => (wantsSignUp() ? 'sign-up' : 'sign-in'))
+  // Venu pour s'inscrire : sur téléphone, le formulaire passe avant la présentation.
+  // Fixé à l'ouverture, pour que rien ne bouge en changeant d'onglet.
+  const [isFormFirst] = useState(mode === 'sign-up')
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -146,12 +149,13 @@ export default function AuthPage({
                 </p>
 
                 <h1 className="pop-title mt-6">
-                  Retrouve ton suivi sportif partout
+                  {isSignIn ? 'Retrouve ton suivi sportif partout' : 'Commence ton carnet de sport'}
                 </h1>
 
                 <p className="mt-5 max-w-xl text-sm leading-7 text-slate-700 sm:text-base">
-                  Connecte-toi pour sauvegarder tes séances, ton planning, ta
-                  progression, ton profil physique et tes défis.
+                  {isSignIn
+                    ? 'Connecte-toi pour sauvegarder tes séances, ton planning, ta progression, ton profil physique et tes défis.'
+                    : 'Crée ton compte pour noter tes séances, prévoir ta semaine et suivre tes progrès. Tu essaies tout pendant 14 jours, sans carte bancaire.'}
                 </p>
               </div>
 
@@ -166,7 +170,7 @@ export default function AuthPage({
             </div>
           </section>
 
-          <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">
+          <section className={`bg-white rounded-3xl shadow-sm p-5 md:p-6 ${isFormFirst ? 'order-first lg:order-none' : ''}`}>
             <div className="mb-6 inline-flex rounded-full border border-slate-900 bg-white p-1.5">
               <button
                 type="button"

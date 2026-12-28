@@ -1082,7 +1082,7 @@ function AppShell() {
               }
             />
 
-            <Route path="/auth" element={<AuthPage />} />
+            <Route path="/auth" element={<AuthPage key={location.search} />} />
 
             <Route
               path="/workouts"
