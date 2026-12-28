@@ -226,7 +226,7 @@ export default function AuthPage({
                     type="text"
                     value={displayName}
                     onChange={(event) => setDisplayName(event.target.value)}
-                    placeholder="Ex : Maxime, Lacharrogne, Sportif du dimanche..."
+                    placeholder="Ex : Julie, Sportif du dimanche..."
                     autoComplete="nickname"
                     className="pop-field"
                   />
