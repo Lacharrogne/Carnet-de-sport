@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, type Ref } from 'react'
 import type { WorkoutFeeling, WorkoutIntensity } from '../../types/workout'
-import { PopSlider } from '../ui/PopSlider'
+import { PopSlider, type PopSliderHandle } from '../ui/PopSlider'
 import type { SliderZone } from '../../lib/sliderValues'
 import { formatDuration, LONG_RANGE_CURVE } from '../../lib/sliderValues'
 import { parseDuration, sanitizeDurationInput } from '../../lib/numberInput'
@@ -57,17 +57,22 @@ type DurationSliderProps = {
   value: string
   onChange: (value: string) => void
   optional?: boolean
+  error?: string
+  ref?: Ref<PopSliderHandle>
 }
 
 /** Durée de la séance : curseur à la minute jusqu'à 4 h, ou saisie libre (ex : 27:58). */
-export function DurationSlider({ value, onChange, optional = false }: DurationSliderProps) {
+export function DurationSlider({ value, onChange, optional = false, error, ref }: DurationSliderProps) {
   const minutes = parseDuration(value)
   // Sortie de plus de 4 h : la plage s'agrandit, sans rétrécir sous le doigt.
   const [max, setMax] = useState(240)
   if (minutes !== undefined && minutes > max && minutes <= 1440) setMax(Math.ceil(minutes / 60) * 60 + 60)
   return (
     <PopSlider
+      ref={ref}
       large
+      required={!optional}
+      error={error}
       label={optional ? 'Durée prévue (facultatif)' : 'Durée'}
       value={minutes ?? null}
       restingValue={45}

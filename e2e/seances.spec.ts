@@ -381,3 +381,56 @@ test('une adresse inconnue le dit, sans renvoyer à l’accueil', async ({ page 
   await page.getByRole('link', { name: 'Retour à l’accueil' }).click()
   await expect(page).toHaveURL(/\/$/)
 })
+
+for (const width of [375, 1280]) {
+  test(`une séance vide montre toutes les erreurs près des champs, au clavier, à ${width} px`, async ({ page, account }) => {
+    await page.setViewportSize({ width, height: 740 })
+    await page.goto('/workouts/new')
+    const name = page.getByLabel('Nom de la séance')
+    const notes = page.getByLabel('Notes sur la séance')
+    await expect(name).toHaveAttribute('aria-required', 'true')
+    await expect(page.getByText('(obligatoire)')).toHaveCount(2)
+    await notes.fill('Bonnes sensations')
+    const before = account.rows('workouts').length
+
+    const save = page.getByRole('button', { name: 'Enregistrer la séance' })
+    await save.focus()
+    await page.keyboard.press('Enter')
+
+    // Les deux messages, aucune fenêtre, le curseur dans le nom, sous l'en-tête fixe.
+    await expect(name).toBeFocused()
+    await expect(name).toHaveAttribute('aria-invalid', 'true')
+    await expect(name).toHaveAccessibleDescription('Donne un nom à ta séance.')
+    const slider = page.getByRole('slider', { name: 'Durée', exact: true })
+    await expect(slider).toHaveAttribute('aria-invalid', 'true')
+    await expect(slider).toHaveAccessibleDescription(/^Ajoute une durée/)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    const header = (await page.locator('.pop-header').boundingBox())!
+    const top = (await page.getByText('Nom de la séance').boundingBox())!.y
+    expect(top).toBeGreaterThanOrEqual(header.y + header.height)
+    expect(top).toBeLessThan(300)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+
+    // Un champ corrigé perd son message ; l'autre garde le sien.
+    await page.keyboard.type('Jambes')
+    await expect(page.getByText('Donne un nom à ta séance.')).toHaveCount(0)
+    await expect(page.getByText(/^Ajoute une durée/)).toBeVisible()
+
+    // Second envoi : la saisie de la durée s'ouvre d'elle-même.
+    await save.focus()
+    await page.keyboard.press('Enter')
+    const typed = page.getByLabel('Durée (saisie libre)')
+    await expect(typed).toBeFocused()
+    await expect(typed).toHaveAccessibleDescription(/^Ajoute une durée/)
+    expect((await typed.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height)
+    await page.keyboard.type('45')
+    await expect(page.getByText(/^Ajoute une durée/)).toHaveCount(0)
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('button', { name: '45 min' })).toBeFocused()
+
+    await expect(notes).toHaveValue('Bonnes sensations')
+    await save.focus()
+    await page.keyboard.press('Enter')
+    await expect.poll(() => account.rows('workouts').length).toBe(before + 1)
+  })
+}
