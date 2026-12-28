@@ -1,6 +1,5 @@
 import { getTodayDateKey } from '../lib/dateKeys'
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { flushSync } from 'react-dom'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type {
   SportCategoryId,
@@ -30,9 +29,9 @@ import { paceToSave } from '../lib/sportSliders'
 import { SportSpecificFields } from './workout-form/SportSpecificFields'
 import { DurationSlider, FeelingSlider, IntensitySlider } from './workout-form/SessionSliders'
 import { toDateKey } from '../lib/chartData'
-import { findWorkoutErrors, firstWorkoutError } from '../lib/workoutChecks'
-import { FieldError, RequiredMark } from './ui/FieldHint'
-import type { PopSliderHandle } from './ui/PopSlider'
+import { invalidProps } from '../lib/fieldErrors'
+import { FieldBlock, RequiredMark } from './ui/FieldHint'
+import { useWorkoutErrors } from './workout-form/useWorkoutErrors'
 
 type WorkoutFormProps = {
   initialValues?: WorkoutFormValues
@@ -124,14 +123,12 @@ export default function WorkoutForm({
     () => draft?.details ?? getInitialDetails(initialValues),
   )
 
-  const formId = useId()
-  const titleRef = useRef<HTMLInputElement>(null)
-  const dateRef = useRef<HTMLInputElement>(null)
-  const durationRef = useRef<PopSliderHandle>(null)
-  // Rien n'est signalé avant un premier envoi ; ensuite, un message part dès que son champ est bon.
-  const [showErrors, setShowErrors] = useState(false)
-  const findErrors = () => findWorkoutErrors({ title, date, duration, today: getTodayDateKey(), isTemplate })
-  const errors = showErrors ? findErrors() : {}
+  const { errors, ids, titleRef, dateRef, durationRef, check, hide } = useWorkoutErrors({
+    title,
+    date,
+    duration,
+    kind: mode,
+  })
 
   const [showDraftNotice, setShowDraftNotice] = useState(() =>
     draftHasContent(draft),
@@ -182,7 +179,7 @@ export default function WorkoutForm({
     clearWorkoutDraft()
     ownsDraft.current = false
     setShowDraftNotice(false)
-    setShowErrors(false)
+    hide()
     setTitle(initialValues?.title ?? '')
     setCategory(initialValues?.category ?? 'musculation')
     setDate(initialValues?.date ?? today)
@@ -220,15 +217,7 @@ export default function WorkoutForm({
     // Accepte « 28 », « 27:58 » et « 27,5 » (voir lib/numberInput).
     const cleanedDuration = parseDuration(duration)
 
-    const field = firstWorkoutError(findErrors())
-    if (field) {
-      flushSync(() => setShowErrors(true))
-      if (field === 'duration') durationRef.current?.edit()
-      else (field === 'title' ? titleRef : dateRef).current?.focus({ preventScroll: true })
-      // `scroll-mt` des blocs : le champ s'arrête sous l'en-tête fixe.
-      document.getElementById(`${formId}-${field}`)?.scrollIntoView({ block: 'start' })
-      return
-    }
+    if (!check()) return
 
     setSaving(true)
     const result = await onSubmit({
@@ -275,7 +264,7 @@ export default function WorkoutForm({
       )}
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <div id={`${formId}-title`} className="scroll-mt-[calc(6rem+env(safe-area-inset-top))]">
+        <FieldBlock id={ids.title} error={errors.title}>
         <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">
             {isTemplate ? 'Nom du modèle' : 'Nom de la séance'}
@@ -285,8 +274,7 @@ export default function WorkoutForm({
           <input
             ref={titleRef}
             aria-required
-            aria-invalid={errors.title ? true : undefined}
-            aria-describedby={errors.title ? `${formId}-title-error` : undefined}
+            {...invalidProps(ids.title, errors.title)}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder={
@@ -297,8 +285,7 @@ export default function WorkoutForm({
             className={`pop-field ${errors.title ? 'border-red-700' : ''}`}
           />
         </label>
-        <FieldError id={`${formId}-title-error`}>{errors.title}</FieldError>
-        </div>
+        </FieldBlock>
 
         <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">Catégorie</span>
@@ -319,26 +306,24 @@ export default function WorkoutForm({
         </label>
 
         {isTemplate ? null : (
-        <div id={`${formId}-date`} className="scroll-mt-[calc(6rem+env(safe-area-inset-top))] md:col-span-2">
+        <FieldBlock id={ids.date} error={errors.date} className="md:col-span-2">
         <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">Date</span>
 
           <input
             ref={dateRef}
             type="date"
-            aria-invalid={errors.date ? true : undefined}
-            aria-describedby={errors.date ? `${formId}-date-error` : undefined}
+            {...invalidProps(ids.date, errors.date)}
             value={date}
             max={getTodayDateKey()}
             onChange={(event) => setDate(event.target.value)}
             className={`pop-field min-w-0 ${errors.date ? 'border-red-700' : ''}`}
           />
         </label>
-        <FieldError id={`${formId}-date-error`}>{errors.date}</FieldError>
-        </div>
+        </FieldBlock>
         )}
 
-        <div id={`${formId}-duration`} className="scroll-mt-[calc(6rem+env(safe-area-inset-top))] md:col-span-2">
+        <FieldBlock id={ids.duration} className="md:col-span-2">
           <DurationSlider
             ref={durationRef}
             value={duration}
@@ -346,7 +331,7 @@ export default function WorkoutForm({
             optional={isTemplate}
             error={errors.duration}
           />
-        </div>
+        </FieldBlock>
 
         {isTemplate ? null : (
         <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2 md:col-span-2">

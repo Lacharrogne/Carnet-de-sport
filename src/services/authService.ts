@@ -96,12 +96,14 @@ export async function updateUserProfile({
   return data.user
 }
 
+export const isAvatarTooBig = (file: File) => file.size > MAX_AVATAR_SIZE
+
 export async function uploadUserAvatar(userId: string, file: File) {
   if (!file.type.startsWith('image/')) {
     throw new Error('Le fichier choisi doit être une image.')
   }
 
-  if (file.size > MAX_AVATAR_SIZE) {
+  if (isAvatarTooBig(file)) {
     throw new Error('La photo de profil ne doit pas dépasser 3 Mo.')
   }
 
