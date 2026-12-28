@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { findWorkoutErrors, firstWorkoutError } from './workoutChecks'
 
-const filled = { title: 'Jambes', date: '2026-12-20', duration: '45', today: '2026-12-28', isTemplate: false }
+const filled = { title: 'Jambes', date: '2026-12-20', duration: '45', today: '2026-12-28', kind: 'workout' as const }
 
 describe('findWorkoutErrors', () => {
   it('laisse partir une séance complète', () => {
@@ -23,7 +23,12 @@ describe('findWorkoutErrors', () => {
   })
 
   it('ne demande que le nom pour un modèle', () => {
-    expect(findWorkoutErrors({ ...filled, date: '', duration: '', isTemplate: true })).toEqual({})
-    expect(Object.keys(findWorkoutErrors({ ...filled, title: '', duration: '0', isTemplate: true }))).toEqual(['title', 'duration'])
+    expect(findWorkoutErrors({ ...filled, date: '', duration: '', kind: 'template' })).toEqual({})
+    expect(Object.keys(findWorkoutErrors({ ...filled, title: '', duration: '0', kind: 'template' }))).toEqual(['title', 'duration'])
+  })
+
+  it('accepte une date à venir au planning, mais pas une date vide', () => {
+    expect(findWorkoutErrors({ ...filled, date: '2027-01-04', kind: 'planned' })).toEqual({})
+    expect(Object.keys(findWorkoutErrors({ ...filled, title: '', date: '', duration: '', kind: 'planned' }))).toEqual(['title', 'date', 'duration'])
   })
 })

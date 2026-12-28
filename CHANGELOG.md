@@ -12,11 +12,17 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-28
 
+### Planning et profil : erreurs affichées sous les champs (#118)
+
+- **Ce qui change** : au planning, le nom, la date et la durée à corriger sont signalés ensemble, sous chaque champ, avec le curseur placé dans le premier. Au profil, même chose pour le pseudo ; une photo refusée (pas une image, ou plus de 3 Mo) le dit sous le bouton dès le choix du fichier.
+- **Pourquoi** : ces deux pages ouvraient encore une fenêtre, une erreur à la fois. Une photo trop lourde n'était refusée qu'à l'enregistrement.
+- **À savoir** : `useWorkoutErrors` est commun à la séance, au modèle et au planning. « Choisir une image » s'atteint maintenant au clavier (il était masqué). Dans les tests, une date relative se calcule à l'heure de Paris, sinon elle est fausse entre minuit et 1 h.
+
 ### Erreurs affichées sous les champs d'une séance (#117)
 
 - **Ce qui change** : à l'enregistrement, chaque champ à corriger porte son message (nom, durée, date), tous en même temps. La page remonte au premier et y place le curseur. Un message part dès que son champ est corrigé. Le nom et la durée sont marqués « (obligatoire) » dès l'ouverture.
 - **Pourquoi** : une fenêtre annonçait une seule erreur à la fois. Après « OK », la page restait en bas, plus de 1 500 px sous le champ à remplir, et la position du clavier était perdue.
-- **À savoir** : le formulaire est commun à l'ajout, à la modification et aux modèles, qui en profitent aussi. Règles dans `src/lib/workoutChecks.ts` (testé). Le planning et le profil utilisent encore la fenêtre pour un champ vide.
+- **À savoir** : le formulaire est commun à l'ajout, à la modification et aux modèles, qui en profitent aussi. Règles dans `src/lib/workoutChecks.ts` (testé).
 
 ### Page « Cette page n'existe pas » (#116)
 

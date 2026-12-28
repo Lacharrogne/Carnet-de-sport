@@ -3,12 +3,15 @@ import {
   getUserDisplayName,
   getUserMetadata,
 } from '../lib/userDisplay'
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { Link } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
 
-import { eraseUserAvatar, updateUserProfile, uploadUserAvatar } from '../services/authService'
+import { eraseUserAvatar, isAvatarTooBig, updateUserProfile, uploadUserAvatar } from '../services/authService'
 import Button from '../components/ui/Button'
+import { FieldBlock, RequiredMark } from '../components/ui/FieldHint'
+import { goToField, invalidProps } from '../lib/fieldErrors'
 import { useDialogs } from '../context/dialogContext'
 import {
   exportBodyWeightToCsv,
@@ -95,6 +98,13 @@ function ProfileForm({
   const [isSaving, setIsSaving] = useState(false)
   const [successMessage, setSuccessMessage] = useState('')
   const [avatarHasError, setAvatarHasError] = useState(false)
+  const formId = useId()
+  const nameId = `${formId}-name`
+  const photoId = `${formId}-photo`
+  const nameRef = useRef<HTMLInputElement>(null)
+  const [showNameError, setShowNameError] = useState(false)
+  const nameError = showNameError && !displayName.trim() ? 'Ajoute un pseudo pour ton profil.' : undefined
+  const [photoError, setPhotoError] = useState<string>()
 
   const displayInitials = getInitials(displayName || user.email || 'Sportif')
 
@@ -105,8 +115,15 @@ function ProfileForm({
       return
     }
 
-    if (!file.type.startsWith('image/')) {
-      void showAlert({ message:'Choisis une vraie image.' })
+    const problem = !file.type.startsWith('image/')
+      ? 'Ce fichier n’est pas une image. Choisis un JPG, un PNG ou un WebP.'
+      : isAvatarTooBig(file)
+        ? 'Cette image dépasse 3 Mo. Choisis-en une plus légère.'
+        : undefined
+    setPhotoError(problem)
+    if (problem) {
+      // Sans cela, rechoisir le même fichier ne déclencherait rien.
+      event.target.value = ''
       return
     }
 
@@ -116,6 +133,7 @@ function ProfileForm({
   }
 
   const handleRemoveAvatar = () => {
+    setPhotoError(undefined)
     setAvatarFile(null)
     setAvatarUrl('')
     setAvatarPath('')
@@ -129,7 +147,9 @@ function ProfileForm({
     const cleanedDisplayName = displayName.trim()
 
     if (!cleanedDisplayName) {
-      void showAlert({ message:'Ajoute un pseudo pour ton profil.' })
+      setSuccessMessage('')
+      flushSync(() => setShowNameError(true))
+      goToField(nameId, () => nameRef.current?.focus({ preventScroll: true }))
       return
     }
 
@@ -229,18 +249,26 @@ function ProfileForm({
           className="mt-6 bg-white rounded-3xl shadow-sm p-5 md:p-6"
         >
           <div className="grid grid-cols-1 gap-6">
+            <FieldBlock id={nameId} error={nameError}>
             <label className="block space-y-2">
-              <span className="text-sm font-black text-slate-800">Pseudo</span>
+              <span className="text-sm font-black text-slate-800">
+                Pseudo
+                <RequiredMark />
+              </span>
 
               <input
+                ref={nameRef}
+                aria-required
+                {...invalidProps(nameId, nameError)}
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
                 placeholder="Ex : Julie, Sportif du dimanche..."
-                className="pop-field"
+                className={`pop-field ${nameError ? 'border-red-700' : ''}`}
               />
             </label>
+            </FieldBlock>
 
-            <div className="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+            <FieldBlock id={photoId} error={photoError} className="p-5 rounded-2xl border border-slate-200 bg-slate-50">
               <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                 <div>
                   <p className="text-sm font-black text-slate-800">
@@ -253,13 +281,14 @@ function ProfileForm({
                 </div>
 
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <label className="inline-flex cursor-pointer items-center justify-center rounded-full bg-azur-400 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-400">
+                  <label className="relative inline-flex cursor-pointer outline-offset-4 outline-slate-900 has-focus-visible:outline-3 items-center justify-center rounded-full bg-azur-400 px-6 py-3 text-sm font-black text-white transition hover:bg-azur-400">
                     Choisir une image
                     <input
                       type="file"
                       accept="image/png,image/jpeg,image/webp"
                       onChange={handleAvatarChange}
-                      className="hidden"
+                      {...invalidProps(photoId, photoError)}
+                      className="sr-only"
                     />
                   </label>
 
@@ -280,7 +309,7 @@ function ProfileForm({
                   Image sélectionnée&nbsp;: {avatarFile.name}
                 </div>
               ) : null}
-            </div>
+            </FieldBlock>
 
             {successMessage ? (
               <div className="rounded-2xl border border-azur-400/20 bg-azur-400/10 px-4 py-3 text-sm font-bold text-azur-700">

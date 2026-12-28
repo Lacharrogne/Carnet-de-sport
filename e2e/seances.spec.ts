@@ -273,7 +273,7 @@ test('en pleine séance, un exercice se remplace et un autre s’ajoute par les 
 
 test('une séance prévue sans exercice démarre sur le choix des exercices', async ({ page, account }) => {
   account.tables.planned_workouts = [
-    { id: crypto.randomUUID(), user_id: USER_ID, title: 'Jambes', category: 'musculation', date: new Date().toLocaleDateString('sv'), duration_minutes: 45, intensity: 'Moyenne', notes: '', status: 'planned' },
+    { id: crypto.randomUUID(), user_id: USER_ID, title: 'Jambes', category: 'musculation', date: new Date().toLocaleDateString('sv', { timeZone: 'Europe/Paris' }), duration_minutes: 45, intensity: 'Moyenne', notes: '', status: 'planned' },
   ]
   await page.goto('/planning')
   await page.getByRole('link', { name: 'Commencer Jambes' }).first().click()
@@ -338,7 +338,7 @@ test('la séance se lance depuis les outils, et seuls les progrès entrent dans 
 test('un progrès laissé sans réponse est proposé au prochain départ', async ({ page, account }) => {
   account.tables.workouts = [{
     id: '33333333-1111-4111-8111-111111111111', user_id: USER_ID, title: 'Épaules et bras', sport: 'musculation',
-    date: new Date(Date.now() - 3 * 86_400_000).toLocaleDateString('sv'), duration_minutes: 40, intensity: 'Moyenne', feeling: 'Bon', progress: 'stable',
+    date: new Date(Date.now() - 3 * 86_400_000).toLocaleDateString('sv', { timeZone: 'Europe/Paris' }), duration_minutes: 40, intensity: 'Moyenne', feeling: 'Bon', progress: 'stable',
     details: { strengthExercises: [exercise('x', 'Développé couché', '70')] },
   }]
   await page.goto('/seance-live')
@@ -432,5 +432,71 @@ for (const width of [375, 1280]) {
     await save.focus()
     await page.keyboard.press('Enter')
     await expect.poll(() => account.rows('workouts').length).toBe(before + 1)
+  })
+}
+
+for (const width of [375, 1280]) {
+  test(`le planning et le profil montrent leurs erreurs près des champs, au clavier, à ${width} px`, async ({ page, account }) => {
+    await page.setViewportSize({ width, height: 740 })
+    const headerBottom = async () => {
+      const box = (await page.locator('.pop-header').boundingBox())!
+      return box.y + box.height
+    }
+    const noOverflow = async () => expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+
+    // Planning : nom, date et durée signalés ensemble.
+    await page.goto('/planning')
+    const name = page.getByLabel('Nom de la séance')
+    const date = page.getByLabel('Date', { exact: true })
+    const goal = page.getByLabel('Objectif de la séance')
+    await goal.fill('Finir fort')
+    await date.fill('')
+    const add = page.getByRole('button', { name: '+ Ajouter au planning' })
+    await add.focus()
+    await page.keyboard.press('Enter')
+    await expect(name).toBeFocused()
+    await expect(name).toHaveAccessibleDescription('Donne un nom à ta séance.')
+    await expect(date).toHaveAccessibleDescription('Choisis la date de ta séance.')
+    await expect(page.getByRole('slider', { name: 'Durée', exact: true })).toHaveAccessibleDescription(/^Ajoute une durée/)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    expect((await page.getByText('Nom de la séance').boundingBox())!.y).toBeGreaterThanOrEqual(await headerBottom())
+    await noOverflow()
+    await page.keyboard.type('Footing')
+    await date.fill('2030-01-07')
+    await expect(page.getByText(/^(Donne un nom|Choisis la date)/)).toHaveCount(0)
+    await add.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByLabel('Durée (saisie libre)')).toBeFocused()
+    await page.keyboard.type('30')
+    await page.keyboard.press('Enter')
+    await expect(goal).toHaveValue('Finir fort')
+    await add.focus()
+    await page.keyboard.press('Enter')
+    await expect.poll(() => account.rows('planned_workouts').some((row) => row.title === 'Footing' && row.date === '2030-01-07')).toBe(true)
+    // Le formulaire vidé après l'ajout ne signale rien.
+    await expect(name).toHaveValue('')
+    await expect(name).not.toHaveAttribute('aria-invalid')
+
+    // Profil : pseudo vide, puis fichier refusé.
+    await page.goto('/profile')
+    const nickname = page.getByLabel('Pseudo')
+    await nickname.fill('')
+    await page.getByRole('button', { name: 'Enregistrer le profil' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(nickname).toBeFocused()
+    await expect(nickname).toHaveAccessibleDescription('Ajoute un pseudo pour ton profil.')
+    expect((await nickname.boundingBox())!.y).toBeGreaterThanOrEqual(await headerBottom())
+    await page.keyboard.type('Sam')
+    await expect(page.getByText('Ajoute un pseudo pour ton profil.')).toHaveCount(0)
+    const photo = page.getByLabel('Choisir une image')
+    await photo.setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') })
+    await expect(photo).toHaveAccessibleDescription(/^Ce fichier n’est pas une image/)
+    await photo.setInputFiles({ name: 'grande.png', mimeType: 'image/png', buffer: Buffer.alloc(3 * 1024 * 1024 + 1) })
+    await expect(photo).toHaveAccessibleDescription(/dépasse 3 Mo/)
+    await photo.setInputFiles({ name: 'moi.png', mimeType: 'image/png', buffer: Buffer.from('x') })
+    await expect(photo).not.toHaveAttribute('aria-invalid')
+    await expect(nickname).toHaveValue('Sam')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await noOverflow()
   })
 }

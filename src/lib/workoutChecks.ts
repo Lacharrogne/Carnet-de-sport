@@ -3,23 +3,26 @@ import { parseDuration } from './numberInput'
 export type WorkoutField = 'title' | 'date' | 'duration'
 export type WorkoutErrors = Partial<Record<WorkoutField, string>>
 
-type Checked = { title: string; date: string; duration: string; today: string; isTemplate: boolean }
+/** « planned » : séance prévue, dont la date peut être à venir. */
+export type FormKind = 'workout' | 'template' | 'planned'
+
+type Checked = { title: string; date: string; duration: string; today: string; kind: FormKind }
 
 /** Tout ce qui empêche d'enregistrer, en une fois. Objet vide : le formulaire peut partir. */
-export function findWorkoutErrors({ title, date, duration, today, isTemplate }: Checked): WorkoutErrors {
+export function findWorkoutErrors({ title, date, duration, today, kind }: Checked): WorkoutErrors {
   const errors: WorkoutErrors = {}
 
-  if (!title.trim()) errors.title = isTemplate ? 'Donne un nom à ton modèle.' : 'Donne un nom à ta séance.'
+  if (!title.trim()) errors.title = kind === 'template' ? 'Donne un nom à ton modèle.' : 'Donne un nom à ta séance.'
 
-  if (!isTemplate) {
+  if (kind !== 'template') {
     if (!date) errors.date = 'Choisis la date de ta séance.'
-    else if (date > today) {
+    else if (kind === 'workout' && date > today) {
       errors.date = 'Cette date n’est pas encore arrivée. Pour une séance à venir, passe par le planning.'
     }
   }
 
   // Pour un modèle, la durée prévue est facultative.
-  if (!isTemplate || duration.trim()) {
+  if (kind !== 'template' || duration.trim()) {
     const minutes = parseDuration(duration)
     if (minutes === undefined || minutes <= 0) {
       errors.duration = 'Ajoute une durée, par exemple 45, 27:58 ou 27,5 minutes.'

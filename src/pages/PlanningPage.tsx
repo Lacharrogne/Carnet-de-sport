@@ -28,6 +28,9 @@ import {
   lastDateOf,
   repeatWeekly,
 } from '../lib/plannedSeries'
+import { useWorkoutErrors } from '../components/workout-form/useWorkoutErrors'
+import { FieldBlock, RequiredMark } from '../components/ui/FieldHint'
+import { invalidProps } from '../lib/fieldErrors'
 import { PillChoice } from '../components/planning/PillChoice'
 import { DurationSlider } from '../components/workout-form/SessionSliders'
 import { SportSpecificFields } from '../components/planning/SportSpecificFields'
@@ -55,13 +58,19 @@ export default function PlanningPage({
 }: PlanningPageProps) {
   const today = getTodayDateKey()
 
-  const { alert: showAlert, confirm, choose } = useDialogs()
+  const { confirm, choose } = useDialogs()
   const formRef = useRef<HTMLFormElement>(null)
   const [title, setTitle] = useState('')
   const [category, setCategory] = useState<SportCategoryId>('musculation')
   const [date, setDate] = useState(today)
   const [duration, setDuration] = useState('')
   const [objective, setObjective] = useState('')
+  const { errors, ids, titleRef, dateRef, durationRef, check, hide } = useWorkoutErrors({
+    title,
+    date,
+    duration,
+    kind: 'planned',
+  })
 
   const [exercises, setExercises] = useState('')
   const [distance, setDistance] = useState('')
@@ -131,6 +140,7 @@ export default function PlanningPage({
   }
 
   const resetForm = () => {
+    hide()
     setTitle('')
     setCategory('musculation')
     setDate(today)
@@ -171,6 +181,7 @@ export default function PlanningPage({
       plannedWorkout.details &&
       dropComputedPace(plannedWorkout.category, plannedWorkout.details, plannedWorkout.duration)
 
+    hide()
     setEditingPlannedWorkoutId(plannedWorkout.id)
     setExtraWeeks(0)
     setScope('one')
@@ -251,20 +262,7 @@ export default function PlanningPage({
     const cleanedDuration = parseDuration(duration)
     const cleanedObjective = objective.trim()
 
-    if (!cleanedTitle) {
-      void showAlert({ message:'Donne un nom à ta séance prévue.' })
-      return
-    }
-
-    if (!date) {
-      void showAlert({ message:'Choisis une date pour ta séance prévue.' })
-      return
-    }
-
-    if (cleanedDuration === undefined || cleanedDuration <= 0) {
-      void showAlert({ message:'Ajoute une durée valide.' })
-      return
-    }
+    if (!check() || cleanedDuration === undefined) return
 
     const details = buildWorkoutDetails({
       category,
@@ -457,18 +455,24 @@ export default function PlanningPage({
                 />
               ) : null}
 
+              <FieldBlock id={ids.title} error={errors.title}>
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-slate-800">
                   Nom de la séance
+                  <RequiredMark />
                 </span>
 
                 <input
+                  ref={titleRef}
+                  aria-required
+                  {...invalidProps(ids.title, errors.title)}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="Ex : Séance jambes, footing, natation..."
-                  className="pop-field"
+                  className={`pop-field ${errors.title ? 'border-red-700' : ''}`}
                 />
               </label>
+              </FieldBlock>
 
               <label className="block space-y-2">
                 <span className="text-sm font-bold text-slate-800">Sport</span>
@@ -489,16 +493,20 @@ export default function PlanningPage({
               </label>
 
               <div className="grid grid-cols-1 gap-5">
+                <FieldBlock id={ids.date} error={errors.date}>
                 <label className="block space-y-2">
                   <span className="text-sm font-bold text-slate-800">Date</span>
 
                   <input
+                    ref={dateRef}
+                    {...invalidProps(ids.date, errors.date)}
                     type="date"
                     value={date}
                     onChange={(event) => setDate(event.target.value)}
-                    className="pop-field"
+                    className={`pop-field ${errors.date ? 'border-red-700' : ''}`}
                   />
                 </label>
+                </FieldBlock>
 
                 <PillChoice
                   legend={following.length > 0 ? 'Prolonger la série' : 'Répéter chaque semaine'}
@@ -509,7 +517,9 @@ export default function PlanningPage({
                   help={repeatHelp}
                 />
 
-                <DurationSlider value={duration} onChange={setDuration} />
+                <FieldBlock id={ids.duration}>
+                  <DurationSlider ref={durationRef} value={duration} onChange={setDuration} error={errors.duration} />
+                </FieldBlock>
               </div>
 
               <label className="block space-y-2">
