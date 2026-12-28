@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-28
 
+### « Tarifs » mène aux prix (#114)
+
+- **Ce qui change** : le lien « Tarifs » du pied de page ouvre les prix de lescarnets.app. « Mon abonnement » ouvre toujours l'espace personnel.
+- **Pourquoi** : les deux liens menaient à l'espace personnel, qui demande de se connecter avant de montrer un prix.
+
 ### Depuis la démo, « Créer mon carnet » ouvre l'inscription (#113)
 
 - **Ce qui change** : le bouton du bandeau « Mode démo » ouvre directement « Créer ton compte ». À l'inscription, la page annonce « Commence ton carnet de sport » au lieu de « Retrouve ton suivi sportif partout ». Sur téléphone, le formulaire passe avant la présentation.

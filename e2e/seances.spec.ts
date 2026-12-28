@@ -367,3 +367,10 @@ for (const [device, width] of [['téléphone', 390], ['ordinateur', 1280]] as co
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retrouve ton suivi sportif partout')
   })
 }
+
+test('le pied de page mène aux prix et à l’abonnement', async ({ page }) => {
+  await page.goto('/')
+  const footer = page.locator('footer')
+  await expect(footer.getByRole('link', { name: 'Tarifs' })).toHaveAttribute('href', 'https://lescarnets.app/#tarifs')
+  await expect(footer.getByRole('link', { name: 'Mon abonnement' })).toHaveAttribute('href', 'https://lescarnets.app/#hub')
+})
