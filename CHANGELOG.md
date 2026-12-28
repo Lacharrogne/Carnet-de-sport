@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-28
 
+### Erreurs affichées sous les champs d'une séance (#117)
+
+- **Ce qui change** : à l'enregistrement, chaque champ à corriger porte son message (nom, durée, date), tous en même temps. La page remonte au premier et y place le curseur. Un message part dès que son champ est corrigé. Le nom et la durée sont marqués « (obligatoire) » dès l'ouverture.
+- **Pourquoi** : une fenêtre annonçait une seule erreur à la fois. Après « OK », la page restait en bas, plus de 1 500 px sous le champ à remplir, et la position du clavier était perdue.
+- **À savoir** : le formulaire est commun à l'ajout, à la modification et aux modèles, qui en profitent aussi. Règles dans `src/lib/workoutChecks.ts` (testé). Le planning et le profil utilisent encore la fenêtre pour un champ vide.
+
 ### Page « Cette page n'existe pas » (#116)
 
 - **Ce qui change** : une adresse inconnue affiche une page avec Chloé, un retour à l'accueil et des liens vers les trois carnets, avec un vrai code 404.

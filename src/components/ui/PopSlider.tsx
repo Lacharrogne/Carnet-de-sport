@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react'
+import { flushSync } from 'react-dom'
 import { burstFrom, isPlayfulActive } from '../../lib/playful'
+import { FieldError, RequiredMark } from './FieldHint'
 import { repeatTarget, shareOfValue, snapToStep, textSaysMore, valueAtShare, type SliderZone } from '../../lib/sliderValues'
 
 /** Taille du bouton glissant, reprise par le CSS du curseur natif (`.pop-slider-input`). */
@@ -15,7 +17,14 @@ type TextEntry = {
   placeholder?: string
 }
 
+/** Ce qu'un formulaire peut demander au curseur. */
+export type PopSliderHandle = {
+  /** Ouvre la saisie au clavier et y place le curseur, sans faire défiler la page. */
+  edit: () => void
+}
+
 export type PopSliderProps = {
+  ref?: Ref<PopSliderHandle>
   label: string
   /** `null` : pas encore réglé (le curseur attend au milieu, en grisé). */
   value: number | null
@@ -46,6 +55,9 @@ export type PopSliderProps = {
   tone?: (value: number) => SliderZone['tone']
   /** Contenu du bouton glissant (visage, éclair…). */
   thumb?: (value: number) => ReactNode
+  required?: boolean
+  /** Message affiché sous le curseur et relié à lui. */
+  error?: string
 }
 
 const FILL_BY_TONE: Record<SliderZone['tone'], string> = {
@@ -76,6 +88,7 @@ function vibrate(duration: number) {
  * transparent : clavier, lecteur d'écran et tactile fonctionnent tels quels.
  */
 export function PopSlider({
+  ref,
   label,
   value,
   min,
@@ -94,6 +107,8 @@ export function PopSlider({
   tone,
   thumb,
   large = false,
+  required = false,
+  error,
 }: PopSliderProps) {
   const isSet = value !== null
   const position = snapToStep(value ?? restingValue ?? (min + max) / 2, min, max, step)
@@ -104,6 +119,18 @@ export function PopSlider({
   const [tilt, setTilt] = useState(0)
   const [editing, setEditing] = useState(false)
   const thumbRef = useRef<HTMLSpanElement>(null)
+  const textRef = useRef<HTMLInputElement>(null)
+  const valueRef = useRef<HTMLButtonElement>(null)
+  const errorId = useId()
+  const invalid = error ? { 'aria-invalid': true, 'aria-describedby': errorId } : {}
+
+  // Rendu tout de suite : sur iPhone, le clavier ne s'ouvre que pendant le geste.
+  useImperativeHandle(ref, () => ({
+    edit: () => {
+      flushSync(() => setEditing(true))
+      textRef.current?.focus({ preventScroll: true })
+    },
+  }), [])
   const tiltTimer = useRef<number | undefined>(undefined)
   const repeatTimer = useRef<number | undefined>(undefined)
   // Valeur courante lue par la répétition des boutons (la fermeture la figerait).
@@ -191,11 +218,17 @@ export function PopSlider({
   return (
     <div className="pop-slider min-w-0">
       <div className="flex min-h-9 items-center justify-between gap-2">
-        <span className={large ? 'text-sm font-bold text-slate-800' : 'text-xs font-bold text-slate-700'}>{label}</span>
+        <span className={large ? 'text-sm font-bold text-slate-800' : 'text-xs font-bold text-slate-700'}>
+          {label}
+          {required ? <RequiredMark /> : null}
+        </span>
 
         {editing && text ? (
           <input
+            ref={textRef}
             autoFocus
+            aria-required={required || undefined}
+            {...invalid}
             value={text.value}
             inputMode={text.inputMode}
             placeholder={text.placeholder}
@@ -205,23 +238,27 @@ export function PopSlider({
             onKeyDown={(event) => {
               if (event.key === 'Enter' || event.key === 'Escape') {
                 event.preventDefault()
-                setEditing(false)
+                // Le champ disparaît : sans cela, le clavier repartirait du haut de la page.
+                flushSync(() => setEditing(false))
+                valueRef.current?.focus({ preventScroll: true })
               }
             }}
             aria-label={`${label} (saisie libre)`}
-            className="w-28 rounded-full border-2 border-slate-900 bg-white px-3 py-1 text-right text-base font-black text-slate-900 outline-none focus:shadow-sm"
+            className={`w-28 rounded-full border-2 ${error ? 'border-red-700' : 'border-slate-900'} bg-white px-3 py-1 text-right text-base font-black text-slate-900 outline-none focus:shadow-sm`}
           />
         ) : (
           <button
+            ref={valueRef}
             type="button"
             key={display}
+            aria-describedby={error ? errorId : undefined}
             disabled={!text}
             onClick={() => setEditing(true)}
             title={text ? 'Toucher pour taper la valeur' : undefined}
             className={`pop-slider-value rounded-full px-3 py-1 font-display text-lg font-bold leading-tight ${
               isSet || shownText
                 ? 'bg-azur-500 text-white shadow-sm'
-                : 'border-2 border-dashed border-slate-400 text-sm text-slate-500'
+                : `border-2 border-dashed text-sm ${error ? 'border-red-700 text-red-700' : 'border-slate-400 text-slate-500'}`
             }`}
           >
             {display}
@@ -309,6 +346,7 @@ export function PopSlider({
             step={curve === 1 ? step : 1}
             value={curve === 1 ? position : Math.round((percent / 100) * TRACK)}
             aria-label={label}
+            {...invalid}
             aria-valuetext={isSet ? format(position) : emptyLabel}
             onChange={(event) => {
               const raw = Number(event.target.value)
@@ -347,6 +385,8 @@ export function PopSlider({
           </span>
         </p>
       ) : null}
+
+      <FieldError id={errorId}>{error}</FieldError>
     </div>
   )
 }

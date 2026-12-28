@@ -1,7 +1,7 @@
 import { getTodayDateKey } from '../lib/dateKeys'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
-import { useDialogs } from '../context/dialogContext'
 import type {
   SportCategoryId,
   Workout,
@@ -30,6 +30,9 @@ import { paceToSave } from '../lib/sportSliders'
 import { SportSpecificFields } from './workout-form/SportSpecificFields'
 import { DurationSlider, FeelingSlider, IntensitySlider } from './workout-form/SessionSliders'
 import { toDateKey } from '../lib/chartData'
+import { findWorkoutErrors, firstWorkoutError } from '../lib/workoutChecks'
+import { FieldError, RequiredMark } from './ui/FieldHint'
+import type { PopSliderHandle } from './ui/PopSlider'
 
 type WorkoutFormProps = {
   initialValues?: WorkoutFormValues
@@ -65,7 +68,6 @@ export default function WorkoutForm({
   resumeDraft = false,
 }: WorkoutFormProps) {
   const isTemplate = mode === 'template'
-  const { alert: showAlert } = useDialogs()
   const today = toDateKey(new Date())
 
   // Brouillon uniquement pour une nouvelle séance (pas en édition ni pour
@@ -122,6 +124,15 @@ export default function WorkoutForm({
     () => draft?.details ?? getInitialDetails(initialValues),
   )
 
+  const formId = useId()
+  const titleRef = useRef<HTMLInputElement>(null)
+  const dateRef = useRef<HTMLInputElement>(null)
+  const durationRef = useRef<PopSliderHandle>(null)
+  // Rien n'est signalé avant un premier envoi ; ensuite, un message part dès que son champ est bon.
+  const [showErrors, setShowErrors] = useState(false)
+  const findErrors = () => findWorkoutErrors({ title, date, duration, today: getTodayDateKey(), isTemplate })
+  const errors = showErrors ? findErrors() : {}
+
   const [showDraftNotice, setShowDraftNotice] = useState(() =>
     draftHasContent(draft),
   )
@@ -171,6 +182,7 @@ export default function WorkoutForm({
     clearWorkoutDraft()
     ownsDraft.current = false
     setShowDraftNotice(false)
+    setShowErrors(false)
     setTitle(initialValues?.title ?? '')
     setCategory(initialValues?.category ?? 'musculation')
     setDate(initialValues?.date ?? today)
@@ -208,35 +220,13 @@ export default function WorkoutForm({
     // Accepte « 28 », « 27:58 » et « 27,5 » (voir lib/numberInput).
     const cleanedDuration = parseDuration(duration)
 
-    if (!cleanedTitle) {
-      void showAlert({
-        message: isTemplate
-          ? 'Donne un nom à ton modèle.'
-          : 'Donne un nom à ta séance.',
-      })
-      return
-    }
-
-    // Pour un modèle, la durée prévue est facultative.
-    if (isTemplate && duration.trim() === '') {
-      // rien à vérifier
-    } else if (cleanedDuration === undefined || cleanedDuration <= 0) {
-      void showAlert({
-        message:
-          'Ajoute une durée valide, par exemple 45, 27:58 ou 27,5 minutes.',
-      })
-      return
-    }
-
-    if (!isTemplate && !date) {
-      void showAlert({ message: 'Choisis la date de ta séance.' })
-      return
-    }
-
-    if (!isTemplate && date > getTodayDateKey()) {
-      void showAlert({
-        message: 'Cette date n’est pas encore arrivée. Pour une séance à venir, passe par le planning.',
-      })
+    const field = firstWorkoutError(findErrors())
+    if (field) {
+      flushSync(() => setShowErrors(true))
+      if (field === 'duration') durationRef.current?.edit()
+      else (field === 'title' ? titleRef : dateRef).current?.focus({ preventScroll: true })
+      // `scroll-mt` des blocs : le champ s'arrête sous l'en-tête fixe.
+      document.getElementById(`${formId}-${field}`)?.scrollIntoView({ block: 'start' })
       return
     }
 
@@ -285,12 +275,18 @@ export default function WorkoutForm({
       )}
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div id={`${formId}-title`} className="scroll-mt-[calc(6rem+env(safe-area-inset-top))]">
         <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">
             {isTemplate ? 'Nom du modèle' : 'Nom de la séance'}
+            <RequiredMark />
           </span>
 
           <input
+            ref={titleRef}
+            aria-required
+            aria-invalid={errors.title ? true : undefined}
+            aria-describedby={errors.title ? `${formId}-title-error` : undefined}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder={
@@ -298,9 +294,11 @@ export default function WorkoutForm({
                 ? 'Ex : PUSH, Jambes, Footing du dimanche...'
                 : 'Ex : Séance PUSH, footing, sortie vélo...'
             }
-            className="pop-field"
+            className={`pop-field ${errors.title ? 'border-red-700' : ''}`}
           />
         </label>
+        <FieldError id={`${formId}-title-error`}>{errors.title}</FieldError>
+        </div>
 
         <label className="block space-y-2">
           <span className="text-sm font-bold text-slate-800">Catégorie</span>
@@ -321,23 +319,33 @@ export default function WorkoutForm({
         </label>
 
         {isTemplate ? null : (
-        <div className="md:col-span-2">
+        <div id={`${formId}-date`} className="scroll-mt-[calc(6rem+env(safe-area-inset-top))] md:col-span-2">
         <label className="block min-w-0 space-y-2">
           <span className="text-sm font-bold text-slate-800">Date</span>
 
           <input
+            ref={dateRef}
             type="date"
+            aria-invalid={errors.date ? true : undefined}
+            aria-describedby={errors.date ? `${formId}-date-error` : undefined}
             value={date}
             max={getTodayDateKey()}
             onChange={(event) => setDate(event.target.value)}
-            className="pop-field min-w-0"
+            className={`pop-field min-w-0 ${errors.date ? 'border-red-700' : ''}`}
           />
         </label>
+        <FieldError id={`${formId}-date-error`}>{errors.date}</FieldError>
         </div>
         )}
 
-        <div className="md:col-span-2">
-          <DurationSlider value={duration} onChange={setDuration} optional={isTemplate} />
+        <div id={`${formId}-duration`} className="scroll-mt-[calc(6rem+env(safe-area-inset-top))] md:col-span-2">
+          <DurationSlider
+            ref={durationRef}
+            value={duration}
+            onChange={setDuration}
+            optional={isTemplate}
+            error={errors.duration}
+          />
         </div>
 
         {isTemplate ? null : (
