@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-28
+
+### Depuis la démo, « Créer mon carnet » ouvre l'inscription (#113)
+
+- **Ce qui change** : le bouton du bandeau « Mode démo » ouvre directement « Créer ton compte ». À l'inscription, la page annonce « Commence ton carnet de sport » au lieu de « Retrouve ton suivi sportif partout ». Sur téléphone, le formulaire passe avant la présentation.
+- **Pourquoi** : le bouton menait à l'onglet Connexion, avec un texte écrit pour quelqu'un qui a déjà un compte.
+- **À savoir** : un bouton qui invite à créer un compte pointe vers `/auth?inscription`, « Se connecter » vers `/auth`. Passer de l'une à l'autre change bien d'onglet. Test sur téléphone et ordinateur.
+
 ## 2026-12-27
 
 ### Mensurations : rien ne se perd pendant le chargement (#112)

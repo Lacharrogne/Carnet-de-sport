@@ -349,3 +349,21 @@ test('un progrès laissé sans réponse est proposé au prochain départ', async
   await expect(page.getByRole('button', { name: /^Série 1 : 8 reps · 70 kg/ })).toHaveCount(1)
   await expect.poll(() => templateExercises(account.rows('workout_templates')[0])[0]).toEqual(['Développé couché', '2', '8', '70'])
 })
+
+for (const [device, width] of [['téléphone', 390], ['ordinateur', 1280]] as const) {
+  test(`depuis la démo, « Créer mon carnet » ouvre l’inscription (${device})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.addInitScript(() => window.localStorage.clear())
+    await page.goto('/')
+    await page.getByRole('link', { name: /Créer mon carnet/ }).click()
+    // À l'écran sans faire défiler, pas seulement dans la page.
+    await expect(page.locator('input[autocomplete="new-password"]')).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Commence ton carnet de sport')
+
+    // `/auth` seul reste la connexion, même en venant de l'inscription.
+    if (width < 1024) await page.getByRole('button', { name: /menu/i }).first().click()
+    await page.getByRole('link', { name: 'Se connecter' }).filter({ visible: true }).click()
+    await expect(page.locator('input[autocomplete="current-password"]')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retrouve ton suivi sportif partout')
+  })
+}
