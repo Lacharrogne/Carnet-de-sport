@@ -5,9 +5,24 @@
     }
   },
   "rewrites": [
-    {
-      "source": "/((?!assets/|_vercel/).*)",
-      "destination": "/index.html"
-    }
-  ]
+    { "source": "/auth", "destination": "/index.html" },
+    { "source": "/workouts", "destination": "/index.html" },
+    { "source": "/workouts/new", "destination": "/index.html" },
+    { "source": "/workouts/:workoutId", "destination": "/index.html" },
+    { "source": "/workouts/:workoutId/edit", "destination": "/index.html" },
+    { "source": "/progress", "destination": "/index.html" },
+    { "source": "/templates", "destination": "/index.html" },
+    { "source": "/templates/:templateId/start", "destination": "/index.html" },
+    { "source": "/templates/:templateId/edit", "destination": "/index.html" },
+    { "source": "/body", "destination": "/index.html" },
+    { "source": "/planning/:plannedId/start", "destination": "/index.html" },
+    { "source": "/planning", "destination": "/index.html" },
+    { "source": "/profile", "destination": "/index.html" },
+    { "source": "/challenges", "destination": "/index.html" },
+    { "source": "/tools", "destination": "/index.html" },
+    { "source": "/seance-live", "destination": "/index.html" },
+    { "source": "/minuteur", "destination": "/index.html" },
+    { "source": "/avis", "destination": "/index.html" }
+  ],
+  "trailingSlash": false
 }

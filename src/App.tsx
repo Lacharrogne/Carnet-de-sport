@@ -13,7 +13,6 @@ import {
 } from 'react'
 import {
   BrowserRouter,
-  Navigate,
   Route,
   Routes,
   useLocation,
@@ -47,6 +46,7 @@ import {
 // Pages chargées à la demande : chacune part dans son propre fichier, pour que
 // l'ouverture de l'app ne télécharge plus les treize pages d'un seul bloc.
 const AuthPage = lazy(() => import('./pages/AuthPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const FeedbackPage = lazy(() => import('./pages/FeedbackPage'))
 const IntervalTimerPage = lazy(() => import('./pages/IntervalTimerPage'))
 const LiveSessionPage = lazy(() => import('./pages/LiveSessionPage'))
@@ -1292,7 +1292,7 @@ function AppShell() {
               }
             />
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
           </Suspense>
           </ErrorBoundary>
