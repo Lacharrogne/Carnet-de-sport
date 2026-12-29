@@ -12,7 +12,7 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-29
 
-### Turbo et Flemme accueillent les écrans vides (à publier)
+### Turbo et Flemme accueillent les écrans vides (#121)
 
 - **Ce qui change** : un Mipop remplace l'emoji quand il n'y a encore aucune séance (Séances) ou un planning vide (une séance manquée reste sans personnage).
 - **Pourquoi** : ces personnages jouent déjà dans les vidéos des Carnets, et un écran vide doit donner envie de commencer.
