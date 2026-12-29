@@ -6,7 +6,7 @@ import { todayKey } from '../lib/clock'
 import { settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
 import type { WorkoutTemplate } from '../types/workoutTemplate'
 import { TemplateChips } from './templates/TemplateChips'
-import { clearWorkoutDraft, draftDiffers, loadWorkoutDraft } from './workout-form/workoutFormHelpers'
+import { clearWorkoutDraft, draftDiffers, loadOpenDraft } from './workout-form/workoutFormHelpers'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 
 const EditWorkoutPage = lazy(() => import('../pages/EditWorkoutPage'))
@@ -18,7 +18,7 @@ const WorkoutDetailPage = lazy(() => import('../pages/WorkoutDetailPage'))
 export type NewWorkoutRouteProps = {
   templates: WorkoutTemplate[]
   workouts: Workout[]
-  onSubmit: (values: WorkoutFormValues, plannedId?: string) => Promise<boolean>
+  onSubmit: (values: WorkoutFormValues, workoutId: string, plannedId?: string) => Promise<boolean>
   onCancel: () => void
 }
 
@@ -36,7 +36,7 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
 
   /** Remplit le formulaire avec le modèle, dans l'historique de navigation pour survivre à un rechargement. */
   const applyTemplate = async (template: WorkoutTemplate) => {
-    if (draftDiffers(loadWorkoutDraft(), initialValues)) {
+    if (draftDiffers(loadOpenDraft(workouts), initialValues)) {
       const replace = await confirm({
         title: 'Remplacer votre saisie ?',
         message: `Ce que vous avez déjà rempli sera remplacé par le modèle « ${template.name} ».`,
@@ -64,7 +64,7 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
       key={location.key}
       initialValues={initialValues}
       submitLabel={initialValues ? 'Enregistrer la séance' : undefined}
-      onSubmit={(values) => onSubmit(values, plannedId)}
+      onSubmit={(values, workoutId) => onSubmit(values, workoutId, plannedId)}
       onCancel={onCancel}
       workouts={workouts}
       resumeDraft={resumeDraft}

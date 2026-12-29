@@ -71,6 +71,7 @@ import {
 } from './services/authService'
 import { readStoredUser } from './services/supabaseClient'
 import { plannedWorkoutList, workoutList } from './services/accountLists'
+import { clearDraftIf } from './components/workout-form/workoutFormHelpers'
 import { forgetAccountCopy, keepAccountCopy, readAccountCopy } from './lib/accountCopy'
 import { prepareOffline } from './lib/offlineReady'
 import OfflineNotice from './components/OfflineNotice'
@@ -297,6 +298,8 @@ function AppShell() {
 
   /** Affiche séances et planning tels que l'appareil les connaît. */
   const showLists = useCallback(() => {
+    // Le brouillon ne part qu'une fois sa séance confirmée par le compte.
+    clearDraftIf(workoutList.isConfirmed)
     setWorkouts(workoutList.get())
     setPlannedWorkouts(plannedWorkoutList.get())
     const lists = [workoutList.status(), plannedWorkoutList.status()]
@@ -618,9 +621,13 @@ function AppShell() {
     return hasSaved
   }
 
-  const handleAddWorkout = async (values: WorkoutFormValues, plannedId?: string) => {
-    const hasSaved = await addWorkout(values, crypto.randomUUID(), plannedId)
-    if (hasSaved) navigate('/workouts')
+  const handleAddWorkout = async (values: WorkoutFormValues, workoutId: string, plannedId?: string) => {
+    const hasSaved = await addWorkout(values, workoutId, plannedId)
+    if (hasSaved) {
+      // Démo : aucun compte ne viendra confirmer.
+      if (!user) clearDraftIf((id) => id === workoutId)
+      navigate('/workouts')
+    }
     return hasSaved
   }
 
@@ -673,10 +680,13 @@ function AppShell() {
       return workout.id !== workoutId
     })
 
-    return await saveWorkoutsSafely(
+    const hasDeleted = await saveWorkoutsSafely(
       nextWorkouts,
       'Erreur lors de la suppression de la séance :',
     )
+    // Supprimée avant d'être partie : son brouillon ne doit pas revenir.
+    if (hasDeleted) clearDraftIf((id) => id === workoutId)
+    return hasDeleted
   }
 
   /** Ajoute ou modifie une ou plusieurs séances prévues, en un seul envoi. */

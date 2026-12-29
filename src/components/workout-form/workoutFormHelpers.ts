@@ -139,6 +139,8 @@ export function getInitialDetails(initialValues?: WorkoutFormValues): WorkoutDet
 export const WORKOUT_DRAFT_KEY = 'sport-nouvelle-seance-draft'
 
 export type WorkoutDraft = {
+  /** Identifiant de la future séance. Absent des brouillons gardés avant décembre 2026. */
+  id?: string
   title: string
   category: SportCategoryId
   date: string
@@ -180,6 +182,23 @@ export function clearWorkoutDraft() {
   } catch {
     /* ignore */
   }
+}
+
+/** La séance de ce brouillon est déjà dans la liste (envoyée, ou en attente de réseau). */
+export function isDraftListed(draft: WorkoutDraft | null, workouts: { id: string }[]): boolean {
+  return Boolean(draft?.id) && workouts.some((workout) => workout.id === draft?.id)
+}
+
+/** Le brouillon encore à enregistrer, s'il y en a un. */
+export function loadOpenDraft(workouts: { id: string }[]): WorkoutDraft | null {
+  const draft = loadWorkoutDraft()
+  return isDraftListed(draft, workouts) ? null : draft
+}
+
+/** Efface le brouillon si sa séance est réglée. Seul l'identifiant compte, jamais le nom. */
+export function clearDraftIf(isSettled: (workoutId: string) => boolean) {
+  const id = loadWorkoutDraft()?.id
+  if (id && isSettled(id)) clearWorkoutDraft()
 }
 
 export function draftHasContent(draft: WorkoutDraft | null): boolean {

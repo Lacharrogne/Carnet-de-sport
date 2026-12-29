@@ -241,6 +241,10 @@ export function createOfflineList<T extends Item>(options: OfflineListOptions<T>
       })
       throw error
     },
+    /** Le compte a bien cette ligne, et rien n'attend encore pour elle. */
+    isConfirmed(id: string): boolean {
+      return Boolean(userId && confirmed?.some((item) => item.id === id) && !(id in readWaiting(userId)))
+    },
     status(): ListStatus {
       const ids = userId ? Object.keys(readWaiting(userId)) : []
       return { waiting: ids.length, refused: ids.filter((id) => refused.has(id)).length }

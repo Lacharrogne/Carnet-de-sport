@@ -121,7 +121,7 @@ export default function DashboardPage({
     <main className="min-h-screen overflow-x-hidden text-slate-900">
       <DailyReminder reminders={dailyReminders} />
       <section className="mx-auto w-full max-w-6xl px-4 py-6 md:px-8">
-        <UnfinishedWorkoutCard />
+        <UnfinishedWorkoutCard workouts={workouts} />
         <DashboardHero
           totalWorkouts={totalWorkouts}
           totalDuration={totalDuration}

@@ -13,10 +13,12 @@ function describe({ date, detail }: UnfinishedWorkout) {
 }
 
 /** Rappelle une séance faite sur ce téléphone et jamais enregistrée. */
-export default function UnfinishedWorkoutCard() {
+export default function UnfinishedWorkoutCard({ workouts }: { workouts: { id: string }[] }) {
   const navigate = useNavigate()
   const { confirm } = useDialogs()
-  const [items, setItems] = useState(() => readUnfinished())
+  const [found, setItems] = useState(() => readUnfinished())
+  // Déjà dans la liste, même en attente de réseau : il n'y a plus rien à enregistrer.
+  const items = found.filter(({ id }) => !id || !workouts.some((workout) => workout.id === id))
 
   if (items.length === 0) return null
 

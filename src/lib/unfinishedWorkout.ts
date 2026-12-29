@@ -10,6 +10,8 @@ import { countDoneSets, loadLiveSession, type LiveSession } from './liveSession'
 
 export type UnfinishedWorkout = {
   kind: 'live' | 'timer' | 'draft'
+  /** Brouillon : identifiant de la future séance. */
+  id?: string
   title: string
   /** Jour de la séance (AAAA-MM-JJ). */
   date: string
@@ -46,6 +48,7 @@ export function findUnfinished(
     const exercises = (draft.details?.strengthExercises ?? []).filter((exercise) => exercise.name.trim()).length
     found.push({
       kind: 'draft',
+      id: draft.id,
       title: draft.title.trim() || 'Séance sans nom',
       date: draft.date,
       detail: exercises > 0 ? count(exercises, 'exercice') : '',

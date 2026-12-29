@@ -500,3 +500,143 @@ for (const width of [375, 1280]) {
     await noOverflow()
   })
 }
+
+const DRAFT_KEY = 'sport-nouvelle-seance-draft'
+const readDraft = (page: Page) =>
+  page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null') as { id?: string; title: string } | null, DRAFT_KEY)
+const banner = (page: Page) => page.getByText('Séance pas encore enregistrée')
+const saveButton = (page: Page) => page.getByRole('button', { name: 'Enregistrer la séance' })
+
+/** Séance ajoutée à la main ; la durée est tapée sans valider le champ. */
+async function fillWorkout(page: Page, title = 'Haut du corps') {
+  await page.goto('/workouts/new')
+  await page.getByLabel(/^Nom de la séance/).fill(title)
+  await page.getByRole('button', { name: /Développé couché/ }).first().click()
+  // Sans durée d'abord : l'erreur s'affiche et rien ne part.
+  await saveButton(page).click()
+  await page.getByRole('button', { name: /^Valider 1 exercice/ }).click()
+  const duration = page.getByLabel('Durée (saisie libre)')
+  if (!(await duration.count())) {
+    await page.locator('.pop-slider', { hasText: 'Durée' }).locator('.pop-slider-value').first().click()
+  }
+  await duration.fill('45')
+}
+
+/** La séance est dans la liste une seule fois, et rien ne dit qu'elle reste à enregistrer. */
+async function expectSavedOnce(page: Page, title = 'Haut du corps') {
+  await expect(page).toHaveURL(/\/workouts$/)
+  for (const step of ['arrivée', 'rechargement']) {
+    if (step === 'rechargement') await page.reload()
+    await expect(page.getByRole('heading', { name: title })).toHaveCount(1)
+    // Une écriture tardive du brouillon arrivait juste après.
+    await page.waitForTimeout(400)
+    await expect(banner(page)).toHaveCount(0)
+  }
+}
+
+test('une première séance enregistrée ne laisse ni brouillon ni bandeau', async ({ page, account }) => {
+  await fillWorkout(page)
+  const draft = await readDraft(page)
+  await saveButton(page).click()
+  await expectSavedOnce(page)
+  expect(account.rows('workouts')).toHaveLength(1)
+  // Même identifiant pour le brouillon et la séance.
+  expect(account.rows('workouts')[0].id).toBe(draft?.id)
+  expect(await readDraft(page)).toBeNull()
+})
+
+test('un double clic n’enregistre qu’une séance', async ({ page, account }) => {
+  await fillWorkout(page)
+  await saveButton(page).dblclick()
+  await expectSavedOnce(page)
+  expect(account.rows('workouts')).toHaveLength(1)
+  expect(await readDraft(page)).toBeNull()
+})
+
+test('un enregistrement refusé garde la saisie, puis réussit sans doublon', async ({ page, account }) => {
+  await fillWorkout(page)
+  let isRefusing = true
+  await page.route('**/rest/v1/workouts*', (route) =>
+    isRefusing && route.request().method() === 'POST'
+      ? route.fulfill({
+          status: 400,
+          headers: { 'access-control-allow-origin': '*' },
+          contentType: 'application/json',
+          body: JSON.stringify({ code: '22P02', message: 'valeur refusée' }),
+        })
+      : route.fallback(),
+  )
+  await saveButton(page).click()
+  await page.getByRole('dialog').getByRole('button').first().click()
+  await expect(page).toHaveURL(/\/workouts\/new$/)
+  // Le formulaire reste utilisable, et ce qui change ensuite est gardé aussi.
+  await page.getByLabel(/^Nom de la séance/).fill('Haut du corps lourd')
+  await expect.poll(async () => (await readDraft(page))?.title).toBe('Haut du corps lourd')
+  const draft = await readDraft(page)
+
+  await page.goto('/workouts')
+  await expect(banner(page)).toBeVisible()
+  isRefusing = false
+  await page.getByRole('button', { name: 'Relire et enregistrer' }).click()
+  await saveButton(page).click()
+  await expectSavedOnce(page, 'Haut du corps lourd')
+  expect(account.rows('workouts').map((row) => row.id)).toEqual([draft?.id])
+  expect(await readDraft(page)).toBeNull()
+})
+
+test('une réponse perdue en route ne crée pas de doublon', async ({ page, account }) => {
+  await fillWorkout(page)
+  // La base a écrit la séance, mais le téléphone ne le sait pas.
+  account.loseNextReply('workouts')
+  await saveButton(page).click()
+  await expectSavedOnce(page)
+  await expect.poll(() => readDraft(page), { timeout: 20_000 }).toBeNull()
+  expect(account.rows('workouts')).toHaveLength(1)
+})
+
+test('sans réseau, le brouillon reste jusqu’à la confirmation du compte', async ({ page, account }) => {
+  await fillWorkout(page)
+  const draft = await readDraft(page)
+  expect(draft?.id).toBeTruthy()
+  await waitForOfflineCopy(page, 'WorkoutsPage')
+  await setOffline(page, account, true)
+  await saveButton(page).click()
+  await expectSavedOnce(page)
+  expect(account.rows('workouts')).toHaveLength(0)
+  expect((await readDraft(page))?.id).toBe(draft?.id)
+
+  // Une autre séance part d'un formulaire vide, pas de celle qui attend.
+  await page.getByRole('button', { name: /Ajouter une séance/ }).first().click()
+  await expect(page.getByLabel(/^Nom de la séance/)).toHaveValue('')
+  expect((await readDraft(page))?.id).toBe(draft?.id)
+  await page.goBack()
+
+  await setOffline(page, account, false)
+  await expect.poll(() => account.rows('workouts').map((row) => row.id), { timeout: 20_000 }).toEqual([draft?.id])
+  await expect.poll(() => readDraft(page), { timeout: 20_000 }).toBeNull()
+  await expectSavedOnce(page)
+})
+
+test('au chargement, seul le brouillon d’une séance déjà enregistrée est retiré', async ({ page, account }) => {
+  await fillWorkout(page)
+  const draft = await readDraft(page)
+  await saveButton(page).click()
+  await expectSavedOnce(page)
+
+  const putBack = (id: string) =>
+    page.evaluate(([key, value]) => localStorage.setItem(key, value), [DRAFT_KEY, JSON.stringify({ ...draft, id })])
+  await putBack(String(draft?.id))
+  await page.reload()
+  await expectSavedOnce(page)
+  expect(await readDraft(page)).toBeNull()
+
+  // Même nom, même jour, mais une autre séance : elle reste à enregistrer.
+  await putBack('22222222-2222-4222-8222-222222222222')
+  await page.reload()
+  await expect(banner(page)).toBeVisible()
+  await page.getByRole('button', { name: 'Relire et enregistrer' }).click()
+  await saveButton(page).click()
+  await expect(page).toHaveURL(/\/workouts$/)
+  await expect.poll(() => account.rows('workouts').length).toBe(2)
+  await expect(banner(page)).toHaveCount(0)
+})

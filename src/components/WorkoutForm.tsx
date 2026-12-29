@@ -18,6 +18,7 @@ import {
   trendOptions,
   getInitialDetails,
   type WorkoutDraft,
+  loadOpenDraft,
   loadWorkoutDraft,
   saveWorkoutDraft,
   clearWorkoutDraft,
@@ -36,8 +37,11 @@ import { useWorkoutErrors } from './workout-form/useWorkoutErrors'
 type WorkoutFormProps = {
   initialValues?: WorkoutFormValues
   submitLabel?: string
-  /** Rend `false` si l'enregistrement a échoué : le brouillon est alors gardé. */
-  onSubmit: (values: WorkoutFormValues) => unknown
+  /**
+   * Rend `false` si l'enregistrement a échoué : le brouillon est alors gardé.
+   * `workoutId` est aussi celui du brouillon : réessayer remplace, sans doublon.
+   */
+  onSubmit: (values: WorkoutFormValues, workoutId: string) => unknown
   onCancel: () => void
   /** Historique des séances, pour la surcharge progressive (dernière perf). */
   workouts?: Workout[]
@@ -77,13 +81,17 @@ export default function WorkoutForm({
     : ''
   const [draft] = useState<WorkoutDraft | null>(() => {
     if (!isNewWorkout) return null
-    const saved = loadWorkoutDraft()
+    const saved = loadOpenDraft(workouts)
     return saved && (resumeDraft || (saved.origin ?? '') === formOrigin) ? saved : null
   })
   const draftOrigin = resumeDraft ? (draft?.origin ?? '') : formOrigin
   // Le brouillon du téléphone vient de ce formulaire : lui seul peut l'effacer.
   const ownsDraft = useRef(draft !== null)
+  const [workoutId, setWorkoutId] = useState(() => draft?.id ?? crypto.randomUUID())
   const [saving, setSaving] = useState(false)
+  // Dès l'envoi, plus rien n'écrit le brouillon. La page reste affichée un instant
+  // après l'enregistrement : une écriture tardive le ferait revenir.
+  const isLocked = useRef(false)
 
   const [title, setTitle] = useState(
     draft?.title ?? initialValues?.title ?? '',
@@ -137,9 +145,10 @@ export default function WorkoutForm({
   // Sauvegarde continue du brouillon (nouvelle séance uniquement), pour
   // survivre à un rechargement de la page quand on quitte puis revient.
   useEffect(() => {
-    if (!isNewWorkout) return
+    if (!isNewWorkout || isLocked.current) return
 
     const current: WorkoutDraft = {
+      id: workoutId,
       title,
       category,
       date,
@@ -172,12 +181,16 @@ export default function WorkoutForm({
     improvementIdea,
     details,
     draftOrigin,
+    workoutId,
+    // Après un échec : garde ce qui a été tapé pendant l'envoi.
+    saving,
   ])
 
   const handleDiscardDraft = () => {
     // Repart de l'état initial : vierge, ou le modèle / la séance prévue.
     clearWorkoutDraft()
     ownsDraft.current = false
+    setWorkoutId(crypto.randomUUID())
     setShowDraftNotice(false)
     hide()
     setTitle(initialValues?.title ?? '')
@@ -211,7 +224,7 @@ export default function WorkoutForm({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (saving) return
+    if (isLocked.current) return
 
     const cleanedTitle = title.trim()
     // Accepte « 28 », « 27:58 » et « 27,5 » (voir lib/numberInput).
@@ -219,8 +232,9 @@ export default function WorkoutForm({
 
     if (!check()) return
 
+    isLocked.current = true
     setSaving(true)
-    const result = await onSubmit({
+    const values: WorkoutFormValues = {
       title: cleanedTitle,
       category,
       date,
@@ -235,13 +249,19 @@ export default function WorkoutForm({
         // Allure non réglée : celle que donnent la distance et la durée.
         pace: paceToSave(category, details, cleanedDuration),
       }),
-    })
+    }
 
-    setSaving(false)
-
-    // On n'efface le brouillon qu'une fois la séance vraiment enregistrée.
-    if (isNewWorkout && ownsDraft.current && result !== false) {
-      clearWorkoutDraft()
+    let hasSaved = false
+    try {
+      hasSaved = (await onSubmit(values, workoutId)) !== false
+    } finally {
+      // Une nouvelle séance enregistrée quitte la page : le formulaire reste fermé
+      // jusque-là. Son brouillon est effacé par `App.tsx`, une fois confirmée.
+      if (!hasSaved || !isNewWorkout) {
+        isLocked.current = false
+        if (isNewWorkout && !loadWorkoutDraft()) ownsDraft.current = true
+        setSaving(false)
+      }
     }
   }
 
