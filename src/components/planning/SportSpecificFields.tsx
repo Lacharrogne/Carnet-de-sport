@@ -62,7 +62,7 @@ export function SportSpecificFields({
       </p>
 
       <p className="mt-2 text-sm leading-6 text-slate-600">
-        Prépare la séance maintenant pour ne plus avoir à tout détailler au
+        Préparez la séance maintenant pour ne plus avoir à tout détailler au
         moment de la validation.
       </p>
 

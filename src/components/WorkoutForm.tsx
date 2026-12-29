@@ -250,7 +250,7 @@ export default function WorkoutForm({
       {showDraftNotice && (
         <div className="flex flex-col gap-2 rounded-2xl border border-azur-500/30 bg-azur-500/10 px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-azur-800">
-            ✍️ On a récupéré ta saisie en cours, tu peux continuer.
+            ✍️ On a récupéré votre saisie en cours, vous pouvez continuer.
           </p>
 
           <button

@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-28
 
+### Le Carnet de sport passe au vouvoiement (#119)
+
+- **Ce qui change** : toute l'appli dit « vous » : pages, menus, fenêtres, messages d'erreur, rappels, défis, badges, conseils, carte des notifications, description du site et de l'appli installée. Quelques phrases sont reformulées pour rester chaleureuses, par exemple « Beau travail ! » à la place de « Tu gères ! ».
+- **Pourquoi** : lescarnets.app, les recettes et le budget vouvoient déjà. On changeait de ton en passant de l'un à l'autre.
+- **À savoir** : seuls les textes changent, ni les calculs ni ce que la personne a saisi. Les boutons restent à l'infinitif. L'option `tutoiement` de `PushCard` et de `buildTrialReminder` est retirée dans les 3 carnets.
+
 ### Planning et profil : erreurs affichées sous les champs (#118)
 
 - **Ce qui change** : au planning, le nom, la date et la durée à corriger sont signalés ensemble, sous chaque champ, avec le curseur placé dans le premier. Au profil, même chose pour le pseudo ; une photo refusée (pas une image, ou plus de 3 Mo) le dit sous le bouton dès le choix du fichier.

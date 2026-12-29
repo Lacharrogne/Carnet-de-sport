@@ -24,8 +24,8 @@ export default function RemindersToggle() {
             Rappels du jour
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            Une fois par jour, Chloé te rappelle ta séance prévue ou ce qu’il te reste
-            pour ton objectif de la semaine.
+            Une fois par jour, Chloé vous rappelle votre séance prévue ou ce qu’il vous reste
+            pour votre objectif de la semaine.
           </p>
         </div>
 

@@ -42,7 +42,7 @@ describe('buildSportReminders', () => {
     const saturday = new Date(2026, 11, 19, 10)
     const reminders = buildSportReminders([], [done('2026-12-15', 100)], 150, saturday)
     expect(reminders.map((reminder) => reminder.text)).toEqual([
-      'Encore 50 min pour boucler ton objectif de la semaine',
+      'Encore 50 min pour boucler votre objectif de la semaine',
     ])
   })
 

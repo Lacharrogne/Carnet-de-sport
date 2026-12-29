@@ -31,8 +31,8 @@ export default function RecoveryMealCard({ workouts }: RecoveryMealCardProps) {
 
         <p className="mt-3 text-sm leading-7 text-slate-700">
           «&nbsp;{workout.title}&nbsp;»&nbsp;: {formatExactDuration(workout.duration)}. Un repas riche en
-          protéines aide tes muscles à récupérer. Le {recipes.name} t’en
-          propose, triés pour toi.
+          protéines aide vos muscles à récupérer. Le {recipes.name} vous en
+          propose, triés pour vous.
         </p>
 
         <a

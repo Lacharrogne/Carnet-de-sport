@@ -188,26 +188,26 @@ export function getAutomaticAdvice({
   weeklyGoalProgress: number
 }) {
   if (totalWorkouts === 0) {
-    return 'Ajoute ta première séance pour commencer à générer des conseils personnalisés.'
+    return 'Ajoutez votre première séance pour commencer à générer des conseils personnalisés.'
   }
 
   if (plannedWorkoutsCount === 0) {
-    return 'Tu as déjà des séances enregistrées. Planifie maintenant tes prochaines séances pour garder une vraie régularité.'
+    return 'Vous avez déjà des séances enregistrées. Planifiez maintenant vos prochaines séances pour garder une vraie régularité.'
   }
 
   if (weeklyGoalProgress >= 100) {
-    return 'Objectif hebdomadaire atteint. Tu peux maintenir le rythme ou prévoir une séance plus légère pour bien récupérer.'
+    return 'Objectif hebdomadaire atteint. Vous pouvez maintenir le rythme ou prévoir une séance plus légère pour bien récupérer.'
   }
 
   if (regressCount > progressCount) {
-    return 'Tu as plus de séances en régression qu’en progression. Prévois une séance plus légère ou un jour de repos pour mieux récupérer.'
+    return 'Vos séances sont plus souvent en baisse qu’en hausse, ça arrive. Prévoyez une séance plus légère ou un jour de repos pour mieux récupérer.'
   }
 
   if (totalWorkouts < 3) {
-    return 'Ajoute encore quelques séances pour obtenir une analyse plus précise de ta progression.'
+    return 'Ajoutez encore quelques séances pour obtenir une analyse plus précise de votre progression.'
   }
 
-  return 'Ta progression est positive. Continue à garder une bonne régularité et note ce que tu peux améliorer après chaque séance.'
+  return 'Votre progression est positive. Continuez à garder une bonne régularité et notez ce que vous pouvez améliorer après chaque séance.'
 }
 
 export function getDateFromString(date: string) {

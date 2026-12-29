@@ -227,13 +227,13 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '⚡',
       title: 'Séance courte',
-      text: 'Format rapide : parfait pour garder le rythme même quand tu as peu de temps.',
+      text: 'Format rapide : parfait pour garder le rythme même quand vous avez peu de temps.',
     })
   } else if (workout.duration >= 60) {
     items.push({
       icon: '🔥',
       title: 'Séance complète',
-      text: 'Grosse séance : tu as pris le temps de travailler en profondeur.',
+      text: 'Grosse séance : vous avez pris le temps de travailler en profondeur.',
     })
   } else {
     items.push({
@@ -249,10 +249,10 @@ export function getWorkoutAnalysisItems({
       title: 'Volume de travail',
       text:
         totalVolume > 0
-          ? `Tu as réalisé environ ${formatNumber(
+          ? `Vous avez réalisé environ ${formatNumber(
               totalVolume,
             )} kg de volume sur ${totalSets} séries.`
-          : `Tu as réalisé ${totalSets} séries sur ${exercisesCount} exercice${
+          : `Vous avez réalisé ${totalSets} séries sur ${exercisesCount} exercice${
               exercisesCount > 1 ? 's' : ''
             }.`,
     })
@@ -288,7 +288,7 @@ export function getWorkoutAnalysisItems({
       icon:
         detailMode === 'bike' ? '🚴' : detailMode === 'swim' ? '🏊' : '🏃',
       title: 'Distance travaillée',
-      text: `Tu as enregistré ${formatDistance(details.distance, workout.category)}, ce qui permet de suivre ton volume d’endurance.`,
+      text: `Vous avez enregistré ${formatDistance(details.distance, workout.category)}, ce qui permet de suivre votre volume d’endurance.`,
     })
   }
 
@@ -311,7 +311,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '🧘',
       title: 'Mobilité ciblée',
-      text: `Tu as travaillé : ${details.bodyZones}. C’est utile pour équilibrer ton entraînement et améliorer ta récupération.`,
+      text: `Vous avez travaillé : ${details.bodyZones}. C’est utile pour équilibrer votre entraînement et améliorer votre récupération.`,
     })
   }
 
@@ -319,7 +319,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '🧗',
       title: 'Séance technique',
-      text: 'L’escalade combine force, gainage, coordination et mental. Note les voies ou blocs pour mieux suivre ta progression.',
+      text: 'L’escalade combine force, gainage, coordination et mental. Notez les voies ou blocs pour mieux suivre votre progression.',
     })
   }
 
@@ -327,7 +327,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '📈',
       title: 'Bonne dynamique',
-      text: 'La séance est notée en progression : tu peux t’appuyer dessus pour continuer à monter doucement.',
+      text: 'La séance est notée en progression : vous pouvez vous appuyer dessus pour continuer à monter doucement.',
     })
   }
 
@@ -343,7 +343,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '🏆',
       title: 'Record détecté',
-      text: 'Très grosse séance : pense à bien récupérer avant de chercher à refaire mieux.',
+      text: 'Très grosse séance : pensez à bien récupérer avant de chercher à refaire mieux.',
     })
   }
 
@@ -351,7 +351,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '📝',
       title: 'Analyse en attente',
-      text: 'Ajoute plus de détails à ta séance pour obtenir une analyse plus précise.',
+      text: 'Ajoutez plus de détails à votre séance pour obtenir une analyse plus précise.',
     })
   }
 

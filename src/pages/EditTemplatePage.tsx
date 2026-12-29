@@ -30,7 +30,7 @@ export default function EditTemplatePage({ templates, workouts, onUpdateTemplate
           <p className="pop-eyebrow">Modifier le modèle</p>
           <h1 className="pop-title mt-2 break-words">{template.name}</h1>
           <p className="mb-6 mt-2 text-sm leading-6 text-slate-600">
-            Tes séances déjà enregistrées et ton planning ne changent pas.
+            Vos séances déjà enregistrées et votre planning ne changent pas.
           </p>
 
           <WorkoutForm

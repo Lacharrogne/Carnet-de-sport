@@ -47,6 +47,6 @@ describe('message après un échec', () => {
     expect(saveAdvice(new TypeError('Failed to fetch'))).toContain('connexion')
     expect(saveAdvice({ code: '22P02', message: 'invalid input syntax for type integer: "25.38"' })).toContain('valeurs')
     expect(saveAdvice({ code: 'PGRST301', message: 'JWT expired' })).toContain('session')
-    expect(saveAdvice(null)).toBe('Réessaie dans un instant.')
+    expect(saveAdvice(null)).toBe('Réessayez dans un instant.')
   })
 })

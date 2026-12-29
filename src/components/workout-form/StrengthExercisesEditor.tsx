@@ -352,12 +352,12 @@ export function StrengthExercisesEditor({
 
       {pickerOpen ? (
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          Touche une carte pour l'ajouter à ta séance, touche-la encore pour la retirer.
-          Séries, reps et charge reprennent ta dernière fois.
+          Touchez une carte pour l'ajouter à votre séance, touchez-la encore pour la retirer.
+          Séries, reps et charge reprennent votre dernière fois.
         </p>
       ) : exercises.length > 0 ? (
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          Touche un exercice pour le modifier. Glisse les curseurs, ou touche une valeur pour la taper (ex&nbsp;: 8-10 reps).
+          Touchez un exercice pour le modifier. Glissez les curseurs, ou touchez une valeur pour la taper (ex&nbsp;: 8-10 reps).
         </p>
       ) : null}
     </div>

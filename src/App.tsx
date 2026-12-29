@@ -181,15 +181,15 @@ function AppShell() {
   const handleSignOut = async () => {
     // Sans réseau, la demande resterait en suspens puis déconnecterait plus tard, par surprise.
     if (!navigator.onLine) {
-      void showAlert({ message: 'La déconnexion a besoin du réseau. Réessaie une fois connecté.' })
+      void showAlert({ message: 'La déconnexion a besoin du réseau. Réessayez une fois connecté.' })
       return
     }
 
     const { waiting } = waitingChanges
     if (waiting > 0) {
       const confirmed = await confirm({
-        title: 'Te déconnecter maintenant ?',
-        message: `${waiting} changement${waiting > 1 ? 's' : ''} pas encore envoyé${waiting > 1 ? 's' : ''} à ton compte. L’envoi se fera à ta prochaine connexion sur cet appareil.`,
+        title: 'Se déconnecter maintenant ?',
+        message: `${waiting} changement${waiting > 1 ? 's' : ''} pas encore envoyé${waiting > 1 ? 's' : ''} à votre compte. L’envoi se fera à votre prochaine connexion sur cet appareil.`,
         confirmLabel: 'Me déconnecter',
       })
       if (!confirmed) return
@@ -199,7 +199,7 @@ function AppShell() {
       await signOut()
     } catch (error) {
       console.error('Erreur de déconnexion :', error)
-      void showAlert({ message: 'La déconnexion a besoin du réseau. Réessaie une fois connecté.' })
+      void showAlert({ message: 'La déconnexion a besoin du réseau. Réessayez une fois connecté.' })
       return
     }
 
@@ -416,7 +416,7 @@ function AppShell() {
           }
 
           setSyncError(
-            'Ton compte ne répond pas. Vérifie ta connexion puis réessaie : après une première ouverture avec du réseau, ton carnet s’ouvrira aussi sans.',
+            'Votre compte ne répond pas. Vérifiez votre connexion puis réessayez : après une première ouverture avec du réseau, votre carnet s’ouvrira aussi sans.',
           )
         }
       }
@@ -538,7 +538,7 @@ function AppShell() {
     // encore afficher la démo : écrire maintenant enverrait les séances
     // d'exemple dans le compte de la personne. On refuse plutôt.
     if (!hasLoadedRemoteData) {
-      void showAlert({ message: "Tes séances ne sont pas encore chargées. Recharge la page puis réessaie." })
+      void showAlert({ message: "Vos séances ne sont pas encore chargées. Rechargez la page puis réessayez." })
       return false
     }
 
@@ -549,7 +549,7 @@ function AppShell() {
     } catch (error) {
       console.error(errorMessage, error)
 
-      void showAlert({ message: `Tes séances n'ont pas pu être enregistrées. ${saveAdvice(error)}` })
+      void showAlert({ message: `Vos séances n'ont pas pu être enregistrées. ${saveAdvice(error)}` })
 
       return false
     }
@@ -568,7 +568,7 @@ function AppShell() {
     // encore afficher la démo : écrire maintenant enverrait les séances
     // d'exemple dans le compte de la personne. On refuse plutôt.
     if (!hasLoadedRemoteData) {
-      void showAlert({ message: "Tes séances ne sont pas encore chargées. Recharge la page puis réessaie." })
+      void showAlert({ message: "Vos séances ne sont pas encore chargées. Rechargez la page puis réessayez." })
       return false
     }
 
@@ -660,7 +660,7 @@ function AppShell() {
 
     const confirmed = await confirm({
       title: 'Supprimer la séance',
-      message: `Tu veux vraiment supprimer « ${workoutToDelete.title} » ? Cette action est définitive.`,
+      message: `Voulez-vous vraiment supprimer « ${workoutToDelete.title} » ? Cette action est définitive.`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })
@@ -712,7 +712,7 @@ function AppShell() {
 
     const confirmed = await confirm({
       title: 'Marquer comme réalisée',
-      message: `Ajouter « ${plannedWorkout.title} » à tes séances, à la date ${isLate ? `du ${day}` : 'd’aujourd’hui'} ?`,
+      message: `Ajouter « ${plannedWorkout.title} » à vos séances, à la date ${isLate ? `du ${day}` : 'd’aujourd’hui'} ?`,
       confirmLabel: 'Marquer réalisée',
     })
 
@@ -752,7 +752,7 @@ function AppShell() {
     // Même garde-fou que saveWorkoutsSafely : pas d'écriture tant que les
     // vraies données n'ont pas remplacé la démo.
     if (!hasLoadedRemoteData) {
-      void showAlert({ message: "Tes séances ne sont pas encore chargées. Recharge la page puis réessaie." })
+      void showAlert({ message: "Vos séances ne sont pas encore chargées. Rechargez la page puis réessayez." })
       return
     }
 
@@ -844,7 +844,7 @@ function AppShell() {
     } catch (error) {
       console.error('Erreur lors de la suppression de la pesée :', error)
 
-      void showAlert({ message: "La pesée n'a pas pu être supprimée. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: "La pesée n'a pas pu être supprimée. Vérifiez votre connexion et réessayez." })
     }
   }
 
@@ -895,7 +895,7 @@ function AppShell() {
     } catch (error) {
       console.error('Erreur lors de l’enregistrement du modèle :', error)
 
-      void showAlert({ message: "Le modèle n'a pas pu être enregistré. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: "Le modèle n'a pas pu être enregistré. Vérifiez votre connexion et réessayez." })
       return false
     }
   }
@@ -915,7 +915,7 @@ function AppShell() {
     } catch (error) {
       console.error('Erreur lors de la modification du modèle :', error)
 
-      void showAlert({ message: "Le modèle n'a pas pu être modifié. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: "Le modèle n'a pas pu être modifié. Vérifiez votre connexion et réessayez." })
       return false
     }
   }
@@ -934,7 +934,7 @@ function AppShell() {
     } catch (error) {
       console.error('Erreur lors de la suppression du modèle :', error)
 
-      void showAlert({ message: "Le modèle n'a pas pu être supprimé. Vérifie ta connexion et réessaie." })
+      void showAlert({ message: "Le modèle n'a pas pu être supprimé. Vérifiez votre connexion et réessayez." })
     }
   }
 
@@ -982,10 +982,10 @@ function AppShell() {
             />
 
             <h1 className="pop-title mt-5">
-              Préparation de ton carnet sportif...
+              Préparation de votre carnet sportif...
             </h1>
 
-            <p className="mt-3 text-slate-600">On vérifie ta session.</p>
+            <p className="mt-3 text-slate-600">On vérifie votre session.</p>
           </section>
         </main>
       ) : isLoadingRemoteData ? (
@@ -998,11 +998,11 @@ function AppShell() {
             />
 
             <h1 className="pop-title mt-5">
-              Chargement de ton carnet sportif...
+              Chargement de votre carnet sportif...
             </h1>
 
             <p className="mt-3 text-slate-600">
-              On récupère tes séances, ton planning, tes objectifs et ton profil.
+              On récupère vos séances, votre planning, vos objectifs et votre profil.
             </p>
           </section>
         </main>
@@ -1059,8 +1059,8 @@ function AppShell() {
               role="status"
               className="fixed inset-x-4 bottom-24 z-30 mx-auto max-w-md rounded-2xl border border-slate-900 bg-amber-100 px-4 py-3 text-sm font-semibold leading-6 text-slate-900 shadow-md lg:bottom-6"
             >
-              {isGoalWaiting && location.pathname === '/' ? 'Ton nouvel objectif' : 'Ton profil modifié'} est gardé sur
-              cet appareil, mais n’a pas encore pu être envoyé à ton compte. Il repartira tout seul.
+              {isGoalWaiting && location.pathname === '/' ? 'Votre nouvel objectif' : 'Votre profil modifié'} est gardé sur
+              cet appareil, mais n’a pas encore pu être envoyé à votre compte. Il repartira tout seul.
             </p>
           )}
 

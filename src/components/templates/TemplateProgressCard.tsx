@@ -79,10 +79,10 @@ export function TemplateProgressCard({
   return (
     <section className="mb-6 rounded-3xl border border-slate-900 bg-amber-100 p-5 shadow-sm md:p-6" aria-labelledby="template-progress-title">
       <h2 id="template-progress-title" className="text-xl text-slate-900 sm:text-2xl">
-        {progress.length > 0 ? 'Garder tes progrès dans le modèle\u00a0?' : 'Compléter le modèle\u00a0?'}
+        {progress.length > 0 ? 'Garder vos progrès dans le modèle\u00a0?' : 'Compléter le modèle\u00a0?'}
       </h2>
       <p className="mt-1 text-sm leading-6 text-slate-700">
-        Modèle «&nbsp;{template.name}&nbsp;». Ce que tu as baissé ou sauté aujourd’hui n’y change rien.
+        Modèle «&nbsp;{template.name}&nbsp;». Ce que vous avez baissé ou sauté aujourd’hui n’y change rien.
       </p>
 
       {progress.length > 0 ? (
@@ -93,7 +93,7 @@ export function TemplateProgressCard({
               item.isSure,
               item.name,
               `${item.changes.map((change) => describeChange(item.name, change)).join(' · ')}${
-                item.isSure ? '' : ' (pas sur toutes tes séries)'
+                item.isSure ? '' : ' (pas sur toutes vos séries)'
               }`,
             ),
           )}

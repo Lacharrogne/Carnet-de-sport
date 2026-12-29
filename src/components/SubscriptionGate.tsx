@@ -18,12 +18,12 @@ export default function SubscriptionGate() {
         />
 
         <h1 className="pop-title mt-5">
-          Ton essai est terminé
+          Votre essai est terminé
         </h1>
 
         <p className="mt-4 text-base leading-7 text-slate-700">
-          Débloque le Carnet de sport pour continuer à suivre tes séances, ta
-          progression et tes records. Tu peux t’abonner à ce carnet seul, ou à
+          Débloquez le Carnet de sport pour continuer à suivre vos séances, votre
+          progression et vos records. Vous pouvez vous abonner à ce carnet seul, ou à
           l’offre complète «&nbsp;Les Carnets&nbsp;» qui débloque les trois.
         </p>
 
@@ -35,7 +35,7 @@ export default function SubscriptionGate() {
         </a>
 
         <p className="mt-4 text-sm text-slate-500">
-          Tes données sont conservées&nbsp;: tout revient dès que tu t’abonnes.
+          Vos données sont conservées&nbsp;: tout revient dès que vous vous abonnez.
         </p>
       </section>
     </main>

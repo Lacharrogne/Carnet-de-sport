@@ -48,6 +48,8 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
   clic », « la puissance de… sans la complexité », « enfin », « le même
   soin », « pensé pour… pas pour… », « transformer votre… »). Pas d'emoji
   ✨ ni d'icône `Sparkles` pour décorer un titre ou un bouton.
+- **Vouvoiement** dans tous les textes, comme dans les autres carnets, avec un
+  ton chaleureux et sans jugement. Boutons à l'infinitif.
 - **Aucun dialogue natif.** Zéro `window.confirm` / `prompt` / `alert` :
   utiliser le `DialogProvider` (`src/components/ui/DialogProvider.tsx`).
 - **Grilles mobiles** : toujours des colonnes définies (`grid-cols-1`…), jamais

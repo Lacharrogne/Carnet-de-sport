@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Carnet de sport",
   "short_name": "Sport",
-  "description": "Ton carnet d'entraînement : séances, planning, progression, défis et motivation.",
+  "description": "Votre carnet d'entraînement : séances, planning, progression, défis et motivation.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

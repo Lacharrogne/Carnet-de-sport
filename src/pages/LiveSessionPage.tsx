@@ -198,7 +198,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
     if (countDoneSets(session) === 0) {
       const discard = await confirm({
         title: 'Aucune série cochée',
-        message: 'Coche les séries faites pour les retrouver dans ta séance. Abandonner quand même ?',
+        message: 'Cochez les séries faites pour les retrouver dans votre séance. Abandonner quand même ?',
         confirmLabel: 'Abandonner la séance',
         cancelLabel: 'Continuer',
         tone: 'danger',
@@ -260,7 +260,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
           }}
         >
           <h2 className="mt-6 text-lg text-slate-900 sm:text-xl">Séance libre</h2>
-          <p className="mt-1 text-sm text-slate-600">Tu choisis tes exercices au fur et à mesure.</p>
+          <p className="mt-1 text-sm text-slate-600">Vous choisissez vos exercices au fur et à mesure.</p>
           <form
             className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]"
             onSubmit={(event) => {
@@ -310,12 +310,12 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
       {picking ? (
         <div id="exercise-picker" style={{ scrollMarginTop: barHeight + 72 }} className="pt-4">
           <h1 className="text-xl font-black text-slate-900">
-            {replaced ? <>Remplacer «&nbsp;{replaced.name.trim() || 'cet exercice'}&nbsp;»</> : 'Choisis tes exercices'}
+            {replaced ? <>Remplacer «&nbsp;{replaced.name.trim() || 'cet exercice'}&nbsp;»</> : 'Choisissez vos exercices'}
           </h1>
           <p className="mt-1 text-sm leading-6 text-slate-600">
             {replaced
               ? 'Le nouvel exercice prend les séries qui restent. Celles déjà cochées sont gardées.'
-              : 'Touche une carte pour l’ajouter. Reps et charge reprennent ta dernière fois.'}
+              : 'Touchez une carte pour l’ajouter. Reps et charge reprennent votre dernière fois.'}
           </p>
           <ExercisePicker
             key={replaced?.id ?? 'add'}

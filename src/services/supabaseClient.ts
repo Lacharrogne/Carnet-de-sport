@@ -12,7 +12,7 @@ const supabaseKey = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
 
 if (!supabaseUrl || !supabaseKey) {
   throw new Error(
-    'Variables Supabase manquantes. Vérifie VITE_SUPABASE_URL et la clé publique.',
+    'Variables Supabase manquantes. Vérifiez VITE_SUPABASE_URL et la clé publique.',
   )
 }
 

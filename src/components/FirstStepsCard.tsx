@@ -63,7 +63,7 @@ export default function FirstStepsCard({ steps, showQuickStarts }: { steps: Firs
         <ChloeBust className="h-16 w-16 shrink-0" />
         <div>
           <p className="pop-eyebrow">
-            Tes premiers pas · {doneCount}/{steps.length}
+            Vos premiers pas · {doneCount}/{steps.length}
           </p>
           <h2 id="first-steps-title" className="mt-1 text-slate-900 text-2xl">
             On démarre ensemble&nbsp;?
@@ -113,7 +113,7 @@ export default function FirstStepsCard({ steps, showQuickStarts }: { steps: Firs
 
       {showQuickStarts ? (
         <div className="mt-5">
-          <p className="text-sm font-bold text-slate-700">Ou note une séance express, déjà remplie&nbsp;:</p>
+          <p className="text-sm font-bold text-slate-700">Ou notez une séance express, déjà remplie&nbsp;:</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {buildQuickStarts(todayKey()).map((start) => (
               <button

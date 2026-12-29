@@ -44,16 +44,16 @@ export function IntervalSetup({ workouts, templates, onStart }: IntervalSetupPro
       <section className="bg-white rounded-3xl shadow-md p-6 md:p-8">
         <p className="pop-eyebrow">Minuteur</p>
         <h1 className="pop-title mt-2">
-          Règle tes tours, le minuteur fait le reste
+          Réglez vos tours, le minuteur fait le reste
         </h1>
         <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base sm:leading-7">
-          Un bip et une vibration annoncent chaque effort et chaque repos. À la fin, tu enregistres la
-          séance dans ton carnet.
+          Un bip et une vibration annoncent chaque effort et chaque repos. À la fin, vous enregistrez la
+          séance dans votre carnet.
         </p>
 
         {choices.length > 0 ? (
           <div className="mt-5">
-            <h2 className="text-lg text-slate-900">Relance un format connu</h2>
+            <h2 className="text-lg text-slate-900">Relancez un format connu</h2>
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {choices.map(({ key, config }) => (
                 <li key={key} className="min-w-0">

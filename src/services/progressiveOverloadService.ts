@@ -77,16 +77,16 @@ export function overloadStep(weight: number): number {
 /** Petit objectif de progression, jamais culpabilisant. */
 export function getOverloadSuggestion(last: LastPerformance): string {
   if (last.weight > 0 && last.assisted) {
-    return `Vise ${frenchNumber(last.weight - lessAssistance(last.weight))} kg d'aide en moins ou +1 rép 💪`
+    return `Visez ${frenchNumber(last.weight - lessAssistance(last.weight))} kg d'aide en moins ou +1 rép 💪`
   }
   if (last.weight > 0) {
     const step = overloadStep(last.weight)
-    return `Vise +${String(step).replace('.', ',')} kg ou +1 rép 💪`
+    return `Visez +${String(step).replace('.', ',')} kg ou +1 rép 💪`
   }
   if (last.reps > 0) {
-    return 'Vise +1 à +2 répétitions 💪'
+    return 'Visez +1 à +2 répétitions 💪'
   }
-  return 'Bats ta dernière perf 💪'
+  return 'Essayez de dépasser votre dernière perf 💪'
 }
 
 /** Résumé texte de la dernière perf (« 4 × 10 @ 80 kg »). */

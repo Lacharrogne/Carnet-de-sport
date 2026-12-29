@@ -50,7 +50,7 @@ export default function WeeklyGoalCard({
     const newTarget = Math.round(Number(targetMinutes))
 
     if (!targetMinutes || Number.isNaN(newTarget) || newTarget <= 0) {
-      setErrorMessage('Ajoute un objectif supérieur à 0 minute.')
+      setErrorMessage('Ajoutez un objectif supérieur à 0 minute.')
       return
     }
 
@@ -81,7 +81,7 @@ export default function WeeklyGoalCard({
                 <h2 className="mt-3 text-slate-900 text-2xl">
                   {isCompleted
                     ? 'Objectif validé cette semaine'
-                    : 'Continue sur ta lancée'}
+                    : 'Continuez sur votre lancée'}
                 </h2>
               </div>
 
@@ -194,7 +194,7 @@ export default function WeeklyGoalCard({
                 ) : null}
 
                 <p className="mt-4 text-sm leading-6 text-slate-700">
-                  Un bon objectif doit être motivant, mais atteignable. Tu peux
+                  Un bon objectif doit être motivant, mais atteignable. Vous pouvez
                   commencer simple puis augmenter progressivement.
                 </p>
               </div>
@@ -236,7 +236,7 @@ export default function WeeklyGoalCard({
 
                 <p className="mt-4 text-sm leading-7 text-slate-700">
                   À atteindre entre lundi et dimanche. Même les petites séances
-                  comptent dans ta progression.
+                  comptent dans votre progression.
                 </p>
               </div>
 
@@ -286,15 +286,15 @@ function getMotivationText(
 ) {
   if (isCompleted) {
     if (bonusMinutes > 0) {
-      return `Bien joué. Tu as dépassé ton objectif de ${bonusMinutes} minutes cette semaine.`
+      return `Bien joué. Vous avez dépassé votre objectif de ${bonusMinutes} minutes cette semaine.`
     }
 
-    return 'Bien joué. Tu as rempli ton objectif hebdomadaire, tu peux maintenant viser le bonus ou récupérer intelligemment.'
+    return 'Bien joué. Vous avez rempli votre objectif hebdomadaire, vous pouvez maintenant viser le bonus ou récupérer intelligemment.'
   }
 
   if (remainingMinutes <= 30) {
-    return `Il ne te reste que ${remainingMinutes} minutes. Une petite séance suffit pour valider la semaine.`
+    return `Il ne vous reste que ${remainingMinutes} minutes. Une petite séance suffit pour valider la semaine.`
   }
 
-  return `Il te reste ${remainingMinutes} minutes pour atteindre ton objectif. Avance un peu, même une courte séance compte.`
+  return `Il vous reste ${remainingMinutes} minutes pour atteindre votre objectif. Même une courte séance compte.`
 }

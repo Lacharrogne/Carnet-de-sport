@@ -7,7 +7,7 @@ const RADIUS = 92
 const LENGTH = 2 * Math.PI * RADIUS
 
 const PHASES = {
-  prepare: { label: 'Prépare-toi', panel: 'bg-amber-300 text-slate-900', ring: 'stroke-azur-500' },
+  prepare: { label: 'Préparez-vous', panel: 'bg-amber-300 text-slate-900', ring: 'stroke-azur-500' },
   work: { label: 'Effort', panel: 'bg-azur-500 text-white', ring: 'stroke-amber-300' },
   rest: { label: 'Repos', panel: 'bg-azur-100 text-slate-900', ring: 'stroke-azur-400' },
 } as const

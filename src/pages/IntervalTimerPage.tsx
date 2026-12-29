@@ -177,7 +177,7 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
     }
     const finish = await confirm({
       title: 'Terminer la séance ?',
-      message: `${rounds} tour${rounds > 1 ? 's terminés' : ' terminé'}. La séance sera enregistrée dans ton carnet.`,
+      message: `${rounds} tour${rounds > 1 ? 's terminés' : ' terminé'}. La séance sera enregistrée dans votre carnet.`,
       confirmLabel: 'Terminer',
       cancelLabel: 'Continuer',
     })
@@ -189,7 +189,7 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
     unlockSound()
     const ok = await confirm({
       title: 'Refaire sans enregistrer ?',
-      message: 'La séance que tu viens de finir n’est pas encore dans ton carnet.',
+      message: 'La séance que vous venez de finir n’est pas encore dans votre carnet.',
       confirmLabel: 'Refaire',
       cancelLabel: 'Annuler',
       tone: 'danger',

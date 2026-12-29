@@ -10,11 +10,11 @@ const changes = (total: number) => `${total} changement${total > 1 ? 's' : ''}`
 export default function OfflineNotice({ isOffline, waiting, refused }: OfflineNoticeProps) {
   if (!isOffline && waiting === 0) return null
 
-  let detail = 'Tu vois ton carnet tel qu’il était à la dernière connexion.'
+  let detail = 'Vous voyez votre carnet tel qu’il était à la dernière connexion.'
   if (refused > 0) {
-    detail = `Ton compte refuse ${changes(refused)}. Ouvre la dernière séance ajoutée ou modifiée, vérifie la durée et les nombres, puis enregistre-la.`
+    detail = `Votre compte refuse ${changes(refused)}. Ouvrez la dernière séance ajoutée ou modifiée, vérifiez la durée et les nombres, puis enregistrez-la.`
   } else if (waiting > 0) {
-    detail = `${changes(waiting)} gardé${waiting > 1 ? 's' : ''} sur cet appareil. L’envoi vers ton compte se fera au retour du réseau.`
+    detail = `${changes(waiting)} gardé${waiting > 1 ? 's' : ''} sur cet appareil. L’envoi vers votre compte se fera au retour du réseau.`
   }
 
   return (

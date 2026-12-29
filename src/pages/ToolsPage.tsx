@@ -13,33 +13,33 @@ const TOOLS: ToolCard[] = [
     to: '/seance-live',
     label: 'Démarrer une séance',
     description:
-      'La séance prévue aujourd’hui et tes modèles, à lancer tout de suite.',
+      'La séance prévue aujourd’hui et vos modèles, à lancer tout de suite.',
     icon: '🏋️',
   },
   {
     to: '/planning',
     label: 'Planning',
     description:
-      'Prépare tes prochaines séances et anticipe ta semaine d’entraînement.',
+      'Préparez vos prochaines séances et anticipez votre semaine d’entraînement.',
     icon: '📅',
   },
   {
     to: '/templates',
     label: 'Modèles',
     description:
-      'Tes séances types (PUSH, PULL, footing…), prêtes à démarrer ou à planifier.',
+      'Vos séances types (PUSH, PULL, footing…), prêtes à démarrer ou à planifier.',
     icon: '📋',
   },
   {
     to: '/progress',
     label: 'Progression',
-    description: 'Ton niveau, ton XP, tes records et tes badges au même endroit.',
+    description: 'Votre niveau, votre XP, vos records et vos badges au même endroit.',
     icon: '📊',
   },
   {
     to: '/body',
     label: 'Profil physique',
-    description: 'Ton poids, tes mensurations et tes informations santé.',
+    description: 'Votre poids, vos mensurations et vos informations santé.',
     icon: '🧍',
   },
   {
@@ -51,7 +51,7 @@ const TOOLS: ToolCard[] = [
   {
     to: '/profile',
     label: 'Mon profil',
-    description: 'Ta photo, ton pseudo, ton identité sportive et l’export de tes données.',
+    description: 'Votre photo, votre pseudo, votre identité sportive et l’export de vos données.',
     icon: '🙂',
   },
 ]
@@ -68,11 +68,11 @@ export default function ToolsPage() {
               Outils du carnet
             </p>
             <h1 className="pop-title mt-4">
-              Tous tes outils pour progresser
+              Tous vos outils pour progresser
             </h1>
             <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-              Retrouve ici tout ce qui t’aide à t’entraîner&nbsp;: préparer tes
-              séances, suivre ta progression, ton corps et tes objectifs.
+              Retrouvez ici tout ce qui vous aide à vous entraîner&nbsp;: préparer vos
+              séances, suivre votre progression, votre corps et vos objectifs.
             </p>
           </div>
         </header>

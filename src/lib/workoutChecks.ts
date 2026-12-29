@@ -12,12 +12,12 @@ type Checked = { title: string; date: string; duration: string; today: string; k
 export function findWorkoutErrors({ title, date, duration, today, kind }: Checked): WorkoutErrors {
   const errors: WorkoutErrors = {}
 
-  if (!title.trim()) errors.title = kind === 'template' ? 'Donne un nom à ton modèle.' : 'Donne un nom à ta séance.'
+  if (!title.trim()) errors.title = kind === 'template' ? 'Donnez un nom à votre modèle.' : 'Donnez un nom à votre séance.'
 
   if (kind !== 'template') {
-    if (!date) errors.date = 'Choisis la date de ta séance.'
+    if (!date) errors.date = 'Choisissez la date de votre séance.'
     else if (kind === 'workout' && date > today) {
-      errors.date = 'Cette date n’est pas encore arrivée. Pour une séance à venir, passe par le planning.'
+      errors.date = 'Cette date n’est pas encore arrivée. Pour une séance à venir, passez par le planning.'
     }
   }
 
@@ -25,7 +25,7 @@ export function findWorkoutErrors({ title, date, duration, today, kind }: Checke
   if (kind !== 'template' || duration.trim()) {
     const minutes = parseDuration(duration)
     if (minutes === undefined || minutes <= 0) {
-      errors.duration = 'Ajoute une durée, par exemple 45, 27:58 ou 27,5 minutes.'
+      errors.duration = 'Ajoutez une durée, par exemple 45, 27:58 ou 27,5 minutes.'
     }
   }
 

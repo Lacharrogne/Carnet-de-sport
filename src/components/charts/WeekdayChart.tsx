@@ -22,13 +22,13 @@ export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfi
   const hovered = active !== null ? profile.days[active] : null
 
   if (!best) {
-    return <p className="text-sm font-semibold text-slate-600">Ajoute des séances pour découvrir ton jour fort.</p>
+    return <p className="text-sm font-semibold text-slate-600">Ajoutez des séances pour découvrir votre jour fort.</p>
   }
 
   return (
     <div>
       <p className="text-base font-semibold text-slate-700">
-        Ton jour fort&nbsp;: <span className="font-black text-slate-900">le {best.name}</span>, avec{' '}
+        Votre jour fort&nbsp;: <span className="font-black text-slate-900">le {best.name}</span>, avec{' '}
         {formatDuration(best.minutes)} sur les {weeks} dernières semaines.
       </p>
 

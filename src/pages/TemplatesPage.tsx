@@ -48,13 +48,13 @@ export default function TemplatesPage({
               </p>
 
               <h1 className="pop-title mt-4">
-                Tes séances toutes prêtes
+                Vos séances toutes prêtes
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-                Crée des modèles réutilisables (PUSH, PULL, footing…), puis
-                démarre une séance en ajustant tes charges, ou planifie-la.
-                Tu peux aussi enregistrer n’importe quelle séance comme modèle
+                Créez des modèles réutilisables (PUSH, PULL, footing…), puis
+                démarrez une séance en ajustant vos charges, ou planifiez-la.
+                Vous pouvez aussi enregistrer n’importe quelle séance comme modèle
                 depuis son détail.
               </p>
             </div>
@@ -79,12 +79,12 @@ export default function TemplatesPage({
               </p>
 
               <h2 className="mt-2 text-slate-900 text-2xl">
-                Décris le modèle
+                Décrivez le modèle
               </h2>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                Juste le nom, le sport et tes exercices. La date, l’effort et
-                le ressenti se notent le jour où tu fais la séance.
+                Juste le nom, le sport et vos exercices. La date, l’effort et
+                le ressenti se notent le jour où vous faites la séance.
               </p>
             </div>
 
@@ -105,7 +105,7 @@ export default function TemplatesPage({
             </h2>
 
             <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-600">
-              Crée ton premier modèle de séance pour gagner du temps à chaque
+              Créez votre premier modèle de séance pour gagner du temps à chaque
               entraînement.
             </p>
 
@@ -173,7 +173,7 @@ function TemplateCard({
   const handleDelete = async () => {
     const confirmed = await confirm({
       title: 'Supprimer le modèle',
-      message: `Tu veux vraiment supprimer le modèle « ${template.name} » ?`,
+      message: `Voulez-vous vraiment supprimer le modèle « ${template.name} » ?`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })

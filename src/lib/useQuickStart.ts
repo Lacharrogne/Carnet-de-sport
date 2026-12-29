@@ -68,8 +68,8 @@ export function useQuickStart({
     const sure = found?.template.id === template.id ? found.progress.filter((item) => item.isSure) : []
     if (last && sure.length > 0) {
       const answer = await choose({
-        title: 'Tu as progressé la dernière fois',
-        message: `${sure.map((item) => `${item.name} : ${item.changes.map((change) => describeChange(item.name, change)).join(', ')}`).join('\n')}\nTu repars avec ces progrès\u00a0?`,
+        title: 'Vous avez progressé la dernière fois',
+        message: `${sure.map((item) => `${item.name} : ${item.changes.map((change) => describeChange(item.name, change)).join(', ')}`).join('\n')}\nRepartir avec ces progrès\u00a0?`,
         tone: 'default',
         choices: [
           { value: 'progress', label: 'Oui, et garder dans le modèle' },

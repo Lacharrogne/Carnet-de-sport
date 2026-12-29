@@ -78,7 +78,7 @@ function withLoad(exercise: StrengthExercise, bodyWeight: number): StrengthExerc
 export function bodyweightHint(noted: StrengthExercise, loaded: StrengthExercise | undefined): string | null {
   if (!loaded || loaded.weight === noted.weight) return null
   if (isAssisted(noted.name)) return loaded.weight ? `≈ ${loaded.weight} kg soulevés` : null
-  return `≈ ${loaded.weight} kg avec ton poids`
+  return `≈ ${loaded.weight} kg avec votre poids`
 }
 
 /**

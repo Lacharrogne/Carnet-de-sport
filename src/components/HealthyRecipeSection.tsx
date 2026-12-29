@@ -7,15 +7,15 @@ type HealthyRecipeSectionProps = {
 
 const goalRecipeAdvice: Record<HealthProfile['goal'], string> = {
   'perte-de-poids':
-    'Privilégie les recettes rassasiantes, riches en protéines et avec des légumes pour tenir sans frustration.',
+    'Privilégiez les recettes rassasiantes, riches en protéines et avec des légumes pour tenir sans frustration.',
   'prise-de-muscle':
-    'Cherche des repas riches en protéines, avec des glucides utiles pour l’énergie et la récupération.',
+    'Cherchez des repas riches en protéines, avec des glucides utiles pour l’énergie et la récupération.',
   endurance:
     'Mise sur des recettes avec de bons glucides, une digestion simple et assez d’énergie pour tenir l’effort.',
   'bien-etre':
-    'Choisis des recettes simples, équilibrées et faciles à refaire dans la semaine.',
+    'Choisissez des recettes simples, équilibrées et faciles à refaire dans la semaine.',
   performance:
-    'Oriente-toi vers des repas complets : protéines, glucides, bons lipides et bonne hydratation.',
+    'Orientez-vous vers des repas complets : protéines, glucides, bons lipides et bonne hydratation.',
 }
 
 const goalLabels: Record<HealthProfile['goal'], string> = {
@@ -40,16 +40,16 @@ export default function HealthyRecipeSection({
           </p>
 
           <h2 className="mt-5 text-slate-900 text-2xl">
-            Relie ton sport à ton alimentation
+            Reliez votre sport à votre alimentation
           </h2>
 
           <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-            Ton objectif actuel est{' '}
+            Votre objectif actuel est{' '}
             <span className="font-black text-orange-700">
               {goalLabels[profile.goal]}
             </span>
-            . Utilise {recipeApp.name} pour trouver des idées de repas plus
-            cohérentes avec ta progression.
+            . Utilisez {recipeApp.name} pour trouver des idées de repas plus
+            cohérentes avec votre progression.
           </p>
 
           <div className="mt-5 p-5 rounded-2xl border border-slate-200 bg-white">
@@ -109,19 +109,19 @@ export default function HealthyRecipeSection({
             <EcosystemPoint
               icon="🥗"
               title="Manger plus équilibré"
-              text="Utiliser les recettes pour mieux accompagner tes séances."
+              text="Utiliser les recettes pour mieux accompagner vos séances."
             />
 
             <EcosystemPoint
               icon="🧊"
               title="Mode frigo"
-              text="Trouver quoi cuisiner avec ce que tu as déjà."
+              text="Trouver quoi cuisiner avec ce que vous avez déjà."
             />
 
             <EcosystemPoint
               icon="📋"
               title="Liste de courses"
-              text="Préparer tes repas sans perdre de temps."
+              text="Préparer vos repas sans perdre de temps."
             />
           </div>
         </div>

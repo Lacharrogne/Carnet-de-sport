@@ -360,8 +360,8 @@ export default function ProgressPage({
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-                Suis ton XP, tes séances, tes sports les plus pratiqués, tes
-                distances, ton volume d’entraînement et les badges débloqués.
+                Suivez votre XP, vos séances, vos sports les plus pratiqués, vos
+                distances, votre volume d’entraînement et les badges débloqués.
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-5">
@@ -396,10 +396,10 @@ export default function ProgressPage({
         {totalWorkouts === 0 ? (
           <section className="mt-6 rounded-3xl bg-white p-6 text-center shadow-sm md:p-8">
             <p className="text-4xl">📈</p>
-            <h2 className="mt-4 text-2xl text-slate-900">Tes courbes arrivent avec ta première séance</h2>
+            <h2 className="mt-4 text-2xl text-slate-900">Vos courbes arrivent avec votre première séance</h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-600">
               Régularité, records, volume et comparaison des semaines se remplissent
-              dès que tu enregistres une séance.
+              dès que vous enregistrez une séance.
             </p>
             <Link to="/workouts/new" className="pop-btn pop-btn-primary pop-btn-lg mt-5">
               + Ajouter ma première séance
@@ -428,7 +428,7 @@ export default function ProgressPage({
             {tab === 'overview' && (
               <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
                 <div className="min-w-0 space-y-6">
-                  <Panel title="Ta régularité · 16 semaines" accent="azur">
+                  <Panel title="Votre régularité · 16 semaines" accent="azur">
                     <ActivityHeatmap calendar={activityCalendar} />
                   </Panel>
 
@@ -449,7 +449,7 @@ export default function ProgressPage({
                     </div>
                   </Panel>
 
-                  <Panel title="Tes jours préférés">
+                  <Panel title="Vos jours préférés">
                     <WeekdayChart profile={weekdayProfile} weeks={12} />
                   </Panel>
 
@@ -562,7 +562,7 @@ export default function ProgressPage({
                             ? `${formatDuration(
                                 weeklyDuration,
                               )} sur ${formatDuration(weeklyGoal.targetMinutes)}.`
-                            : 'Définis un objectif pour suivre ta régularité.'
+                            : 'Définissez un objectif pour suivre votre régularité.'
                         }
                       />
 
@@ -574,7 +574,7 @@ export default function ProgressPage({
                             ? `${formatDate(lastWorkout.date)} · ${formatDuration(
                                 lastWorkout.duration,
                               )}`
-                            : 'Ajoute une séance pour commencer ton suivi.'
+                            : 'Ajoutez une séance pour commencer votre suivi.'
                         }
                       />
 
@@ -730,7 +730,7 @@ export default function ProgressPage({
                       />
                     ) : (
                       <div className="bg-white text-sm text-slate-600 rounded-3xl shadow-sm p-5 md:p-6">
-                        Enregistre au moins deux séances avec cet exercice pour
+                        Enregistrez au moins deux séances avec cet exercice pour
                         afficher sa courbe de progression.
                       </div>
                     )}
@@ -739,7 +739,7 @@ export default function ProgressPage({
                       {exerciseMetric === 'oneRepMax'
                         ? 'Force maximale estimée (formule d’Epley)'
                         : 'Charge la plus lourde soulevée'}{' '}
-                      au fil de tes séances.
+                      au fil de vos séances.
                     </p>
                   </Panel>
                 )}
@@ -760,7 +760,7 @@ export default function ProgressPage({
                       <span className="text-2xl">🏆</span>
                       <p className="text-sm font-bold text-azur-800">
                         {recordsCount} record{recordsCount > 1 ? 's' : ''} détecté
-                        {recordsCount > 1 ? 's' : ''} automatiquement à partir de tes
+                        {recordsCount > 1 ? 's' : ''} automatiquement à partir de vos
                         séances.
                       </p>
                     </div>

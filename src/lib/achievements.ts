@@ -44,7 +44,7 @@ export function pickWorkoutCelebration(
   ) {
     return {
       title: 'Objectif de la semaine atteint !',
-      message: `${weeklyTargetMinutes} minutes au compteur. Tu gères !`,
+      message: `${weeklyTargetMinutes} minutes au compteur. Beau travail !`,
       emojis: ['🎯', '💪', '🏆', '⚡'],
     }
   }
@@ -57,7 +57,7 @@ export function pickWorkoutCelebration(
   if (streak) {
     return {
       title: `${streak} jours d'affilée !`,
-      message: 'Ta série continue, ne lâche rien.',
+      message: 'Votre série continue, bravo !',
       emojis: ['🔥', '💪', '⚡'],
     }
   }
@@ -66,7 +66,7 @@ export function pickWorkoutCelebration(
   if (count) {
     return {
       title: `${count} séances !`,
-      message: 'Un sacré palier. Bravo à toi !',
+      message: 'Un sacré palier. Bravo à vous !',
       emojis: ['🏆', '🎉', '💪', '⭐'],
     }
   }

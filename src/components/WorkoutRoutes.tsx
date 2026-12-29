@@ -38,8 +38,8 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
   const applyTemplate = async (template: WorkoutTemplate) => {
     if (draftDiffers(loadWorkoutDraft(), initialValues)) {
       const replace = await confirm({
-        title: 'Remplacer ta saisie ?',
-        message: `Ce que tu as déjà rempli sera remplacé par le modèle « ${template.name} ».`,
+        title: 'Remplacer votre saisie ?',
+        message: `Ce que vous avez déjà rempli sera remplacé par le modèle « ${template.name} ».`,
         confirmLabel: 'Remplacer',
         cancelLabel: 'Annuler',
       })
@@ -74,7 +74,7 @@ export function NewWorkoutRoute({ templates, workouts, onSubmit, onCancel }: New
             templates={templates}
             appliedId={templateId ?? null}
             onApply={(template) => void applyTemplate(template)}
-            hint="Le nom, la durée et les exercices se remplissent. Tu ajustes ensuite tes charges."
+            hint="Le nom, la durée et les exercices se remplissent. Vous ajustez ensuite vos charges."
           />
         ) : null
       }

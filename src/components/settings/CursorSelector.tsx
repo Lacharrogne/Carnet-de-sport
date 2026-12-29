@@ -21,7 +21,7 @@ export default function CursorSelector() {
         Curseur de la souris
       </h2>
       <p className="mt-1 text-sm text-slate-600">
-        Choisis le gant de boxe, la basket ou le curseur normal.
+        Choisissez le gant de boxe, la basket ou le curseur normal.
       </p>
 
       <div

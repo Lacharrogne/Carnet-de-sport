@@ -49,7 +49,7 @@ export function WeightTrackingSection({
     const parsed = Number(weightInput.replace(',', '.'))
 
     if (!date || !(parsed >= 20 && parsed <= 500)) {
-      setWeightError('Indique une date et un poids entre 20 et 500 kg.')
+      setWeightError('Indiquez une date et un poids entre 20 et 500 kg.')
       return
     }
 
@@ -73,7 +73,7 @@ export function WeightTrackingSection({
           </p>
 
           <h2 className="mt-2 text-slate-900 text-2xl">
-            Ton évolution, semaine après semaine
+            Votre évolution, semaine après semaine
           </h2>
         </div>
 
@@ -128,7 +128,7 @@ export function WeightTrackingSection({
             </>
           ) : (
             <div className="flex h-48 items-center justify-center rounded-3xl border border-dashed border-slate-900 bg-white p-6 text-center text-sm text-slate-600">
-              Ajoute au moins deux pesées pour voir ta courbe d’évolution.
+              Ajoutez au moins deux pesées pour voir votre courbe d’évolution.
             </div>
           )}
         </div>
