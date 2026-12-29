@@ -46,11 +46,11 @@ export default function EditWorkoutPage({
           </p>
 
           <h1 className="pop-title mt-6">
-            Corrige ton entraînement
+            Corrigez votre entraînement
           </h1>
 
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-700">
-            Mets à jour la durée, le ressenti, les notes ou l’idée
+            Mettez à jour la durée, le ressenti, les notes ou l’idée
             d’amélioration.
           </p>
         </header>

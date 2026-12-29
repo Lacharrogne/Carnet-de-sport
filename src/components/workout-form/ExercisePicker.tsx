@@ -11,7 +11,7 @@ import {
 import type { Workout } from '../../types/workout'
 import { ChloeFigure, getExerciseFigure } from '../exercise-figures'
 
-const USUAL = 'Tes habituels'
+const USUAL = 'Vos habituels'
 
 type ExercisePickerProps = {
   exercises: { name: string }[]

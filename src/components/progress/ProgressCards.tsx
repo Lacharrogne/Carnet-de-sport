@@ -459,7 +459,7 @@ export function MuscleBalancePanel({ balance }: { balance: MuscleBalance }) {
         <div className="mt-5 rounded-3xl border border-amber-400/15 bg-amber-400/5 p-4">
           <p className="text-sm font-black text-amber-700">Zones à ne pas oublier</p>
           <p className="mt-1.5 text-sm leading-6 text-slate-700">
-            Pas encore travaillées&nbsp;: {balance.neglected.join(', ')}. Pense à les
+            Pas encore travaillées&nbsp;: {balance.neglected.join(', ')}. Pensez à les
             intégrer pour un développement équilibré.
           </p>
         </div>

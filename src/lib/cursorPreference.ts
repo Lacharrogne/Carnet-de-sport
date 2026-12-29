@@ -36,7 +36,7 @@ export const CURSOR_OPTIONS: CursorOption[] = [
   {
     id: 'default',
     label: 'Normal',
-    description: 'Le curseur classique de ton appareil.',
+    description: 'Le curseur classique de votre appareil.',
     previewSrc: null,
   },
 ]

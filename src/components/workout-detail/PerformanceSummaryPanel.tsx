@@ -130,8 +130,8 @@ export function PerformanceSummaryPanel({
           </p>
 
           <p className="mt-2 text-sm leading-6 text-slate-700">
-            Pense à noter les blocs, les voies ou les cotations pour mieux
-            suivre ta progression en escalade.
+            Pensez à noter les blocs, les voies ou les cotations pour mieux
+            suivre votre progression en escalade.
           </p>
         </div>
       ) : null}

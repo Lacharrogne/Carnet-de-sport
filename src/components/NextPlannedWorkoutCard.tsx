@@ -26,7 +26,7 @@ export default function NextPlannedWorkoutCard({
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Planifie ta prochaine séance pour garder une direction claire.
+            Planifiez votre prochaine séance pour garder une direction claire.
           </p>
 
           <Button to="/planning" fullWidth className="mt-5">

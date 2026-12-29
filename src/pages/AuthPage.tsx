@@ -66,12 +66,12 @@ export default function AuthPage({
     setErrorMessage('')
 
     if (!isSignIn && !cleanedDisplayName) {
-      setErrorMessage('Ajoute un pseudo pour créer ton compte.')
+      setErrorMessage('Ajoutez un pseudo pour créer votre compte.')
       return
     }
 
     if (!cleanedEmail) {
-      setErrorMessage('Ajoute une adresse email.')
+      setErrorMessage('Ajoutez une adresse email.')
       return
     }
 
@@ -113,7 +113,7 @@ export default function AuthPage({
       }
 
       setMessage(
-        'Compte créé ! Touche le bouton de l’e-mail qu’on vient de t’envoyer. Il n’est pas là ? Regarde dans les indésirables.',
+        'Compte créé ! Touchez le bouton de l’e-mail qu’on vient de vous envoyer. Il n’est pas là ? Regardez dans les indésirables.',
       )
     } catch (error) {
       console.error('Erreur authentification :', error)
@@ -149,22 +149,22 @@ export default function AuthPage({
                 </p>
 
                 <h1 className="pop-title mt-6">
-                  {isSignIn ? 'Retrouve ton suivi sportif partout' : 'Commence ton carnet de sport'}
+                  {isSignIn ? 'Retrouvez votre suivi sportif partout' : 'Commencez votre carnet de sport'}
                 </h1>
 
                 <p className="mt-5 max-w-xl text-sm leading-7 text-slate-700 sm:text-base">
                   {isSignIn
-                    ? 'Connecte-toi pour sauvegarder tes séances, ton planning, ta progression, ton profil physique et tes défis.'
-                    : 'Crée ton compte pour noter tes séances, prévoir ta semaine et suivre tes progrès. Tu essaies tout pendant 14 jours, sans carte bancaire.'}
+                    ? 'Connectez-vous pour sauvegarder vos séances, votre planning, votre progression, votre profil physique et vos défis.'
+                    : 'Créez votre compte pour noter vos séances, prévoir votre semaine et suivre vos progrès. Vous essayez tout pendant 14 jours, sans carte bancaire.'}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-3">
-                <InfoLine icon="🏃" text="Tes séances restent enregistrées." />
-                <InfoLine icon="📅" text="Ton planning te suit partout." />
+                <InfoLine icon="🏃" text="Vos séances restent enregistrées." />
+                <InfoLine icon="📅" text="Votre planning vous suit partout." />
                 <InfoLine
                   icon="🎯"
-                  text="Tes objectifs et défis sont conservés."
+                  text="Vos objectifs et défis sont conservés."
                 />
               </div>
             </div>
@@ -205,13 +205,13 @@ export default function AuthPage({
               </p>
 
               <h2 className="mt-3 text-slate-900 text-2xl">
-                {isSignIn ? 'Se connecter' : 'Créer ton compte'}
+                {isSignIn ? 'Se connecter' : 'Créer votre compte'}
               </h2>
 
               <p className="mt-3 text-sm leading-7 text-slate-600">
                 {isSignIn
-                  ? 'Entre tes identifiants pour retrouver ton carnet.'
-                  : 'Choisis un pseudo et crée ton compte pour commencer à synchroniser tes données.'}
+                  ? 'Entrez vos identifiants pour retrouver votre carnet.'
+                  : 'Choisissez un pseudo et créez votre compte pour commencer à synchroniser vos données.'}
               </p>
             </div>
 
@@ -328,7 +328,7 @@ export default function AuthPage({
                   </>
                 ) : (
                   <>
-                    Tu as déjà un compte&nbsp;?{' '}
+                    Vous avez déjà un compte&nbsp;?{' '}
                     <button
                       type="button"
                       onClick={() => handleModeChange('sign-in')}

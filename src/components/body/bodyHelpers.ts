@@ -38,7 +38,7 @@ export function getWeightProjection(
   const remaining = last.weight - goalWeight
 
   if (Math.abs(remaining) < 0.2) {
-    return 'Objectif de poids atteint. Bravo, à toi de le stabiliser 💪'
+    return 'Objectif de poids atteint. Bravo, à vous de le stabiliser 💪'
   }
 
   const daysBetween =
@@ -57,8 +57,8 @@ export function getWeightProjection(
 
   if (!goingRightWay) {
     return needsToLose
-      ? 'Ton rythme actuel ne descend pas vers ton objectif. Un léger déficit calorique et de la régularité aideront.'
-      : 'Ton rythme actuel ne monte pas vers ton objectif. Un léger surplus calorique et du renforcement aideront.'
+      ? 'Votre rythme actuel ne descend pas vers votre objectif. Un léger déficit calorique et de la régularité aideront.'
+      : 'Votre rythme actuel ne monte pas vers votre objectif. Un léger surplus calorique et du renforcement aideront.'
   }
 
   const weeks = Math.abs(remaining / weeklyChange)
@@ -112,31 +112,31 @@ export function getBodySuggestion(
   mobilityWorkouts: number,
 ) {
   if (strengthWorkouts === 0 && cardioWorkouts === 0) {
-    return 'Commence par une petite séance simple : 20 minutes de marche, de mobilité ou de musculation légère.'
+    return 'Commencez par une petite séance simple : 20 minutes de marche, de mobilité ou de musculation légère.'
   }
 
   if (strengthWorkouts > cardioWorkouts + 2) {
-    return 'Tu travailles beaucoup la force. Ajoute une séance cardio courte pour mieux équilibrer ton profil.'
+    return 'Vous travaillez beaucoup la force. Ajoutez une séance cardio courte pour mieux équilibrer votre profil.'
   }
 
   if (cardioWorkouts > strengthWorkouts + 2) {
-    return 'Ton cardio est bien présent. Tu pourrais ajouter une séance de renforcement pour équilibrer ton corps.'
+    return 'Votre cardio est bien présent. Vous pourriez ajouter une séance de renforcement pour équilibrer votre corps.'
   }
 
   if (mobilityWorkouts === 0) {
-    return 'Tu n’as pas encore de séance mobilité. Une courte séance d’étirements pourrait améliorer ta récupération.'
+    return 'Vous n’avez pas encore de séance mobilité. Une courte séance d’étirements pourrait améliorer votre récupération.'
   }
 
-  return 'Ton profil est assez équilibré. Continue à varier les séances pour progresser sans te lasser.'
+  return 'Votre profil est assez équilibré. Continuez à varier les séances pour progresser sans vous lasser.'
 }
 
 export function getGoalSuggestion(goal: FitnessGoal) {
   if (goal === 'perte-de-poids') {
-    return 'Privilégie des recettes rassasiantes, riches en protéines et en légumes, tout en gardant du plaisir dans l’assiette.'
+    return 'Privilégiez des recettes rassasiantes, riches en protéines et en légumes, tout en gardant du plaisir dans l’assiette.'
   }
 
   if (goal === 'prise-de-muscle') {
-    return 'Pense à des repas plus riches en protéines et en glucides de qualité pour soutenir la récupération et la progression.'
+    return 'Pensez à des repas plus riches en protéines et en glucides de qualité pour soutenir la récupération et la progression.'
   }
 
   if (goal === 'endurance') {
@@ -144,10 +144,10 @@ export function getGoalSuggestion(goal: FitnessGoal) {
   }
 
   if (goal === 'performance') {
-    return 'L’objectif est de mieux organiser énergie, récupération et régularité autour de tes entraînements.'
+    return 'L’objectif est de mieux organiser énergie, récupération et régularité autour de vos entraînements.'
   }
 
-  return 'Cherche surtout une alimentation simple, régulière et agréable pour accompagner ton bien-être au quotidien.'
+  return 'Cherchez surtout une alimentation simple, régulière et agréable pour accompagner votre bien-être au quotidien.'
 }
 
 export function formatNumber(value: number) {

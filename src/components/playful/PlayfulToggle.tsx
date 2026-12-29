@@ -25,7 +25,7 @@ export default function PlayfulToggle() {
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             Chloé qui sautille, petites explosions d’éclairs au clic… Coupées
-            automatiquement si ton appareil demande moins d’animations.
+            automatiquement si votre appareil demande moins d’animations.
           </p>
         </div>
 

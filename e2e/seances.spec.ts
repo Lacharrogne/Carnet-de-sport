@@ -314,7 +314,7 @@ test('la séance se lance depuis les outils, et seuls les progrès entrent dans 
   await page.getByRole('button', { name: 'Terminer' }).click()
   await expect(page).toHaveURL(/\/workouts\/[0-9a-f-]{36}$/)
 
-  await expect(page.getByRole('heading', { name: 'Garder tes progrès dans le modèle ?' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Garder vos progrès dans le modèle ?' })).toBeVisible()
   await expect(page.getByText('60 → 65 kg')).toBeVisible()
   await expect(page.getByRole('checkbox')).toHaveCount(1)
   await page.getByRole('button', { name: 'Mettre à jour le modèle' }).click()
@@ -328,7 +328,7 @@ test('la séance se lance depuis les outils, et seuls les progrès entrent dans 
   // La question ne revient pas, et la prochaine séance repart du modèle entier.
   await page.reload()
   await expect(page.getByRole('heading', { name: /Épaules et bras/ }).first()).toBeVisible()
-  await expect(page.getByText('Garder tes progrès dans le modèle ?')).toHaveCount(0)
+  await expect(page.getByText('Garder vos progrès dans le modèle ?')).toHaveCount(0)
   await page.goto('/seance-live')
   await page.getByRole('button', { name: /Épaules et bras/ }).click()
   await expect(page.getByLabel(/^Nom de l’exercice/)).toHaveCount(3)
@@ -358,13 +358,13 @@ for (const [device, width] of [['téléphone', 390], ['ordinateur', 1280]] as co
     await page.getByRole('link', { name: /Créer mon carnet/ }).click()
     // À l'écran sans faire défiler, pas seulement dans la page.
     await expect(page.locator('input[autocomplete="new-password"]')).toBeInViewport({ ratio: 1 })
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Commence ton carnet de sport')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Commencez votre carnet de sport')
 
     // `/auth` seul reste la connexion, même en venant de l'inscription.
     if (width < 1024) await page.getByRole('button', { name: /menu/i }).first().click()
     await page.getByRole('link', { name: 'Se connecter' }).filter({ visible: true }).click()
     await expect(page.locator('input[autocomplete="current-password"]')).toBeVisible()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retrouve ton suivi sportif partout')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Retrouvez votre suivi sportif partout')
   })
 }
 
@@ -400,10 +400,10 @@ for (const width of [375, 1280]) {
     // Les deux messages, aucune fenêtre, le curseur dans le nom, sous l'en-tête fixe.
     await expect(name).toBeFocused()
     await expect(name).toHaveAttribute('aria-invalid', 'true')
-    await expect(name).toHaveAccessibleDescription('Donne un nom à ta séance.')
+    await expect(name).toHaveAccessibleDescription('Donnez un nom à votre séance.')
     const slider = page.getByRole('slider', { name: 'Durée', exact: true })
     await expect(slider).toHaveAttribute('aria-invalid', 'true')
-    await expect(slider).toHaveAccessibleDescription(/^Ajoute une durée/)
+    await expect(slider).toHaveAccessibleDescription(/^Ajoutez une durée/)
     await expect(page.getByRole('dialog')).toHaveCount(0)
     const header = (await page.locator('.pop-header').boundingBox())!
     const top = (await page.getByText('Nom de la séance').boundingBox())!.y
@@ -413,18 +413,18 @@ for (const width of [375, 1280]) {
 
     // Un champ corrigé perd son message ; l'autre garde le sien.
     await page.keyboard.type('Jambes')
-    await expect(page.getByText('Donne un nom à ta séance.')).toHaveCount(0)
-    await expect(page.getByText(/^Ajoute une durée/)).toBeVisible()
+    await expect(page.getByText('Donnez un nom à votre séance.')).toHaveCount(0)
+    await expect(page.getByText(/^Ajoutez une durée/)).toBeVisible()
 
     // Second envoi : la saisie de la durée s'ouvre d'elle-même.
     await save.focus()
     await page.keyboard.press('Enter')
     const typed = page.getByLabel('Durée (saisie libre)')
     await expect(typed).toBeFocused()
-    await expect(typed).toHaveAccessibleDescription(/^Ajoute une durée/)
+    await expect(typed).toHaveAccessibleDescription(/^Ajoutez une durée/)
     expect((await typed.boundingBox())!.y).toBeGreaterThanOrEqual(header.y + header.height)
     await page.keyboard.type('45')
-    await expect(page.getByText(/^Ajoute une durée/)).toHaveCount(0)
+    await expect(page.getByText(/^Ajoutez une durée/)).toHaveCount(0)
     await page.keyboard.press('Enter')
     await expect(page.getByRole('button', { name: '45 min' })).toBeFocused()
 
@@ -455,9 +455,9 @@ for (const width of [375, 1280]) {
     await add.focus()
     await page.keyboard.press('Enter')
     await expect(name).toBeFocused()
-    await expect(name).toHaveAccessibleDescription('Donne un nom à ta séance.')
-    await expect(date).toHaveAccessibleDescription('Choisis la date de ta séance.')
-    await expect(page.getByRole('slider', { name: 'Durée', exact: true })).toHaveAccessibleDescription(/^Ajoute une durée/)
+    await expect(name).toHaveAccessibleDescription('Donnez un nom à votre séance.')
+    await expect(date).toHaveAccessibleDescription('Choisissez la date de votre séance.')
+    await expect(page.getByRole('slider', { name: 'Durée', exact: true })).toHaveAccessibleDescription(/^Ajoutez une durée/)
     await expect(page.getByRole('dialog')).toHaveCount(0)
     expect((await page.getByText('Nom de la séance').boundingBox())!.y).toBeGreaterThanOrEqual(await headerBottom())
     await noOverflow()
@@ -484,10 +484,10 @@ for (const width of [375, 1280]) {
     await page.getByRole('button', { name: 'Enregistrer le profil' }).focus()
     await page.keyboard.press('Enter')
     await expect(nickname).toBeFocused()
-    await expect(nickname).toHaveAccessibleDescription('Ajoute un pseudo pour ton profil.')
+    await expect(nickname).toHaveAccessibleDescription('Ajoutez un pseudo pour votre profil.')
     expect((await nickname.boundingBox())!.y).toBeGreaterThanOrEqual(await headerBottom())
     await page.keyboard.type('Sam')
-    await expect(page.getByText('Ajoute un pseudo pour ton profil.')).toHaveCount(0)
+    await expect(page.getByText('Ajoutez un pseudo pour votre profil.')).toHaveCount(0)
     const photo = page.getByLabel('Choisir une image')
     await photo.setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') })
     await expect(photo).toHaveAccessibleDescription(/^Ce fichier n’est pas une image/)

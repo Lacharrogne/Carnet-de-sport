@@ -75,12 +75,12 @@ export default function WorkoutsPage({
               </p>
 
               <h1 className="pop-title mt-4">
-                Tout ton historique sportif
+                Tout votre historique sportif
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-                Retrouve tes séances, filtre par sport, trie ton historique et
-                garde une trace claire de ta progression.
+                Retrouvez vos séances, filtrez par sport, triez votre historique et
+                gardez une trace claire de votre progression.
               </p>
             </div>
 
@@ -262,7 +262,7 @@ export default function WorkoutsPage({
             <EmptyState
               icon="🏁"
               title="Aucune séance enregistrée"
-              description="Ajoute ta première séance pour commencer à suivre ta progression, tes records et ton temps d’entraînement."
+              description="Ajoutez votre première séance pour commencer à suivre votre progression, vos records et votre temps d’entraînement."
               actionLabel="+ Ajouter ma première séance"
               onAction={onAddWorkoutClick}
             />
@@ -270,7 +270,7 @@ export default function WorkoutsPage({
             <EmptyState
               icon="🔎"
               title="Aucun entraînement trouvé"
-              description="Essaie de modifier ta recherche, ton sport ou ton tri pour retrouver tes séances."
+              description="Essayez de modifier votre recherche, votre sport ou votre tri pour retrouver vos séances."
               actionLabel="Réinitialiser les filtres"
               onAction={resetFilters}
               secondary

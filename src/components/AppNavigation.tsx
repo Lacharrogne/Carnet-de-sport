@@ -20,13 +20,13 @@ const toolsLinks: MenuLink[] = [
   {
     to: '/seance-live',
     label: 'Démarrer une séance',
-    description: 'Tes modèles, à lancer tout de suite',
+    description: 'Vos modèles, à lancer tout de suite',
     icon: '🏋️',
   },
   {
     to: '/planning',
     label: 'Planning',
-    description: 'Préparer tes prochaines séances',
+    description: 'Préparer vos prochaines séances',
     icon: '📅',
   },
   {
@@ -38,7 +38,7 @@ const toolsLinks: MenuLink[] = [
   {
     to: '/progress',
     label: 'Progression',
-    description: 'Voir ton niveau, ton XP et tes badges',
+    description: 'Voir votre niveau, votre XP et vos badges',
     icon: '📊',
   },
 ]
@@ -117,7 +117,7 @@ export default function AppNavigation({
       <span className="pop-menu-icon">💎</span>
       <span className="min-w-0">
         <span className="block">Mon abonnement</span>
-        <span className="pop-menu-hint">T’abonner ou gérer sur Les Carnets</span>
+        <span className="pop-menu-hint">S’abonner ou gérer sur Les Carnets</span>
       </span>
     </a>
   )

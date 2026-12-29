@@ -45,11 +45,11 @@ export default function ProfilePage({
           <p className="text-5xl">🔒</p>
 
           <h1 className="pop-title mt-4">
-            Connecte-toi pour modifier ton profil
+            Connectez-vous pour modifier votre profil
           </h1>
 
           <p className="mt-3 text-slate-600">
-            Ton pseudo et ta photo seront utilisés dans la navigation.
+            Votre pseudo et votre photo seront utilisés dans la navigation.
           </p>
 
           <Link
@@ -103,7 +103,7 @@ function ProfileForm({
   const photoId = `${formId}-photo`
   const nameRef = useRef<HTMLInputElement>(null)
   const [showNameError, setShowNameError] = useState(false)
-  const nameError = showNameError && !displayName.trim() ? 'Ajoute un pseudo pour ton profil.' : undefined
+  const nameError = showNameError && !displayName.trim() ? 'Ajoutez un pseudo pour votre profil.' : undefined
   const [photoError, setPhotoError] = useState<string>()
 
   const displayInitials = getInitials(displayName || user.email || 'Sportif')
@@ -116,9 +116,9 @@ function ProfileForm({
     }
 
     const problem = !file.type.startsWith('image/')
-      ? 'Ce fichier n’est pas une image. Choisis un JPG, un PNG ou un WebP.'
+      ? 'Ce fichier n’est pas une image. Choisissez un JPG, un PNG ou un WebP.'
       : isAvatarTooBig(file)
-        ? 'Cette image dépasse 3 Mo. Choisis-en une plus légère.'
+        ? 'Cette image dépasse 3 Mo. Choisissez-en une plus légère.'
         : undefined
     setPhotoError(problem)
     if (problem) {
@@ -210,12 +210,12 @@ function ProfileForm({
               </p>
 
               <h1 className="pop-title mt-4">
-                Personnalise ton carnet
+                Personnalisez votre carnet
               </h1>
 
               <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-700 sm:text-base">
-                Ajoute un pseudo et une photo pour donner une vraie identité à
-                ton espace sportif.
+                Ajoutez un pseudo et une photo pour donner une vraie identité à
+                votre espace sportif.
               </p>
             </div>
 
@@ -337,7 +337,7 @@ function ProfileForm({
             <div>
               <h2 className="text-xl text-slate-900">Mes données</h2>
               <p className="text-sm text-slate-600">
-                Exporte tes séances et ton poids au format CSV (Excel,
+                Exportez vos séances et votre poids au format CSV (Excel,
                 LibreOffice).
               </p>
             </div>
@@ -378,9 +378,8 @@ function ProfileForm({
                 db={supabase}
                 carnet="sport"
                 userId={user.id}
-                description="Le jour d’une séance prévue, une notification te la rappelle, même carnet fermé. Rien les autres jours, ni si la séance est déjà faite."
+                description="Le jour d’une séance prévue, une notification vous la rappelle, même carnet fermé. Rien les autres jours, ni si la séance est déjà faite."
                 defaultHour={8}
-                tutoiement
               />
             )}
           </div>

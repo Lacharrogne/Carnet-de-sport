@@ -16,9 +16,9 @@ export function TemplateChips({ templates, appliedId, onApply, hint }: TemplateC
       <p className="rounded-2xl bg-azur-50 px-4 py-3 text-sm leading-6 text-slate-700">
         Astuce&nbsp;:{' '}
         <Link to="/templates" className="font-black text-azur-700 underline">
-          crée des modèles
+          créez des modèles
         </Link>{' '}
-        (PUSH, footing…) pour ne pas retaper tes séances à chaque fois.
+        (PUSH, footing…) pour ne pas retaper vos séances à chaque fois.
       </p>
     )
   }

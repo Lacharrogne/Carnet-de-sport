@@ -45,7 +45,7 @@ export default function WorkoutDetailPage({
 
     const name = await prompt({
       title: 'Enregistrer comme modèle',
-      message: 'Donne un nom à ce modèle de séance pour le réutiliser plus tard.',
+      message: 'Donnez un nom à ce modèle de séance pour le réutiliser plus tard.',
       defaultValue: workout.title,
       placeholder: 'Ex : Push, Jambes, Sortie longue…',
       confirmLabel: 'Créer le modèle',
@@ -82,8 +82,8 @@ export default function WorkoutDetailPage({
             className="mb-6 flex flex-col gap-3 rounded-2xl border border-slate-900 bg-lime-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <p className="text-sm leading-6 text-slate-800">
-              <strong className="font-black text-slate-900">Séance enregistrée.</strong> Tu peux ajuster la durée,
-              l’intensité et ton ressenti.
+              <strong className="font-black text-slate-900">Séance enregistrée.</strong> Vous pouvez ajuster la durée,
+              l’intensité et votre ressenti.
             </p>
             <button
               type="button"

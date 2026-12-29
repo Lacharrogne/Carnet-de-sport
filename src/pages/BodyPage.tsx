@@ -131,11 +131,11 @@ export default function BodyPage({
               </p>
 
               <h1 className="pop-title mt-6">
-                Visualise ton corps comme un personnage
+                Visualisez votre corps comme un personnage
               </h1>
 
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-700 sm:text-lg">
-                Suis tes informations physiques, tes zones travaillées et ton objectif principal. Les données restent indicatives et ne remplacent pas un avis médical.
+                Suivez vos informations physiques, vos zones travaillées et votre objectif principal. Les données restent indicatives et ne remplacent pas un avis médical.
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -163,7 +163,7 @@ export default function BodyPage({
 
               {isDefaultProfile(profile) ? (
                 <p className="mt-3 text-sm font-bold leading-6 text-slate-900">
-                  Ce sont des valeurs de départ. Remplis « Ton profil de base » plus bas pour avoir tes chiffres.
+                  Ce sont des valeurs de départ. Remplissez « Votre profil de base » plus bas pour avoir vos chiffres.
                 </p>
               ) : null}
 
@@ -178,7 +178,7 @@ export default function BodyPage({
               </div>
 
               <p className="mt-5 text-sm leading-6 text-slate-700">
-                Ces chiffres sont des repères pour suivre ton évolution. Un jour plus lourd n’a rien de grave.
+                Ces chiffres sont des repères pour suivre votre évolution. Un jour plus lourd n’a rien de grave.
               </p>
             </div>
           </div>
@@ -192,7 +192,7 @@ export default function BodyPage({
               </p>
 
               <h2 className="mt-2 text-slate-900 text-2xl">
-                Tes calories, au clair
+                Vos calories, au clair
               </h2>
             </div>
 
@@ -217,7 +217,7 @@ export default function BodyPage({
               value={`${formatNumber(energy.target)} kcal`}
               description={
                 energy.delta === 0
-                  ? 'Autour du maintien pour ton objectif.'
+                  ? 'Autour du maintien pour votre objectif.'
                   : `${energy.delta > 0 ? '+' : ''}${formatNumber(
                       energy.delta,
                     )} kcal par jour par rapport au maintien.`
@@ -233,7 +233,7 @@ export default function BodyPage({
                   ? `${formatNumber(energy.totalBurned)} kcal`
                   : '—'
               }
-              description="Cumul estimé sur toutes tes séances."
+              description="Cumul estimé sur toutes vos séances."
               icon="🔥"
             />
 
@@ -252,7 +252,7 @@ export default function BodyPage({
           <p className="mt-5 text-sm leading-6 text-slate-600">
             La dépense quotidienne suit la formule pour un homme&nbsp;: pour une femme, compte environ{' '}
             {formatNumber(womenGap)} kcal de moins, maintien et cible compris. Les calories des séances
-            sont calculées à partir de ton poids, de leur durée et de
+            sont calculées à partir de votre poids, de leur durée et de
             leur intensité (méthode MET). Ces chiffres restent indicatifs
             et ne remplacent pas un suivi nutritionnel personnalisé.
           </p>
@@ -279,7 +279,7 @@ export default function BodyPage({
                 </p>
 
                 <h2 className="mt-2 text-slate-900 text-2xl">
-                  Tes zones actives
+                  Vos zones actives
                 </h2>
               </div>
 
@@ -353,7 +353,7 @@ export default function BodyPage({
             </div>
 
             <p className="mt-8 text-center text-sm leading-6 text-slate-700">
-              Les zones s’activent selon tes séances&nbsp;: musculation pour la force, cardio pour l’endurance, mobilité pour la récupération.
+              Les zones s’activent selon vos séances&nbsp;: musculation pour la force, cardio pour l’endurance, mobilité pour la récupération.
             </p>
           </section>
 
@@ -364,7 +364,7 @@ export default function BodyPage({
               </p>
 
               <h2 className="mt-2 text-slate-900 text-2xl">
-                Ton profil de base
+                Votre profil de base
               </h2>
 
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -457,7 +457,7 @@ export default function BodyPage({
                 <InfoCard
                   title="Activité totale"
                   value={`${wholeTotal(bodyStats.totalDuration)} min`}
-                  description="Temps total enregistré dans tes séances."
+                  description="Temps total enregistré dans vos séances."
                 />
 
                 <InfoCard

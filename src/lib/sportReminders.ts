@@ -47,7 +47,7 @@ export function buildSportReminders(
     reminders.push({
       id: 'weekly-goal',
       emoji: '🎯',
-      text: `Encore ${remaining} min pour boucler ton objectif de la semaine`,
+      text: `Encore ${remaining} min pour boucler votre objectif de la semaine`,
       to: '/workouts/new',
     })
   }

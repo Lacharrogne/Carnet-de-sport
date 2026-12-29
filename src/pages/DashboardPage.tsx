@@ -101,9 +101,7 @@ export default function DashboardPage({
     navigate(`/workouts/${workoutId}`)
   }
 
-  const trialReminder = buildTrialReminder(trialStatus, trialDaysLeft, SUBSCRIPTION_HUB_URL, {
-    tutoiement: true,
-  })
+  const trialReminder = buildTrialReminder(trialStatus, trialDaysLeft, SUBSCRIPTION_HUB_URL)
   const dailyReminders = [
     ...(trialReminder ? [trialReminder] : []),
     ...buildSportReminders(plannedWorkouts, workouts, weeklyGoal.targetMinutes),
@@ -213,12 +211,12 @@ function DashboardHero({
           </p>
 
           <h1 className="pop-title mt-4 text-white">
-            Tes séances, ton objectif de la semaine
+            Vos séances, votre objectif de la semaine
           </h1>
 
           <p className="mt-4 max-w-2xl text-sm font-semibold leading-7 text-white sm:text-base">
-            Ajoute une séance, regarde où tu en es par rapport à ton objectif
-            et prépare la prochaine.
+            Ajoutez une séance, regardez où vous en êtes par rapport à votre objectif
+            et préparez la prochaine.
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -236,7 +234,7 @@ function DashboardHero({
             <HeroStat
               label="Séances"
               value={totalWorkouts}
-              description="dans ton carnet"
+              description="dans votre carnet"
             />
 
             <HeroStat
@@ -316,7 +314,7 @@ function WeekFocusCard({
             {formatDuration(targetMinutes)} prévus.
           </>
         ) : (
-          <>Définis un objectif pour mieux suivre ta semaine.</>
+          <>Définissez un objectif pour mieux suivre votre semaine.</>
         )}
       </p>
 
@@ -346,7 +344,7 @@ function WeeklyActivityCard({
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <p className="pop-eyebrow">
-            Ton activité
+            Votre activité
           </p>
 
           <h2 className="mt-2 text-slate-900 text-2xl">
@@ -365,7 +363,7 @@ function WeeklyActivityCard({
         goal={weeklyTarget > 0 ? weeklyTarget : undefined}
         goalLabel="Objectif hebdo"
                   unit="duration"
-        emptyLabel="Ajoute des séances pour voir ton activité hebdomadaire."
+        emptyLabel="Ajoutez des séances pour voir votre activité hebdomadaire."
       />
     </Panel>
   )
@@ -406,7 +404,7 @@ function RecentWorkoutsSection({
           </p>
 
           <h2 className="mt-2 text-slate-900 text-2xl">
-            Ton historique récent
+            Votre historique récent
           </h2>
         </div>
 
@@ -457,14 +455,14 @@ function QuickActions({
           </p>
 
           <p className="mt-1 text-sm leading-6 text-slate-600">
-            Note ton entraînement du jour.
+            Notez votre entraînement du jour.
           </p>
         </button>
 
         <ActionLink
           to="/seance-live"
           title="Démarrer une séance"
-          text="Tes modèles et la séance prévue, à lancer tout de suite."
+          text="Vos modèles et la séance prévue, à lancer tout de suite."
           icon="🏋️"
         />
 
@@ -478,14 +476,14 @@ function QuickActions({
         <ActionLink
           to="/planning"
           title="Planning"
-          text="Préparer tes prochaines séances."
+          text="Préparer vos prochaines séances."
           icon="📅"
         />
 
         <ActionLink
           to="/progress"
           title="Progression"
-          text="Voir ton niveau, ton XP et tes badges."
+          text="Voir votre niveau, votre XP et vos badges."
           icon="📊"
         />
 
@@ -635,7 +633,7 @@ function EmptyState({
       </h3>
 
       <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-slate-600">
-        Ajoute ton premier entraînement pour commencer à construire ton
+        Ajoutez votre premier entraînement pour commencer à construire votre
         historique.
       </p>
 

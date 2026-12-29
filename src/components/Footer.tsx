@@ -56,8 +56,8 @@ export default function Footer() {
         messages={[
           'Allez, on bouge !',
           'Bien joué, champion·ne !',
-          'Hydrate-toi 💧',
-          'À ta prochaine séance !',
+          'Hydratez-vous 💧',
+          'À votre prochaine séance !',
         ]}
       />
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1.2fr_2fr]">
@@ -74,8 +74,8 @@ export default function Footer() {
           </div>
 
           <p className="mt-5 max-w-sm text-sm leading-6 text-slate-600">
-            Note tes séances, retrouve tes charges de la dernière fois et
-            regarde tes records monter, semaine après semaine.
+            Notez vos séances, retrouvez vos charges de la dernière fois et
+            regardez vos records monter, semaine après semaine.
           </p>
 
           <ul className="mt-6 space-y-2">

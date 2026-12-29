@@ -180,7 +180,7 @@ export function PaceSlider({ category, distance, minutes, value, onChange }: Pac
 
       {!manual && computedText ? (
         <p className="mt-1 text-center text-xs font-bold text-slate-600">
-          Calculée avec ta distance et ta durée
+          Calculée avec votre distance et votre durée
         </p>
       ) : null}
 

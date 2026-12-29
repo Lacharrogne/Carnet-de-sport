@@ -74,12 +74,12 @@ export default function ChallengesPage({
               </p>
 
               <h1 className="pop-title mt-6">
-                Tes défis et ton niveau
+                Vos défis et votre niveau
               </h1>
 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
                 Chaque séance rapporte de l’XP. Les défis se débloquent tout
-                seuls quand tu les atteins.
+                seuls quand vous les atteignez.
               </p>
 
               <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">

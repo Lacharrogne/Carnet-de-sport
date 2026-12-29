@@ -77,7 +77,7 @@ export default class ErrorBoundary extends Component<
           <p className="mt-3 leading-7 text-slate-600">
             {this.state.isMissingPage
               ? 'Elle n’est pas encore gardée sur cet appareil. Elle s’ouvrira une fois le réseau revenu.'
-              : "Cette page n'a pas pu s'afficher correctement. Pas de panique, tes séances sont en sécurité. Recharge la page ou reviens à l'accueil."}
+              : "Cette page n'a pas pu s'afficher correctement. Pas de panique, vos séances sont en sécurité. Rechargez la page ou revenez à l'accueil."}
           </p>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3">

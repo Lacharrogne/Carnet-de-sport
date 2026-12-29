@@ -151,7 +151,7 @@ export default function InstallPrompt() {
               Installer Carnet de sport
             </p>
             <p className="mt-0.5 text-xs font-semibold text-slate-600">
-              Ajoute l'app à ton écran d'accueil pour un accès direct, en plein
+              Ajoutez l'app à votre écran d'accueil pour un accès direct, en plein
               écran.
             </p>
           </div>
@@ -167,7 +167,7 @@ export default function InstallPrompt() {
 
         {showIosHelp ? (
           <p className="mt-3 flex items-center gap-1.5 rounded-xl bg-azur-500/15 px-3 py-2.5 text-xs font-semibold text-azur-700">
-            Appuie sur
+            Appuyez sur
             <ShareIcon className="mx-0.5 inline h-3.5 w-3.5" />
             puis «&nbsp;Sur l'écran d'accueil&nbsp;».
           </p>

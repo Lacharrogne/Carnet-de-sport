@@ -88,15 +88,15 @@ export default function BodyMeasurements() {
     }
     // Rien n'est enregistré à moitié : la personne corrige, sa saisie reste là.
     if (refused.length > 0) {
-      setError(`Vérifie ces mesures (en cm, 300 au plus) : ${refused.join(', ')}.`)
+      setError(`Vérifiez ces mesures (en cm, 300 au plus) : ${refused.join(', ')}.`)
       return
     }
     if (!date) {
-      setError('Choisis une date.')
+      setError('Choisissez une date.')
       return
     }
     if (!hasValue) {
-      setError('Remplis au moins une mesure.')
+      setError('Remplissez au moins une mesure.')
       return
     }
     setError('')
@@ -112,7 +112,7 @@ export default function BodyMeasurements() {
         <div>
           <h2 className="text-slate-900 text-2xl">Mensurations</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Suis l'évolution de ton corps (en cm), au-delà du poids.
+            Suivez l'évolution de votre corps (en cm), au-delà du poids.
           </p>
         </div>
       </div>

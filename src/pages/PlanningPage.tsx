@@ -208,7 +208,7 @@ export default function PlanningPage({
     if (next.length === 0) {
       const isConfirmed = await confirm({
         title: 'Supprimer la séance prévue',
-        message: `Tu veux vraiment retirer « ${workout.title} » de ton planning ?`,
+        message: `Voulez-vous vraiment retirer « ${workout.title} » de votre planning ?`,
         confirmLabel: 'Supprimer',
         tone: 'danger',
       })
@@ -234,7 +234,7 @@ export default function PlanningPage({
   const handleClearOverdue = async () => {
     const isConfirmed = await confirm({
       title: 'Retirer les séances passées',
-      message: `Tes ${groups.overdue.length} séances à rattraper seront retirées du planning. Tes séances faites ne changent pas.`,
+      message: `Vos ${groups.overdue.length} séances à rattraper seront retirées du planning. Vos séances faites ne changent pas.`,
       confirmLabel: 'Tout retirer',
       tone: 'danger',
     })
@@ -336,12 +336,12 @@ export default function PlanningPage({
               </p>
 
               <h1 className="pop-title mt-6">
-                Prépare tes prochaines séances
+                Préparez vos prochaines séances
               </h1>
 
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-700">
-                Prévois tes séances de la semaine. Le jour venu, tu sais déjà
-                ce que tu fais.
+                Prévoyez vos séances de la semaine. Le jour venu, vous savez déjà
+                ce que vous faites.
               </p>
             </div>
 
@@ -378,7 +378,7 @@ export default function PlanningPage({
                   </p>
 
                   <p className="mt-2 text-sm text-slate-700">
-                    Ajoute une séance pour garder le rythme.
+                    Ajoutez une séance pour garder le rythme.
                   </p>
                 </>
               )}
@@ -429,8 +429,8 @@ export default function PlanningPage({
 
                 <h2 className="mt-2 text-slate-900 text-2xl">
                   {isEditing
-                    ? 'Ajuste ton programme.'
-                    : 'Crée ton prochain objectif'}
+                    ? 'Ajustez votre programme.'
+                    : 'Créez votre prochain objectif'}
                 </h2>
               </div>
 
@@ -587,7 +587,7 @@ export default function PlanningPage({
               </p>
 
               <h2 className="mt-2 text-slate-900 text-2xl">
-                Ton programme
+                Votre programme
               </h2>
             </div>
 
@@ -634,7 +634,7 @@ export default function PlanningPage({
                 </h3>
 
                 <p className="mt-2 text-sm text-slate-600">
-                  Planifie une séance pour garder une direction claire.
+                  Planifiez une séance pour garder une direction claire.
                 </p>
               </div>
             )}
