@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react'
+import Mipop from '../components/Mipop'
 import Button from '../components/ui/Button'
 import StatCard from '../components/ui/StatCard'
 import { useDialogs } from '../context/dialogContext'
@@ -373,12 +374,19 @@ export default function PlanningPage({
                 </>
               ) : (
                 <>
-                  <p className="mt-4 text-3xl font-black text-slate-900">
+                  {/* Jamais à côté d'une séance manquée : elle reste neutre. */}
+                  {plannedWorkouts.length === 0 && (
+                    <Mipop nom="flemme" pose="base" decoratif immediat className="mt-3 h-auto w-48 max-w-full" />
+                  )}
+
+                  <p className="mt-3 text-3xl font-black text-slate-900">
                     Rien de prévu
                   </p>
 
                   <p className="mt-2 text-sm text-slate-700">
-                    Ajoutez une séance pour garder le rythme.
+                    {plannedWorkouts.length === 0
+                      ? 'Dix minutes, ça compte aussi.'
+                      : 'Ajoutez une séance pour garder le rythme.'}
                   </p>
                 </>
               )}

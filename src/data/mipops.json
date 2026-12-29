@@ -1,0 +1,37 @@
+{
+  "personnages": [
+    {
+      "id": "turbo",
+      "nom": "Turbo",
+      "carnet": "sport",
+      "teinte": "#FFDAD6",
+      "couleur": "#FF6F61",
+      "alt": "Turbo, petit costaud corail avec un bandeau",
+      "poses": {
+        "base": {
+          "fichier": "sport/turbo-base.svg",
+          "viewBox": "-276 -456 554 469",
+          "largeur": 554,
+          "hauteur": 469
+        }
+      }
+    },
+    {
+      "id": "flemme",
+      "nom": "Flemme",
+      "carnet": "sport",
+      "teinte": "#E8DFFF",
+      "couleur": "#BBA6FF",
+      "alt": "Flemme, personnage lilas allongé sur un oreiller",
+      "poses": {
+        "base": {
+          "fichier": "sport/flemme-base.svg",
+          "viewBox": "-322 -321 651 365",
+          "largeur": 651,
+          "hauteur": 365
+        }
+      }
+    }
+  ],
+  "scenes": {}
+}
