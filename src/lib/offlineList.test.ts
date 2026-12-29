@@ -173,3 +173,19 @@ describe('createOfflineList', () => {
     expect(ids(account.a).sort()).toEqual(['1', '2'])
   })
 })
+
+describe('isConfirmed', () => {
+  it('attend que le compte ait vraiment la ligne', async () => {
+    const app = openApp()
+    app.open('confirmation')
+    await app.refresh()
+    online = false
+    await app.save([], [row('a', '2026-12-29')])
+    expect(ids(app.get())).toContain('a')
+    expect(app.isConfirmed('a')).toBe(false)
+    online = true
+    await app.refresh()
+    expect(app.isConfirmed('a')).toBe(true)
+    expect(app.isConfirmed('b')).toBe(false)
+  })
+})

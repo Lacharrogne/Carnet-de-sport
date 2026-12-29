@@ -1,5 +1,11 @@
-import { describe, expect, it } from 'vitest'
-import type { WorkoutDraft } from '../components/workout-form/workoutFormHelpers'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  clearDraftIf,
+  loadOpenDraft,
+  loadWorkoutDraft,
+  saveWorkoutDraft,
+  type WorkoutDraft,
+} from '../components/workout-form/workoutFormHelpers'
 import { startTimer } from './intervalTimer'
 import { buildWorkoutValues, createExercise, sessionEnd, type LiveSession } from './liveSession'
 import { findUnfinished } from './unfinishedWorkout'
@@ -63,5 +69,37 @@ describe('sessionEnd', () => {
 
   it('compte une heure pour une ancienne séance sans heure de dernière série', () => {
     expect(buildWorkoutValues(live(true), start + 30 * 60 * MIN, '2026-12-22').duration).toBe(60)
+  })
+})
+
+describe('brouillon et séance enregistrée', () => {
+  beforeEach(() => {
+    const kept = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => kept.get(key) ?? null,
+      setItem: (key: string, value: string) => void kept.set(key, value),
+      removeItem: (key: string) => void kept.delete(key),
+    })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('n’est plus à enregistrer quand sa séance est dans la liste', () => {
+    saveWorkoutDraft({ ...draft, id: 'a' })
+    expect(loadOpenDraft([{ id: 'b' }])?.id).toBe('a')
+    expect(loadOpenDraft([{ id: 'a' }])).toBeNull()
+    // Seulement caché : c'est la confirmation du compte qui l'efface.
+    expect(loadWorkoutDraft()?.id).toBe('a')
+  })
+
+  it('s’efface par son identifiant, jamais sans', () => {
+    saveWorkoutDraft({ ...draft, id: 'a' })
+    clearDraftIf((id) => id === 'b')
+    expect(loadWorkoutDraft()).not.toBeNull()
+    clearDraftIf((id) => id === 'a')
+    expect(loadWorkoutDraft()).toBeNull()
+
+    saveWorkoutDraft(draft)
+    clearDraftIf(() => true)
+    expect(loadWorkoutDraft()).not.toBeNull()
   })
 })

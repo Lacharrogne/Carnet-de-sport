@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-29
+
+### Une séance enregistrée n'est plus signalée « pas encore enregistrée » (#120)
+
+- **Ce qui change** : le bandeau « Séance pas encore enregistrée » ne revient plus après un enregistrement réussi. Le brouillon et la séance portent le même identifiant : « Relire et enregistrer » complète la même séance et n'en crée pas une deuxième. En cas d'échec, la saisie reste. Sans réseau, le brouillon est gardé sans bandeau (la séance est déjà dans la liste, en attente), puis effacé quand le compte l'a reçue.
+- **Pourquoi** : à la première séance d'un sport, la progression passe d'elle-même de « Première séance » à « Stable » dès que la séance entre dans la liste. Le formulaire, encore affiché une fraction de seconde, y voyait une modification et réécrivait le brouillon juste après son effacement. La durée tapée sans valider n'y était pour rien.
+- **À savoir** : le formulaire n'écrit plus rien dès l'envoi et n'efface pas son brouillon : `showLists` d'`App.tsx` le fait quand `workoutList.isConfirmed` le dit. Un brouillon gardé avant cette version n'a pas d'identifiant : on ne peut pas savoir s'il est déjà enregistré, il faut le supprimer à la main une fois.
+
 ## 2026-12-28
 
 ### Le Carnet de sport passe au vouvoiement (#119)

@@ -7,7 +7,7 @@ type NewWorkoutPageProps = {
   initialValues?: WorkoutFormValues
   submitLabel?: string
   /** `false` si l'enregistrement a échoué : la saisie est alors gardée. */
-  onSubmit: (values: WorkoutFormValues) => Promise<boolean>
+  onSubmit: (values: WorkoutFormValues, workoutId: string) => Promise<boolean>
   onCancel: () => void
   workouts?: Workout[]
   /** Choix d'un modèle, au-dessus du formulaire. */
