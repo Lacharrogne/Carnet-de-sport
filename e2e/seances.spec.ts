@@ -640,3 +640,32 @@ test('au chargement, seul le brouillon d’une séance déjà enregistrée est r
   await expect.poll(() => account.rows('workouts').length).toBe(2)
   await expect(banner(page)).toHaveCount(0)
 })
+
+test('chaque écran vide montre son Mipop, même sans réseau', async ({ page, account }) => {
+  const mipop = (file: string) => page.locator(`img[src="/mipops/sport/${file}.svg"]`)
+  await page.goto('/workouts')
+  await expect(page.getByRole('heading', { name: 'Votre première séance, même courte, commence ici' })).toBeVisible()
+  await expect(mipop('turbo-base')).toBeVisible()
+  await expect(page.locator('.mipop')).toHaveCount(1)
+
+  // Le planning n'a pas encore été ouvert : son dessin a été gardé d'avance.
+  await waitForOfflineCopy(page, 'WorkoutsPage')
+  await expect
+    .poll(() => page.evaluate(async () => Boolean(await caches.match('/mipops/sport/flemme-base.svg'))), { timeout: 20_000 })
+    .toBe(true)
+  await setOffline(page, account, true)
+  await page.goto('/planning')
+  await mipop('flemme-base').scrollIntoViewIfNeeded()
+  await expect.poll(() => mipop('flemme-base').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  await setOffline(page, account, false)
+})
+
+test('une séance manquée reste neutre, sans Mipop', async ({ page, account }) => {
+  account.tables.planned_workouts = [
+    { id: crypto.randomUUID(), user_id: USER_ID, title: 'Jambes', category: 'musculation', date: '2026-01-05', duration_minutes: 45, intensity: 'Moyenne', notes: '', status: 'planned' },
+  ]
+  await page.goto('/planning')
+  await expect(page.getByText('Rien de prévu', { exact: true })).toBeVisible()
+  await expect(page.getByText('Ajoutez une séance pour garder le rythme.')).toBeVisible()
+  await expect(page.locator('.mipop')).toHaveCount(0)
+})

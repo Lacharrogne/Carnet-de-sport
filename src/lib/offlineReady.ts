@@ -1,3 +1,5 @@
+import { mipopFiles } from './mipops'
+
 /**
  * Prépare l'ouverture sans réseau : les pages utiles à la salle sont chargées
  * une fois au calme, pour que le service worker les garde.
@@ -39,6 +41,8 @@ export async function prepareOffline(): Promise<void> {
         .map((entry) => entry.name)
         .filter((url) => url.startsWith(window.location.origin) && KEPT_FILES.test(url)),
     )
+    // Écrans vides : leurs dessins ne sont pas encore passés à l'écran.
+    for (const file of mipopFiles()) files.add(new URL(file, window.location.origin).href)
     for (const url of files) if (!(await caches.match(url))) await fetch(url)
   } catch {
     // Réseau coupé en route : on recommencera à la prochaine ouverture.

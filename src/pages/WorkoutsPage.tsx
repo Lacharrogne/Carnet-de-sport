@@ -1,3 +1,4 @@
+import Mipop from '../components/Mipop'
 import UnfinishedWorkoutCard from '../components/UnfinishedWorkoutCard'
 import { formatDuration } from '../lib/sliderValues'
 import { useMemo, useState } from 'react'
@@ -260,8 +261,8 @@ export default function WorkoutsPage({
             </>
           ) : workouts.length === 0 ? (
             <EmptyState
-              icon="🏁"
-              title="Aucune séance enregistrée"
+              mipop={{ nom: 'turbo', pose: 'base' }}
+              title="Votre première séance, même courte, commence ici"
               description="Ajoutez votre première séance pour commencer à suivre votre progression, vos records et votre temps d’entraînement."
               actionLabel="+ Ajouter ma première séance"
               onAction={onAddWorkoutClick}
@@ -284,13 +285,16 @@ export default function WorkoutsPage({
 
 function EmptyState({
   icon,
+  mipop,
   title,
   description,
   actionLabel,
   onAction,
   secondary = false,
 }: {
-  icon: string
+  icon?: string
+  /** Mipop affiché à la place de l'emoji. */
+  mipop?: { nom: string; pose: string }
   title: string
   description: string
   actionLabel: string
@@ -299,7 +303,11 @@ function EmptyState({
 }) {
   return (
     <div className="bg-white text-center rounded-3xl shadow-sm p-5 md:p-6">
-      <p className="text-5xl">{icon}</p>
+      {mipop ? (
+        <Mipop {...mipop} decoratif className="mx-auto h-36 w-auto sm:h-48" />
+      ) : (
+        <p className="text-5xl">{icon}</p>
+      )}
 
       <h2 className="mt-4 text-slate-900 text-2xl">{title}</h2>
 

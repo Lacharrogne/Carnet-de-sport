@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2026-12-29
 
+### Turbo et Flemme accueillent les écrans vides (#121)
+
+- **Ce qui change** : un Mipop remplace l'emoji quand il n'y a encore aucune séance (Séances) ou un planning vide (une séance manquée reste sans personnage).
+- **Pourquoi** : ces personnages jouent déjà dans les vidéos des Carnets, et un écran vide doit donner envie de commencer.
+- **À savoir** : les dessins de `public/mipops/` ne se modifient pas. `offlineReady.ts` les garde d'avance pour les écrans ouverts sans réseau. Jamais de Mipop près du poids, des mensurations ou des calories. Chloé reste la mascotte principale.
+
 ### Une séance enregistrée n'est plus signalée « pas encore enregistrée » (#120)
 
 - **Ce qui change** : le bandeau « Séance pas encore enregistrée » ne revient plus après un enregistrement réussi. Le brouillon et la séance portent le même identifiant : « Relire et enregistrer » complète la même séance et n'en crée pas une deuxième. En cas d'échec, la saisie reste. Sans réseau, le brouillon est gardé sans bandeau (la séance est déjà dans la liste, en attente), puis effacé quand le compte l'a reçue.
