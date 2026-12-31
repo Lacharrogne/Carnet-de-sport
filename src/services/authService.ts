@@ -1,9 +1,11 @@
 import { pausePush } from '../lib/push'
+import { acceptedTerms } from '../lib/terms'
 import { supabase } from './supabaseClient'
 
 const AVATAR_BUCKET = 'avatars'
 const MAX_AVATAR_SIZE = 3 * 1024 * 1024
 
+/** À n'appeler qu'une fois les conditions acceptées dans le formulaire. */
 export async function signUp(
   email: string,
   password: string,
@@ -15,6 +17,7 @@ export async function signUp(
     options: {
       data: {
         display_name: displayName.trim(),
+        ...acceptedTerms(),
       },
     },
   })

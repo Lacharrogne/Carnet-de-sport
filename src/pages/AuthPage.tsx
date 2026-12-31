@@ -1,12 +1,16 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
 
+import { TermsCheckbox } from '../components/ui/TermsCheckbox'
 import { VITRINE_URL } from '../config/ecosystemLinks'
 import { authErrorMessage } from '../lib/authErrors'
+import { readReturnPath } from '../lib/returnPath'
+import { TERMS_NEEDED } from '../lib/terms'
 import { signIn, signUp } from '../services/authService'
 
 type AuthPageProps = {
+  user?: User | null
   onBack?: () => void
   onAuthSuccess?: (user: User | null) => void
   onUserUpdate?: (user: User) => void
@@ -20,17 +24,20 @@ function wantsSignUp() {
 }
 
 export default function AuthPage({
+  user,
   onBack,
   onAuthSuccess,
   onUserUpdate,
 }: AuthPageProps) {
   const navigate = useNavigate()
+  const [returnPath] = useState(() => readReturnPath(window.location.search))
 
   const [mode, setMode] = useState<AuthMode>(() => (wantsSignUp() ? 'sign-up' : 'sign-in'))
   // Venu pour s'inscrire : sur téléphone, le formulaire passe avant la présentation.
   // Fixé à l'ouverture, pour que rien ne bouge en changeant d'onglet.
   const [isFormFirst] = useState(mode === 'sign-up')
   const [displayName, setDisplayName] = useState('')
+  const [hasAcceptedTerms, setHasAcceptedTerms] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isPasswordVisible, setIsPasswordVisible] = useState(false)
@@ -51,6 +58,7 @@ export default function AuthPage({
 
   const handleModeChange = (nextMode: AuthMode) => {
     setMode(nextMode)
+    setHasAcceptedTerms(false)
     setMessage('')
     setErrorMessage('')
   }
@@ -80,6 +88,11 @@ export default function AuthPage({
       return
     }
 
+    if (!isSignIn && !hasAcceptedTerms) {
+      setErrorMessage(TERMS_NEEDED)
+      return
+    }
+
     setIsLoading(true)
 
     try {
@@ -91,7 +104,7 @@ export default function AuthPage({
         }
 
         onAuthSuccess?.(data.user ?? null)
-        navigate('/')
+        navigate(returnPath, { replace: true })
         return
       }
 
@@ -108,7 +121,7 @@ export default function AuthPage({
       onAuthSuccess?.(data.user ?? null)
 
       if (data.session) {
-        navigate('/')
+        navigate(returnPath, { replace: true })
         return
       }
 
@@ -128,6 +141,9 @@ export default function AuthPage({
       setIsLoading(false)
     }
   }
+
+  // Déjà connecté : ici, ou dans un autre onglet après l'e-mail de confirmation.
+  if (user && !isLoading) return <Navigate to={returnPath} replace />
 
   return (
     <main className="min-h-screen overflow-x-hidden text-slate-900">
@@ -286,6 +302,10 @@ export default function AuthPage({
                 </a>
               )}
 
+              {!isSignIn && (
+                <TermsCheckbox checked={hasAcceptedTerms} onChange={setHasAcceptedTerms} />
+              )}
+
               {errorMessage ? (
                 <div className="rounded-2xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm font-bold text-red-700">
                   {errorMessage}
@@ -300,7 +320,7 @@ export default function AuthPage({
 
               <button
                 type="submit"
-                disabled={isLoading}
+                disabled={isLoading || (!isSignIn && !hasAcceptedTerms)}
                 className="pop-btn pop-btn-primary pop-btn-lg mt-2"
               >
                 {isLoading

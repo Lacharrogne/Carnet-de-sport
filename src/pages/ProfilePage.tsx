@@ -5,10 +5,10 @@ import {
 } from '../lib/userDisplay'
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { Link } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
 
 import { eraseUserAvatar, isAvatarTooBig, updateUserProfile, uploadUserAvatar } from '../services/authService'
+import { AccountNeeded } from '../components/AccountNeeded'
 import Button from '../components/ui/Button'
 import { FieldBlock, RequiredMark } from '../components/ui/FieldHint'
 import { goToField, invalidProps } from '../lib/fieldErrors'
@@ -41,24 +41,7 @@ export default function ProfilePage({
   if (!user) {
     return (
       <main className="min-h-screen px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
-        <section className="mx-auto max-w-3xl bg-white text-center rounded-3xl shadow-md p-6 md:p-8">
-          <p className="text-5xl">🔒</p>
-
-          <h1 className="pop-title mt-4">
-            Connectez-vous pour modifier votre profil
-          </h1>
-
-          <p className="mt-3 text-slate-600">
-            Votre pseudo et votre photo seront utilisés dans la navigation.
-          </p>
-
-          <Link
-            to="/auth"
-            className="pop-btn pop-btn-primary mt-6"
-          >
-            Se connecter
-          </Link>
-        </section>
+        <AccountNeeded reason="Créez votre carnet pour choisir votre pseudo et votre photo" from="/profile" />
       </main>
     )
   }
