@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2026-12-31
+
+### Conditions à accepter à l'inscription, et le profil dit pourquoi il faut un compte (#122)
+
+- **Ce qui change** : créer un compte demande de cocher « J'accepte les conditions d'utilisation et la politique de confidentialité » ; la version acceptée part avec l'inscription. Sans compte, « Mon profil » explique à quoi sert le compte et propose deux boutons identiques, « Créer mon carnet » et « J'ai déjà un compte », puis on revient au profil après connexion.
+- **Pourquoi** : le formulaire ne mentionnait pas les conditions, contrairement à celui de lescarnets.app.
+- **À savoir** : la version vit dans `src/lib/terms.ts`, identique dans les 4 dépôts. La base note la date et refuse un compte sans acceptation une fois la migration `0039` (vitrine-carnet) passée. Les comptes créés avant n'ont pas d'acceptation enregistrée. Le profil est la seule page réservée du carnet : les autres s'ouvrent en mode démo.
+
 ## 2026-12-29
 
 ### Turbo et Flemme accueillent les écrans vides (#121)
