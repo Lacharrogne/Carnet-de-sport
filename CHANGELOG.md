@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Un modèle ouvert directement ne renvoie plus à la liste (#129)
+
+- **Ce qui change** : « Démarrer » et « Modifier » un modèle attendent que les modèles soient arrivés du compte avant de le dire introuvable.
+- **Pourquoi** : après un rechargement, si les modèles arrivaient après les séances, la page renvoyait à la liste. Trouvé en relançant les tests.
+
 ### Un exercice sans rien de noté est signalé avant d'enregistrer (#129)
 
 - **Ce qui change** : au-dessus du bouton « Enregistrer », un message nomme les exercices sans séries, répétitions ni charge. La séance s'enregistre quand même.
