@@ -82,7 +82,9 @@ export default function WeeklyGoalCard({
                 <h2 className="mt-3 text-slate-900 text-2xl">
                   {isCompleted
                     ? 'Objectif validé cette semaine'
-                    : 'Continuez sur votre lancée'}
+                    : weeklyMinutes > 0
+                      ? 'Continuez sur votre lancée'
+                      : 'Votre semaine n’a pas encore commencé'}
                 </h2>
               </div>
 
