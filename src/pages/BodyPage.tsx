@@ -159,7 +159,7 @@ export default function BodyPage({
 
               {isDefaultProfile(profile) ? (
                 <p className="mt-3 text-sm font-bold leading-6 text-slate-900">
-                  Ce sont des valeurs de départ. Remplissez « Votre profil de base » plus bas pour avoir vos chiffres.
+                  Ce sont des valeurs de départ. Remplissez «&nbsp;Votre profil de base&nbsp;» plus bas pour avoir vos chiffres.
                 </p>
               ) : null}
 

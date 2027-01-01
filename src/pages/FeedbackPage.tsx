@@ -22,9 +22,9 @@ const DRAFT_KEY = 'sport-feedback-draft'
 const DRAFT_TTL_MS = 12 * 60 * 60 * 1000
 
 const KINDS: { value: FeedbackKind; emoji: string; label: string; placeholder: string }[] = [
-  { value: 'bug', emoji: '🐞', label: 'Un problème', placeholder: 'Que s’est-il passé ? Sur quelle page, et qu’attendiez-vous ?' },
-  { value: 'idea', emoji: '💡', label: 'Une idée', placeholder: 'Qu’est-ce qui vous aiderait à mieux vous entraîner ?' },
-  { value: 'praise', emoji: '❤️', label: 'J’aime bien', placeholder: 'Qu’est-ce qui vous plaît le plus ?' },
+  { value: 'bug', emoji: '🐞', label: 'Un problème', placeholder: 'Que s’est-il passé\u00a0? Sur quelle page, et qu’attendiez-vous\u00a0?' },
+  { value: 'idea', emoji: '💡', label: 'Une idée', placeholder: 'Qu’est-ce qui vous aiderait à mieux vous entraîner\u00a0?' },
+  { value: 'praise', emoji: '❤️', label: 'J’aime bien', placeholder: 'Qu’est-ce qui vous plaît le plus\u00a0?' },
   { value: 'other', emoji: '💬', label: 'Autre chose', placeholder: 'Dites-nous tout.' },
 ]
 
@@ -108,7 +108,7 @@ export default function FeedbackPage({
     if (insertError) {
       console.error(insertError)
       setStatus('idle')
-      setError('L’envoi n’a pas abouti. Votre message est conservé : réessayez dans un instant.')
+      setError('L’envoi n’a pas abouti. Votre message est conservé\u00a0: réessayez dans un instant.')
       return
     }
 

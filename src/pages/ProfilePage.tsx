@@ -245,7 +245,7 @@ function ProfileForm({
                 {...invalidProps(nameId, nameError)}
                 value={displayName}
                 onChange={(event) => setDisplayName(event.target.value)}
-                placeholder="Ex : Julie, Sportif du dimanche..."
+                placeholder="Ex&nbsp;: Julie, Sportif du dimanche..."
                 className={`pop-field ${nameError ? 'border-red-700' : ''}`}
               />
             </label>

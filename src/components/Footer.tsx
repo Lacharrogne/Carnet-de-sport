@@ -54,10 +54,10 @@ export default function Footer() {
         className="-top-[5.5rem] right-4 sm:right-10"
         emojis={['⚡', '💪', '🔥']}
         messages={[
-          'Allez, on bouge !',
-          'Bien joué, champion·ne !',
+          'Allez, on bouge\u00a0!',
+          'Bien joué, champion·ne\u00a0!',
           'Hydratez-vous 💧',
-          'À votre prochaine séance !',
+          'À votre prochaine séance\u00a0!',
         ]}
       />
       <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-6 py-12 md:grid-cols-[1.2fr_2fr]">

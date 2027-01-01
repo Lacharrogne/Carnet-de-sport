@@ -99,7 +99,7 @@ export function StartSession({ template, workouts, onUpdateTemplate, plannedId }
           <h1 className="pop-title mt-2 break-words">{template.name}</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             {isStrength && exercises.length === 0
-              ? 'Aucun exercice préparé : vous les choisirez au démarrage.'
+              ? 'Aucun exercice préparé\u00a0: vous les choisirez au démarrage.'
               : isStrength
               ? 'Changez vos charges si besoin. Sinon, démarrez directement.'
               : 'Changez la durée ou le programme si besoin. Sinon, continuez directement.'}

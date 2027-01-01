@@ -157,7 +157,7 @@ export function WeightTrackingSection({
                   type="text"
                   inputMode="decimal"
                   value={weightInput}
-                  placeholder="Ex : 72,3"
+                  placeholder="Ex&nbsp;: 72,3"
                   onChange={(event) =>
                     setWeightInput(sanitizeDecimalInput(event.target.value))
                   }
@@ -182,7 +182,7 @@ export function WeightTrackingSection({
                 type="text"
                 inputMode="decimal"
                 value={shownGoal}
-                placeholder="Ex : 68"
+                placeholder="Ex&nbsp;: 68"
                 onChange={(event) => {
                   const typed = sanitizeDecimalInput(event.target.value)
                   if ((parseDecimal(typed) ?? 0) > 500) return

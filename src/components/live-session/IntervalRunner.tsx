@@ -52,7 +52,7 @@ export function IntervalRunner({
   const figure = getActivityFigure(config.category, step.activity ?? INTERVAL_ACTIVITY)
     ?? getActivityFigure('hiit', 'Montées de genoux')
   const caption =
-    step.activity === null ? null : step.kind === 'work' ? step.activity : `Ensuite : ${step.activity}`
+    step.activity === null ? null : step.kind === 'work' ? step.activity : `Ensuite\u00a0: ${step.activity}`
 
   return (
     <main className="mx-auto w-full max-w-xl px-4 py-4 text-slate-900 sm:px-6 sm:py-8">

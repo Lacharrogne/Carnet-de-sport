@@ -209,7 +209,7 @@ export default function PlanningPage({
     if (next.length === 0) {
       const isConfirmed = await confirm({
         title: 'Supprimer la séance prévue',
-        message: `Voulez-vous vraiment retirer « ${workout.title} » de votre planning ?`,
+        message: `Voulez-vous vraiment retirer «\u00a0${workout.title}\u00a0» de votre planning\u00a0?`,
         confirmLabel: 'Supprimer',
         tone: 'danger',
       })
@@ -220,7 +220,7 @@ export default function PlanningPage({
 
     const answer = await choose({
       title: 'Supprimer la séance prévue',
-      message: `« ${workout.title} » revient encore ${next.length} fois après le ${formatDate(workout.date)}.`,
+      message: `«\u00a0${workout.title}\u00a0» revient encore ${next.length} fois après le ${formatDate(workout.date)}.`,
       choices: [
         { value: 'one', label: 'Seulement celle-ci' },
         { value: 'all', label: `Celle-ci et ${next.length > 1 ? `les ${next.length} suivantes` : 'la suivante'}` },
@@ -476,7 +476,7 @@ export default function PlanningPage({
                   {...invalidProps(ids.title, errors.title)}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
-                  placeholder="Ex : Séance jambes, footing, natation..."
+                  placeholder="Ex&nbsp;: Séance jambes, footing, natation..."
                   className={`pop-field ${errors.title ? 'border-red-700' : ''}`}
                 />
               </label>
@@ -539,7 +539,7 @@ export default function PlanningPage({
                   value={objective}
                   onChange={(event) => setObjective(event.target.value)}
                   rows={4}
-                  placeholder="Ex : Travailler les jambes, courir sans m’arrêter, améliorer mon cardio..."
+                  placeholder="Ex&nbsp;: Travailler les jambes, courir sans m’arrêter, améliorer mon cardio..."
                   className="pop-field resize-none"
                 />
               </label>

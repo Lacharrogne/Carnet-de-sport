@@ -158,7 +158,7 @@ function ProgramNotes({
           setTyping({ base, text: event.target.value })
           onChange(event.target.value, base)
         }}
-        placeholder="Ex : parcours, matériel, déroulé de la séance"
+        placeholder="Ex&nbsp;: parcours, matériel, déroulé de la séance"
         className="pop-field resize-none"
       />
     </label>

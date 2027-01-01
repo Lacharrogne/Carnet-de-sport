@@ -170,7 +170,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
     const done = exercise.sets.filter((set) => set.done).length
     if (done > 0) {
       const ok = await confirm({
-        title: `Retirer « ${exercise.name.trim() || 'cet exercice'} » ?`,
+        title: `Retirer «\u00a0${exercise.name.trim() || 'cet exercice'}\u00a0»\u00a0?`,
         message: `${done} série${done > 1 ? 's cochées seront perdues' : ' cochée sera perdue'}.`,
         confirmLabel: 'Retirer',
         cancelLabel: 'Garder',
@@ -195,7 +195,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
     if (countDoneSets(session) === 0) {
       const discard = await confirm({
         title: 'Aucune série cochée',
-        message: 'Cochez les séries faites pour les retrouver dans votre séance. Abandonner quand même ?',
+        message: 'Cochez les séries faites pour les retrouver dans votre séance. Abandonner quand même\u00a0?',
         confirmLabel: 'Abandonner la séance',
         cancelLabel: 'Continuer',
         tone: 'danger',
@@ -209,7 +209,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
     )
     if (left > 0) {
       const ok = await confirm({
-        title: 'Terminer la séance ?',
+        title: 'Terminer la séance\u00a0?',
         message: `Il reste ${left} série${left > 1 ? 's non cochées' : ' non cochée'}. Seules les séries cochées seront enregistrées.`,
         confirmLabel: 'Terminer',
         cancelLabel: 'Continuer',
@@ -231,7 +231,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
 
   const abandon = async () => {
     const ok = await confirm({
-      title: 'Abandonner la séance ?',
+      title: 'Abandonner la séance\u00a0?',
       message: 'Les séries cochées seront perdues.',
       confirmLabel: 'Abandonner',
       cancelLabel: 'Continuer',
@@ -269,7 +269,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
             <input
               value={freeTitle}
               onChange={(event) => setFreeTitle(event.target.value)}
-              placeholder="Nom de la séance (ex : Haut du corps)"
+              placeholder="Nom de la séance (ex&nbsp;: Haut du corps)"
               aria-label="Nom de la séance"
               className="w-full rounded-2xl bg-white px-4 py-3.5 font-semibold text-slate-900 ring-1 ring-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
             />
@@ -340,7 +340,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
                 <input
                   value={exercise.name}
                   onChange={(event) => updateExercise(exercise.id, (item) => ({ ...item, name: event.target.value }))}
-                  placeholder={`Exercice ${exerciseIndex + 1} (ex : Squat)`}
+                  placeholder={`Exercice ${exerciseIndex + 1} (ex\u00a0: Squat)`}
                   aria-label={`Nom de l’exercice ${exerciseIndex + 1}`}
                   className="min-w-0 flex-1 rounded-xl bg-transparent px-1 py-1 text-lg font-black text-slate-900 outline-none placeholder:text-slate-500 focus:shadow-md"
                 />
@@ -393,7 +393,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
                           type="button"
                           onClick={() => setFocusSet((previous) => ({ ...previous, [exercise.id]: isCurrent ? -1 : index }))}
                           aria-expanded={isCurrent}
-                          aria-label={`Série ${index + 1} : ${summary || 'à régler'}. ${isCurrent ? 'Replier' : 'Modifier'}`}
+                          aria-label={`Série ${index + 1}\u00a0: ${summary || 'à régler'}. ${isCurrent ? 'Replier' : 'Modifier'}`}
                           className="min-w-0 truncate rounded-xl px-2 py-2 text-left font-black text-slate-900 transition hover:bg-azur-50"
                         >
                           {summary || <span className="font-semibold text-slate-500">À régler</span>}

@@ -128,7 +128,7 @@ export default function AuthPage({
       }
 
       setMessage(
-        'Compte créé ! Touchez le bouton de l’e-mail qu’on vient de vous envoyer. Il n’est pas là ? Regardez dans les indésirables.',
+        'Compte créé\u00a0! Touchez le bouton de l’e-mail qu’on vient de vous envoyer. Il n’est pas là\u00a0? Regardez dans les indésirables.',
       )
     } catch (error) {
       console.error('Erreur authentification :', error)
@@ -244,7 +244,7 @@ export default function AuthPage({
                     type="text"
                     value={displayName}
                     onChange={(event) => setDisplayName(event.target.value)}
-                    placeholder="Ex : Julie, Sportif du dimanche..."
+                    placeholder="Ex&nbsp;: Julie, Sportif du dimanche..."
                     autoComplete="nickname"
                     className="pop-field"
                   />

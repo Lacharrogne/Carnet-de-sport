@@ -36,7 +36,7 @@ export default function BodyMeasurements() {
   const handleDelete = async (entry: BodyMeasurementEntry) => {
     const confirmed = await confirm({
       title: 'Supprimer ces mesures',
-      message: `Supprimer les mesures du ${formatDate(entry.date)} ?`,
+      message: `Supprimer les mesures du ${formatDate(entry.date)}\u00a0?`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })
@@ -88,7 +88,7 @@ export default function BodyMeasurements() {
     }
     // Rien n'est enregistré à moitié : la personne corrige, sa saisie reste là.
     if (refused.length > 0) {
-      setError(`Vérifiez ces mesures (en cm, 300 au plus) : ${refused.join(', ')}.`)
+      setError(`Vérifiez ces mesures (en cm, 300 au plus)\u00a0: ${refused.join(', ')}.`)
       return
     }
     if (!date) {

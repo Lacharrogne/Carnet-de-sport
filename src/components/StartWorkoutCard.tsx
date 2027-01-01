@@ -75,7 +75,7 @@ export default function StartWorkoutCard({
         <button
           type="button"
           onClick={startPlanned}
-          aria-label={`Démarrer la séance prévue aujourd’hui : ${planned.title}`}
+          aria-label={`Démarrer la séance prévue aujourd’hui\u00a0: ${planned.title}`}
           className="mt-4 flex w-full items-center gap-3 rounded-2xl border border-slate-900 bg-azur-500 p-4 text-left text-white shadow-sm transition hover:bg-azur-600"
         >
           <span aria-hidden="true" className="text-2xl">{emojiOf(planned.category)}</span>

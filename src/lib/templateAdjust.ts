@@ -51,9 +51,9 @@ export function adjustSuggestions(last: LastPerformance | null): AdjustSuggestio
   if (last.weight > 0 && last.assisted) {
     const less = lessAssistance(last.weight)
     return [
-      { label: `Comme la dernière fois : ${formatAssistance(last.weight)}`, field: 'weight', value: frenchNumber(last.weight) },
+      { label: `Comme la dernière fois\u00a0: ${formatAssistance(last.weight)}`, field: 'weight', value: frenchNumber(last.weight) },
       {
-        label: less === 0 ? 'Essayer sans aide' : `${frenchNumber(last.weight - less)} kg de moins : ${formatAssistance(less)}`,
+        label: less === 0 ? 'Essayer sans aide' : `${frenchNumber(last.weight - less)} kg de moins\u00a0: ${formatAssistance(less)}`,
         field: 'weight',
         value: frenchNumber(less),
       },
@@ -63,14 +63,14 @@ export function adjustSuggestions(last: LastPerformance | null): AdjustSuggestio
     const step = overloadStep(last.weight)
     const more = frenchNumber(last.weight + step)
     return [
-      { label: `Comme la dernière fois : ${frenchNumber(last.weight)} kg`, field: 'weight', value: frenchNumber(last.weight) },
-      { label: `+${frenchNumber(step)} kg : ${more} kg`, field: 'weight', value: more },
+      { label: `Comme la dernière fois\u00a0: ${frenchNumber(last.weight)} kg`, field: 'weight', value: frenchNumber(last.weight) },
+      { label: `+${frenchNumber(step)} kg\u00a0: ${more} kg`, field: 'weight', value: more },
     ]
   }
   if (last.reps <= 0) return []
   return [
-    { label: `Comme la dernière fois : ${last.reps} reps`, field: 'reps', value: String(last.reps) },
-    { label: `+1 rep : ${last.reps + 1} reps`, field: 'reps', value: String(last.reps + 1) },
+    { label: `Comme la dernière fois\u00a0: ${last.reps} reps`, field: 'reps', value: String(last.reps) },
+    { label: `+1 rep\u00a0: ${last.reps + 1} reps`, field: 'reps', value: String(last.reps + 1) },
   ]
 }
 
