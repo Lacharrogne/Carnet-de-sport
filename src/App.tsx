@@ -161,6 +161,8 @@ function AppShell() {
   const [templates, setTemplates] = useState<WorkoutTemplate[]>(
     DEMO_WORKOUT_TEMPLATES,
   )
+  // Compte dont les modèles ont été demandés, même sans réponse : avant, un modèle absent n'est pas introuvable.
+  const [templatesAskedFor, setTemplatesAskedFor] = useState<string | null>(null)
 
   const resetDemoData = useCallback(() => {
     setWorkouts(WORKOUTS)
@@ -359,7 +361,9 @@ function AppShell() {
             if (isMounted) setTemplates(remoteTemplates)
           },
           () => undefined,
-        ),
+        ).then(() => {
+          if (isMounted) setTemplatesAskedFor(currentUserId)
+        }),
       ])
 
     async function loadUserData() {
@@ -950,6 +954,7 @@ function AppShell() {
     }
   }
 
+  const areTemplatesPending = Boolean(user && templatesAskedFor !== user.id)
   const isLoadingRemoteData = Boolean(user && !hasLoadedRemoteData && !syncError)
 
   // Verrou d'abonnement par carnet (inerte tant que ENFORCE_TRIAL est false).
@@ -1202,6 +1207,7 @@ function AppShell() {
               element={
                 <StartTemplatePage
                   templates={templates}
+                  isPending={areTemplatesPending}
                   workouts={workouts}
                   onUpdateTemplate={handleUpdateTemplate}
                 />
@@ -1213,6 +1219,7 @@ function AppShell() {
               element={
                 <EditTemplatePage
                   templates={templates}
+                  isPending={areTemplatesPending}
                   workouts={workouts}
                   onUpdateTemplate={handleUpdateTemplate}
                 />

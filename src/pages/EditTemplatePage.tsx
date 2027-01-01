@@ -8,17 +8,20 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 
 type EditTemplatePageProps = {
   templates: WorkoutTemplate[]
+  /** Modèles pas encore reçus du compte. */
+  isPending: boolean
   workouts: Workout[]
   /** Résout `false` si l'enregistrement a échoué : on reste sur le formulaire. */
   onUpdateTemplate: (template: WorkoutTemplate) => Promise<boolean>
 }
 
-export default function EditTemplatePage({ templates, workouts, onUpdateTemplate }: EditTemplatePageProps) {
+export default function EditTemplatePage({ templates, isPending, workouts, onUpdateTemplate }: EditTemplatePageProps) {
   const { templateId } = useParams()
   const navigate = useNavigate()
   const template = templates.find((item) => item.id === templateId)
   useTitleName(template?.name)
 
+  if (!template && isPending) return <p className="px-4 py-16 text-center font-bold text-slate-700">Chargement du modèle…</p>
   if (!template) return <Navigate to="/templates" replace />
 
   return (

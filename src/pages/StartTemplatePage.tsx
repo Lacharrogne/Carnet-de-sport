@@ -17,13 +17,16 @@ import type { WorkoutTemplate } from '../types/workoutTemplate'
 
 type StartTemplatePageProps = {
   templates: WorkoutTemplate[]
+  /** Modèles pas encore reçus du compte. */
+  isPending: boolean
   workouts: Workout[]
   onUpdateTemplate: (template: WorkoutTemplate) => Promise<boolean>
 }
 
-export default function StartTemplatePage({ templates, ...props }: StartTemplatePageProps) {
+export default function StartTemplatePage({ templates, isPending, ...props }: StartTemplatePageProps) {
   const { templateId } = useParams()
   const template = templates.find((item) => item.id === templateId)
+  if (!template && isPending) return <p className="px-4 py-16 text-center font-bold text-slate-700">Chargement du modèle…</p>
   if (!template) return <Navigate to="/templates" replace />
   return <StartSession key={template.id} template={template} {...props} />
 }
