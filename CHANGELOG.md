@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Un exercice sans rien de noté est signalé avant d'enregistrer (#129)
+
+- **Ce qui change** : au-dessus du bouton « Enregistrer », un message nomme les exercices sans séries, répétitions ni charge. La séance s'enregistre quand même.
+- **Pourquoi** : un exercice vide passait sans qu'on le remarque, et ne comptait dans aucun progrès.
+- **À savoir** : seulement pour une séance : un modèle ou une séance prévue peut attendre le jour même pour ses chiffres.
+
 ### La charge part de la dernière connue, ou de 0 (#129)
 
 - **Ce qui change** : sur une charge pas encore réglée, « + » et « − » partent de la dernière charge notée pour cet exercice, même si elle date de plusieurs séances, et de 0 s'il n'y en a pas. Même règle dans le formulaire, les modèles et la séance en direct.

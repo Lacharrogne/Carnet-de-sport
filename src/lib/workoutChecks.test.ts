@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { findWorkoutErrors, firstWorkoutError } from './workoutChecks'
+import { describeEmptyExercises, findWorkoutErrors, firstWorkoutError } from './workoutChecks'
 
 const filled = { title: 'Jambes', date: '2026-12-20', duration: '45', today: '2026-12-28', kind: 'workout' as const }
 
@@ -30,5 +30,19 @@ describe('findWorkoutErrors', () => {
   it('accepte une date à venir au planning, mais pas une date vide', () => {
     expect(findWorkoutErrors({ ...filled, date: '2027-01-04', kind: 'planned' })).toEqual({})
     expect(Object.keys(findWorkoutErrors({ ...filled, title: '', date: '', duration: '', kind: 'planned' }))).toEqual(['title', 'date', 'duration'])
+  })
+})
+
+describe('describeEmptyExercises', () => {
+  const exercise = (name: string, more = {}) => ({ id: name, name, sets: '', reps: '', weight: '', rest: '', notes: '', ...more })
+
+  it('nomme seulement les exercices où rien n’est noté', () => {
+    expect(describeEmptyExercises([exercise('Squat'), exercise('Dips', { reps: '8' })])).toMatch(/: Squat\. .*cet exercice ne comptera pas/)
+    expect(describeEmptyExercises([exercise('Squat'), exercise('Dips', { rest: '2 min' })])).toMatch(/: Squat, Dips\. .*ces exercices ne compteront pas/)
+  })
+
+  it('ne dit rien quand tout est noté, ou sans exercice', () => {
+    expect(describeEmptyExercises([exercise('Squat', { sets: '3' }), exercise(' ')])).toBeNull()
+    expect(describeEmptyExercises(undefined)).toBeNull()
   })
 })
