@@ -250,7 +250,7 @@ export default function BodyPage({
           </div>
 
           <p className="mt-5 text-sm leading-6 text-slate-600">
-            La dépense quotidienne suit la formule pour un homme&nbsp;: pour une femme, compte environ{' '}
+            La dépense quotidienne suit la formule pour un homme&nbsp;: pour une femme, comptez environ{' '}
             {formatNumber(womenGap)} kcal de moins, maintien et cible compris. Les calories des séances
             sont calculées à partir de votre poids, de leur durée et de
             leur intensité (méthode MET). Ces chiffres restent indicatifs

@@ -57,7 +57,7 @@ function byMostRecent(workouts: Workout[]): Workout[] {
 }
 
 /**
- * Les exercices que tu fais le plus souvent (une fois par séance au plus),
+ * Les exercices faits le plus souvent (une fois par séance au plus),
  * du plus fréquent au moins fréquent ; à égalité, le plus récent d'abord.
  * Un nom de la bibliothèque garde son orthographe officielle ; un exercice
  * perso garde l'orthographe de sa dernière saisie.
@@ -101,7 +101,7 @@ export function getUsualExercises(
 
 /**
  * Nouvel exercice prêt à remplir : séries, reps, charge et repos reprennent
- * la dernière fois où tu l'as fait. La note, elle, repart à zéro.
+ * la dernière fois où il a été fait. La note, elle, repart à zéro.
  */
 export function createExerciseFromHistory(
   name: string,

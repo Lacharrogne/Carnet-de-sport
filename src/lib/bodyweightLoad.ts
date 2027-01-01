@@ -74,7 +74,7 @@ function withLoad(exercise: StrengthExercise, bodyWeight: number): StrengthExerc
   return { ...exercise, weight: frenchNumber(effectiveLoad(exercise.name, exercise.weight, bodyWeight)) }
 }
 
-/** « ≈ 70 kg avec ton poids » quand la charge réelle diffère de la charge notée. */
+/** « ≈ 70 kg avec votre poids » quand la charge réelle diffère de la charge notée. */
 export function bodyweightHint(noted: StrengthExercise, loaded: StrengthExercise | undefined): string | null {
   if (!loaded || loaded.weight === noted.weight) return null
   if (isAssisted(noted.name)) return loaded.weight ? `≈ ${loaded.weight} kg soulevés` : null

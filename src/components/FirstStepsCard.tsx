@@ -24,7 +24,7 @@ function todayKey() {
 }
 
 /**
- * « Tes premiers pas » : en haut de l'accueil tant qu'une étape reste à faire.
+ * « Vos premiers pas » : en haut de l'accueil tant qu'une étape reste à faire.
  * Trois séances express préremplies permettent de noter la première séance
  * en deux tapes (le formulaire s'ouvre déjà rempli, il suffit d'enregistrer).
  */
