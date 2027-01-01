@@ -381,6 +381,19 @@ html[data-cursor='sneaker'] [contenteditable='true'] {
   line-height: 1.35;
 }
 
+/* Focus clavier visible partout, comme dans les deux autres carnets. Écrit par
+   élément pour l'emporter sur la classe `outline-none`. */
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
 .daily-reminder-item.is-link:hover,
 .daily-reminder-item.is-link:focus-visible {
   background: #fff6e9;
