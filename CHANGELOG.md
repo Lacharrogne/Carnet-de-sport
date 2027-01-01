@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Un titre pour une semaine pas encore commencée (#129)
+
+- **Ce qui change** : sans aucune minute notée cette semaine, la carte de l'objectif titre « Votre semaine n’a pas encore commencé ».
+- **Pourquoi** : « Continuez sur votre lancée » s'affichait à 0 %.
+
 ### « Machines et poulies seulement » (#129)
 
 - **Ce qui change** : l'interrupteur du choix d'exercices s'appelle maintenant « Machines et poulies seulement ».
