@@ -1,5 +1,5 @@
 import { getTodayDateKey } from '../lib/dateKeys'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { SPORT_CATEGORIES } from '../data/sportOptions'
 import type {
   SportCategoryId,
@@ -33,6 +33,7 @@ import { toDateKey } from '../lib/chartData'
 import { invalidProps } from '../lib/fieldErrors'
 import { FieldBlock, RequiredMark } from './ui/FieldHint'
 import { useWorkoutErrors } from './workout-form/useWorkoutErrors'
+import { describeEmptyExercises } from '../lib/workoutChecks'
 
 type WorkoutFormProps = {
   initialValues?: WorkoutFormValues
@@ -137,6 +138,10 @@ export default function WorkoutForm({
     duration,
     kind: mode,
   })
+
+  // Un modèle peut attendre le jour même pour ses chiffres.
+  const emptyExercises = isTemplate ? null : describeEmptyExercises(details.strengthExercises)
+  const emptyExercisesId = useId()
 
   const [showDraftNotice, setShowDraftNotice] = useState(() =>
     draftHasContent(draft),
@@ -423,6 +428,12 @@ export default function WorkoutForm({
       </label>
       )}
 
+      {emptyExercises ? (
+        <p id={emptyExercisesId} className="rounded-2xl border border-slate-900 bg-amber-100 px-4 py-3 text-sm font-semibold leading-6 text-slate-900">
+          {emptyExercises}
+        </p>
+      ) : null}
+
       <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
         <button
           type="button"
@@ -435,6 +446,7 @@ export default function WorkoutForm({
         <button
           type="submit"
           disabled={saving}
+          aria-describedby={emptyExercises ? emptyExercisesId : undefined}
           className="pop-btn pop-btn-primary"
         >
           {saving ? 'Enregistrement…' : submitLabel}

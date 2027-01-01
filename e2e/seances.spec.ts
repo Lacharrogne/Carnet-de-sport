@@ -555,6 +555,8 @@ test('une charge pas encore réglée part de la dernière connue, ou de 0', asyn
 
 test('une première séance enregistrée ne laisse ni brouillon ni bandeau', async ({ page, account }) => {
   await fillWorkout(page)
+  // Rien de noté pour l'exercice : on prévient, sans bloquer.
+  await expect(page.getByText(/^Sans séries, répétitions ni charge\s: Développé couché/)).toBeVisible()
   const draft = await readDraft(page)
   await saveButton(page).click()
   await expectSavedOnce(page)

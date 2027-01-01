@@ -1,3 +1,4 @@
+import type { StrengthExercise } from '../types/workout'
 import { parseDuration } from './numberInput'
 
 export type WorkoutField = 'title' | 'date' | 'duration'
@@ -35,3 +36,17 @@ export function findWorkoutErrors({ title, date, duration, today, kind }: Checke
 /** Premier champ à corriger, dans l'ordre de l'écran. */
 export const firstWorkoutError = (errors: WorkoutErrors): WorkoutField | undefined =>
   (['title', 'date', 'duration'] as const).find((field) => errors[field])
+
+/**
+ * Exercices sans séries, répétitions ni charge. Ce n'est pas une erreur : la
+ * séance s'enregistre quand même, mais ils ne compteront pas dans les progrès.
+ */
+export function describeEmptyExercises(exercises: StrengthExercise[] | undefined): string | null {
+  const names = (exercises ?? [])
+    .filter((exercise) => exercise.name.trim() && ![exercise.sets, exercise.reps, exercise.weight].some((field) => field.trim()))
+    .map((exercise) => exercise.name.trim())
+  if (names.length === 0) return null
+  return `Sans séries, répétitions ni charge\u00a0: ${names.join(', ')}. Vous pouvez enregistrer quand même, mais ${
+    names.length > 1 ? 'ces exercices ne compteront' : 'cet exercice ne comptera'
+  } pas dans vos progrès.`
+}
