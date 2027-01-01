@@ -469,7 +469,7 @@ function QuickActions({
         <ActionLink
           to="/minuteur"
           title="Minuteur"
-          text="HIIT et fractionné : effort, repos et tours annoncés par un bip."
+          text="HIIT et fractionné&nbsp;: effort, repos et tours annoncés par un bip."
           icon="⏱️"
         />
 

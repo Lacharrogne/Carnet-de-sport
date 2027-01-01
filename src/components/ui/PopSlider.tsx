@@ -196,7 +196,7 @@ export function PopSlider({
   const stepButton = (direction: 1 | -1) => (
     <button
       type="button"
-      aria-label={`${label} : ${direction > 0 ? 'plus' : 'moins'}`}
+      aria-label={`${label}\u00a0: ${direction > 0 ? 'plus' : 'moins'}`}
       onPointerDown={(event) => {
         event.preventDefault()
         startRepeat(direction)

@@ -112,7 +112,7 @@ export function getBodySuggestion(
   mobilityWorkouts: number,
 ) {
   if (strengthWorkouts === 0 && cardioWorkouts === 0) {
-    return 'Commencez par une petite séance simple : 20 minutes de marche, de mobilité ou de musculation légère.'
+    return 'Commencez par une petite séance simple\u00a0: 20 minutes de marche, de mobilité ou de musculation légère.'
   }
 
   if (strengthWorkouts > cardioWorkouts + 2) {

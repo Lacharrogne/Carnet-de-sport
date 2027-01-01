@@ -228,19 +228,19 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '⚡',
       title: 'Séance courte',
-      text: 'Format rapide : parfait pour garder le rythme même quand vous avez peu de temps.',
+      text: 'Format rapide\u00a0: parfait pour garder le rythme même quand vous avez peu de temps.',
     })
   } else if (workout.duration >= 60) {
     items.push({
       icon: '🔥',
       title: 'Séance complète',
-      text: 'Grosse séance : vous avez pris le temps de travailler en profondeur.',
+      text: 'Grosse séance\u00a0: vous avez pris le temps de travailler en profondeur.',
     })
   } else {
     items.push({
       icon: '✅',
       title: 'Séance équilibrée',
-      text: 'Durée correcte : bon compromis entre efficacité et régularité.',
+      text: 'Durée correcte\u00a0: bon compromis entre efficacité et régularité.',
     })
   }
 
@@ -263,7 +263,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '💪',
       title: 'Charge la plus lourde',
-      text: `${heaviestExercise.name || 'Un exercice'} ressort avec la charge la plus élevée : ${formatWeight(
+      text: `${heaviestExercise.name || 'Un exercice'} ressort avec la charge la plus élevée\u00a0: ${formatWeight(
         heaviestExercise.weight,
       )}.`,
     })
@@ -302,7 +302,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '⛰️',
       title: 'Travail en relief',
-      text: `${getElevationLabel(workout.category)} indiqué : ${
+      text: `${getElevationLabel(workout.category)} indiqué\u00a0: ${
         details.elevation
       } m. Cela montre une séance plus exigeante qu’une séance plate.`,
     })
@@ -312,7 +312,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '🧘',
       title: 'Mobilité ciblée',
-      text: `Vous avez travaillé : ${details.bodyZones}. C’est utile pour équilibrer votre entraînement et améliorer votre récupération.`,
+      text: `Vous avez travaillé\u00a0: ${details.bodyZones}. C’est utile pour équilibrer votre entraînement et améliorer votre récupération.`,
     })
   }
 
@@ -328,7 +328,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '📈',
       title: 'Bonne dynamique',
-      text: 'La séance est notée en progression : vous pouvez vous appuyer dessus pour continuer à monter doucement.',
+      text: 'La séance est notée en progression\u00a0: vous pouvez vous appuyer dessus pour continuer à monter doucement.',
     })
   }
 
@@ -336,7 +336,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '🧠',
       title: 'Séance à analyser',
-      text: 'La séance est marquée en régression : fatigue, récupération ou intensité trop élevée peuvent expliquer ça.',
+      text: 'La séance est marquée en régression\u00a0: fatigue, récupération ou intensité trop élevée peuvent expliquer ça.',
     })
   }
 
@@ -344,7 +344,7 @@ export function getWorkoutAnalysisItems({
     items.push({
       icon: '🏆',
       title: 'Record détecté',
-      text: 'Très grosse séance : pensez à bien récupérer avant de chercher à refaire mieux.',
+      text: 'Très grosse séance\u00a0: pensez à bien récupérer avant de chercher à refaire mieux.',
     })
   }
 

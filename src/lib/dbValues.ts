@@ -58,10 +58,10 @@ export function saveAdvice(error: unknown): string {
     return 'Vérifiez votre connexion et réessayez dans un instant.'
   }
   if (/^(PGRST30\d|42501|401)$/.test(String(code)) || /jwt/i.test(text)) {
-    return 'Votre session a expiré : rechargez la page, reconnectez-vous puis réessayez.'
+    return 'Votre session a expiré\u00a0: rechargez la page, reconnectez-vous puis réessayez.'
   }
   if (/^2[23]/.test(String(code))) {
-    return "Une des valeurs n'est pas acceptée : vérifiez la durée et les nombres saisis."
+    return "Une des valeurs n'est pas acceptée\u00a0: vérifiez la durée et les nombres saisis."
   }
   return 'Réessayez dans un instant.'
 }

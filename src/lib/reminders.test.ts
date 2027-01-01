@@ -46,11 +46,11 @@ describe('buildTrialReminder', () => {
 
   it("prévient dans les 3 derniers jours d'essai", () => {
     expect(buildTrialReminder('trialing', 2, hub)).toMatchObject({
-      text: 'Plus que 2 jours d’essai : abonnez-vous pour garder votre carnet',
+      text: 'Plus que 2 jours d’essai\u00a0: abonnez-vous pour garder votre carnet',
       href: hub,
     })
     expect(buildTrialReminder('trialing', 1, hub)?.text).toBe(
-      'Plus que 1 jour d’essai : abonnez-vous pour garder votre carnet',
+      'Plus que 1 jour d’essai\u00a0: abonnez-vous pour garder votre carnet',
     )
   })
 

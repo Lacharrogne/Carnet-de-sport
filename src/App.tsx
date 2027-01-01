@@ -193,7 +193,7 @@ function AppShell() {
     const { waiting } = waitingChanges
     if (waiting > 0) {
       const confirmed = await confirm({
-        title: 'Se déconnecter maintenant ?',
+        title: 'Se déconnecter maintenant\u00a0?',
         message: `${waiting} changement${waiting > 1 ? 's' : ''} pas encore envoyé${waiting > 1 ? 's' : ''} à votre compte. L’envoi se fera à votre prochaine connexion sur cet appareil.`,
         confirmLabel: 'Me déconnecter',
       })
@@ -425,7 +425,7 @@ function AppShell() {
           }
 
           setSyncError(
-            'Votre compte ne répond pas. Vérifiez votre connexion puis réessayez : après une première ouverture avec du réseau, votre carnet s’ouvrira aussi sans.',
+            'Votre compte ne répond pas. Vérifiez votre connexion puis réessayez\u00a0: après une première ouverture avec du réseau, votre carnet s’ouvrira aussi sans.',
           )
         }
       }
@@ -604,7 +604,7 @@ function AppShell() {
 
     const hasSaved = await saveWorkoutsSafely(
       nextWorkouts,
-      'Erreur lors de la sauvegarde de la séance :',
+      'Erreur lors de la sauvegarde de la séance\u00a0:',
     )
 
     if (hasSaved) {
@@ -654,7 +654,7 @@ function AppShell() {
 
     const hasSaved = await saveWorkoutsSafely(
       nextWorkouts,
-      'Erreur lors de la modification de la séance :',
+      'Erreur lors de la modification de la séance\u00a0:',
     )
 
     if (hasSaved) {
@@ -673,7 +673,7 @@ function AppShell() {
 
     const confirmed = await confirm({
       title: 'Supprimer la séance',
-      message: `Voulez-vous vraiment supprimer « ${workoutToDelete.title} » ? Cette action est définitive.`,
+      message: `Voulez-vous vraiment supprimer «\u00a0${workoutToDelete.title}\u00a0»\u00a0? Cette action est définitive.`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })
@@ -688,7 +688,7 @@ function AppShell() {
 
     const hasDeleted = await saveWorkoutsSafely(
       nextWorkouts,
-      'Erreur lors de la suppression de la séance :',
+      'Erreur lors de la suppression de la séance\u00a0:',
     )
     // Supprimée avant d'être partie : son brouillon ne doit pas revenir.
     if (hasDeleted) clearDraftIf((id) => id === workoutId)
@@ -706,14 +706,14 @@ function AppShell() {
         ...changed.filter((item) => !known.has(item.id)),
         ...plannedWorkouts.map((item) => byId.get(item.id) ?? item),
       ],
-      'Erreur lors de la sauvegarde du planning :',
+      'Erreur lors de la sauvegarde du planning\u00a0:',
     )
   }
 
   const handleDeletePlannedWorkouts = async (ids: string[]) => {
     return savePlannedWorkoutsSafely(
       plannedWorkouts.filter((plannedWorkout) => !ids.includes(plannedWorkout.id)),
-      'Erreur lors de la suppression du planning :',
+      'Erreur lors de la suppression du planning\u00a0:',
     )
   }
 
@@ -728,7 +728,7 @@ function AppShell() {
 
     const confirmed = await confirm({
       title: 'Marquer comme réalisée',
-      message: `Ajouter « ${plannedWorkout.title} » à vos séances, à la date ${isLate ? `du ${day}` : 'd’aujourd’hui'} ?`,
+      message: `Ajouter «\u00a0${plannedWorkout.title}\u00a0» à vos séances, à la date ${isLate ? `du ${day}` : 'd’aujourd’hui'}\u00a0?`,
       confirmLabel: 'Marquer réalisée',
     })
 
@@ -839,7 +839,7 @@ function AppShell() {
     })
     const confirmed = await confirm({
       title: 'Supprimer la pesée',
-      message: `Supprimer la pesée du ${day} (${String(entry.weight).replace('.', ',')} kg) ?`,
+      message: `Supprimer la pesée du ${day} (${String(entry.weight).replace('.', ',')} kg)\u00a0?`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })

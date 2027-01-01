@@ -39,7 +39,7 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, knownWeig
           format={(value) => `${value} reps`}
           onChange={(value) => onChange({ reps: String(value) })}
           zone={repsZone}
-          marker={lastReps ? { value: lastReps, label: `Dernière fois : ${lastReps}` } : null}
+          marker={lastReps ? { value: lastReps, label: `Dernière fois\u00a0: ${lastReps}` } : null}
           text={{ value: set.reps, onChange: (value) => onChange({ reps: value }), inputMode: 'numeric', placeholder: '8' }}
         />
         <PopSlider
@@ -53,7 +53,7 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, knownWeig
           format={(value) => (assisted ? formatAssistance(value) : value === 0 ? 'Poids du corps' : `${frenchNumber(value)} kg`)}
           onChange={(value) => onChange({ weight: frenchNumber(value) })}
           zone={(value) => loadZone(value, lastWeight, assisted)}
-          marker={lastWeight ? { value: lastWeight, label: `Dernière fois : ${frenchNumber(lastWeight)} kg` } : null}
+          marker={lastWeight ? { value: lastWeight, label: `Dernière fois\u00a0: ${frenchNumber(lastWeight)} kg` } : null}
           text={{
             value: set.weight,
             onChange: (value) => {

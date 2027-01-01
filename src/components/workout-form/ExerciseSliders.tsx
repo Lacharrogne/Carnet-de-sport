@@ -42,7 +42,7 @@ export function RepsSlider({ exercise, last, onField }: Omit<ExerciseSlidersProp
       format={(value) => `${value} reps`}
       onChange={(value) => onField('reps', String(value))}
       zone={repsZone}
-      marker={last?.reps ? { value: last.reps, label: `Dernière fois : ${last.reps}` } : null}
+      marker={last?.reps ? { value: last.reps, label: `Dernière fois\u00a0: ${last.reps}` } : null}
       text={{
         value: exercise.reps,
         onChange: (value) => onField('reps', value),
@@ -72,7 +72,7 @@ export function WeightSlider({ exercise, last, knownWeight, onField }: ExerciseS
       format={(value) => (assisted ? formatAssistance(value) : value === 0 ? BODYWEIGHT : `${frenchNumber(value)} kg`)}
       onChange={(value) => onField('weight', value === 0 && !assisted ? BODYWEIGHT : frenchNumber(value))}
       zone={(value) => loadZone(value, lastWeight, assisted)}
-      marker={lastWeight !== null ? { value: lastWeight, label: `Dernière fois : ${frenchNumber(lastWeight)} kg` } : null}
+      marker={lastWeight !== null ? { value: lastWeight, label: `Dernière fois\u00a0: ${frenchNumber(lastWeight)} kg` } : null}
       text={{
         value: exercise.weight,
         onChange: (value) => {
@@ -101,7 +101,7 @@ export function ExerciseSliders({ exercise, last, knownWeight, onField }: Exerci
         format={(value) => `${value} série${value > 1 ? 's' : ''}`}
         onChange={(value) => onField('sets', String(value))}
         zone={setsZone}
-        marker={last?.sets ? { value: last.sets, label: `Dernière fois : ${last.sets}` } : null}
+        marker={last?.sets ? { value: last.sets, label: `Dernière fois\u00a0: ${last.sets}` } : null}
       />
 
       <RepsSlider exercise={exercise} last={last} onField={onField} />

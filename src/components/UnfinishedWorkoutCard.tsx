@@ -29,8 +29,8 @@ export default function UnfinishedWorkoutCard({ workouts }: { workouts: { id: st
 
   const discard = async (item: UnfinishedWorkout) => {
     const ok = await confirm({
-      title: 'Supprimer cette saisie ?',
-      message: `« ${item.title} » n’est pas enregistrée dans votre carnet. Elle sera perdue.`,
+      title: 'Supprimer cette saisie\u00a0?',
+      message: `«\u00a0${item.title}\u00a0» n’est pas enregistrée dans votre carnet. Elle sera perdue.`,
       confirmLabel: 'Supprimer',
       cancelLabel: 'Annuler',
       tone: 'danger',

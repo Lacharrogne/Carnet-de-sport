@@ -260,7 +260,7 @@ export function StrengthExercisesEditor({
                   <div className="min-w-0 flex-1">
                     <ExerciseTextField
                       label="Exercice"
-                      placeholder="Ex : Développé couché"
+                      placeholder="Ex&nbsp;: Développé couché"
                       list="exercise-library"
                       compact
                       {...fieldProps(exercise, 'name')}
@@ -297,7 +297,7 @@ export function StrengthExercisesEditor({
                 <div className="mt-3">
                   <ExerciseTextField
                     label="Note (facultatif)"
-                    placeholder="Ex : bonne amplitude"
+                    placeholder="Ex&nbsp;: bonne amplitude"
                     compact
                     {...fieldProps(exercise, 'notes')}
                   />

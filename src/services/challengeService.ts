@@ -183,7 +183,7 @@ export function getChallenges({
       id: 'cardio',
       icon: '🫀',
       title: 'Cardio lancé',
-      description: 'Ajoutez une séance cardio : course, vélo, marche, natation ou HIIT.',
+      description: 'Ajoutez une séance cardio\u00a0: course, vélo, marche, natation ou HIIT.',
       progress: hasCardio ? 1 : 0,
       target: 1,
       unit: 'séance',

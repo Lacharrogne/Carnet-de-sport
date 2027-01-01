@@ -49,7 +49,7 @@ describe('pickWorkoutCelebration', () => {
     const before = [workout('2026-12-14', 100)]
     const after = [workout('2026-12-16', 60, 'new'), ...before]
     expect(pickWorkoutCelebration(before, after, 150, wednesday)?.title).toBe(
-      'Objectif de la semaine atteint !',
+      'Objectif de la semaine atteint\u00a0!',
     )
   })
 
@@ -63,7 +63,7 @@ describe('pickWorkoutCelebration', () => {
     const before = [workout(dateKey(-2)), workout(dateKey(-1))]
     const after = [workout(dateKey(0)), ...before]
     expect(pickWorkoutCelebration(before, after, 0)?.title).toBe(
-      "3 jours d'affilée !",
+      "3 jours d'affilée\u00a0!",
     )
   })
 
@@ -72,7 +72,7 @@ describe('pickWorkoutCelebration', () => {
       workout('2020-01-01', 10, `old-${index}`),
     )
     const after = [workout('2020-01-02', 10, 'new'), ...before]
-    expect(pickWorkoutCelebration(before, after, 0)?.title).toBe('10 séances !')
+    expect(pickWorkoutCelebration(before, after, 0)?.title).toBe('10 séances\u00a0!')
   })
 
   it('renvoie null sans réussite', () => {

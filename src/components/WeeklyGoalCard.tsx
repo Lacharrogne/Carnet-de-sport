@@ -153,8 +153,8 @@ export default function WeeklyGoalCard({
 
               <span className="rounded-full bg-azur-50 px-3 py-1 text-xs font-black text-slate-900">
                 {isCompleted
-                  ? `Bonus : +${bonusMinutes} min`
-                  : `Reste : ${remainingMinutes} min`}
+                  ? `Bonus\u00a0: +${bonusMinutes} min`
+                  : `Reste\u00a0: ${remainingMinutes} min`}
               </span>
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function WeeklyGoalCard({
                     }}
                     inputMode="numeric"
                     className="pop-field"
-                    placeholder="Ex : 180"
+                    placeholder="Ex&nbsp;: 180"
                   />
                 </label>
 

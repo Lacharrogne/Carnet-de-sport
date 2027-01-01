@@ -22,8 +22,8 @@ export default function TrialBanner({ status, daysLeft }: TrialBannerProps) {
   const message = isExpired
     ? 'Votre essai gratuit est terminé. Abonnez-vous pour continuer à suivre vos séances.'
     : isEnding
-      ? `Plus que ${daysLeft} jour${daysLeft > 1 ? 's' : ''} d’essai : abonnez-vous pour garder votre carnet.`
-      : `Essai gratuit : il vous reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
+      ? `Plus que ${daysLeft} jour${daysLeft > 1 ? 's' : ''} d’essai\u00a0: abonnez-vous pour garder votre carnet.`
+      : `Essai gratuit\u00a0: il vous reste ${daysLeft} jour${daysLeft > 1 ? 's' : ''}.`
 
   return (
     <div className={`pop-trial mb-0 ${isEnding || isExpired ? 'is-ending' : ''}`}>

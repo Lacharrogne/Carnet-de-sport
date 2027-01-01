@@ -15,7 +15,7 @@ const goalRecipeAdvice: Record<HealthProfile['goal'], string> = {
   'bien-etre':
     'Choisissez des recettes simples, équilibrées et faciles à refaire dans la semaine.',
   performance:
-    'Orientez-vous vers des repas complets : protéines, glucides, bons lipides et bonne hydratation.',
+    'Orientez-vous vers des repas complets\u00a0: protéines, glucides, bons lipides et bonne hydratation.',
 }
 
 const goalLabels: Record<HealthProfile['goal'], string> = {

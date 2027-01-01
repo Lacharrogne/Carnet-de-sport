@@ -173,7 +173,7 @@ function TemplateCard({
   const handleDelete = async () => {
     const confirmed = await confirm({
       title: 'Supprimer le modèle',
-      message: `Voulez-vous vraiment supprimer le modèle « ${template.name} » ?`,
+      message: `Voulez-vous vraiment supprimer le modèle «\u00a0${template.name}\u00a0»\u00a0?`,
       confirmLabel: 'Supprimer',
       tone: 'danger',
     })

@@ -60,7 +60,7 @@ export default function WeekdayChart({ profile, weeks }: { profile: WeekdayProfi
                     key={day.label}
                     className="relative flex items-end justify-center"
                     onPointerEnter={() => setActive(index)}
-                    aria-label={`${day.name} : ${formatDuration(day.minutes)}, ${day.sessions} séance${day.sessions > 1 ? 's' : ''}`}
+                    aria-label={`${day.name}\u00a0: ${formatDuration(day.minutes)}, ${day.sessions} séance${day.sessions > 1 ? 's' : ''}`}
                   >
                     {isBest && (
                       <span

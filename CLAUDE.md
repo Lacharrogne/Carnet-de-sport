@@ -51,6 +51,9 @@ possible, et **sans jamais mentionner un nom de modèle d'IA**.
 - **Vouvoiement** dans tous les textes, comme dans les autres carnets, avec un
   ton chaleureux et sans jugement. Boutons à l'infinitif.
   `src/lib/politeTexts.test.ts` relit tous les textes.
+- **Espaces insécables** avant « ? ! : ; € » » et après « « » : `&nbsp;` dans le
+  JSX, `\u00a0` dans une chaîne (`src/lib/frenchSpaces.test.ts` le vérifie).
+  Jamais dans un texte enregistré puis relu (`programText.ts`).
 - **Aucun dialogue natif.** Zéro `window.confirm` / `prompt` / `alert` :
   utiliser le `DialogProvider` (`src/components/ui/DialogProvider.tsx`).
 - **Grilles mobiles** : toujours des colonnes définies (`grid-cols-1`…), jamais

@@ -93,7 +93,7 @@ export function DistanceSlider({ category, workouts, value, onChange }: NumberSl
         text={{ ...text, placeholder: String(range.resting) }}
         onChange={onChange}
         zone={(next) => distanceZone(next, range.zones)}
-        marker={last ? { value: last, label: `Dernière fois : ${format(last)}` } : null}
+        marker={last ? { value: last, label: `Dernière fois\u00a0: ${format(last)}` } : null}
         thumb={() => <SportThumb category={category} />}
       />
       {last ? lastTime(format(last)) : null}
@@ -124,7 +124,7 @@ export function ElevationSlider({ category, workouts, value, onChange }: NumberS
         text={{ ...text, placeholder: String(range.resting) }}
         onChange={onChange}
         zone={climbing ? undefined : (next) => elevationZone(next, range.zones)}
-        marker={last ? { value: last, label: `Dernière fois : ${format(last)}` } : null}
+        marker={last ? { value: last, label: `Dernière fois\u00a0: ${format(last)}` } : null}
       />
       {last ? lastTime(format(last)) : null}
     </div>
@@ -326,7 +326,7 @@ export function GradeSlider({ value, onChange, last }: FactSliderProps) {
         format={(next) => CLIMB_GRADES[next] ?? ''}
         onChange={(next) => onChange(CLIMB_GRADES[next])}
         zone={gradeZone}
-        marker={lastIndex >= 0 ? { value: lastIndex, label: `Dernière fois : ${last}` } : null}
+        marker={lastIndex >= 0 ? { value: lastIndex, label: `Dernière fois\u00a0: ${last}` } : null}
       />
       {lastIndex >= 0 ? lastTime(last ?? '') : null}
     </div>

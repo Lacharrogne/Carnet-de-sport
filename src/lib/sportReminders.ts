@@ -27,7 +27,7 @@ export function buildSportReminders(
     reminders.push({
       id: `today-${planned.id}`,
       emoji: '💪',
-      text: `C’est le jour : ${planned.title} (${formatDuration(planned.duration)})`,
+      text: `C’est le jour\u00a0: ${planned.title} (${formatDuration(planned.duration)})`,
       to: `/planning/${planned.id}/start`,
     })
   }
@@ -36,7 +36,7 @@ export function buildSportReminders(
     reminders.push({
       id: `tomorrow-${planned.id}`,
       emoji: '📅',
-      text: `Demain : ${planned.title} (${formatDuration(planned.duration)})`,
+      text: `Demain\u00a0: ${planned.title} (${formatDuration(planned.duration)})`,
       to: '/planning',
     })
   }

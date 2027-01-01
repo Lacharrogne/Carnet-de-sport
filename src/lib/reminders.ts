@@ -126,7 +126,7 @@ export function buildTrialReminder(
   return {
     id: 'trial-ending',
     emoji: '⏳',
-    text: `Plus que ${days} d’essai : abonnez-vous pour garder votre carnet`,
+    text: `Plus que ${days} d’essai\u00a0: abonnez-vous pour garder votre carnet`,
     href: hubUrl,
   }
 }

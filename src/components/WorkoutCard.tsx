@@ -285,20 +285,20 @@ function WorkoutDetailsList({
   }
 
   const items = [
-    details.exercises ? `Programme : ${programOneLine(details.exercises)}` : null,
+    details.exercises ? `Programme\u00a0: ${programOneLine(details.exercises)}` : null,
     details.sets ? /^[01]$/.test(String(details.sets).trim()) ? `${details.sets} série` : `${details.sets} séries` : null,
     details.reps ? `${details.reps} reps` : null,
-    details.weight ? `Charge : ${formatWeight(details.weight)}` : null,
+    details.weight ? `Charge\u00a0: ${formatWeight(details.weight)}` : null,
     details.distance
-      ? `Distance : ${formatDistance(details.distance, workout.category)}`
+      ? `Distance\u00a0: ${formatDistance(details.distance, workout.category)}`
       : null,
-    details.pace ? `${getPaceLabel(workout.category)} : ${details.pace}` : null,
-    details.swimmingStyle ? `Nage : ${details.swimmingStyle}` : null,
-    details.position ? `Poste : ${details.position}` : null,
-    details.goals !== undefined ? `Buts : ${details.goals}` : null,
-    details.assists !== undefined ? `Passes : ${details.assists}` : null,
-    details.elevation ? `${getElevationLabel(workout.category)} : ${details.elevation} m` : null,
-    details.bodyZones ? `Zones : ${details.bodyZones}` : null,
+    details.pace ? `${getPaceLabel(workout.category)}\u00a0: ${details.pace}` : null,
+    details.swimmingStyle ? `Nage\u00a0: ${details.swimmingStyle}` : null,
+    details.position ? `Poste\u00a0: ${details.position}` : null,
+    details.goals !== undefined ? `Buts\u00a0: ${details.goals}` : null,
+    details.assists !== undefined ? `Passes\u00a0: ${details.assists}` : null,
+    details.elevation ? `${getElevationLabel(workout.category)}\u00a0: ${details.elevation} m` : null,
+    details.bodyZones ? `Zones\u00a0: ${details.bodyZones}` : null,
   ].filter((item): item is string => Boolean(item))
 
   if (items.length === 0) {

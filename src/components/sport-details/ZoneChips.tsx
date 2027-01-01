@@ -71,7 +71,7 @@ export function ZoneChips({ category, value, onChange }: ZoneChipsProps) {
             }}
             enterKeyHint="done"
             aria-label="Autre zone"
-            placeholder="Ex : lombaires"
+            placeholder="Ex&nbsp;: lombaires"
             className="pop-field w-36"
           />
         )}

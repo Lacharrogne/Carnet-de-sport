@@ -31,7 +31,7 @@ export default function SportMixBar({ mix }: { mix: SportShare[] }) {
         <div
           className="flex h-7 w-full gap-[2px] rounded-[6px] bg-white"
           role="img"
-          aria-label={`Temps par sport : ${mix
+          aria-label={`Temps par sport\u00a0: ${mix
             .map((item) => `${item.label} ${percent(item.share)} (${formatDuration(item.minutes)})`)
             .join(', ')}`}
         >

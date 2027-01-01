@@ -22,8 +22,8 @@ export function useConfirmReplace() {
     const current = loadLiveSession()
     if (!current || countDoneSets(current) === 0) return true
     return confirm({
-      title: 'Remplacer la séance en cours ?',
-      message: `« ${current.title} » est déjà commencée en direct. Ses séries cochées seront perdues.`,
+      title: 'Remplacer la séance en cours\u00a0?',
+      message: `«\u00a0${current.title}\u00a0» est déjà commencée en direct. Ses séries cochées seront perdues.`,
       confirmLabel: 'Remplacer',
       cancelLabel: 'Annuler',
       tone: 'danger',
@@ -69,7 +69,7 @@ export function useQuickStart({
     if (last && sure.length > 0) {
       const answer = await choose({
         title: 'Vous avez progressé la dernière fois',
-        message: `${sure.map((item) => `${item.name} : ${item.changes.map((change) => describeChange(item.name, change)).join(', ')}`).join('\n')}\nRepartir avec ces progrès\u00a0?`,
+        message: `${sure.map((item) => `${item.name}\u00a0: ${item.changes.map((change) => describeChange(item.name, change)).join(', ')}`).join('\n')}\nRepartir avec ces progrès\u00a0?`,
         tone: 'default',
         choices: [
           { value: 'progress', label: 'Oui, et garder dans le modèle' },

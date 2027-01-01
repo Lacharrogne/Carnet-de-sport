@@ -304,8 +304,8 @@ export default function WorkoutForm({
             onChange={(event) => setTitle(event.target.value)}
             placeholder={
               isTemplate
-                ? 'Ex : PUSH, Jambes, Footing du dimanche...'
-                : 'Ex : Séance PUSH, footing, sortie vélo...'
+                ? 'Ex\u00a0: PUSH, Jambes, Footing du dimanche...'
+                : 'Ex\u00a0: Séance PUSH, footing, sortie vélo...'
             }
             className={`pop-field ${errors.title ? 'border-red-700' : ''}`}
           />
@@ -405,8 +405,8 @@ export default function WorkoutForm({
           rows={3}
           placeholder={
             isTemplate
-              ? 'Ex : échauffement 10 min, tempo lent sur la descente.'
-              : 'Ex : Bonne séance, mais j’ai manqué d’énergie sur la fin.'
+              ? 'Ex\u00a0: échauffement 10 min, tempo lent sur la descente.'
+              : 'Ex\u00a0: Bonne séance, mais j’ai manqué d’énergie sur la fin.'
           }
           className="pop-field resize-none"
         />
@@ -422,7 +422,7 @@ export default function WorkoutForm({
           value={improvementIdea}
           onChange={(event) => setImprovementIdea(event.target.value)}
           rows={3}
-          placeholder="Ex : Mieux gérer les temps de repos ou ajouter 5 minutes de cardio."
+          placeholder="Ex&nbsp;: Mieux gérer les temps de repos ou ajouter 5 minutes de cardio."
           className="pop-field resize-none"
         />
       </label>

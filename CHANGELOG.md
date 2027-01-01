@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Les signes ? ! : ; ne passent plus seuls à la ligne (#129)
+
+- **Ce qui change** : tous les textes utilisent une espace insécable avant ? ! : ; € » et après «, et un test le vérifie à chaque modification (`src/lib/frenchSpaces.test.ts`, repris de la vitrine).
+- **Pourquoi** : sur l'accueil, le « ? » de « Combien de minutes voulez-vous bouger ? » se retrouvait seul sur sa ligne.
+- **À savoir** : les débuts de notes enregistrés avec une séance (« Objectif prévu : », « Détail : ») et le programme des autres sports gardent leur espace simple : ils sont relus ensuite.
+
 ### Un modèle ouvert directement ne renvoie plus à la liste (#129)
 
 - **Ce qui change** : « Démarrer » et « Modifier » un modèle attendent que les modèles soient arrivés du compte avant de le dire introuvable.

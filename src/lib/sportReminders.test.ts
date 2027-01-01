@@ -27,8 +27,8 @@ describe('buildSportReminders', () => {
       thursday,
     ).map((reminder) => reminder.text)
     expect(texts).toEqual([
-      'C’est le jour : Haut du corps (45 min)',
-      'Demain : Footing (45 min)',
+      'C’est le jour\u00a0: Haut du corps (45 min)',
+      'Demain\u00a0: Footing (45 min)',
     ])
   })
 

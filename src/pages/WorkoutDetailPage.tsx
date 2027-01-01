@@ -47,7 +47,7 @@ export default function WorkoutDetailPage({
       title: 'Enregistrer comme modèle',
       message: 'Donnez un nom à ce modèle de séance pour le réutiliser plus tard.',
       defaultValue: workout.title,
-      placeholder: 'Ex : Push, Jambes, Sortie longue…',
+      placeholder: 'Ex\u00a0: Push, Jambes, Sortie longue…',
       confirmLabel: 'Créer le modèle',
     })
 
