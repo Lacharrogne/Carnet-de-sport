@@ -1,5 +1,6 @@
 import { getTodayDateKey } from './lib/dateKeys'
 import { onReturn } from './lib/onReturn'
+import { usePageTitle } from './lib/pageTitle'
 import { saveAdvice } from './lib/dbValues'
 import {
   Suspense,
@@ -121,6 +122,7 @@ function App() {
 function AppShell() {
   const navigate = useNavigate()
   const location = useLocation()
+  usePageTitle(location.pathname)
   const { confirm, alert: showAlert } = useDialogs()
 
   useLayoutEffect(() => {

@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Chaque page a son titre d'onglet (#128)
+
+- **Ce qui change** : l'onglet dit « Nom de la page · Carnet de sport » partout, avec le nom de la séance ou du modèle quand il y en a un.
+- **Pourquoi** : seules quatre pages avaient leur titre, et la liste des séances gardait « Séance en direct » après une séance.
+- **À savoir** : Les titres sont dans `src/lib/pageTitles.ts`, écrits par `src/lib/pageTitle.ts` (identique dans les 3 carnets). Un nom qui contient un montant, une adresse e-mail ou un téléphone est remplacé par le titre général. `e2e/titres.spec.ts` parcourt toutes les pages, retour arrière compris, et échoue si une page de `App.tsx` y manque.
+
 ### La dépense quotidienne suit la formule de votre choix (#127)
 
 - **Ce qui change** : « Votre profil de base » a un champ facultatif « Formule utilisée pour l'estimation » (femme, homme, je préfère ne pas répondre). Maintien, cible et dépense estimée suivent ce choix. Sans réponse, ils donnent une fourchette entre les deux formules.
