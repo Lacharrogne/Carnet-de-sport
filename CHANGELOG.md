@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### « sur 1 série » : le singulier est accordé (#129)
+
+- **Ce qui change** : l'analyse d'une séance, la carte d'une séance et l'objectif de la semaine accordent « série » et « minute » avec leur nombre (`src/lib/countLabel.ts`).
+- **Pourquoi** : l'analyse écrivait « sur 1 séries ».
+
 ### Chaque page a son titre d'onglet (#128)
 
 - **Ce qui change** : l'onglet dit « Nom de la page · Carnet de sport » partout, avec le nom de la séance ou du modèle quand il y en a un.

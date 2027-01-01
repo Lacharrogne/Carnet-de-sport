@@ -286,7 +286,7 @@ function WorkoutDetailsList({
 
   const items = [
     details.exercises ? `Programme : ${programOneLine(details.exercises)}` : null,
-    details.sets ? `${details.sets} séries` : null,
+    details.sets ? /^[01]$/.test(String(details.sets).trim()) ? `${details.sets} série` : `${details.sets} séries` : null,
     details.reps ? `${details.reps} reps` : null,
     details.weight ? `Charge : ${formatWeight(details.weight)}` : null,
     details.distance

@@ -1,3 +1,4 @@
+import { countLabel } from '../lib/countLabel'
 import { wholeTotal } from '../lib/dbValues'
 import { useState } from 'react'
 
@@ -286,15 +287,15 @@ function getMotivationText(
 ) {
   if (isCompleted) {
     if (bonusMinutes > 0) {
-      return `Bien joué. Vous avez dépassé votre objectif de ${bonusMinutes} minutes cette semaine.`
+      return `Bien joué. Vous avez dépassé votre objectif de ${countLabel(bonusMinutes, 'minute')} cette semaine.`
     }
 
     return 'Bien joué. Vous avez rempli votre objectif hebdomadaire, vous pouvez maintenant viser le bonus ou récupérer intelligemment.'
   }
 
   if (remainingMinutes <= 30) {
-    return `Il ne vous reste que ${remainingMinutes} minutes. Une petite séance suffit pour valider la semaine.`
+    return `Il ne vous reste que ${countLabel(remainingMinutes, 'minute')}. Une petite séance suffit pour valider la semaine.`
   }
 
-  return `Il vous reste ${remainingMinutes} minutes pour atteindre votre objectif. Même une courte séance compte.`
+  return `Il vous reste ${countLabel(remainingMinutes, 'minute')} pour atteindre votre objectif. Même une courte séance compte.`
 }
