@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### « Machines et poulies seulement » (#129)
+
+- **Ce qui change** : l'interrupteur du choix d'exercices s'appelle maintenant « Machines et poulies seulement ».
+- **Pourquoi** : éteint, il laissait croire que les machines étaient cachées alors qu'elles étaient affichées.
+
 ### « sur 1 série » : le singulier est accordé (#129)
 
 - **Ce qui change** : l'analyse d'une séance, la carte d'une séance et l'objectif de la semaine accordent « série » et « minute » avec leur nombre (`src/lib/countLabel.ts`).
