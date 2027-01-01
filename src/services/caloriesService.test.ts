@@ -8,7 +8,6 @@ import {
   getMaintenanceCalories,
   getTotalCalories,
 } from './caloriesService'
-import { DEFAULT_HEALTH_PROFILE } from './healthProfileStorage'
 import type { ActivityLevel, HealthProfile } from '../types/health'
 import type { Workout } from '../types/workout'
 
@@ -84,7 +83,9 @@ describe('getTotalCalories', () => {
 
 describe('dépense quotidienne selon la formule choisie', () => {
   // 10 × 70 + 6,25 × 175 − 5 × 25 = 1 668,75, puis −161 ou +5, puis × 1,55.
-  const profile = (values: Partial<HealthProfile> = {}): HealthProfile => ({ ...DEFAULT_HEALTH_PROFILE, ...values })
+  const profile = (values: Partial<HealthProfile> = {}): HealthProfile => ({
+    height: 175, weight: 70, age: 25, goal: 'bien-etre', activityLevel: 'modere', goalWeight: 0, calorieFormula: null, ...values,
+  })
   const plain = (text: string) => text.replace(/\s/g, ' ')
 
   it('femme, homme, ou fourchette entre les deux sans réponse', () => {
