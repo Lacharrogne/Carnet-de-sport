@@ -12,6 +12,11 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### La charge part de la dernière connue, ou de 0 (#129)
+
+- **Ce qui change** : sur une charge pas encore réglée, « + » et « − » partent de la dernière charge notée pour cet exercice, même si elle date de plusieurs séances, et de 0 s'il n'y en a pas. Même règle dans le formulaire, les modèles et la séance en direct.
+- **Pourquoi** : le premier « + » passait à 44,5 kg sur un exercice jamais chargé.
+
 ### Un titre pour une semaine pas encore commencée (#129)
 
 - **Ce qui change** : sans aucune minute notée cette semaine, la carte de l'objectif titre « Votre semaine n’a pas encore commencé ».

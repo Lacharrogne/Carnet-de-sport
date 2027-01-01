@@ -15,7 +15,7 @@ const LIGHT = { kind: 'dumbbell', max: 40 } as const
 /** Exercice tapé à la main : on ne sait pas, donc aussi haut qu'une machine à pile. */
 const UNKNOWN = { kind: 'stack', max: 155 } as const
 
-export type LoadRange = { max: number; step: number; resting: number }
+export type LoadRange = { max: number; step: number }
 
 /** Demi-kilo partout ; quart de kilo si la charge connue en a besoin (61,25 kg). */
 function stepFor(reference: number): number {
@@ -24,13 +24,13 @@ function stepFor(reference: number): number {
 
 /**
  * Bornes du curseur de charge : le maximum habituel de l'exercice, agrandi si
- * la charge connue s'en approche. `resting` : position tant que rien n'est réglé.
+ * la charge connue s'en approche.
  */
 export function loadRange(exerciseName: string, reference: number): LoadRange {
   const key = normalizeExerciseName(exerciseName)
   const { max } = LOAD_BY_NAME.get(key) ?? (LIBRARY.has(key) ? LIGHT : UNKNOWN)
   const needed = reference > max * 0.9 ? Math.ceil((reference * 1.2) / 10) * 10 : 0
-  return { max: Math.max(max, needed), step: stepFor(reference), resting: Math.round(max / 5) }
+  return { max: Math.max(max, needed), step: stepFor(reference) }
 }
 
 /**

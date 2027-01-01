@@ -3,6 +3,7 @@ import { EXERCISE_NAMES } from '../../data/exerciseLibrary'
 import type { StrengthExercise } from '../../types/workout'
 import {
   formatLastPerformance,
+  getLastKnownWeight,
   getLastPerformance,
   getOverloadSuggestion,
 } from '../../services/progressiveOverloadService'
@@ -289,6 +290,7 @@ export function StrengthExercisesEditor({
                   key={exercise.name}
                   exercise={exercise}
                   last={last}
+                  knownWeight={getLastKnownWeight(workouts, exercise.name)}
                   onField={(field, value) => updateExercise(exercise.id, field, value)}
                 />
 

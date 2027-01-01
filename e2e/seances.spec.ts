@@ -534,6 +534,25 @@ async function expectSavedOnce(page: Page, title = 'Haut du corps') {
   }
 }
 
+test('une charge pas encore réglée part de la dernière connue, ou de 0', async ({ page, account }) => {
+  const done = (id: string, date: string, weight: string): Row => ({
+    id, user_id: USER_ID, title: 'Haut du corps', sport: 'musculation', date, duration: 45, intensity: 'Moyenne', feeling: 'Bon',
+    notes: '', details: { strengthExercises: [exercise('x', 'Développé couché', weight)] }, created_at: `${date}T10:00:00.000Z`,
+  })
+  account.tables.workouts = [done('33333333-3333-4333-8333-333333333331', '2026-12-10', '60'), done('33333333-3333-4333-8333-333333333332', '2026-12-20', '')]
+  const template = account.tables.workout_templates[0].payload as Row
+  template.details = { strengthExercises: [exercise('a', 'Développé couché', ''), exercise('b', 'Presse à cuisses', '')] }
+
+  await page.goto(`/templates/${TEMPLATE_ID}/start`)
+  await page.getByRole('button', { name: 'Démarrer en direct' }).click()
+  const more = page.getByRole('button', { name: 'Charge, série 1 : plus' })
+  await more.first().click()
+  await expect(page.getByRole('button', { name: '60,5 kg', exact: true })).toBeVisible()
+  for (let left = 2; left > 0; left -= 1) await page.getByRole('button', { name: /^Valider la série/ }).first().click()
+  await more.first().click()
+  await expect(page.getByRole('button', { name: '0,5 kg', exact: true })).toBeVisible()
+})
+
 test('une première séance enregistrée ne laisse ni brouillon ni bandeau', async ({ page, account }) => {
   await fillWorkout(page)
   const draft = await readDraft(page)

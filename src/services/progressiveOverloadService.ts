@@ -30,6 +30,23 @@ export function estimateOneRepMax(weight: number, reps: number): number | null {
   return Math.round(weight * (1 + reps / 30))
 }
 
+/**
+ * Dernière charge notée pour un exercice : le curseur part de là. Une séance
+ * plus récente sans charge ne l'efface pas.
+ */
+export function getLastKnownWeight(workouts: Workout[], exerciseName: string): number | null {
+  const target = normalizeExerciseName(exerciseName)
+  if (!target) return null
+
+  for (const workout of [...workouts].sort((a, b) => b.date.localeCompare(a.date))) {
+    for (const exercise of workout.details?.strengthExercises ?? []) {
+      const weight = normalizeExerciseName(exercise.name) === target ? parseSportNumber(exercise.weight) : 0
+      if (weight > 0) return weight
+    }
+  }
+  return null
+}
+
 /** Dernière perf enregistrée pour un exercice donné (par nom). */
 export function getLastPerformance(
   workouts: Workout[],
