@@ -1,3 +1,4 @@
+import { countLabel } from '../../lib/countLabel'
 import type { ReactNode } from 'react'
 import { displayRest, displayWeight } from '../../lib/sliderValues'
 import type { StrengthExercise,Workout } from '../../types/workout'
@@ -251,8 +252,8 @@ export function getWorkoutAnalysisItems({
         totalVolume > 0
           ? `Vous avez réalisé environ ${formatNumber(
               totalVolume,
-            )} kg de volume sur ${totalSets} séries.`
-          : `Vous avez réalisé ${totalSets} séries sur ${exercisesCount} exercice${
+            )} kg de volume sur ${countLabel(totalSets, 'série')}.`
+          : `Vous avez réalisé ${countLabel(totalSets, 'série')} sur ${exercisesCount} exercice${
               exercisesCount > 1 ? 's' : ''
             }.`,
     })
