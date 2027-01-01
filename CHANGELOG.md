@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Un contour bleu montre où est le focus (#125)
+
+- **Ce qui change** : au clavier, le bouton, le lien ou le champ qui a le focus porte un contour bleu, dans les fenêtres comme dans les pages.
+- **Pourquoi** : le sport n'avait que le trait noir du navigateur, confondu avec la bordure des boutons. Avec Tab, on ne voyait pas si « Annuler » ou « Supprimer » était choisi.
+- **À savoir** : le contour n'apparaît pas au toucher ni à la souris sur un bouton.
+
 ### Les fenêtres s'utilisent entièrement au clavier (#124)
 
 - **Ce qui change** : chaque fenêtre (« Supprimer la séance », « Terminer la séance ? », menu du téléphone…) s'ouvre avec le focus sur « Annuler » ou « Fermer », garde Tab à l'intérieur, se ferme avec Échap et rend le focus au bouton d'origine. Son titre est lu par les lecteurs d'écran. Toutes passent par `components/ui/DialogShell.tsx`.

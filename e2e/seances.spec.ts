@@ -764,6 +764,8 @@ test('« Supprimer la séance » s’utilise entièrement au clavier', async ({ 
   await expect(buttons).toHaveCount(2)
   await buttons.first().press('Enter')
   await expectKeyboardDialog(page, 'Supprimer la séance', 'Annuler')
+  // Le bouton choisi se voit : contour bleu, pas le trait du navigateur.
+  await expect(page.getByRole('dialog').locator(':focus')).toHaveCSS('outline-style', 'solid')
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(buttons.first()).toBeFocused()
