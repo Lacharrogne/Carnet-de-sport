@@ -10,6 +10,14 @@ Ordre antéchronologique (le plus récent en haut).
 
 ---
 
+## 2027-01-01
+
+### Les fenêtres s'utilisent entièrement au clavier (#124)
+
+- **Ce qui change** : chaque fenêtre (« Supprimer la séance », « Terminer la séance ? », menu du téléphone…) s'ouvre avec le focus sur « Annuler » ou « Fermer », garde Tab à l'intérieur, se ferme avec Échap et rend le focus au bouton d'origine. Son titre est lu par les lecteurs d'écran. Toutes passent par `components/ui/DialogShell.tsx`.
+- **Pourquoi** : sur « Supprimer la séance », trois appuis sur Tab menaient au lien « Planning » du pied de page, derrière la fenêtre.
+- **À savoir** : si le bouton d'origine disparaît (ligne supprimée, liste vidée), le focus va sur le titre de la page, sans faire défiler. Il attend la réponse de la base, et s'arrête dès que la personne touche l'écran ou le clavier. Le fond grisé ferme toujours la fenêtre à la souris, mais n'est plus un bouton au clavier.
+
 ## 2026-12-31
 
 ### Nouvelle version des conditions envoyée à l'inscription (#123)

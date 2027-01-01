@@ -1,4 +1,4 @@
-import { expect, expectPageOk, setOffline, test, waitForOfflineCopy, USER_ID, type Row } from './fakeAccount'
+import { expect, expectKeyboardDialog, expectPageOk, setOffline, test, waitForOfflineCopy, USER_ID, type Row } from './fakeAccount'
 import type { Locator, Page } from '@playwright/test'
 
 const TEMPLATE_ID = '22222222-2222-4222-8222-222222222222'
@@ -744,3 +744,48 @@ for (const width of [375, 1440]) {
     await expect(page.locator('main h1:visible').first()).toBeVisible()
   })
 }
+
+test('« Supprimer la séance » s’utilise entièrement au clavier', async ({ page, account }) => {
+  const workout = (id: string, title: string): Row => ({
+    id: `${id.repeat(8)}-1111-4111-8111-111111111111`,
+    user_id: USER_ID,
+    title,
+    sport: 'course',
+    date: new Date().toISOString().slice(0, 10),
+    duration_minutes: 30,
+    intensity: 'Moyenne',
+    feeling: 'Bon',
+    progress: 'stable',
+    details: {},
+  })
+  account.tables.workouts = [workout('3', 'Footing du matin'), workout('4', 'Fractionné')]
+  await page.goto('/workouts')
+  const buttons = page.getByRole('button', { name: /^Supprimer/ }).filter({ visible: true })
+  await expect(buttons).toHaveCount(2)
+  await buttons.first().press('Enter')
+  await expectKeyboardDialog(page, 'Supprimer la séance', 'Annuler')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(buttons.first()).toBeFocused()
+
+  // Entrée sur « Annuler » ne supprime rien.
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Annuler' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(buttons.first()).toBeFocused()
+  expect(account.rows('workouts')).toHaveLength(2)
+
+  // Séance supprimée : son bouton a disparu, le titre de la page reprend le focus.
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  await expect.poll(() => account.rows('workouts').length).toBe(1)
+  await expect(buttons).toHaveCount(1)
+  await expect(page.locator('h1').filter({ visible: true }).first()).toBeFocused()
+
+  const menu = page.getByRole('button', { name: /menu/i }).filter({ visible: true }).first()
+  await menu.press('Enter')
+  await expectKeyboardDialog(page, 'Menu', 'Fermer le menu')
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+})
