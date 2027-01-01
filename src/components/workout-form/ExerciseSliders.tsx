@@ -24,11 +24,13 @@ const isBodyweight = (text: string) => /poids du corps|pdc/i.test(text)
 type ExerciseSlidersProps = {
   exercise: StrengthExercise
   last: LastPerformance | null
+  /** Dernière charge notée : départ du curseur tant que rien n'est réglé. */
+  knownWeight: number | null
   onField: (field: StrengthExerciseField, value: string) => void
 }
 
 /** Répétitions d'un exercice, avec le repère de la dernière fois. */
-export function RepsSlider({ exercise, last, onField }: ExerciseSlidersProps) {
+export function RepsSlider({ exercise, last, onField }: Omit<ExerciseSlidersProps, 'knownWeight'>) {
   return (
     <PopSlider
       label="Répétitions"
@@ -51,18 +53,18 @@ export function RepsSlider({ exercise, last, onField }: ExerciseSlidersProps) {
 }
 
 /** Charge d'un exercice, avec le repère de la dernière fois. */
-export function WeightSlider({ exercise, last, onField }: ExerciseSlidersProps) {
+export function WeightSlider({ exercise, last, knownWeight, onField }: ExerciseSlidersProps) {
   const assisted = isAssisted(exercise.name)
   const weightValue = isBodyweight(exercise.weight) ? 0 : firstNumberIn(exercise.weight)
   const lastWeight = last && last.weight > 0 ? last.weight : null
 
-  const { range, onTyped } = useLoadRange(exercise.name, Math.max(lastWeight ?? 0, weightValue ?? 0))
+  const { range, onTyped } = useLoadRange(exercise.name, Math.max(knownWeight ?? 0, weightValue ?? 0))
 
   return (
     <PopSlider
       label={assisted ? 'Aide de la machine' : 'Charge'}
       value={weightValue}
-      restingValue={lastWeight ?? range.resting}
+      restingValue={knownWeight ?? 0}
       min={0}
       max={range.max}
       step={range.step}
@@ -85,7 +87,7 @@ export function WeightSlider({ exercise, last, onField }: ExerciseSlidersProps) 
 }
 
 /** Séries, reps, charge et repos d'un exercice, réglés au curseur. */
-export function ExerciseSliders({ exercise, last, onField }: ExerciseSlidersProps) {
+export function ExerciseSliders({ exercise, last, knownWeight, onField }: ExerciseSlidersProps) {
   return (
     <div className="mt-3 grid grid-cols-1 gap-x-5 gap-y-3 sm:grid-cols-2">
       <PopSlider
@@ -104,7 +106,7 @@ export function ExerciseSliders({ exercise, last, onField }: ExerciseSlidersProp
 
       <RepsSlider exercise={exercise} last={last} onField={onField} />
 
-      <WeightSlider exercise={exercise} last={last} onField={onField} />
+      <WeightSlider exercise={exercise} last={last} knownWeight={knownWeight} onField={onField} />
 
       <PopSlider
         label="Repos"

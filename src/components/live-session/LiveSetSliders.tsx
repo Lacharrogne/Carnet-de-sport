@@ -10,6 +10,8 @@ type LiveSetSlidersProps = {
   /** Ce qui a été fait la dernière fois (reps, charge), pour le repère jaune. */
   lastReps: number | null
   lastWeight: number | null
+  /** Dernière charge notée, même plus ancienne : départ du curseur tant que rien n'est réglé. */
+  knownWeight: number | null
   exerciseName: string
   onChange: (patch: Partial<LiveSet>) => void
   onValidate: () => void
@@ -19,10 +21,10 @@ type LiveSetSlidersProps = {
  * Curseurs de la série en cours. Charge à 0 = poids du corps : on écrit « 0 »,
  * que le résumé de fin de séance lit comme « sans charge ».
  */
-export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, exerciseName, onChange, onValidate }: LiveSetSlidersProps) {
+export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, knownWeight, exerciseName, onChange, onValidate }: LiveSetSlidersProps) {
   const weightValue = firstNumberIn(set.weight)
   const assisted = isAssisted(exerciseName)
-  const { range, onTyped } = useLoadRange(exerciseName, Math.max(lastWeight ?? 0, weightValue ?? 0))
+  const { range, onTyped } = useLoadRange(exerciseName, Math.max(knownWeight ?? 0, weightValue ?? 0))
 
   return (
     <div className="live-set-panel mt-1 rounded-2xl border-2 border-azur-500 bg-azur-50 p-3">
@@ -43,7 +45,7 @@ export function LiveSetSliders({ set, setNumber, lastReps, lastWeight, exerciseN
         <PopSlider
           label={`${assisted ? 'Aide' : 'Charge'}, série ${setNumber}`}
           value={weightValue}
-          restingValue={lastWeight ?? range.resting}
+          restingValue={knownWeight ?? 0}
           min={0}
           max={range.max}
           step={range.step}

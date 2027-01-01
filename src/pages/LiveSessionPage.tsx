@@ -24,6 +24,7 @@ import { useScreenAwake } from '../lib/useScreenAwake'
 import type { Workout, WorkoutFormValues } from '../types/workout'
 import { PopSlider } from '../components/ui/PopSlider'
 import { LiveModeTabs } from '../components/live-session/LiveModeTabs'
+import { getLastKnownWeight } from '../services/progressiveOverloadService'
 import { ExercisePicker } from '../components/workout-form/ExercisePicker'
 import { isExerciseSelected, normalizeExerciseName } from '../lib/exercisePicker'
 import { zoneForName } from '../services/muscleBalanceService'
@@ -418,6 +419,7 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
                           setNumber={index + 1}
                           lastReps={lastReps}
                           lastWeight={lastWeight}
+                          knownWeight={getLastKnownWeight(workouts, exercise.name)}
                           exerciseName={exercise.name}
                           onChange={(patch) =>
                             updateExercise(exercise.id, (item) => ({

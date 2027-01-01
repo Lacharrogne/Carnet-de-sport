@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { summarizeExercise } from '../../lib/exerciseSummary'
 import { adjustSuggestions, isSuggestionActive, mainField } from '../../lib/templateAdjust'
-import { formatLastPerformance, getLastPerformance } from '../../services/progressiveOverloadService'
+import { formatLastPerformance, getLastKnownWeight, getLastPerformance } from '../../services/progressiveOverloadService'
 import type { StrengthExercise, Workout } from '../../types/workout'
 import { ChloeFigure, getExerciseFigure } from '../exercise-figures'
 import { ExerciseSliders, RepsSlider, WeightSlider } from '../workout-form/ExerciseSliders'
@@ -17,6 +17,7 @@ type AdjustExerciseCardProps = {
 /** Un exercice du modèle à régler pour aujourd'hui : la charge d'abord, le reste sur demande. */
 export function AdjustExerciseCard({ exercise, workouts, onField }: AdjustExerciseCardProps) {
   const last = useMemo(() => getLastPerformance(workouts, exercise.name), [workouts, exercise.name])
+  const knownWeight = useMemo(() => getLastKnownWeight(workouts, exercise.name), [workouts, exercise.name])
   // Fixé à l'ouverture : le curseur ne doit pas changer de sujet sous le doigt.
   const [main] = useState(() => mainField(exercise, last))
   const [showAll, setShowAll] = useState(false)
@@ -65,10 +66,10 @@ export function AdjustExerciseCard({ exercise, workouts, onField }: AdjustExerci
       </div>
 
       {showAll ? (
-        <ExerciseSliders exercise={exercise} last={last} onField={onField} />
+        <ExerciseSliders exercise={exercise} last={last} knownWeight={knownWeight} onField={onField} />
       ) : (
         <div className="mt-2">
-          <MainSlider exercise={exercise} last={last} onField={onField} />
+          <MainSlider exercise={exercise} last={last} knownWeight={knownWeight} onField={onField} />
         </div>
       )}
 
