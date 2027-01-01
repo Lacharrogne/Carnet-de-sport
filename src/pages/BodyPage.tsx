@@ -2,9 +2,9 @@ import { wholeTotal } from '../lib/dbValues'
 import { useMemo } from 'react'
 import HealthyRecipeSection from '../components/HealthyRecipeSection'
 import BodyMeasurements from '../components/BodyMeasurements'
-import { activityFactor, getCalorieTarget, getMaintenanceCalories, getTotalCalories } from '../services/caloriesService'
+import { describeFormula, formatCalorieRange, getCalorieTarget, getTotalCalories } from '../services/caloriesService'
 import type { BodyWeightEntry } from '../types/bodyWeight'
-import type { ActivityLevel,FitnessGoal,HealthProfile } from '../types/health'
+import type { ActivityLevel, CalorieFormula, FitnessGoal, HealthProfile } from '../types/health'
 import type { Workout } from '../types/workout'
 import {
   cardioCategories,
@@ -95,7 +95,6 @@ export default function BodyPage({
   }, [workouts])
 
   const bmiLabel = getBmiLabel(bmi)
-  const estimatedMetabolism = getMaintenanceCalories(profile)
 
   const energy = useMemo(() => {
     const target = getCalorieTarget(profile)
@@ -105,9 +104,6 @@ export default function BodyPage({
 
     return { ...target, totalBurned, averageBurned }
   }, [profile, workouts])
-
-  // Écart de la formule de Mifflin-St Jeor entre homme (+5) et femme (-161).
-  const womenGap = Math.round((166 * activityFactor(profile.activityLevel)) / 10) * 10
 
   const updateProfileField = <Key extends keyof HealthProfile>(
     key: Key,
@@ -173,7 +169,7 @@ export default function BodyPage({
                 <HeroMetric label="IMC" value={bmi.toLocaleString('fr-FR')} />
                 <HeroMetric
                   label="Dépense estimée"
-                  value={`${formatNumber(estimatedMetabolism)} kcal`}
+                  value={formatCalorieRange(energy.maintenance)}
                 />
               </div>
 
@@ -207,14 +203,14 @@ export default function BodyPage({
           <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
             <EnergyCard
               label="Maintien (TDEE)"
-              value={`${formatNumber(energy.maintenance)} kcal`}
+              value={formatCalorieRange(energy.maintenance)}
               description="Dépense quotidienne totale estimée."
               icon="⚖️"
             />
 
             <EnergyCard
               label="Cible conseillée"
-              value={`${formatNumber(energy.target)} kcal`}
+              value={formatCalorieRange(energy.target)}
               description={
                 energy.delta === 0
                   ? 'Autour du maintien pour votre objectif.'
@@ -250,8 +246,7 @@ export default function BodyPage({
           </div>
 
           <p className="mt-5 text-sm leading-6 text-slate-600">
-            La dépense quotidienne suit la formule pour un homme&nbsp;: pour une femme, comptez environ{' '}
-            {formatNumber(womenGap)} kcal de moins, maintien et cible compris. Les calories des séances
+            {describeFormula(profile)} Les calories des séances
             sont calculées à partir de votre poids, de leur durée et de
             leur intensité (méthode MET). Ces chiffres restent indicatifs
             et ne remplacent pas un suivi nutritionnel personnalisé.
@@ -440,6 +435,30 @@ export default function BodyPage({
                   ))}
                 </select>
               </label>
+
+              <label className="mt-5 block space-y-2">
+                <span className="text-sm font-bold text-slate-800">
+                  Formule utilisée pour l’estimation (facultatif)
+                </span>
+
+                <select
+                  value={profile.calorieFormula ?? ''}
+                  onChange={(event) =>
+                    updateProfileField('calorieFormula', (event.target.value || null) as CalorieFormula | null)
+                  }
+                  aria-describedby="calorie-formula-help"
+                  className="pop-field"
+                >
+                  <option value="">Je préfère ne pas répondre</option>
+                  <option value="femme">Femme</option>
+                  <option value="homme">Homme</option>
+                </select>
+              </label>
+
+              <p id="calorie-formula-help" className="mt-2 text-sm leading-6 text-slate-600">
+                Ce choix sert seulement à estimer votre dépense quotidienne en calories&nbsp;; sans réponse, le
+                carnet affiche une fourchette entre les deux formules.
+              </p>
             </section>
 
             <section className="bg-white rounded-3xl shadow-sm p-5 md:p-6">

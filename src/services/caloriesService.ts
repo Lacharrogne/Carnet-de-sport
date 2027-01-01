@@ -3,7 +3,7 @@ import type {
   Workout,
   WorkoutIntensity,
 } from '../types/workout'
-import type { FitnessGoal, HealthProfile } from '../types/health'
+import type { CalorieFormula, FitnessGoal, HealthProfile } from '../types/health'
 
 /**
  * Valeurs MET (Metabolic Equivalent of Task) indicatives par sport. La dépense
@@ -66,27 +66,53 @@ const ACTIVITY_FACTORS: Record<HealthProfile['activityLevel'], number> = {
   actif: 1.725,
   'tres-actif': 1.9,
 }
-export const activityFactor = (level: HealthProfile['activityLevel']) => ACTIVITY_FACTORS[level]
+
+/** Terme de la formule de Mifflin-St Jeor qui change d'une formule à l'autre. */
+const FORMULA_TERMS: Record<CalorieFormula, number> = { femme: -161, homme: 5 }
+
+/** Deux bornes en kcal, égales dès qu'une formule est choisie. */
+export type CalorieRange = { low: number; high: number }
 
 /**
  * Dépense énergétique journalière totale (TDEE) : métabolisme de base (Mifflin-
  * St Jeor) × facteur d'activité. C'est le nombre de calories de « maintien ».
  */
-export function getMaintenanceCalories(profile: HealthProfile): number {
+function maintenanceFor(profile: HealthProfile, formula: CalorieFormula): number {
   const height = Math.max(profile.height, 1)
   const weight = Math.max(profile.weight, 1)
   const age = Math.max(profile.age, 1)
 
-  const basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age + 5
+  const basalMetabolicRate = 10 * weight + 6.25 * height - 5 * age + FORMULA_TERMS[formula]
 
-  return Math.round(basalMetabolicRate * activityFactor(profile.activityLevel))
+  return Math.round(basalMetabolicRate * ACTIVITY_FACTORS[profile.activityLevel])
+}
+
+/** Sans formule choisie : du résultat « femme » au résultat « homme », toujours plus élevé. */
+export function getMaintenanceCalories(profile: HealthProfile): CalorieRange {
+  return {
+    low: maintenanceFor(profile, profile.calorieFormula ?? 'femme'),
+    high: maintenanceFor(profile, profile.calorieFormula ?? 'homme'),
+  }
+}
+
+/** « 2 594 kcal », ou « 2 336 à 2 594 kcal » sans formule choisie. */
+export function formatCalorieRange({ low, high }: CalorieRange): string {
+  const format = (value: number) => new Intl.NumberFormat('fr-FR').format(value)
+  return low === high ? `${format(low)}\u00a0kcal` : `${format(low)} à ${format(high)}\u00a0kcal`
+}
+
+/** D'où vient la dépense quotidienne affichée. */
+export function describeFormula({ calorieFormula }: HealthProfile): string {
+  return calorieFormula
+    ? `La dépense quotidienne suit la formule pour ${calorieFormula === 'femme' ? 'une femme' : 'un homme'}, choisie dans votre profil.`
+    : 'La dépense quotidienne va du résultat de la formule pour une femme à celui de la formule pour un homme. Pour un seul chiffre, choisissez une formule dans «\u00a0Votre profil de base\u00a0».'
 }
 
 export type CalorieTarget = {
   /** Calories de maintien (TDEE). */
-  maintenance: number
+  maintenance: CalorieRange
   /** Calories cibles selon l'objectif. */
-  target: number
+  target: CalorieRange
   /** Écart quotidien vs maintien (négatif = déficit). */
   delta: number
   /** Libellé court de la stratégie. */
@@ -107,11 +133,11 @@ export function getCalorieTarget(profile: HealthProfile): CalorieTarget {
     }
 
   const strategy = strategyByGoal[profile.goal]
-  const target = Math.max(maintenance + strategy.delta, 1000)
+  const targetFor = (calories: number) => Math.max(calories + strategy.delta, 1000)
 
   return {
     maintenance,
-    target,
+    target: { low: targetFor(maintenance.low), high: targetFor(maintenance.high) },
     delta: strategy.delta,
     label: strategy.label,
   }
