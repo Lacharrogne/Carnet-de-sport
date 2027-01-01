@@ -60,10 +60,6 @@ export default function IntervalTimerPage({ workouts, templates, onSave }: Inter
   const running = session !== null && session.runningSince !== null && index !== null
 
   useEffect(() => {
-    document.title = 'Minuteur · Carnet de sport'
-  }, [])
-
-  useEffect(() => {
     saveTimer(session)
   }, [session])
 

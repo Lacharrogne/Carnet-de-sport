@@ -1,6 +1,7 @@
 import { TemplateProgressCard } from './templates/TemplateProgressCard'
 import { lazy } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useTitleName } from '../lib/pageTitle'
 import { useDialogs } from '../context/dialogContext'
 import { todayKey } from '../lib/clock'
 import { settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
@@ -98,6 +99,7 @@ export function EditWorkoutRoute({
   const workout = workouts.find((item) => {
     return item.id === workoutId
   })
+  useTitleName(workout?.title)
 
   if (!workout) {
     return (
@@ -166,6 +168,7 @@ export function WorkoutDetailRoute({
   const workout = workouts.find((item) => {
     return item.id === workoutId
   })
+  useTitleName(workout?.title)
 
   if (!workout) {
     return (

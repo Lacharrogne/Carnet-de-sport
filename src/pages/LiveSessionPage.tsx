@@ -59,10 +59,6 @@ export default function LiveSessionPage({ workouts, templates, plannedWorkouts, 
   // Série dépliée par exercice (-1 : toutes repliées) ; absente = la prochaine à faire.
   const [focusSet, setFocusSet] = useState<Record<string, number>>({})
 
-  useEffect(() => {
-    document.title = 'Séance en direct · Carnet de sport'
-  }, [])
-
   // Le bandeau de la séance se colle sous la barre du haut, dont la hauteur
   // change avec l'écran et l'encoche du téléphone.
   const [barHeight, setBarHeight] = useState(0)

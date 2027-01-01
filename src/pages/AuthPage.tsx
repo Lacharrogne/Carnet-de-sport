@@ -1,3 +1,4 @@
+import { useTitleName } from '../lib/pageTitle'
 import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import type { User } from '@supabase/supabase-js'
@@ -46,6 +47,7 @@ export default function AuthPage({
   const [errorMessage, setErrorMessage] = useState('')
 
   const isSignIn = mode === 'sign-in'
+  useTitleName(isSignIn ? null : 'Créer un compte')
 
   const handleBack = () => {
     if (onBack) {

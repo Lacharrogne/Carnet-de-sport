@@ -7,6 +7,7 @@ import { DurationSlider } from '../components/workout-form/SessionSliders'
 import { SportSpecificFields } from '../components/workout-form/SportSpecificFields'
 import type { StrengthExerciseField } from '../components/workout-form/workoutFormHelpers'
 import { todayKey } from '../lib/clock'
+import { useTitleName } from '../lib/pageTitle'
 import { saveLiveSession, sessionFromStrengthExercises } from '../lib/liveSession'
 import { parseDuration } from '../lib/numberInput'
 import { settingsChanged, settingsFromTemplate, valuesFromSettings } from '../lib/templateAdjust'
@@ -38,6 +39,7 @@ type StartSessionProps = {
 
 export function StartSession({ template, workouts, onUpdateTemplate, plannedId }: StartSessionProps) {
   const navigate = useNavigate()
+  useTitleName(template.name)
   const confirmReplace = useConfirmReplace()
   const [settings, setSettings] = useState(() => settingsFromTemplate(template, workouts))
   const [keep, setKeep] = useState(false)

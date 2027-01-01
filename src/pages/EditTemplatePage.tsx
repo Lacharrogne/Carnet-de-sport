@@ -1,5 +1,6 @@
 import { useNavigate, useParams, Navigate } from 'react-router-dom'
 
+import { useTitleName } from '../lib/pageTitle'
 import WorkoutForm from '../components/WorkoutForm'
 import Button from '../components/ui/Button'
 import type { Workout } from '../types/workout'
@@ -16,6 +17,7 @@ export default function EditTemplatePage({ templates, workouts, onUpdateTemplate
   const { templateId } = useParams()
   const navigate = useNavigate()
   const template = templates.find((item) => item.id === templateId)
+  useTitleName(template?.name)
 
   if (!template) return <Navigate to="/templates" replace />
 
