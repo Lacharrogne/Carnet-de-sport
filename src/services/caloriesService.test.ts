@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { estimateWorkoutCalories, getTotalCalories } from './caloriesService'
+import {
+  describeFormula,
+  estimateWorkoutCalories,
+  formatCalorieRange,
+  getCalorieTarget,
+  getMaintenanceCalories,
+  getTotalCalories,
+} from './caloriesService'
+import type { ActivityLevel, HealthProfile } from '../types/health'
 import type { Workout } from '../types/workout'
 
 const seance = (patch: Partial<Workout> = {}): Workout =>
@@ -70,5 +78,39 @@ describe('getTotalCalories', () => {
 
   it('vaut 0 sans aucune séance', () => {
     expect(getTotalCalories([], 70)).toBe(0)
+  })
+})
+
+describe('dépense quotidienne selon la formule choisie', () => {
+  // 10 × 70 + 6,25 × 175 − 5 × 25 = 1 668,75, puis −161 ou +5, puis × 1,55.
+  const profile = (values: Partial<HealthProfile> = {}): HealthProfile => ({
+    height: 175, weight: 70, age: 25, goal: 'bien-etre', activityLevel: 'modere', goalWeight: 0, calorieFormula: null, ...values,
+  })
+  const plain = (text: string) => text.replace(/\s/g, ' ')
+
+  it('femme, homme, ou fourchette entre les deux sans réponse', () => {
+    expect(getMaintenanceCalories(profile({ calorieFormula: 'femme' }))).toEqual({ low: 2337, high: 2337 })
+    expect(getMaintenanceCalories(profile({ calorieFormula: 'homme' }))).toEqual({ low: 2594, high: 2594 })
+    expect(getMaintenanceCalories(profile())).toEqual({ low: 2337, high: 2594 })
+  })
+
+  it.each<[ActivityLevel, number, number]>([
+    ['sedentaire', 1809, 2009], ['leger', 2073, 2301], ['modere', 2337, 2594], ['actif', 2601, 2887], ['tres-actif', 2865, 3180],
+  ])('l’écart suit le niveau d’activité : %s', (activityLevel, low, high) => {
+    expect(getMaintenanceCalories(profile({ activityLevel }))).toEqual({ low, high })
+  })
+
+  it('la cible suit la même formule, sans descendre sous 1 000 kcal', () => {
+    expect(getCalorieTarget(profile({ goal: 'perte-de-poids' })).target).toEqual({ low: 1937, high: 2194 })
+    expect(getCalorieTarget(profile({ goal: 'prise-de-muscle', calorieFormula: 'femme' })).target).toEqual({ low: 2637, high: 2637 })
+    expect(getCalorieTarget(profile({ goal: 'perte-de-poids', height: 140, weight: 35, age: 80, activityLevel: 'sedentaire' })).target.low).toBe(1000)
+  })
+
+  it('écrit un seul chiffre ou une fourchette, et dit d’où il vient', () => {
+    expect(plain(formatCalorieRange({ low: 2594, high: 2594 }))).toBe('2 594 kcal')
+    expect(plain(formatCalorieRange({ low: 2337, high: 2594 }))).toBe('2 337 à 2 594 kcal')
+    expect(describeFormula(profile({ calorieFormula: 'femme' }))).toContain('pour une femme, choisie dans votre profil')
+    expect(describeFormula(profile({ calorieFormula: 'homme' }))).toContain('pour un homme, choisie dans votre profil')
+    expect(describeFormula(profile())).toContain('choisissez une formule')
   })
 })

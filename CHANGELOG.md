@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### La dépense quotidienne suit la formule de votre choix (#127)
+
+- **Ce qui change** : « Votre profil de base » a un champ facultatif « Formule utilisée pour l'estimation » (femme, homme, je préfère ne pas répondre). Maintien, cible et dépense estimée suivent ce choix. Sans réponse, ils donnent une fourchette entre les deux formules.
+- **Pourquoi** : le carnet appliquait la formule d'un homme à tout le monde et demandait de retirer soi-même environ 260 kcal, un écart qui change en plus avec le niveau d'activité (de 200 à 315 kcal).
+- **À savoir** : demande la migration `0042` et la politique de confidentialité à jour (vitrine-carnet #82), **à passer avant** la mise en ligne : sans la colonne, l'enregistrement du profil échouerait. « Je préfère ne pas répondre » n'enregistre rien et efface le choix précédent. Les profils déjà remplis passent donc à la fourchette. Les calories des séances ne dépendent pas de la formule. `TERMS_VERSION` passe à `2027-01-01`, comme la politique.
+
 ### Les derniers tutoiements passent au « vous » (#126)
 
 - **Ce qui change** : la note des calories, les défis « Semaine variée » et « Pratiquez au moins 3 sports », et la mission « Varier les sports » vouvoient, comme le reste.

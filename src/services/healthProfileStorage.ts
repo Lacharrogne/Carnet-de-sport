@@ -9,6 +9,7 @@ export const DEFAULT_HEALTH_PROFILE: HealthProfile = {
   goal: 'bien-etre',
   activityLevel: 'modere',
   goalWeight: 0,
+  calorieFormula: null,
 }
 
 /** Rien n'a encore été rempli : taille, poids et âge sont ceux de départ, pas ceux de la personne. */
@@ -23,6 +24,7 @@ type HealthProfileRow = {
   activity_level: HealthProfile['activityLevel'] | null
   main_goal: HealthProfile['goal'] | null
   goal_weight_kg: number | null
+  calorie_formula?: HealthProfile['calorieFormula']
   updated_at: string
 }
 
@@ -37,6 +39,7 @@ function mapHealthProfileRowToHealthProfile(
       row.activity_level ?? DEFAULT_HEALTH_PROFILE.activityLevel,
     goal: row.main_goal ?? DEFAULT_HEALTH_PROFILE.goal,
     goalWeight: Number(row.goal_weight_kg ?? DEFAULT_HEALTH_PROFILE.goalWeight),
+    calorieFormula: row.calorie_formula ?? null,
   }
 }
 
@@ -46,7 +49,7 @@ function mapHealthProfileToUpsert(
   userId: string,
 ): Partial<HealthProfileRow> {
   const row: Partial<HealthProfileRow> = { user_id: userId, updated_at: new Date().toISOString() }
-  const { height, weight, age, activityLevel, goal, goalWeight } = profile
+  const { height, weight, age, activityLevel, goal, goalWeight, calorieFormula } = profile
 
   if (height !== undefined) {
     row.height_cm = wholeBetween(height, 1, 300, DEFAULT_HEALTH_PROFILE.height)
@@ -58,6 +61,7 @@ function mapHealthProfileToUpsert(
   if (goalWeight !== undefined) {
     row.goal_weight_kg = goalWeight > 0 && goalWeight < 1000 ? goalWeight : null
   }
+  if (calorieFormula !== undefined) row.calorie_formula = calorieFormula
   return row
 }
 

@@ -791,3 +791,25 @@ test('« Supprimer la séance » s’utilise entièrement au clavier', async ({ 
   await page.keyboard.press('Escape')
   await expect(menu).toBeFocused()
 })
+
+test('la formule des calories se choisit, se retire, et change les chiffres', async ({ page, account }) => {
+  account.tables.health_profiles = [{ user_id: USER_ID, height_cm: 175, weight_kg: 70, age: 25, activity_level: 'modere', main_goal: 'bien-etre', goal_weight_kg: null, calorie_formula: null }]
+  await page.goto('/body')
+  const formula = page.getByLabel(/^Formule utilisée pour l’estimation/)
+  const upkeep = page.getByText('Maintien (TDEE)').locator('../..')
+  await expect(formula).toHaveValue('')
+  await expect(upkeep).toContainText(/2\s337 à 2\s594\skcal/)
+  for (const [choice, kcal] of [['femme', /(?<!à )2\s337\skcal/], ['homme', /(?<!à )2\s594\skcal/]] as const) {
+    await formula.selectOption(choice)
+    await expect(upkeep).toContainText(kcal)
+    await expect.poll(() => account.rows('health_profiles')[0].calorie_formula).toBe(choice)
+  }
+  await page.reload()
+  await expect(formula).toHaveValue('homme')
+  await expect(page.getByText(/Ces chiffres restent indicatifs/)).toBeVisible()
+  await formula.selectOption('')
+  await expect(upkeep).toContainText('à')
+  await expect.poll(() => account.rows('health_profiles')[0].calorie_formula).toBe(null)
+  // Seul ce champ est parti : le reste du profil n'a pas bougé.
+  expect(account.rows('health_profiles')[0]).toMatchObject({ height_cm: 175, weight_kg: 70, age: 25 })
+})
