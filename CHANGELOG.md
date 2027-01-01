@@ -12,6 +12,12 @@ Ordre antéchronologique (le plus récent en haut).
 
 ## 2027-01-01
 
+### Les derniers tutoiements passent au « vous » (#126)
+
+- **Ce qui change** : la note des calories, les défis « Semaine variée » et « Pratiquez au moins 3 sports », et la mission « Varier les sports » vouvoient, comme le reste.
+- **Pourquoi** : quatre textes avaient échappé au passage au « vous ».
+- **À savoir** : `src/lib/politeTexts.test.ts` relit tous les textes du carnet et échoue si un « tu » revient. Les trois autres dépôts ont été relus aussi : rien à corriger.
+
 ### Un contour bleu montre où est le focus (#125)
 
 - **Ce qui change** : au clavier, le bouton, le lien ou le champ qui a le focus porte un contour bleu, dans les fenêtres comme dans les pages.

@@ -130,7 +130,7 @@ export function getDailyMissions({
       id: 'vary-sports',
       icon: '🔁',
       title: 'Varier les sports',
-      description: 'Pratique au moins deux types de sport cette semaine.',
+      description: 'Pratiquez au moins deux types de sport cette semaine.',
       progress: Math.min(weeklySportsCount, 2),
       target: 2,
       unit: 'sports',
